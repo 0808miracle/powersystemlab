@@ -33,8 +33,18 @@ function PowerCanvasInner() {
   const shortCircuitResults = useLabStore((s) => s.shortCircuitResults);
   const transientResults = useLabStore((s) => s.transientResults);
 
+  const isSimulating = useLabStore((s) => s.isSimulating);
+  const simProgressPercent = useLabStore((s) => s.simProgressPercent);
+  const predictedTripSec = useLabStore((s) => s.predictedTripSec);
+  const elapsedTimeSec = useLabStore((s) => s.elapsedTimeSec);
+  const isEquilibrium = useLabStore((s) => s.isEquilibrium);
+  const abortSimulation = useLabStore((s) => s.abortSimulation);
+
   const { fitView } = useReactFlow();
   const lastTapRef = useRef(0);
+
+  const isFiniteTrip = typeof predictedTripSec === 'number' && isFinite(predictedTripSec) && !isEquilibrium;
+  const remainingSec = isFiniteTrip ? Math.max(0, +(predictedTripSec - elapsedTimeSec).toFixed(1)) : null;
 
   // Double-tap on canvas to fit view
   const handleCanvasTouchEnd = (e) => {
@@ -75,6 +85,13 @@ function PowerCanvasInner() {
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0" />
               <span>Arcing...</span>
             </div>
+          ) : isSimulating ? (
+            /* Live Mini-Pill Badge during simulation */
+            <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-amber-300">
+              <span>🔥 {simProgressPercent}%</span>
+              <span>•</span>
+              <span className="text-red-400">{isEquilibrium ? '∞ no trip' : `T-${remainingSec}s`}</span>
+            </div>
           ) : (
             <div className="flex items-center gap-1 text-[11px] text-emerald-400 font-medium truncate">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
@@ -83,31 +100,45 @@ function PowerCanvasInner() {
           )}
         </div>
 
-        {/* Quick Action Buttons (hidden on very small screens since bottom sheet/bar has it) */}
-        <div className="hidden sm:flex items-center gap-2 pointer-events-auto">
-          <button
-            type="button"
-            onClick={resetCircuit}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
-            title="Reset circuit breakers and replace blown fuse links"
-          >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
-            <span>Reset Grid</span>
-          </button>
+        {/* Live Simulation Abort Chip / Action Buttons */}
+        <div className="flex items-center gap-2 pointer-events-auto">
+          {isSimulating ? (
+            <button
+              type="button"
+              onClick={abortSimulation}
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] bg-red-950/90 hover:bg-red-900 text-red-200 text-xs font-bold font-mono rounded-xl border border-red-700/80 shadow-lg cursor-pointer transition-all active:scale-95 animate-pulse"
+              title="Abort simulation and restore link"
+            >
+              <span>{isEquilibrium ? '∞ no trip' : `T-${remainingSec}s`}</span>
+              <span className="px-1.5 py-0.2 rounded bg-black/40 border border-red-500/40 text-[10px]">✕ Abort</span>
+            </button>
+          ) : (
+            <div className="hidden sm:flex items-center gap-2">
+              <button
+                type="button"
+                onClick={resetCircuit}
+                className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
+                title="Reset circuit breakers and replace blown fuse links"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
+                <span>Reset Grid</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={triggerFault}
-            disabled={isFaultActive || fuseState === 'CLEARED'}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[40px] text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
-              fuseState === 'CLEARED'
-                ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-                : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-yellow-300" />
-            <span>{isFaultActive ? 'Heating...' : 'Inject Fault'}</span>
-          </button>
+              <button
+                type="button"
+                onClick={triggerFault}
+                disabled={fuseState === 'CLEARED'}
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[40px] text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
+                  fuseState === 'CLEARED'
+                    ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
+                }`}
+              >
+                <Zap className="w-3.5 h-3.5 text-yellow-300" />
+                <span>Inject Fault</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

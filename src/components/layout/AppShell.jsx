@@ -71,6 +71,8 @@ import ShareScenarioButton from '../ui/ShareScenarioButton.jsx';
 import CrawlerSemanticText from '../ui/CrawlerSemanticText.jsx';
 import FirstVisitBanner from '../ui/FirstVisitBanner.jsx';
 import { parseUrlLabState } from '../../utils/deepLink.js';
+import { LABS_CONFIG, LAB_TIERS, getGroupedLabs } from '../../config/labs.config.js';
+import LabPathStepper from '../navigation/LabPathStepper.jsx';
 import { useQuizStore } from '../../store/useQuizStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
 import { usePerformanceStore } from '../../store/usePerformanceStore.js';
@@ -633,9 +635,10 @@ export default function AppShell() {
           </div>
         </div>
 
-        {/* Desktop Navigation Tabs with Labs Dropdown */}
+        {/* Desktop Navigation Tabs with Labs Mega Dropdown */}
         <div className="hidden md:flex items-center gap-1.5 bg-[#080A0F] p-1 rounded-xl border border-[#1E2538]">
           <button
+            type="button"
             onClick={() => handleNavChange('home')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
               isHomeView 
@@ -647,9 +650,10 @@ export default function AppShell() {
             <span>Home</span>
           </button>
 
-          {/* Desktop Labs Dropdown Menu */}
+          {/* Mega Dropdown: Labs ▾ */}
           <div className="relative" ref={dropdownRef}>
             <button
+              type="button"
               onClick={() => setDesktopDropdownOpen(!desktopDropdownOpen)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                 !isHomeView 
@@ -658,261 +662,108 @@ export default function AppShell() {
               }`}
             >
               <Grid className="w-3.5 h-3.5 text-[#5B8DEF]" />
-              <span>Labs</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${desktopDropdownOpen ? 'rotate-180 text-white' : 'text-slate-400'}`} />
+              <span>Labs ▾</span>
             </button>
 
-            {/* Desktop Labs Dropdown Popup */}
+            {/* Mega Dropdown Popup (3 Tiers in Ladder Order) */}
             {desktopDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-72 bg-[#12151E] border border-[#232B40] rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 backdrop-blur-xl">
-                <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-[#1E2538]">
-                  Active Protection Labs ({labsList.length})
+              <div className="absolute top-full left-0 mt-2 w-[380px] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-3 z-50 flex flex-col gap-3 backdrop-blur-xl max-h-[85vh] overflow-y-auto">
+                <div className="flex items-center justify-between pb-1.5 border-b border-[#1E2538]">
+                  <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">
+                    Learning Ladder ({LABS_CONFIG.length} Labs)
+                  </span>
+                  <span className="text-[9.5px] font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800 font-bold">
+                    {completedLabs.length}/{LABS_CONFIG.length} Completed
+                  </span>
                 </div>
-                {labsList.map((lab) => {
-                  const Icon = lab.icon;
-                  const isSelected = mobileNavTab === lab.id;
+
+                {Object.entries(getGroupedLabs()).map(([tierKey, labs]) => {
+                  const tier = LAB_TIERS[tierKey];
                   return (
-                    <button
-                      key={lab.id}
-                      onClick={() => handleNavChange(lab.id)}
-                      className={`w-full text-left p-2.5 rounded-xl flex items-start gap-2.5 transition-all cursor-pointer ${
-                        isSelected 
-                          ? 'bg-[#1C2336] border border-[#5B8DEF]/60 ring-1 ring-[#5B8DEF]/30' 
-                          : 'hover:bg-[#181D2C] border border-transparent'
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${lab.activeColor}`}>
-                        <Icon className="w-4 h-4" />
+                    <div key={tierKey} className="space-y-1">
+                      <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-1 mb-1">
+                        <span>{tier.title}</span>
                       </div>
-                      <div className="flex-1 overflow-hidden">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-white truncate">
-                            {lab.name}
-                          </span>
-                          <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">
-                            Active
-                          </span>
-                        </div>
-                        <p className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">
-                          {lab.desc}
-                        </p>
+                      <div className="grid grid-cols-1 gap-1">
+                        {labs.map((lab) => {
+                          const isCurrent = mobileNavTab === lab.id || mobileNavTab === `${lab.id}_lab`;
+                          const isDone = completedLabs.includes(lab.id);
+                          return (
+                            <button
+                              key={lab.id}
+                              type="button"
+                              onClick={() => {
+                                handleNavChange(lab.id);
+                                setDesktopDropdownOpen(false);
+                              }}
+                              className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
+                                isCurrent
+                                  ? 'bg-[#1C2336] border border-[#5B8DEF]/60 ring-1 ring-[#5B8DEF]/40'
+                                  : 'hover:bg-[#151924] border border-transparent'
+                              }`}
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span className={`w-2 h-2 rounded-full shrink-0 ${lab.dotColor}`} />
+                                <span className="text-xs font-mono font-bold text-slate-200 truncate">
+                                  {lab.num} {lab.name}
+                                </span>
+                              </div>
+
+                              <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+                                {isDone && (
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                                )}
+                                {isCurrent && (
+                                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-blue-950 text-blue-300 border border-blue-800 font-bold">
+                                    Active
+                                  </span>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
             )}
           </div>
 
-          {/* Quick Direct Lab Tabs on Desktop */}
+          {/* Standards */}
           <button
-            onClick={() => handleNavChange('transformer_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isTransformerLab 
-                ? 'bg-amber-600 text-white shadow-sm font-bold shadow-amber-900/40' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-amber-300" />
-            <span>Transformer</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('motor_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isMotorLab 
-                ? 'bg-amber-600 text-white shadow-sm font-bold shadow-amber-900/40' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-amber-300" />
-            <span>Motor</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('shortcircuit_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isShortcircuitLab 
-                ? 'bg-amber-600 text-white shadow-sm font-bold shadow-amber-900/40' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-amber-300" />
-            <span>Short-Circuit</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('loadflow_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isLoadflowLab 
-                ? 'bg-cyan-600 text-white shadow-sm font-bold shadow-cyan-900/40' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5 text-cyan-300" />
-            <span>Load Flow</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('fuse_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isFuseLab 
-                ? 'bg-emerald-600 text-white shadow-sm font-bold shadow-emerald-950/50' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Fuse</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('mcb_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isMcbLab 
-                ? 'bg-blue-600 text-white shadow-sm font-bold shadow-blue-950/50' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Cpu className="w-3.5 h-3.5" />
-            <span>MCB</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('mccb_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isMccbLab 
-                ? 'bg-teal-600 text-white shadow-sm font-bold shadow-teal-950/50' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>MCCB</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('acb_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isAcbLab 
-                ? 'bg-cyan-600 text-white shadow-sm font-bold shadow-cyan-950/50' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>ACB</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('relay_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isRelayLab 
-                ? 'bg-indigo-600 text-white shadow-sm font-bold shadow-indigo-950/50' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Cpu className="w-3.5 h-3.5 text-indigo-300" />
-            <span>Relay</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('cable_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isCableLab 
-                ? 'bg-blue-600 text-white shadow-sm font-bold shadow-blue-950/50' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-cyan-300" />
-            <span>Cable</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('rcd_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isRcdLab 
-                ? 'bg-emerald-600 text-white shadow-sm font-bold shadow-emerald-950/50' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5 text-yellow-300" />
-            <span>RCD</span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('selectivity_lab')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isSelectivityLab 
-                ? 'bg-purple-600 text-white shadow-sm font-bold shadow-purple-900/40' 
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5 text-purple-300" />
-            <span>Selectivity</span>
-          </button>
-
-          <button
+            type="button"
             onClick={() => handleNavChange('standards')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-              isStandardsView 
-                ? 'bg-blue-600 text-white shadow-sm shadow-blue-950/60 ring-1 ring-blue-400/40' 
-                : 'text-blue-300 hover:text-white hover:bg-blue-950/40 border border-blue-800/40'
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+              isStandardsView ? 'bg-[#1E2538] text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
             }`}
-            title="IEC Standards & Verification Benchmarks"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
             <span>Standards</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-blue-950/90 text-blue-200 border border-blue-700/60">
-              IEC/IEEE
-            </span>
           </button>
 
+          {/* Blog */}
           <button
+            type="button"
             onClick={() => handleNavChange('blog')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-              isBlogView 
-                ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-sm shadow-cyan-950/60 ring-1 ring-cyan-400/40' 
-                : 'text-cyan-300 hover:text-white hover:bg-cyan-950/40 border border-cyan-800/40'
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+              isBlogView ? 'bg-[#1E2538] text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
             }`}
-            title="Engineering Protection Guides & Deep Dives"
           >
             <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
             <span>Blog</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-cyan-950/90 text-cyan-200 border border-cyan-700/60">
-              5 Guides
-            </span>
           </button>
 
+          {/* Guides / Templates */}
           <button
+            type="button"
             onClick={() => handleNavChange('templates')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-              isTemplatesView 
-                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm shadow-purple-950/60 ring-1 ring-purple-400/40' 
-                : 'text-purple-300 hover:text-white hover:bg-purple-950/40 border border-purple-800/40'
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+              isTemplatesView ? 'bg-[#1E2538] text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
             }`}
-            title="Pre-built Contractor SLD Templates"
           >
             <Layers className="w-3.5 h-3.5 text-purple-400" />
-            <span>Templates</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-purple-950/90 text-purple-200 border border-purple-700/60">
-              4 SLDs
-            </span>
-          </button>
-
-          <button
-            onClick={() => handleNavChange('certificates')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-              isCertificatesView 
-                ? 'bg-[#D4AF37] text-slate-950 shadow-sm shadow-amber-950/50' 
-                : 'text-[#FDE047]/90 hover:text-[#FDE047] hover:bg-amber-500/10'
-            }`}
-            title="Earned Certificates & Exam Track"
-          >
-            <Award className="w-3.5 h-3.5 text-amber-400" />
-            <span>Certs</span>
-            {earnedCertificates.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-black/40 text-amber-200">
-                {earnedCertificates.length}
-              </span>
-            )}
+            <span>Guides</span>
           </button>
         </div>
 
@@ -1215,6 +1066,25 @@ export default function AppShell() {
           )}
         </div>
       </header>
+
+      {/* Guided Path Stepper Bar (Lab Pages Only) */}
+      {!isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView && (
+        <LabPathStepper activeLabId={
+          isFuseLab ? 'fuse' :
+          isMcbLab ? 'mcb' :
+          isRcdLab ? 'rcd' :
+          isCableLab ? 'cable' :
+          isMccbLab ? 'mccb' :
+          isMotorLab ? 'motor' :
+          isSelectivityLab ? 'selectivity' :
+          isAcbLab ? 'acb' :
+          isShortcircuitLab ? 'short-circuit' :
+          isLoadflowLab ? 'load-flow' :
+          isRelayLab ? 'relay' :
+          isTransformerLab ? 'transformer' :
+          isArcflashLab ? 'arc-flash' : null
+        } />
+      )}
 
       {/* PWA 2nd-Visit / beforeinstallprompt Banner */}
       {showInstallBanner && (

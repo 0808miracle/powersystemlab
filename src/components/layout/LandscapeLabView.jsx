@@ -140,7 +140,7 @@ export default function LandscapeLabView({
       {/* ========================================================================= */}
       {/* 1. DESKTOP 3-PANEL VIEW (Visible on md: screens and above)                */}
       {/* ========================================================================= */}
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[300px] lg:w-[320px] shrink-0 h-full z-10 bg-[#0E111A] border-r border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[300px] lg:w-[320px] shrink-0 h-full z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
         {leftPanel}
       </aside>
 
@@ -156,7 +156,7 @@ export default function LandscapeLabView({
         </div>
       </main>
 
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[380px] lg:w-[420px] shrink-0 h-full z-10 bg-[#0E111A] border-l border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[380px] lg:w-[420px] shrink-0 h-full z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
         {rightPanel}
       </aside>
 

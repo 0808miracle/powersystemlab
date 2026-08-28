@@ -1,159 +1,145 @@
-import React, { useMemo } from 'react';
-import PlotWrapper from './PlotWrapper.jsx';
+import React, { useState } from 'react';
 import { useLabStore } from '../../store/useLabStore.js';
-import { Activity, Zap } from 'lucide-react';
+import { Activity, LineChart, Share2, Sparkles, Sliders, Play, Layers, Download } from 'lucide-react';
+import CanvasOscilloscope from './CanvasOscilloscope.jsx';
+import DfrEnvelopeChart from './DfrEnvelopeChart.jsx';
 
 export default function StackedWaveformCharts() {
-  const waveformSeries = useLabStore((s) => s.waveformSeries);
+  const fuseState = useLabStore((s) => s.fuseState);
+  const isSimulating = useLabStore((s) => s.isSimulating);
+  const faultCurrentA = useLabStore((s) => s.faultCurrentA);
+  const loadCurrentA = useLabStore((s) => s.loadCurrentA);
+  const fuseRatingA = useLabStore((s) => s.fuseRatingA);
+  const systemVoltageV = useLabStore((s) => s.systemVoltageV);
+  const preArcingTimeMs = useLabStore((s) => s.preArcingTimeMs);
+  const arcingTimeMs = useLabStore((s) => s.arcingTimeMs);
+  const totalClearingTimeMs = useLabStore((s) => s.totalClearingTimeMs);
+  const elapsedTimeSec = useLabStore((s) => s.elapsedTimeSec);
+  const timeLapseSpeed = useLabStore((s) => s.timeLapseSpeed);
+  const setTimeLapseSpeed = useLabStore((s) => s.setTimeLapseSpeed);
+  const setActiveRightTab = useLabStore((s) => s.setActiveRightTab);
 
-  // 1. Current vs Time Chart
-  const currentChart = useMemo(() => {
-    if (!waveformSeries) {
-      return { data: [], layout: {} };
-    }
+  // View Mode: 'scope' (View A: 60fps CRT Scope) | 'dfr' (View B: DFR Envelope) | 'both' (Stacked Dual)
+  const [viewMode, setViewMode] = useState('scope');
+  const [powDeg, setPowDeg] = useState(90);
 
-    const data = [
-      {
-        x: waveformSeries.timeMs,
-        y: waveformSeries.currentA,
-        type: 'scatter',
-        mode: 'lines',
-        name: 'Current i(t)',
-        line: { color: '#EF4444', width: 2.5 },
-        fill: 'tozeroy',
-        fillcolor: 'rgba(239, 68, 68, 0.08)'
+  // Share Event DFR PNG Handler
+  const handleShareDfr = () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        navigator.share({
+          title: 'Power Systems Lab - DFR Event Waveform',
+          text: `⚡ Fault Event Captured: ${faultCurrentA}A fault on ${fuseRatingA}A Fuse. Cleared in ${totalClearingTimeMs}ms (IEC 60269 Model).`,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        const shareText = `⚡ Power Systems Lab DFR Waveform: ${faultCurrentA}A fault on ${fuseRatingA}A Fuse. Pre-arc: ${preArcingTimeMs}ms, Total clearing: ${totalClearingTimeMs}ms. Simulated live at ${window.location.href}`;
+        navigator.clipboard.writeText(shareText);
+        alert('DFR Event text copied to clipboard! Paste in WhatsApp or chat.');
       }
-    ];
-
-    const layout = {
-      autosize: true,
-      margin: { l: 50, r: 20, t: 28, b: 35 },
-      paper_bgcolor: '#12151E',
-      plot_bgcolor: '#080A0F',
-      title: {
-        text: 'Current vs Time — i(t)',
-        font: { color: '#F87171', size: 11, family: 'Inter' },
-        x: 0.05
-      },
-      showlegend: false,
-      xaxis: {
-        title: { text: 'Time (ms)', font: { color: '#64748B', size: 10 } },
-        tickfont: { color: '#94A3B8', size: 9, family: 'JetBrains Mono' },
-        gridcolor: '#1E2538',
-        zerolinecolor: '#334155',
-        fixedrange: true
-      },
-      yaxis: {
-        title: { text: 'Current (A)', font: { color: '#F87171', size: 10 } },
-        tickfont: { color: '#F87171', size: 9, family: 'JetBrains Mono' },
-        gridcolor: '#1E2538',
-        zerolinecolor: '#334155',
-        fixedrange: true
-      }
-    };
-
-    return { data, layout };
-  }, [waveformSeries]);
-
-  // 2. Voltage vs Time Chart
-  const voltageChart = useMemo(() => {
-    if (!waveformSeries) {
-      return { data: [], layout: {} };
-    }
-
-    const data = [
-      {
-        x: waveformSeries.timeMs,
-        y: waveformSeries.voltageV,
-        type: 'scatter',
-        mode: 'lines',
-        name: 'Voltage v(t)',
-        line: { color: '#5B8DEF', width: 2.5 },
-        fill: 'tozeroy',
-        fillcolor: 'rgba(91, 141, 239, 0.08)'
-      }
-    ];
-
-    const layout = {
-      autosize: true,
-      margin: { l: 50, r: 20, t: 28, b: 35 },
-      paper_bgcolor: '#12151E',
-      plot_bgcolor: '#080A0F',
-      title: {
-        text: 'Voltage vs Time — v(t)',
-        font: { color: '#93C5FD', size: 11, family: 'Inter' },
-        x: 0.05
-      },
-      showlegend: false,
-      xaxis: {
-        title: { text: 'Time (ms)', font: { color: '#64748B', size: 10 } },
-        tickfont: { color: '#94A3B8', size: 9, family: 'JetBrains Mono' },
-        gridcolor: '#1E2538',
-        zerolinecolor: '#334155',
-        fixedrange: true
-      },
-      yaxis: {
-        title: { text: 'Voltage (V)', font: { color: '#93C5FD', size: 10 } },
-        tickfont: { color: '#93C5FD', size: 9, family: 'JetBrains Mono' },
-        gridcolor: '#1E2538',
-        zerolinecolor: '#334155',
-        fixedrange: true
-      }
-    };
-
-    return { data, layout };
-  }, [waveformSeries]);
-
-  const plotConfig = {
-    responsive: true,
-    displayModeBar: false,
-    staticPlot: false,
-    scrollZoom: false,
-    doubleClick: false
+    } catch (e) {}
   };
 
-  if (!waveformSeries) {
-    return (
-      <div className="h-full min-h-[300px] flex flex-col items-center justify-center p-6 text-center bg-[#0a0d14] rounded-2xl border border-[#1E2538] space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#12151E] border border-[#1E2538] flex items-center justify-center shadow-lg">
-          <Activity className="w-6 h-6 text-slate-500" />
-        </div>
-        <div className="space-y-1.5 max-w-xs">
-          <h4 className="text-sm font-bold text-slate-200">No Waveform Captured</h4>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Click <strong className="text-red-400">INJECT FAULT</strong> to trigger real-time thermal heating and transient oscilloscope capture.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#12151E] border border-[#1E2538] text-[11px] font-mono text-slate-400">
-          <Zap className="w-3.5 h-3.5 text-amber-400" />
-          <span>Physics engine ready (IEC 60269-based model)</span>
-        </div>
-      </div>
-    );
-  }
+  // Share TCC Handler
+  const handleShareTcc = () => {
+    setActiveRightTab('tcc');
+  };
 
   return (
-    <div className="flex flex-col h-full gap-3 overflow-y-auto">
-      {/* Chart 1: Current vs Time */}
-      <div className="h-[220px] bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 flex flex-col shrink-0">
-        <PlotWrapper
-          data={currentChart.data}
-          layout={currentChart.layout}
-          config={plotConfig}
-          className="w-full h-full"
-          style={{ width: '100%', height: '100%', minHeight: '200px' }}
-        />
+    <div className="flex flex-col h-full gap-2.5 overflow-hidden select-none">
+      {/* SCOPE PRO HEADER: View Mode Switcher */}
+      <div className="p-2 bg-[#0c0e15] rounded-xl border border-[#1E2538] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="flex items-center gap-1 bg-[#141824] p-1 rounded-xl border border-[#232B40]">
+          <button
+            type="button"
+            onClick={() => setViewMode('scope')}
+            className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              viewMode === 'scope'
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Activity className="w-3.5 h-3.5" />
+            <span>Scope (View A)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('dfr')}
+            className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              viewMode === 'dfr'
+                ? 'bg-amber-600 text-white shadow-md'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <LineChart className="w-3.5 h-3.5" />
+            <span>DFR Envelope (View B)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('both')}
+            className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              viewMode === 'both'
+                ? 'bg-purple-600 text-white shadow-md'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>Stacked Dual</span>
+          </button>
+        </div>
       </div>
 
-      {/* Chart 2: Voltage vs Time */}
-      <div className="h-[220px] bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 flex flex-col shrink-0">
-        <PlotWrapper
-          data={voltageChart.data}
-          layout={voltageChart.layout}
-          config={plotConfig}
-          className="w-full h-full"
-          style={{ width: '100%', height: '100%', minHeight: '200px' }}
-        />
+      {/* DOCKED SHARE ROW: [Share Event (DFR PNG)] + [Share TCC (PNG)] in ONE row right under view tabs */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={handleShareDfr}
+          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-emerald-300 border border-emerald-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-[44px]"
+          title="Share DFR event waveform PNG"
+        >
+          <Share2 className="w-4 h-4 text-emerald-400" />
+          <span className="truncate">Share Event (DFR PNG)</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleShareTcc}
+          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-blue-300 border border-blue-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-[44px]"
+          title="View & Share TCC Curve PNG"
+        >
+          <Download className="w-4 h-4 text-blue-400" />
+          <span className="truncate">Share TCC (PNG)</span>
+        </button>
+      </div>
+
+      {/* Main Waveform Body */}
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-3">
+        {(viewMode === 'scope' || viewMode === 'both') && (
+          <div className={viewMode === 'both' ? 'h-[280px]' : 'h-full min-h-[300px]'}>
+            <CanvasOscilloscope
+              fuseState={fuseState}
+              isSimulating={isSimulating}
+              faultCurrentA={faultCurrentA}
+              loadCurrentA={loadCurrentA}
+              fuseRatingA={fuseRatingA}
+              systemVoltageV={systemVoltageV}
+              preArcingTimeMs={preArcingTimeMs}
+              arcingTimeMs={arcingTimeMs}
+              totalClearingTimeMs={totalClearingTimeMs}
+              elapsedTimeSec={elapsedTimeSec}
+              pointOnWaveDeg={powDeg}
+              timeLapseSpeed={timeLapseSpeed}
+            />
+          </div>
+        )}
+
+        {(viewMode === 'dfr' || viewMode === 'both') && (
+          <div className={viewMode === 'both' ? 'h-[360px]' : 'h-full min-h-[320px]'}>
+            <DfrEnvelopeChart />
+          </div>
+        )}
       </div>
     </div>
   );

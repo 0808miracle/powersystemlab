@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLabStore } from '../../store/useLabStore.js';
-import { NH_SIZES, FUSE_TYPES } from '../../core/fuse/fusePhysics.js';
+import { NH_SIZES, FUSE_TYPES, generateFuseEventRecord } from '../../core/fuse/fusePhysics.js';
 import TouchSlider from '../ui/TouchSlider.jsx';
 import ActionSheet from '../ui/ActionSheet.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
@@ -22,7 +22,9 @@ import {
   Cpu,
   Check,
   LayoutGrid,
-  ChevronDown
+  ChevronDown,
+  Award,
+  X
 } from 'lucide-react';
 
 // Smart NH Size auto-suggest mapping based on rated current (In)
@@ -217,6 +219,21 @@ export default function LeftPanel() {
   const isRatingModified = fuseRatingA !== 32;
   const isVoltageModified = systemVoltageV !== 400;
 
+  const [quizDismissed, setQuizDismissed] = useState(() => {
+    try {
+      return localStorage.getItem('fuse_quiz_earned') === 'true';
+    } catch (e) {
+      return false;
+    }
+  });
+
+  const handleDismissQuiz = () => {
+    setQuizDismissed(true);
+    try {
+      localStorage.setItem('fuse_quiz_earned', 'true');
+    } catch (e) {}
+  };
+
   return (
     <div className="flex flex-col h-full bg-[#12151E] border-r border-[#1E2538] overflow-y-auto select-none relative">
       
@@ -243,6 +260,80 @@ export default function LeftPanel() {
           <WhyButton topicKey="fuseType" />
         </div>
       </div>
+
+      {/* PREDICTION SUMMARY MINI-CARD */}
+      {(() => {
+        const rec = generateFuseEventRecord({
+          faultCurrentA,
+          loadCurrentA,
+          fuseRatingA,
+          fuseType,
+          systemVoltageV,
+          fuseVoltageRatingV
+        });
+
+        const cableK2S2 = 82656; // 2.5mm² Cu PVC cable withstand
+        const isCableProtected = rec.I2t_total <= cableK2S2;
+
+        return (
+          <div className="p-3 bg-[#0a0d14] border-b border-[#1E2538] space-y-2 font-mono shrink-0">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                <Activity className="w-3.5 h-3.5 text-blue-400" />
+                Prediction Summary
+              </span>
+              <span className={`text-[9.5px] font-bold px-2 py-0.5 rounded border ${
+                rec.regime === 'CURRENT LIMITING'
+                  ? 'bg-purple-950/80 text-purple-300 border-purple-700/80'
+                  : 'bg-amber-950/80 text-amber-300 border-amber-700/80'
+              }`}>
+                {rec.regime}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 text-[10.5px]">
+              <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
+                <span className="text-[9px] text-slate-400 block font-sans">Predicted Trip (t_pred)</span>
+                <span className="font-bold text-slate-100">
+                  {rec.isEquilibrium ? '∞ (No Trip)' : `${rec.preArcingTimeMs} ms (${rec.t_melt}s)`}
+                </span>
+              </div>
+
+              <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
+                <span className="text-[9px] text-slate-400 block font-sans">Cable Withstand (k²S²)</span>
+                <span className={`font-bold ${isCableProtected ? 'text-emerald-400' : 'text-red-400'}`}>
+                  {isCableProtected ? 'PASS ✓' : 'FAIL ⚠️'} ({rec.I2t_total.toLocaleString()} A²s)
+                </span>
+              </div>
+            </div>
+
+            {!quizDismissed && (
+              <div className="p-2 rounded-xl bg-gradient-to-r from-indigo-950/80 to-blue-950/80 border border-indigo-500/40 flex items-center justify-between gap-2 text-[10px]">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Award className="w-3.5 h-3.5 text-yellow-300 shrink-0" />
+                  <span className="text-slate-200 truncate">Pass Quiz: Earn Certificate</span>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  <a
+                    href="/quiz/fuse"
+                    className="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold text-[9.5px]"
+                  >
+                    Quiz
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleDismissQuiz}
+                    className="p-1 text-slate-400 hover:text-slate-200 cursor-pointer"
+                    title="Dismiss Quiz Banner Forever"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {layoutMode === 'compact' ? (
         /* ========================================================================= */

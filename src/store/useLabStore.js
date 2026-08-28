@@ -135,9 +135,18 @@ const buildFuseLabNodes = (systemVoltageV = 400, fuseRatingA = 32, loadCurrentA 
 ];
 
 const buildFuseLabEdges = (loadCurrentA = 20, isFault = false, faultCurrentA = 300, isBlown = false, isExploded = false, fuseRatingA = 32) => {
-  const multiple = fuseRatingA > 0 ? faultCurrentA / fuseRatingA : 1;
-  const isSevere = multiple >= 3.0;
-  const isOverload = multiple >= 1.13;
+  const activeCurrentA = isBlown ? 0 : isFault ? faultCurrentA : loadCurrentA;
+  const multiple = fuseRatingA > 0 ? activeCurrentA / fuseRatingA : 1;
+  
+  // Edge flow stroke color: Blue <1.13x In, Amber 1.13-3x In, Red >3x In, Grey 0A post-clear
+  let edgeStroke = '#3B82F6'; // Blue normal load
+  if (isBlown) {
+    edgeStroke = '#475569'; // Grey post-clear
+  } else if (isExploded || multiple >= 3.0) {
+    edgeStroke = '#EF4444'; // Red fault surge
+  } else if (multiple >= 1.13) {
+    edgeStroke = '#F59E0B'; // Amber overload
+  }
 
   const edgeLabel = isExploded 
     ? `💥 SUSTAINED FAULT: ${faultCurrentA} A (ARC RE-IGNITED)` 
@@ -145,53 +154,31 @@ const buildFuseLabEdges = (loadCurrentA = 20, isFault = false, faultCurrentA = 3
     ? '0 A (Circuit Interrupted)' 
     : isFault 
     ? `⚡ FAULT: ${faultCurrentA} A` 
-    : `${loadCurrentA}A → ${faultCurrentA}A`;
+    : `${loadCurrentA}A Feeder Load`;
 
-  const isGlowing = !isBlown && (isExploded || isFault || isOverload || loadCurrentA > 0);
-  
-  let strokeColor = '#5B8DEF';
-  let labelTextColor = '#93C5FD';
-  if (isExploded) {
-    strokeColor = '#DC2626';
-    labelTextColor = '#FCA5A5';
-  } else if (isBlown) {
-    strokeColor = '#475569';
-    labelTextColor = '#94A3B8';
-  } else if (isFault || isSevere) {
-    strokeColor = '#EF4444';
-    labelTextColor = '#F87171';
-  } else if (isOverload) {
-    strokeColor = '#F59E0B';
-    labelTextColor = '#FBBF24';
-  }
+  const isAnimated = !isBlown && activeCurrentA > 0;
 
   return [
     {
       id: 'e-source-fuse',
       source: 'source-1',
       target: 'fuse-1',
-      animated: isGlowing,
+      animated: isAnimated,
+      style: { 
+        stroke: edgeStroke, 
+        strokeWidth: isFault || isExploded ? 4.5 : 3 
+      },
       label: edgeLabel,
-      labelStyle: { fill: labelTextColor, fontWeight: 700, fontSize: 11, fontFamily: 'JetBrains Mono' },
-      labelBgStyle: { fill: '#080A0F', fillOpacity: 0.9, stroke: strokeColor, strokeWidth: 1, rx: 6, ry: 6 },
-      style: {
-        stroke: strokeColor,
-        strokeWidth: isExploded ? 5 : isFault || isSevere ? 4 : isOverload ? 3.5 : 3,
-        filter: isGlowing ? `drop-shadow(0 0 ${isExploded ? '12px rgba(220, 38, 38, 0.9)' : isFault || isSevere ? '8px rgba(239, 68, 68, 0.7)' : '5px rgba(245, 158, 11, 0.6)'})` : 'none'
-      }
+      labelBgStyle: { fill: '#080A0F', color: '#94A3B8' }
     },
     {
       id: 'e-fuse-load',
       source: 'fuse-1',
       target: 'load-1',
-      animated: isGlowing && !isBlown,
-      label: edgeLabel,
-      labelStyle: { fill: labelTextColor, fontWeight: 700, fontSize: 11, fontFamily: 'JetBrains Mono' },
-      labelBgStyle: { fill: '#080A0F', fillOpacity: 0.9, stroke: strokeColor, strokeWidth: 1, rx: 6, ry: 6 },
-      style: {
-        stroke: strokeColor,
-        strokeWidth: isExploded ? 5 : isFault || isSevere ? 4 : isOverload ? 3.5 : 3,
-        filter: isGlowing ? `drop-shadow(0 0 ${isExploded ? '12px rgba(220, 38, 38, 0.9)' : isFault || isSevere ? '8px rgba(239, 68, 68, 0.7)' : '5px rgba(245, 158, 11, 0.6)'})` : 'none'
+      animated: !isBlown && !isExploded && loadCurrentA > 0,
+      style: { 
+        stroke: isBlown || isExploded ? '#334155' : loadCurrentA > 0 ? '#3B82F6' : '#475569', 
+        strokeWidth: 3 
       }
     }
   ];
@@ -227,9 +214,8 @@ export const useLabStore = create((set, get) => {
     lastActiveDate: persisted.lastActiveDate,
     labTimeSpent: persisted.labTimeSpent,
     lastCompletedLabId: null,
-    xpToast: null, // { amount: 50, label: "+50 XP: First Fault Injected!", timestamp: Date.now() }
+    xpToast: null,
 
-    // First-time fault injection reward (+50 XP)
     recordFaultInjection: (labId) => {
       const state = get();
       if (!labId) return;
@@ -259,7 +245,6 @@ export const useLabStore = create((set, get) => {
       });
     },
 
-    // Learning Progress Actions
     completeLab: (labId) => {
       const state = get();
       const labConfig = LAB_XP_CONFIG[labId] || { xp: 100, name: labId };
@@ -274,7 +259,6 @@ export const useLabStore = create((set, get) => {
       const newXp = state.xp + awardXp;
       const today = new Date().toISOString().split('T')[0];
 
-      // Fire celebratory confetti for completion
       fireLabCompletionConfetti(labConfig.name);
 
       const nextState = {
@@ -327,25 +311,25 @@ export const useLabStore = create((set, get) => {
     },
 
     // Navigation & View
-    mobileNavTab: 'fuse_lab', // 'home' | 'fuse_lab'
-    activeRightTab: 'waveform', // 'waveform' | 'tcc' | 'results' | 'learn'
-    tccSourceMode: 'generic', // 'generic' | 'manufacturer'
+    mobileNavTab: 'fuse_lab',
+    activeRightTab: 'waveform',
+    tccSourceMode: 'generic',
     setTccSourceMode: (mode) => set({ tccSourceMode: mode }),
     leftPanelOpen: true,
     mobileBottomSheetOpen: false,
     labMode: 'fuse',
 
     // Fuse Setup Parameters
-    fuseType: defaultFuseType, // 'gG' | 'aM' | 'aR' | 'gS'
-    nhSize: defaultNhSize, // '000' | '00' | '0' | '1' | '2'
-    fuseRatingA: defaultFuseRatingA, // 16, 32, 63, 100, 160, 250, 400
-    systemVoltageV: defaultVoltageV, // 230, 400, 690
-    fuseVoltageRatingV: defaultFuseVoltageRatingV, // 400, 690
-    breakingCapacitykA: defaultBreakingCapacitykA, // 20, 50, 120 kA
+    fuseType: defaultFuseType,
+    nhSize: defaultNhSize,
+    fuseRatingA: defaultFuseRatingA,
+    systemVoltageV: defaultVoltageV,
+    fuseVoltageRatingV: defaultFuseVoltageRatingV,
+    breakingCapacitykA: defaultBreakingCapacitykA,
 
     // Injection Parameters
-    loadCurrentA: defaultLoadCurrentA, // 0 - 100 A
-    faultCurrentA: defaultFaultCurrentA, // 0 - 1000 A
+    loadCurrentA: defaultLoadCurrentA,
+    faultCurrentA: defaultFaultCurrentA,
 
     // Extra System Parameters
     voltageKV: defaultVoltageV / 1000,
@@ -359,13 +343,20 @@ export const useLabStore = create((set, get) => {
     nodes: buildFuseLabNodes(defaultVoltageV, defaultFuseRatingA, defaultLoadCurrentA, 'INTACT', defaultFuseType, defaultNhSize),
     edges: buildFuseLabEdges(defaultLoadCurrentA, false, defaultFaultCurrentA, false),
 
-    // Live Simulation State
-    fuseState: 'INTACT', // 'INTACT' | 'ARCING' | 'CLEARED' | 'FAILED_EXPLODED'
-    elementTempC: 25, // °C
+    // Live Simulation & Trip Predictor State
+    fuseState: 'INTACT',
+    elementTempC: 25,
     hasInjectedFault: false,
     isFaultActive: false,
     isSimulating: false,
     elapsedTimeSec: 0,
+
+    // Live Predictor Additions
+    predictedTripSec: null, // number | Infinity | null
+    measuredTripSec: null, // number | null
+    isEquilibrium: false,
+    simProgressPercent: 0,
+    timeLapseSpeed: 1, // 1 | 10 | 60
 
     // Live TCC marker point
     liveOperatingPoint: { i: defaultFaultCurrentA, t: 0.01 },
@@ -392,6 +383,33 @@ export const useLabStore = create((set, get) => {
     setLeftPanelOpen: (open) => set({ leftPanelOpen: open }),
     setMobileBottomSheetOpen: (open) => set({ mobileBottomSheetOpen: open }),
     setLabMode: (mode) => set({ labMode: mode }),
+
+    // Time-Lapse Control
+    setTimeLapseSpeed: (speed) => {
+      set({ timeLapseSpeed: speed });
+      useFocusModeStore.getState().setTimeLapseSpeed(speed);
+    },
+
+    // Abort active simulation
+    abortSimulation: () => {
+      if (activeSimInterval) {
+        clearInterval(activeSimInterval);
+        activeSimInterval = null;
+      }
+      set((state) => {
+        const loadTemp = 25 + Math.pow(state.loadCurrentA / state.fuseRatingA, 2) * (state.fuseType === 'aM' ? 35 : 45);
+        return {
+          isSimulating: false,
+          isFaultActive: false,
+          fuseState: 'INTACT',
+          elementTempC: Math.min(105, Math.round(loadTemp)),
+          elapsedTimeSec: 0,
+          simProgressPercent: 0,
+          nodes: buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, state.loadCurrentA, 'INTACT', state.fuseType, state.nhSize),
+          edges: buildFuseLabEdges(state.loadCurrentA, false, state.faultCurrentA, false, false, state.fuseRatingA)
+        };
+      });
+    },
 
     // React Flow handlers
     onNodesChange: (changes) => set((state) => ({
@@ -445,7 +463,6 @@ export const useLabStore = create((set, get) => {
       });
     },
 
-    // Set Fuse Type directly
     setFuseType: (type) => {
       set((state) => {
         const next = { ...state, fuseType: type };
@@ -473,7 +490,6 @@ export const useLabStore = create((set, get) => {
       });
     },
 
-    // Set NH Size directly
     setNhSize: (sizeId) => {
       const nhSpec = NH_SIZES.find(s => s.id === sizeId) || NH_SIZES[1];
       set((state) => {
@@ -513,12 +529,10 @@ export const useLabStore = create((set, get) => {
       });
     },
 
-    // Update Fuse Setup & Parameters
     updateFuseSetup: (field, value) => {
       set((state) => {
         const next = { ...state, [field]: value };
         
-        // Recalculate voltage effect and breaking capability
         const bResult = getBreakingResult(
           next.systemVoltageV,
           next.fuseVoltageRatingV,
@@ -552,7 +566,6 @@ export const useLabStore = create((set, get) => {
       });
     },
 
-    // Update Load Slider
     updateLoadCurrent: (val) => {
       set((state) => {
         const isBlown = state.fuseState === 'CLEARED';
@@ -570,7 +583,6 @@ export const useLabStore = create((set, get) => {
       });
     },
 
-    // Update Fault Slider
     updateFaultCurrent: (val) => {
       const faultA = Number(val);
       set((state) => {
@@ -613,7 +625,6 @@ export const useLabStore = create((set, get) => {
       const breakingCapA = state.breakingCapacitykA * 1000;
       const fType = state.fuseType;
 
-      // Evaluate voltage and breaking capacity outcome
       const bResult = getBreakingResult(sysV, fuseV, faultI, breakingCapA);
       const conv = checkConventional(faultI, fuseIn, fType);
       const comp = getComparisonMatrix(faultI, fuseIn);
@@ -621,25 +632,36 @@ export const useLabStore = create((set, get) => {
       // Pre-arcing time calculated from real IEC 60269 JSON data with fuseType
       const tPreSec = getPreArcingTime(faultI, fuseIn, fType);
       const isFiniteTrip = isFinite(tPreSec) && tPreSec < 3600;
+      const isEquilibrium = !isFiniteTrip || (fType === 'aM' && faultI < 4.0 * fuseIn);
       const multiple = (faultI / fuseIn).toFixed(1);
-      const preArcFormatted = tPreSec <= 0.001 ? '< 1ms' : tPreSec < 1 ? `${(tPreSec * 1000).toFixed(0)}ms` : `${tPreSec.toFixed(2)}s`;
+      const preArcFormatted = !isFiniteTrip ? '∞ (No Trip)' : tPreSec <= 0.001 ? '< 1ms' : tPreSec < 1 ? `${(tPreSec * 1000).toFixed(0)}ms` : `${tPreSec.toFixed(2)}s`;
 
-      // Start Focus Mode for Fuse Lab
+      const isSubCycleLimiting = isFiniteTrip && tPreSec < 0.005;
+      const regimeSubtitle = isSubCycleLimiting 
+        ? 'Sub-cycle adiabatic vaporization' 
+        : 'M-effect diffusion — notch melts at current zero';
+
       get().recordFaultInjection('fuse_lab');
       triggerPhysicsFeedback('normal', 'fuse');
 
+      // Start Focus Mode for Fuse Lab with Live Trip Predictor parameters
       useFocusModeStore.getState().startFocusInjection({
         labId: 'fuse_lab',
-        faultText: `Injecting ${faultI}A into NH${state.nhSize} ${fType} ${fuseIn}A Fuse...`,
+        faultText: isEquilibrium 
+          ? `HOLDING at ${multiple}× In — Thermal Equilibrium` 
+          : `Injecting ${faultI}A into NH${state.nhSize} ${fType} ${fuseIn}A Fuse...`,
         tripTitle: `CLEARED in ${preArcFormatted} - PRE-ARC`,
-        tripMechanism: `${fType.toUpperCase()} HRC FUSE LINK`,
-        tripSubtitle: `Silver Gate Vaporized & Sand Quenched (${multiple}× In)`,
+        tripMechanism: isSubCycleLimiting ? 'CURRENT LIMITING' : 'THERMAL MELTING',
+        tripSubtitle: regimeSubtitle,
         badges: [
           { label: 'Fault Current', val: `${faultI} A` },
           { label: 'Pre-Arc Time', val: preArcFormatted },
           { label: 'Fuse Type', val: `${fType} (NH${state.nhSize})` },
           { label: 'Current Multiple', val: `${multiple}× In` }
         ],
+        predictedTripSec: isFiniteTrip ? tPreSec : Infinity,
+        isEquilibrium,
+        abortSimulationFn: () => get().abortSimulation(),
         replayFn: () => {
           get().resetCircuit();
           setTimeout(() => {
@@ -656,7 +678,6 @@ export const useLabStore = create((set, get) => {
         melted: false
       };
 
-      // Initialize live waveform arrays
       const liveTimeMs = [0];
       const liveCurrentA = [state.loadCurrentA];
       const liveVoltageV = [sysV * Math.sqrt(2)];
@@ -668,6 +689,10 @@ export const useLabStore = create((set, get) => {
         hasInjectedFault: true,
         elementTempC: 25,
         elapsedTimeSec: 0,
+        predictedTripSec: isFiniteTrip ? tPreSec : Infinity,
+        measuredTripSec: null,
+        isEquilibrium,
+        simProgressPercent: 0,
         totalI2t: 0,
         breakingResult: bResult,
         canBreak: bResult.canBreak,
@@ -681,28 +706,49 @@ export const useLabStore = create((set, get) => {
         edges: buildFuseLabEdges(state.loadCurrentA, true, faultI, false, false)
       });
 
-      // If aM and current < 4x In => fuse does NOT melt! Simulation continues without melting.
       const dt = 0.05; // 50ms physics update step
-      const startTime = performance.now();
+      let simulatedMs = 0;
+      let lastHapticPct = 0;
 
       activeSimInterval = setInterval(() => {
-        const elapsedRealMs = performance.now() - startTime;
-        const simTimeSec = elapsedRealMs / 1000;
+        const speed = get().timeLapseSpeed || 1;
+        const tickStepMs = 50 * speed;
+        simulatedMs += tickStepMs;
+        const simTimeSec = simulatedMs / 1000;
 
         // Call real physics thermal step with fType
-        thermalState = updateThermal(faultI, fuseIn, dt, thermalState, fType);
+        thermalState = updateThermal(faultI, fuseIn, dt * speed, thermalState, fType);
         thermalState.time = simTimeSec;
 
         const currentT = Math.max(0.01, +simTimeSec.toFixed(3));
         const currentTemp = thermalState.temp;
         const currentEnergy = Math.round(Math.pow(faultI, 2) * simTimeSec);
 
-        // Generate live wave point (50Hz AC instantaneous)
-        const omega = 2 * Math.PI * 0.05; // rad/ms
-        const iInstant = faultI * Math.sqrt(2) * (Math.sin(omega * elapsedRealMs) + Math.exp(-elapsedRealMs / 10));
-        const vInstant = sysV * 0.25 * Math.sin(omega * elapsedRealMs);
+        // Progress Calculation
+        let progressPct = 0;
+        if (isEquilibrium) {
+          // Equilibrium: Bar plateaus at thermal balance % (max 48%)
+          const maxEqPct = Math.min(48, Math.round(((currentTemp - 25) / 275) * 48));
+          progressPct = Math.min(maxEqPct, Math.round((simTimeSec / 2.5) * maxEqPct));
+        } else {
+          progressPct = Math.min(99, Math.round((simTimeSec / tPreSec) * 100));
+        }
 
-        liveTimeMs.push(Math.round(elapsedRealMs));
+        // Haptic feedback at 25%, 50%, 75%, 90% threshold crossings
+        if (typeof navigator !== 'undefined' && navigator.vibrate) {
+          if (progressPct >= 25 && lastHapticPct < 25) navigator.vibrate(10);
+          else if (progressPct >= 50 && lastHapticPct < 50) navigator.vibrate(10);
+          else if (progressPct >= 75 && lastHapticPct < 75) navigator.vibrate(10);
+          else if (progressPct >= 90 && lastHapticPct < 90) navigator.vibrate(15);
+        }
+        lastHapticPct = progressPct;
+
+        // Generate live wave point (50Hz AC instantaneous)
+        const omega = 2 * Math.PI * 0.05;
+        const iInstant = faultI * Math.sqrt(2) * (Math.sin(omega * simulatedMs) + Math.exp(-simulatedMs / 10));
+        const vInstant = sysV * 0.25 * Math.sin(omega * simulatedMs);
+
+        liveTimeMs.push(Math.round(simulatedMs));
         liveCurrentA.push(+iInstant.toFixed(1));
         liveVoltageV.push(+vInstant.toFixed(1));
 
@@ -711,6 +757,7 @@ export const useLabStore = create((set, get) => {
           elementTempC: Math.min(300, Math.round(currentTemp)),
           totalI2t: currentEnergy,
           elapsedTimeSec: currentT,
+          simProgressPercent: progressPct,
           liveOperatingPoint: { i: faultI, t: currentT },
           waveformSeries: { 
             timeMs: [...liveTimeMs], 
@@ -719,42 +766,51 @@ export const useLabStore = create((set, get) => {
           }
         });
 
-        // If aM and I < 4xIn, timeout after 2.5 seconds of sustained overload without melting!
-        if (fType === 'aM' && faultI < 4.0 * fuseIn && simTimeSec > 2.5) {
+        useFocusModeStore.getState().updatePredictor({
+          simProgressPercent: progressPct,
+          elementTempC: Math.min(300, Math.round(currentTemp)),
+          isEquilibrium
+        });
+
+        // If equilibrium (aM < 4xIn or no-trip overload), hold equilibrium state without melting!
+        if (isEquilibrium && simTimeSec >= 2.5) {
           clearInterval(activeSimInterval);
           activeSimInterval = null;
           set({
             isSimulating: false,
             fuseState: 'INTACT',
+            simProgressPercent: progressPct,
             elementTempC: Math.min(105, Math.round(currentTemp))
           });
           return;
         }
 
         // Check if fuse element has melted (temp >= 300°C or time >= pre-arcing time)
-        if (thermalState.melted || (isFiniteTrip && simTimeSec >= tPreSec)) {
+        if (!isEquilibrium && (thermalState.melted || (isFiniteTrip && simTimeSec >= tPreSec))) {
           clearInterval(activeSimInterval);
           activeSimInterval = null;
 
-          const finalPreMs = Math.max(1, +(simTimeSec * 1000).toFixed(1));
-          const calculatedArcMs = bResult.arcingTimeMs; // base 5ms * (Vs / 400)
+          const finalPreMs = Math.max(1, +(tPreSec * 1000).toFixed(1));
+          const calculatedArcMs = bResult.arcingTimeMs;
           const finalTotalMs = +(finalPreMs + calculatedArcMs).toFixed(1);
           const finalI2t = Math.round(Math.pow(faultI, 2) * (finalTotalMs / 1000));
+          const measuredSec = +(tPreSec).toFixed(2);
 
           // 1. Transition to ARCING state
           set((s) => ({
             fuseState: 'ARCING',
             elementTempC: 960,
+            simProgressPercent: 100,
+            measuredTripSec: measuredSec,
             liveOperatingPoint: { i: faultI, t: Math.max(0.01, tPreSec) },
             edges: buildFuseLabEdges(s.loadCurrentA, true, s.faultCurrentA, false, false)
           }));
 
-          // 2. Transition based on breaking capability (Voltage check & I1 breaking capacity)
+          // 2. Transition based on breaking capability
           const displayArcDurationMs = Math.min(1200, Math.max(400, calculatedArcMs * 60));
 
           setTimeout(() => {
             if (!bResult.canBreak) {
-              // CATASTROPHIC FAIL
               const explodedTimeMs = [];
               const explodedCurrentA = [];
               const explodedVoltageV = [];
@@ -779,114 +835,77 @@ export const useLabStore = create((set, get) => {
                 breakingResult: bResult,
                 canBreak: false,
                 canBreakReason: bResult.reason,
-                liveOperatingPoint: { i: faultI, t: Math.max(0.01, tPreSec) },
-                waveformSeries: {
-                  timeMs: explodedTimeMs,
-                  currentA: explodedCurrentA,
-                  voltageV: explodedVoltageV
-                },
                 nodes: buildFuseLabNodes(s.systemVoltageV, s.fuseRatingA, s.loadCurrentA, 'FAILED_EXPLODED', s.fuseType, s.nhSize),
-                edges: buildFuseLabEdges(s.loadCurrentA, true, s.faultCurrentA, false, true)
+                edges: buildFuseLabEdges(s.loadCurrentA, true, s.faultCurrentA, false, true, s.fuseRatingA)
               }));
-              triggerPhysicsFeedback('explosion', 'fuse');
+
               useFocusModeStore.getState().markTripped({
-                tripTitle: `CATASTROPHIC RESTRIKE - FUSE EXPLODED`,
-                tripMechanism: `VOLTAGE DIELECTRIC BREAKDOWN`,
-                tripSubtitle: `System ${sysV}V > Fuse ${fuseV}V Rating • Arc Restrike Hazard`
+                tripTitle: 'FAILED: ARC RESTRIKE EXPLOSION',
+                tripMechanism: 'DIELECTRIC BREAKDOWN',
+                tripSubtitle: bResult.reason || `System Voltage (${sysV}V) > Fuse Rating (${fuseV}V)`,
+                badges: [
+                  { label: 'System Voltage', val: `${sysV} V` },
+                  { label: 'Fuse Voltage', val: `${fuseV} V` },
+                  { label: 'Status', val: 'CATASTROPHIC EXPLOSION' }
+                ]
               });
-
-              get().completeLab('fuse_lab');
             } else {
-              // SUCCESS
-              triggerPhysicsFeedback('fuse_pop', 'fuse');
-              const fullSim = simulateFuseTransients({
-                ratingA: fuseIn,
-                voltageV: sysV,
-                prospectiveIrmsA: faultI,
-                fuseType: fType,
-                durationSec: Math.max(0.04, (finalTotalMs / 1000) * 1.8)
-              });
-
               set((s) => ({
                 fuseState: 'CLEARED',
                 isSimulating: false,
                 isFaultActive: false,
-                elementTempC: 300,
+                elementTempC: 25,
                 preArcingTimeMs: finalPreMs,
                 arcingTimeMs: calculatedArcMs,
                 totalClearingTimeMs: finalTotalMs,
                 totalI2t: finalI2t,
                 breakingResult: bResult,
                 canBreak: true,
-                canBreakReason: bResult.reason,
-                liveOperatingPoint: { i: faultI, t: Math.max(0.01, tPreSec) },
-                waveformSeries: {
-                  timeMs: fullSim.timeArr.map(t => +(t * 1000).toFixed(2)),
-                  currentA: fullSim.currentArr,
-                  voltageV: fullSim.voltageArr
-                },
                 nodes: buildFuseLabNodes(s.systemVoltageV, s.fuseRatingA, s.loadCurrentA, 'CLEARED', s.fuseType, s.nhSize),
-                edges: buildFuseLabEdges(s.loadCurrentA, false, s.faultCurrentA, true, false)
+                edges: buildFuseLabEdges(s.loadCurrentA, false, s.faultCurrentA, true, false, s.fuseRatingA)
               }));
 
               useFocusModeStore.getState().markTripped({
-                tripTitle: `CLEARED in ${finalTotalMs}ms - FULL CUTOFF`,
-                tripMechanism: `${fType.toUpperCase()} FUSE LINK`,
-                tripSubtitle: `Pre-Arc ${finalPreMs}ms + Arc ${calculatedArcMs}ms • I²t = ${finalI2t} A²s`
+                tripTitle: `CLEARED in ${preArcFormatted} - PRE-ARC`,
+                tripMechanism: `${fType.toUpperCase()} HRC FUSE LINK`,
+                tripSubtitle: `Silver Gate Vaporized & Sand Quenched (${multiple}× In)`,
+                badges: [
+                  { label: 'Fault Current', val: `${faultI} A` },
+                  { label: 'Pre-Arc Time', val: preArcFormatted },
+                  { label: 'Total Clearing', val: `${finalTotalMs} ms` },
+                  { label: 'Total I²t Energy', val: `${finalI2t.toLocaleString()} A²s` }
+                ]
               });
-
-              get().completeLab('fuse_lab');
             }
           }, displayArcDurationMs);
         }
       }, 50);
     },
 
-    // Reset Circuit & Replace Fuse Link
+    // Reset Circuit Back to Intact
     resetCircuit: () => {
       if (activeSimInterval) {
         clearInterval(activeSimInterval);
         activeSimInterval = null;
       }
-
       set((state) => {
-        const bResult = getBreakingResult(
-          state.systemVoltageV,
-          state.fuseVoltageRatingV,
-          state.faultCurrentA,
-          state.breakingCapacitykA * 1000
-        );
-
+        const loadTemp = 25 + Math.pow(state.loadCurrentA / state.fuseRatingA, 2) * (state.fuseType === 'aM' ? 35 : 45);
         return {
           fuseState: 'INTACT',
-          elementTempC: 25,
-          isFaultActive: false,
           isSimulating: false,
-          hasInjectedFault: false,
+          isFaultActive: false,
+          elementTempC: Math.min(105, Math.round(loadTemp)),
           elapsedTimeSec: 0,
-          preArcingTimeMs: 0,
-          arcingTimeMs: bResult.arcingTimeMs,
-          totalClearingTimeMs: 0,
+          simProgressPercent: 0,
+          predictedTripSec: null,
+          measuredTripSec: null,
+          isEquilibrium: false,
           totalI2t: 0,
-          breakingResult: bResult,
-          canBreak: bResult.canBreak,
-          canBreakReason: bResult.reason,
-          arcVoltageV: bResult.arcVoltageV,
           waveformSeries: null,
-          liveOperatingPoint: { i: state.faultCurrentA, t: 0.01 },
           nodes: buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, state.loadCurrentA, 'INTACT', state.fuseType, state.nhSize),
-          edges: buildFuseLabEdges(state.loadCurrentA, false, state.faultCurrentA, false, false)
+          edges: buildFuseLabEdges(state.loadCurrentA, false, state.faultCurrentA, false, false, state.fuseRatingA)
         };
       });
-    },
-
-    // Preset compatibility helper
-    applyPreset: (presetId) => {
-      if (activeSimInterval) {
-        clearInterval(activeSimInterval);
-        activeSimInterval = null;
-      }
-      get().resetCircuit();
     }
   };
 });

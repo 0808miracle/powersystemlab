@@ -405,3 +405,73 @@ export function simulateFuseTransients({
     fuse
   };
 }
+
+/**
+ * SINGLE SOURCE OF TRUTH EVENT GENERATOR FOR FUSE LAB
+ * Emits ONE unified Event Record consumed by Predictor, Results tab, DFR Envelope, Scope, and Element Notch Glow.
+ */
+export function generateFuseEventRecord({
+  faultCurrentA,
+  loadCurrentA = 20,
+  fuseRatingA = 32,
+  fuseType = 'gG',
+  systemVoltageV = 400,
+  fuseVoltageRatingV = 400,
+  xrRatio = 5.0,
+  powDeg = 90
+}) {
+  const faultI = Number(faultCurrentA);
+  const fuseIn = Number(fuseRatingA);
+  const loadI = Number(loadCurrentA);
+  const sysV = Number(systemVoltageV);
+  const fuseV = Number(fuseVoltageRatingV);
+
+  const t_melt = getPreArcingTime(faultI, fuseIn, fuseType);
+  const isFiniteTrip = isFinite(t_melt) && t_melt < 3600;
+  const isEquilibrium = !isFiniteTrip;
+
+  const arcingTimeMs = isFiniteTrip ? Math.min(15, Math.max(1, 5.0 * (sysV / 400))) : 0;
+  const t_arc = arcingTimeMs / 1000;
+  const t_clear = isFiniteTrip ? (t_melt + t_arc) : Infinity;
+
+  const I2t_pre = isFiniteTrip ? Math.round(Math.pow(faultI, 2) * t_melt) : 0;
+  const I2t_arc = isFiniteTrip ? Math.round(Math.pow(faultI, 2) * t_arc * 0.5) : 0;
+  const I2t_total = I2t_pre + I2t_arc;
+
+  const regime = (isFiniteTrip && t_melt < 0.005) ? 'CURRENT LIMITING' : 'THERMAL MELTING';
+
+  const Vpk = sysV * Math.SQRT2;
+  const arcVpk = regime === 'CURRENT LIMITING' ? Math.round(Vpk * 3.8) : Math.round(Vpk * 1.5);
+
+  const prospectivePeak = Math.round(faultI * Math.SQRT2);
+  const letThroughPeak = regime === 'CURRENT LIMITING' 
+    ? Math.round(prospectivePeak * Math.min(0.75, Math.sqrt((t_melt * 1000) / 10))) 
+    : prospectivePeak;
+
+  return {
+    theta: powDeg,
+    thetaRad: (powDeg * Math.PI) / 180,
+    XR: xrRatio,
+    Ipros: faultI,
+    Iload: loadI,
+    fuseRatingA: fuseIn,
+    fuseType,
+    systemVoltageV: sysV,
+    fuseVoltageRatingV: fuseV,
+    t_melt: isFiniteTrip ? +t_melt.toFixed(4) : Infinity,
+    t_arc: +t_arc.toFixed(4),
+    t_clear: isFiniteTrip ? +t_clear.toFixed(4) : Infinity,
+    preArcingTimeMs: isFiniteTrip ? +(t_melt * 1000).toFixed(1) : Infinity,
+    arcingTimeMs: +arcingTimeMs.toFixed(1),
+    totalClearingTimeMs: isFiniteTrip ? +((t_melt + t_arc) * 1000).toFixed(1) : Infinity,
+    I2t_pre,
+    I2t_arc,
+    I2t_total,
+    regime,
+    arcVpk,
+    letThroughPeak,
+    prospectivePeak,
+    isEquilibrium
+  };
+}
+

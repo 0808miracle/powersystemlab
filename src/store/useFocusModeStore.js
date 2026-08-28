@@ -35,6 +35,13 @@ export const useFocusModeStore = create((set, get) => ({
   replayFn: null,
   timerId: null,
 
+  // Live Trip Predictor additions
+  predictedTripSec: null, // number | Infinity | null
+  isEquilibrium: false,
+  simProgressPercent: 0,
+  timeLapseSpeed: 1, // 1 | 10 | 60
+  abortSimulationFn: null,
+
   // Start focus mode injection
   startFocusInjection: ({
     labId = '',
@@ -46,7 +53,10 @@ export const useFocusModeStore = create((set, get) => ({
     subtransientText = '',
     peakText = '',
     replayFn = null,
-    autoTripAfterMs = null, // if specified, auto transitions to tripped after this time
+    predictedTripSec = null,
+    isEquilibrium = false,
+    abortSimulationFn = null,
+    autoTripAfterMs = null,
     onAutoExpand = null
   }) => {
     // Clear any previous timer
@@ -65,11 +75,15 @@ export const useFocusModeStore = create((set, get) => ({
       subtransientText,
       peakText,
       replayFn,
+      predictedTripSec,
+      isEquilibrium,
+      simProgressPercent: 0,
+      timeLapseSpeed: 1,
+      abortSimulationFn,
       shakeActive: false,
       timerId: null
     });
 
-    // Optional automated transition from injection to tripped state
     if (autoTripAfterMs && autoTripAfterMs > 0) {
       setTimeout(() => {
         get().markTripped({
@@ -84,6 +98,29 @@ export const useFocusModeStore = create((set, get) => ({
         });
       }, autoTripAfterMs);
     }
+  },
+
+  // Update live predictor state during simulation tick
+  updatePredictor: ({ simProgressPercent, elementTempC, isEquilibrium }) => {
+    set((s) => ({
+      simProgressPercent: typeof simProgressPercent === 'number' ? simProgressPercent : s.simProgressPercent,
+      isEquilibrium: typeof isEquilibrium === 'boolean' ? isEquilibrium : s.isEquilibrium
+    }));
+  },
+
+  setTimeLapseSpeed: (speed) => {
+    set({ timeLapseSpeed: speed });
+  },
+
+  // Abort simulation action
+  abortSimulation: () => {
+    const fn = get().abortSimulationFn;
+    if (typeof fn === 'function') {
+      fn();
+    }
+    const prevTimer = get().timerId;
+    if (prevTimer) clearTimeout(prevTimer);
+    set({ isFocusActive: false, phase: 'idle', timerId: null });
   },
 
   // Mark tripped / cleared with shake, confetti, and 2.5s auto-expand
