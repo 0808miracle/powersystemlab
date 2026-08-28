@@ -6,6 +6,7 @@
 import React from 'react';
 import { useShortCircuitStore, SHORT_CIRCUIT_PRESETS } from '../../store/useShortCircuitStore.js';
 import { useFocusModeStore } from '../../store/useFocusModeStore.js';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Zap, 
   Activity, 
@@ -378,7 +379,7 @@ export default function ShortCircuitLeftPanel() {
           Zth = √(Rth²+Xth²), Ik = c·Un/(√3·Zth) [c=1.1 max], Ip = κ·√2·Ik, κ = 1.02 + 0.98·e^(-3·R/X).
         </p>
       </div>
-
+      <LabCompactFooter />
     </div>
   );
 }

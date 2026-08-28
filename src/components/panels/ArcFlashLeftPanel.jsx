@@ -19,6 +19,7 @@ import {
   Layers
 } from 'lucide-react';
 import { useArcFlashStore } from '../../store/useArcFlashStore.js';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 
 export default function ArcFlashLeftPanel() {
   const {
@@ -421,6 +422,7 @@ export default function ArcFlashLeftPanel() {
           <Flame className={`w-4 h-4 ${isBlasting ? 'animate-bounce' : ''}`} />
           <span>{isBlasting ? 'ARC FLASH DETONATING...' : 'TEST ARC FLASH BLAST'}</span>
         </button>
+        <LabCompactFooter />
       </div>
     </div>
   );

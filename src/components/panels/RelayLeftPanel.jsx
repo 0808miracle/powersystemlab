@@ -2,6 +2,7 @@ import React from 'react';
 import { useRelayStore } from '../../store/useRelayStore.js';
 import { CT_RATIOS, RELAY_CURVES } from '../../core/relay/relayPhysics.js';
 import WhyButton from '../ui/WhyButton.jsx';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Zap, 
   RotateCcw, 
@@ -374,6 +375,7 @@ export default function RelayLeftPanel() {
             <span>Reset Relay</span>
           </button>
         </div>
+        <LabCompactFooter />
       </div>
     </div>
   );

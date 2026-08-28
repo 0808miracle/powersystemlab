@@ -5,6 +5,7 @@
 
 import React, { useMemo } from 'react';
 import { useTransformerStore } from '../../store/useTransformerStore.js';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   VECTOR_GROUPS, 
   STANDARD_MVA_RATINGS,
@@ -428,7 +429,7 @@ export default function TransformerLeftPanel() {
             </div>
           </div>
         </div>
-
+        <LabCompactFooter />
       </div>
     </div>
   );

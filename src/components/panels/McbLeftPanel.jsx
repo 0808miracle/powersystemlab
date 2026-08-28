@@ -4,6 +4,7 @@ import TouchSlider from '../ui/TouchSlider.jsx';
 import ActionSheet, { ActionSheetTrigger } from '../ui/ActionSheet.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
 import ShareScenarioButton from '../ui/ShareScenarioButton.jsx';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Zap, 
   RotateCcw, 
@@ -306,6 +307,7 @@ export default function McbLeftPanel() {
           </button>
         )}
         <ShareScenarioButton className="w-full mt-2" />
+        <LabCompactFooter />
       </div>
 
       {/* Action Sheets */}

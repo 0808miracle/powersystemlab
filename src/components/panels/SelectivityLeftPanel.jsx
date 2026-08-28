@@ -4,6 +4,7 @@ import { useLabStore } from '../../store/useLabStore.js';
 import TEMPLATES_DATA from '../../data/templates.json';
 import TouchSlider from '../ui/TouchSlider.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Zap, 
   ChevronDown, 
@@ -557,6 +558,7 @@ export default function SelectivityLeftPanel() {
             Reset
           </button>
         </div>
+        <LabCompactFooter />
       </div>
     </div>
   );

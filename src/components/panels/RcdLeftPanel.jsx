@@ -6,6 +6,7 @@
 import React from 'react';
 import { useRcdStore } from '../../store/useRcdStore.js';
 import WhyButton from '../ui/WhyButton.jsx';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   RCD_TYPES, 
   RCD_RATINGS_IN, 
@@ -375,6 +376,7 @@ export default function RcdLeftPanel() {
         <span>IEC 61008-1 / EN 61008</span>
         <span className="text-emerald-400 font-bold">Touch-Safe Engine</span>
       </div>
+      <LabCompactFooter />
     </div>
   );
 }

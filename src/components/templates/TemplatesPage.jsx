@@ -28,6 +28,7 @@ import {
 import TEMPLATES_DATA from '../../data/templates.json';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import { useLabStore } from '../../store/useLabStore.js';
+import Footer from '../layout/Footer.jsx';
 
 export default function TemplatesPage({ onSelectLab, onBackHome }) {
   const loadTemplate = useSelectivityStore((s) => s.loadTemplate);
@@ -434,6 +435,8 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
         </div>
       </div>
 
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

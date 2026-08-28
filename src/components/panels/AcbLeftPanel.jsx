@@ -3,6 +3,7 @@ import { useAcbStore } from '../../store/useAcbStore.js';
 import TouchSlider from '../ui/TouchSlider.jsx';
 import ActionSheet, { ActionSheetTrigger } from '../ui/ActionSheet.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Zap, 
   RotateCcw, 
@@ -491,6 +492,7 @@ export default function AcbLeftPanel() {
           <RotateCcw className="w-4 h-4 text-slate-400" />
           <span>Reset ACB & Charge Mechanism</span>
         </button>
+        <LabCompactFooter />
       </div>
     </div>
   );

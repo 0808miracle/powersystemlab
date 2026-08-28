@@ -25,7 +25,7 @@ import {
   ChevronRight,
   Info
 } from 'lucide-react';
-import GlobalFooter from '../layout/GlobalFooter.jsx';
+import Footer from '../layout/Footer.jsx';
 
 export default function StandardsPage({ onSelectLab, onBackHome }) {
   const [activeTab, setActiveTab] = useState('all');
@@ -833,8 +833,8 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
           </div>
         </div>
 
-        {/* Global Legal & Trademark Disclaimer Footer */}
-        <GlobalFooter />
+        {/* Footer */}
+        <Footer />
       </div>
     </div>
   );

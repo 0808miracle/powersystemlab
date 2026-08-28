@@ -4,6 +4,7 @@ import TouchSlider from '../ui/TouchSlider.jsx';
 import ActionSheet, { ActionSheetTrigger } from '../ui/ActionSheet.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
 import ShareScenarioButton from '../ui/ShareScenarioButton.jsx';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Zap, 
   RotateCcw, 
@@ -399,6 +400,7 @@ export default function MccbLeftPanel() {
           <span>{isSimulating ? 'Clearing Fault...' : isTripped ? 'Re-Inject Fault' : 'INJECT FAULT (56px)'}</span>
         </button>
         <ShareScenarioButton className="w-full mt-2" />
+        <LabCompactFooter />
       </div>
 
       {/* Action Sheets for In, Icu, and Ics */}

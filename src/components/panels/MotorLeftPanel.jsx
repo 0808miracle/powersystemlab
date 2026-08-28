@@ -5,6 +5,7 @@
 
 import React, { useMemo } from 'react';
 import { useMotorStore } from '../../store/useMotorStore.js';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   START_METHODS, 
   STANDARD_CABLES, 
@@ -431,7 +432,7 @@ export default function MotorLeftPanel() {
           {result.peakInrushA} A ({result.peakInrushMultiple}x In)
         </span>
       </div>
-
+      <LabCompactFooter />
     </div>
   );
 }

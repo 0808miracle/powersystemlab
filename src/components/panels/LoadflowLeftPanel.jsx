@@ -6,6 +6,7 @@
 import React, { useMemo } from 'react';
 import { useLoadflowStore } from '../../store/useLoadflowStore.js';
 import { LOADFLOW_PRESETS, solve2BusLoadFlow, solve3BusLoadFlow } from '../../core/loadflow/loadflowPhysics.js';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Sliders, 
   Zap, 
@@ -545,7 +546,7 @@ export default function LoadflowLeftPanel() {
           </span>
         </div>
       ) : null}
-
+      <LabCompactFooter />
     </div>
   );
 }

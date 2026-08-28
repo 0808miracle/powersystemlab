@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useCableStore } from '../../store/useCableStore.js';
+import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { IEC_CABLE_SIZES, getIz, STANDARD_DEVICE_RATINGS } from '../../core/cable/sizing.js';
 import { 
   Sliders, 
@@ -533,6 +534,7 @@ export default function CableLeftPanel() {
             </button>
           </div>
         </div>
+        <LabCompactFooter />
       </div>
     </div>
   );

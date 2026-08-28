@@ -346,12 +346,18 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
             </div>
 
             {/* Footer */}
-            <div className="p-3.5 border-t border-[#1E2538] bg-[#0A0D14] flex items-center justify-between text-xs text-slate-400">
-              <span className="font-mono text-[11px]">v2.4 • Touch-Engine</span>
-              <span className="text-emerald-400 font-mono text-[11px] flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                Live 60 FPS
-              </span>
+            <div className="p-3 border-t border-[#1E2538] bg-[#0A0D14] flex flex-col gap-1 text-xs text-slate-400 font-mono">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-slate-300 font-bold">Created by Anil Sharma</span>
+                <a href="mailto:0808miracle@gmail.com" className="text-cyan-400 hover:underline">0808miracle@gmail.com</a>
+              </div>
+              <div className="flex items-center justify-between text-[10px] text-slate-500 pt-0.5 border-t border-[#161B29]">
+                <span>v2.4 • Touch-Engine</span>
+                <span className="text-emerald-400 font-bold flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  Live 60 FPS
+                </span>
+              </div>
             </div>
           </motion.div>
         </>

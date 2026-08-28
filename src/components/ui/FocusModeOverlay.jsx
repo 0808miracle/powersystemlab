@@ -59,170 +59,138 @@ export default function FocusModeOverlay({ onExpandResults }) {
     <AnimatePresence>
       <motion.div
         key="focus-overlay"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+        initial={{ opacity: 0, y: -10, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -10, scale: 0.95 }}
         transition={{ duration: 0.2 }}
-        className="absolute inset-0 z-30 pointer-events-auto flex items-center justify-center p-3 bg-black/40 backdrop-blur-[2px]"
+        className="absolute top-14 right-3 sm:top-16 sm:right-4 z-30 pointer-events-none flex flex-col items-end max-w-[280px] sm:max-w-xs w-full"
       >
         {/* Screen Shake Wrapper */}
         <motion.div
           animate={
             shakeActive
-              ? { x: [0, -8, 8, -6, 6, -3, 3, 0], y: [0, -4, 4, -2, 2, 0] }
+              ? { x: [0, -6, 6, -4, 4, 0], y: [0, -3, 3, 0] }
               : { x: 0, y: 0 }
           }
           transition={{ duration: 0.15 }}
-          className="w-full max-w-md mx-auto flex flex-col items-center"
+          className="w-full pointer-events-auto"
         >
           {phase === 'injecting' ? (
             /* ========================================================================= */
-            /* 1. INJECTING PHASE (Active current surge)                                  */
+            /* 1. INJECTING PHASE (Compact Non-Blocking Top-Right Floating Banner)        */
             /* ========================================================================= */
             <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="p-5 rounded-3xl bg-[#0F1422]/95 border border-red-500/50 shadow-2xl shadow-red-950/80 flex flex-col items-center text-center space-y-3.5 backdrop-blur-md max-w-xs sm:max-w-sm w-full"
+              className="p-3 rounded-2xl bg-[#0F1422]/95 border border-red-500/60 shadow-2xl shadow-red-950/80 flex items-center gap-3 backdrop-blur-md w-full"
             >
               {/* Pulsating current surge ring */}
-              <div className="relative flex items-center justify-center">
+              <div className="relative flex items-center justify-center shrink-0">
                 <motion.div
                   animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0.1, 0.6] }}
                   transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute w-16 h-16 rounded-full bg-red-600/30"
+                  className="absolute w-10 h-10 rounded-full bg-red-600/30"
                 />
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-red-600/50 z-10">
-                  <Zap className="w-6 h-6 animate-bounce text-yellow-200 fill-yellow-200" />
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-red-600/50 z-10">
+                  <Zap className="w-4 h-4 animate-bounce text-yellow-200 fill-yellow-200" />
                 </div>
               </div>
 
-              <div>
-                <span className="text-[10px] font-mono text-amber-400 font-bold uppercase tracking-widest block">
-                  Simulating Dynamic Arc &amp; Fault
+              <div className="flex-1 min-w-0 text-left">
+                <span className="text-[9px] font-mono text-amber-400 font-bold uppercase tracking-wider block truncate">
+                  Simulating Fault...
                 </span>
-                <h3 className="text-base sm:text-lg font-black text-white font-mono mt-0.5">
+                <h3 className="text-xs font-black text-white font-mono truncate mt-0.5">
                   {faultText}
                 </h3>
-              </div>
-
-              <div className="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ x: '-100%' }}
-                  animate={{ x: '100%' }}
-                  transition={{ repeat: Infinity, duration: 0.7, ease: 'linear' }}
-                  className="w-1/2 h-full bg-gradient-to-r from-transparent via-amber-400 to-transparent"
-                />
+                <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden mt-1.5">
+                  <motion.div
+                    initial={{ x: '-100%' }}
+                    animate={{ x: '100%' }}
+                    transition={{ repeat: Infinity, duration: 0.7, ease: 'linear' }}
+                    className="w-1/2 h-full bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+                  />
+                </div>
               </div>
             </motion.div>
           ) : (
             /* ========================================================================= */
-            /* 2. TRIPPED / CLEARED PHASE                                                */
+            /* 2. TRIPPED / CLEARED PHASE (Compact Top-Right Results Floating Card)      */
             /* ========================================================================= */
             <motion.div
-              initial={{ scale: 0.8, opacity: 0, y: 15 }}
+              initial={{ scale: 0.9, opacity: 0, y: 10 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-              className="w-full p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#13192B]/95 via-[#0F1424]/95 to-[#0B0E1A]/95 border-2 border-amber-500/50 shadow-2xl shadow-black/90 flex flex-col items-center text-center space-y-3.5 backdrop-blur-xl"
+              transition={{ type: 'spring', damping: 22, stiffness: 320 }}
+              className="w-full p-3.5 rounded-2xl bg-gradient-to-b from-[#13192B]/95 via-[#0F1424]/95 to-[#0B0E1A]/95 border border-amber-500/60 shadow-2xl shadow-black/90 flex flex-col items-stretch text-left space-y-2.5 backdrop-blur-xl"
             >
-              {/* Status Header Badge with Icon */}
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 flex items-center justify-center text-white shadow-lg shadow-amber-500/30">
-                  {isShortCircuit ? (
-                    <Flame className="w-4 h-4 text-white animate-pulse" />
-                  ) : (
-                    <Zap className="w-4 h-4 text-white fill-white" />
-                  )}
-                </div>
-                <div className="text-left">
-                  <span className="text-[10px] font-mono text-amber-300 font-extrabold uppercase tracking-wider block">
+              {/* Header Badge */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 flex items-center justify-center text-white shadow-md shrink-0">
+                    {isShortCircuit ? (
+                      <Flame className="w-3.5 h-3.5 text-white animate-pulse" />
+                    ) : (
+                      <Zap className="w-3.5 h-3.5 text-white fill-white" />
+                    )}
+                  </div>
+                  <span className="text-[10px] font-mono text-amber-300 font-extrabold uppercase tracking-wider truncate">
                     {tripMechanism || 'PROTECTION TRIPPED'}
                   </span>
-                  <span className="text-xs text-slate-400 font-mono">
-                    High-Speed Clearance
-                  </span>
                 </div>
+                <span className="text-[9px] font-mono text-slate-400 bg-black/40 px-1.5 py-0.5 rounded border border-white/10 shrink-0">
+                  High-Speed
+                </span>
               </div>
 
-              {/* Main Headline Badge */}
-              <div className="p-3 rounded-2xl bg-black/60 border border-amber-500/30 w-full shadow-inner">
-                <h2 className="text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-300 to-rose-300 font-mono tracking-tight leading-tight">
+              {/* Main Headline */}
+              <div className="p-2 rounded-xl bg-black/60 border border-amber-500/30 w-full shadow-inner">
+                <h2 className="text-xs font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-300 to-rose-300 font-mono tracking-tight leading-snug">
                   {tripTitle}
                 </h2>
                 {tripSubtitle && (
-                  <p className="text-[11px] font-mono text-slate-300 mt-1">
+                  <p className="text-[10px] font-mono text-slate-300 mt-0.5 truncate">
                     {tripSubtitle}
                   </p>
                 )}
               </div>
 
-              {/* Special Short-Circuit Lab 3x Pulse Badges */}
+              {/* Special Short-Circuit Lab 2x Bubbles */}
               {isShortCircuit && (
-                <div className="grid grid-cols-2 gap-2 w-full font-mono">
-                  {/* Ik'' Subtransient Bubble with 3x Pulse */}
-                  <motion.div
-                    animate={{ scale: [1, 1.06, 1], borderColor: ['#38BDF8', '#F59E0B', '#38BDF8'] }}
-                    transition={{ duration: 0.6, repeat: 3 }}
-                    className="p-2.5 rounded-xl bg-cyan-950/70 border border-cyan-500/60 flex flex-col items-center justify-center shadow-lg"
-                  >
-                    <span className="text-[9px] text-cyan-300 font-bold uppercase">Ik'' (Subtransient)</span>
-                    <span className="text-sm sm:text-base font-black text-cyan-200 mt-0.5">
+                <div className="grid grid-cols-2 gap-1.5 w-full font-mono text-center">
+                  <div className="p-1.5 rounded-lg bg-cyan-950/70 border border-cyan-500/60">
+                    <span className="text-[8px] text-cyan-300 font-bold uppercase block">Ik''</span>
+                    <span className="text-xs font-black text-cyan-200 block truncate">
                       {subtransientText || '2.04 kA'}
                     </span>
-                  </motion.div>
-
-                  {/* Ip Peak Current Label */}
-                  <motion.div
-                    animate={{ scale: [1, 1.06, 1], borderColor: ['#FB7185', '#F59E0B', '#FB7185'] }}
-                    transition={{ duration: 0.6, repeat: 3, delay: 0.1 }}
-                    className="p-2.5 rounded-xl bg-rose-950/70 border border-rose-500/60 flex flex-col items-center justify-center shadow-lg"
-                  >
-                    <span className="text-[9px] text-rose-300 font-bold uppercase">Ip (Peak Current)</span>
-                    <span className="text-sm sm:text-base font-black text-rose-200 mt-0.5">
+                  </div>
+                  <div className="p-1.5 rounded-lg bg-rose-950/70 border border-rose-500/60">
+                    <span className="text-[8px] text-rose-300 font-bold uppercase block">Ip Peak</span>
+                    <span className="text-xs font-black text-rose-200 block truncate">
                       {peakText || '4.46 kA'}
                     </span>
-                  </motion.div>
+                  </div>
                 </div>
               )}
 
-              {/* Badges Matrix (if available and not short-circuit) */}
-              {!isShortCircuit && badges.length > 0 && (
-                <div className="grid grid-cols-2 gap-2 w-full font-mono text-left">
-                  {badges.slice(0, 4).map((b, idx) => (
-                    <div key={idx} className="p-2 rounded-xl bg-black/40 border border-[#1E2538]">
-                      <span className="text-[9px] text-slate-400 block truncate">{b.label}</span>
-                      <span className="text-xs font-bold text-slate-100 truncate block mt-0.5">{b.val}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Dual Action Buttons: Replay & See Results */}
-              <div className="grid grid-cols-2 gap-2.5 w-full pt-1">
-                {/* 1. Replay Animation */}
+              {/* Action Buttons: Replay & See Results */}
+              <div className="grid grid-cols-2 gap-2 w-full pt-0.5">
                 <button
                   type="button"
                   onClick={handleReplay}
-                  className="py-2.5 px-3 rounded-2xl bg-[#1A2236] hover:bg-[#232E48] active:scale-95 text-slate-200 hover:text-white border border-[#2F3C5E] text-xs font-bold font-mono flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-md"
+                  className="py-1.5 px-2 rounded-xl bg-[#1A2236] hover:bg-[#232E48] active:scale-95 text-slate-200 hover:text-white border border-[#2F3C5E] text-[11px] font-bold font-mono flex items-center justify-center gap-1 cursor-pointer transition-all shadow-sm"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-blue-400" />
+                  <RotateCcw className="w-3 h-3 text-blue-400" />
                   <span>Replay</span>
                 </button>
 
-                {/* 2. See Results */}
                 <button
                   type="button"
                   onClick={handleSeeResults}
-                  className="py-2.5 px-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 text-white border border-blue-400/50 text-xs font-bold font-mono flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-lg shadow-blue-950/60"
+                  className="py-1.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 text-white border border-blue-400/50 text-[11px] font-bold font-mono flex items-center justify-center gap-1 cursor-pointer transition-all shadow-md shadow-blue-950/60"
                 >
-                  <span>See Results</span>
-                  <ArrowDown className="w-3.5 h-3.5 text-yellow-300 animate-bounce" />
+                  <span>Results</span>
+                  <ArrowDown className="w-3 h-3 text-yellow-300 animate-bounce" />
                 </button>
-              </div>
-
-              {/* Auto-advance progress indicator */}
-              <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 pt-0.5">
-                <span>Opening Results in 2.5s</span>
-                <span className="text-amber-400 font-bold">Auto-expand ↓</span>
               </div>
             </motion.div>
           )}

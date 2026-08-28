@@ -24,6 +24,7 @@ import {
   MessageSquare
 } from 'lucide-react';
 import { BLOG_ARTICLES } from '../../data/blogArticles.js';
+import Footer from '../layout/Footer.jsx';
 
 export default function BlogPage({ initialSlug = null, onSelectLab, onSelectArticle }) {
   const [selectedSlug, setSelectedSlug] = useState(initialSlug);
@@ -486,6 +487,9 @@ export default function BlogPage({ initialSlug = null, onSelectLab, onSelectArti
           </motion.div>
         ))}
       </div>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { 
   Zap, 
@@ -18,10 +18,14 @@ import {
   Check,
   Share2,
   FileCode,
-  BookOpen
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  Play,
+  FlaskConical
 } from 'lucide-react';
-import LaunchBanner from './LaunchBanner.jsx';
-import GlobalFooter from '../layout/GlobalFooter.jsx';
+import Footer from '../layout/Footer.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import TEMPLATES_DATA from '../../data/templates.json';
@@ -40,6 +44,14 @@ export default function HomePage({ onSelectLab }) {
 
   const loadTemplate = useSelectivityStore((s) => s.loadTemplate);
 
+  // Expandable chevrons state for Guided Path cards
+  const [expandedLabs, setExpandedLabs] = useState({});
+
+  const toggleExpand = (id, e) => {
+    e.stopPropagation();
+    setExpandedLabs((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   const openTemplateInLab = (template) => {
     loadTemplate(template);
     startLab('selectivity_lab');
@@ -51,6 +63,25 @@ export default function HomePage({ onSelectLab }) {
     const message = `⚡ *${template.title}*\n📐 *Standard:* ${template.standard}\n🏢 *Incomer:* ${template.specs.mainIncomer}\n📊 *Test & Simulate Live:* ${templateLink}`;
     return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
   };
+
+  const getLabUrl = (id) => {
+    switch (id) {
+      case 'arcflash_lab': return '/lab/arcflash';
+      case 'transformer_lab': return '/lab/transformer';
+      case 'motor_lab': return '/lab/motor';
+      case 'shortcircuit_lab': return '/lab/shortcircuit';
+      case 'loadflow_lab': return '/lab/loadflow';
+      case 'mcb_lab': return '/lab/mcb';
+      case 'mccb_lab': return '/lab/mccb';
+      case 'acb_lab': return '/lab/acb';
+      case 'relay_lab': return '/lab/relay';
+      case 'cable_lab': return '/lab/cable';
+      case 'rcd_lab': return '/lab/rcd';
+      case 'selectivity_lab': return '/lab/selectivity';
+      default: return '/lab/fuse';
+    }
+  };
+
   const startLab = (tab) => {
     if (onSelectLab) {
       onSelectLab(tab);
@@ -62,181 +93,210 @@ export default function HomePage({ onSelectLab }) {
         ? '/standards'
         : tab === 'templates'
         ? '/templates'
-        : tab === 'arcflash_lab'
-        ? '/lab/arcflash'
-        : tab === 'transformer_lab'
-        ? '/lab/transformer'
-        : tab === 'motor_lab'
-        ? '/lab/motor'
-        : tab === 'shortcircuit_lab'
-        ? '/lab/shortcircuit'
-        : tab === 'loadflow_lab'
-        ? '/lab/loadflow'
-        : tab === 'mcb_lab' 
-        ? '/lab/mcb' 
-        : tab === 'mccb_lab'
-        ? '/lab/mccb'
-        : tab === 'acb_lab'
-        ? '/lab/acb'
-        : tab === 'relay_lab'
-        ? '/lab/relay'
-        : tab === 'cable_lab'
-        ? '/lab/cable'
-        : tab === 'rcd_lab'
-        ? '/lab/rcd'
-        : tab === 'selectivity_lab' 
-        ? '/lab/selectivity' 
-        : '/lab/fuse';
+        : getLabUrl(tab);
       window.history.pushState(null, '', url);
     }
   };
 
-  const learningNodes = [
-    { id: 'arcflash_lab', num: '00', title: 'Arc Flash (IEEE 1584 / NFPA 70E)', standard: 'IEEE 1584', status: 'active', icon: Flame, desc: '208-600V, 1-50kA, t 0.1-1s, D 450mm, Box/Open, Incident Energy E, PPE Cat 1-4 & Boundary' },
-    { id: 'transformer_lab', num: '01', title: 'Transformer (IEC 60076 / 87T)', standard: 'IEC 60076', status: 'active', icon: Zap, desc: '0.1-2.5MVA, %Z 4-6%, Dyn11, 8-12x Inrush 2nd harmonic FFT restraint, Buchholz & 87T zone' },
-    { id: 'motor_lab', num: '02', title: 'Motor Starting (DOL / Y-Δ / VFD)', standard: 'IEC 60034', status: 'active', icon: Zap, desc: '5-200kW, DOL 6-8x inrush, Star-Delta 2 steps, SCR Soft-Starter & VFD 1.1x' },
-    { id: 'shortcircuit_lab', num: '03', title: 'Short Circuit (IEC 60909)', standard: 'IEC 60909', status: 'active', icon: Zap, desc: 'Ssc 100-1000MVA, X/R 5-20, Bus1/Bus2/Line 50%, Ik\'\', Ip peak & κ chart' },
-    { id: 'loadflow_lab', num: '04', title: 'Load Flow (2-Bus AC)', standard: 'IEEE 1547', status: 'active', icon: Activity, desc: 'Exact analytical AC power flow, voltage collapse nose curve & line loading' },
-    { id: 'fuse_lab', num: '05', title: 'Fuse (gG / aM)', standard: 'IEC 60269', status: 'active', icon: ShieldCheck, desc: 'Joule integral, adiabatic melting & arc quenching' },
-    { id: 'mcb_lab', num: '06', title: 'MCB (B / C / D)', standard: 'IEC 60898-1', status: 'active', icon: Cpu, desc: 'Dual-zone thermal bimetal & magnetic solenoid' },
-    { id: 'mccb_lab', num: '07', title: 'MCCB Trip Unit', standard: 'IEC 60947-2', status: 'active', icon: Sliders, desc: 'Electronic LSI 4-dial tuning & TMD trip units' },
-    { id: 'acb_lab', num: '08', title: 'Air Circuit Breaker (ACB)', standard: 'IEC 60947-2', status: 'active', icon: Zap, desc: 'Category B 50kA Icw withstand, Drawout rails & UV coil' },
-    { id: 'relay_lab', num: '09', title: 'IDMT Relay (50/51)', standard: 'IEC 60255', status: 'active', icon: Clock, desc: 'ANSI 50/51 SI/VI/EI/LTI curves, CT ratio & TMS dial' },
-    { id: 'cable_lab', num: '10', title: 'Cable Sizing & Drop', standard: 'IEC 60364-5-52', status: 'active', icon: Zap, desc: 'Iz thermal capacity, R=ρL/A, X=0.08mΩ/m & 3% Vd limit' },
-    { id: 'rcd_lab', num: '11', title: 'RCD / RCCB (AC/A/F/B)', standard: 'IEC 61008', status: 'active', icon: Zap, desc: 'Core balance CT flux ΔΦ, 30mA shock limit & trip curves' },
-    { id: 'selectivity_lab', num: '12', title: 'Selectivity & Grading', standard: 'IEC 60947-2', status: 'active', icon: Layers, desc: 'Series Fuse → MCCB → MCB coordination & CTI' }
+  // Guided Path Levels Data Structure
+  const pathLevels = [
+    {
+      level: 1,
+      name: 'LEVEL 1 — FOUNDATION',
+      outcome: 'Protect one circuit',
+      badgeColor: 'text-emerald-400 bg-emerald-950/90 border-emerald-700/60',
+      borderColor: 'border-emerald-500/40',
+      glowColor: 'shadow-emerald-950/40',
+      difficultyLabel: 'FOUNDATION',
+      diffBg: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60',
+      labs: [
+        { id: 'fuse_lab', num: '01', title: 'Fuse Lab', standard: 'IEC 60269', estTime: '5 min', xp: 100, desc: 'Sub-cycle adiabatic melting, gG/aM curves, and I²t let-through energy.' },
+        { id: 'mcb_lab', num: '02', title: 'MCB Lab', standard: 'IEC 60898-1', estTime: '5 min', xp: 100, desc: 'Thermal bimetal & magnetic solenoid instantaneous trip curves (B/C/D).' },
+        { id: 'rcd_lab', num: '03', title: 'RCD / RCCB Lab', standard: 'IEC 61008', estTime: '5 min', xp: 100, desc: 'Residual current flux balance CT, 30mA human shock protection.' },
+        { id: 'cable_lab', num: '04', title: 'Cable Sizing Lab', standard: 'IEC 60364-5-52', estTime: '5 min', xp: 100, desc: 'Iz thermal capacity, R/X impedance & 3% voltage drop limits.' }
+      ]
+    },
+    {
+      level: 2,
+      name: 'LEVEL 2 — INTERMEDIATE',
+      outcome: 'Coordinate a panel',
+      badgeColor: 'text-amber-400 bg-amber-950/90 border-amber-700/60',
+      borderColor: 'border-amber-500/40',
+      glowColor: 'shadow-amber-950/40',
+      difficultyLabel: 'INTERMEDIATE',
+      diffBg: 'bg-amber-950/80 text-amber-300 border-amber-700/60',
+      labs: [
+        { id: 'mccb_lab', num: '05', title: 'MCCB Lab', standard: 'IEC 60947-2', estTime: '10 min', xp: 150, desc: 'Electronic LSI 4-dial tuning (Ir, Isd, tsd, Ii) & TMD trip units.' },
+        { id: 'motor_lab', num: '06', title: 'Motor Starting Lab', standard: 'IEC 60034', estTime: '10 min', xp: 150, desc: 'DOL 6-8x inrush, Star-Delta 2-step switching, Soft-Starter & VFD.' },
+        { id: 'selectivity_lab', num: '07', title: 'Selectivity & Grading', standard: 'IEC 60947-2', estTime: '10 min', xp: 150, desc: 'Series Fuse → MCCB → MCB coordination & CTI ≥ 0.3s grading.' },
+        { id: 'acb_lab', num: '08', title: 'Air Circuit Breaker (ACB)', standard: 'IEC 60947-2 Cat B', estTime: '10 min', xp: 150, desc: 'Category B 50kA Icw short-time withstand, drawout rails & UV coil.' }
+      ]
+    },
+    {
+      level: 3,
+      name: 'LEVEL 3 — ADVANCED',
+      outcome: 'Study the whole system',
+      badgeColor: 'text-purple-400 bg-purple-950/90 border-purple-700/60',
+      borderColor: 'border-purple-500/40',
+      glowColor: 'shadow-purple-950/40',
+      difficultyLabel: 'ADVANCED',
+      diffBg: 'bg-purple-950/80 text-purple-300 border-purple-700/60',
+      labs: [
+        { id: 'shortcircuit_lab', num: '09', title: 'Short-Circuit Lab', standard: 'IEC 60909', estTime: '15 min', xp: 200, desc: 'Grid Ssc 100-1000MVA, X/R ratios, Ik\'\', Ip peak & κ factor charts.' },
+        { id: 'loadflow_lab', num: '10', title: 'Load Flow Lab', standard: 'IEEE 1547', estTime: '15 min', xp: 200, desc: '2-Bus AC power flow, voltage collapse nose curves & line loading.' },
+        { id: 'relay_lab', num: '11', title: 'Numerical Relay Lab', standard: 'IEC 60255', estTime: '15 min', xp: 200, desc: 'ANSI 50/51 SI/VI/EI/LTI curves, CT ratios & TMS dial settings.' },
+        { id: 'transformer_lab', num: '12', title: 'Transformer Lab', standard: 'IEC 60076', estTime: '15 min', xp: 200, desc: 'Dyn11 0.1-2.5MVA, 2nd harmonic inrush FFT restraint & 87T zone.' },
+        { id: 'arcflash_lab', num: '13', title: 'Arc Flash Lab', standard: 'IEEE 1584', estTime: '15 min', xp: 200, desc: 'Incident energy E (cal/cm²), boundary distances & PPE Cat 1-4.' }
+      ]
+    }
   ];
 
-  const labCards = [
+  // Sandbox Cards (sorted by difficulty level then alphabetically)
+  const sandboxCards = [
+    // Level 1 Foundation
     {
-      id: 'arcflash-lab',
-      tab: 'arcflash_lab',
-      title: 'Arc Flash Lab (IEEE 1584 / NFPA 70E)',
-      badge: 'IEEE 1584 / NFPA 70E',
-      learning: '208-600V, 1-50kA, clearing time 0.1-1s, working distance 450mm, Box/Open Air, Incident Energy E (cal/cm²), PPE Category 1-4, real-time energy vs time curve & dynamic boundary circle.',
-      color: 'border-red-500 hover:border-red-400 ring-1 ring-red-500/50 shadow-red-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-red-600 to-amber-600 text-white font-extrabold border-red-400 shadow-md',
-      accent: '#EF4444'
-    },
-    {
-      id: 'transformer-lab',
-      tab: 'transformer_lab',
-      title: 'Transformer Lab (IEC 60076)',
-      badge: '0.1-2.5MVA / Dyn11 / 87T',
-      learning: '0.1-2.5MVA, %Z 4-6%, Dyn11 vector group, 8-12x inrush current waveform with 2nd harmonic FFT restraint, Buchholz gas/surge relay & 87T differential zone.',
-      color: 'border-amber-500 hover:border-amber-400 ring-1 ring-amber-500/50 shadow-amber-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-amber-600 to-indigo-600 text-white font-extrabold border-amber-400 shadow-md',
-      accent: '#F59E0B'
-    },
-    {
-      id: 'motor-lab',
-      tab: 'motor_lab',
-      title: 'Motor Starting Lab (IEC 60034)',
-      badge: 'DOL / STAR-DELTA / VFD',
-      learning: 'Motor 5-200kW, DOL 6-8x inrush, Star-Delta 2-step profile, SCR Soft-Starter & VFD 1.1x In, upstream cable & breaker glow.',
-      color: 'border-amber-500 hover:border-amber-400 ring-1 ring-amber-500/50 shadow-amber-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-amber-600 to-rose-600 text-white font-extrabold border-amber-400 shadow-md',
-      accent: '#F59E0B'
-    },
-    {
-      id: 'shortcircuit-lab',
-      tab: 'shortcircuit_lab',
-      title: 'Short-Circuit Lab (IEC 60909)',
-      badge: 'IEC 60909 / IEEE 551',
-      learning: 'Grid Ssc (100-1000MVA), X/R ratio (5-20), Bus1/Bus2/Line 50% fault locations, 3ph/LG/LL/LLG types, Ik\'\', Ip peak & κ chart.',
-      color: 'border-amber-500 hover:border-amber-400 ring-1 ring-amber-500/50 shadow-amber-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-amber-600 to-rose-600 text-white font-extrabold border-amber-400 shadow-md',
-      accent: '#F59E0B'
-    },
-    {
-      id: 'loadflow-lab',
-      tab: 'loadflow_lab',
-      title: 'Load Flow Lab (2-Bus AC)',
-      badge: 'POWER FLOW SOLVER',
-      learning: '2-Bus analytical power flow, line R/X impedance, P-V nose curve, reactive compensation & voltage collapse limits.',
-      color: 'border-cyan-500 hover:border-cyan-400 ring-1 ring-cyan-500/50 shadow-cyan-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-extrabold border-cyan-400 shadow-md',
-      accent: '#06B6D4'
+      id: 'cable-lab',
+      tab: 'cable_lab',
+      title: 'Cable Sizing Lab (IEC 60364-5-52)',
+      badge: 'Level 1 • Foundation',
+      difficulty: 'FOUNDATION',
+      learning: 'Iz thermal capacity, R=ρL/A, X=0.08mΩ/m, live Vd bar chart growth with length, & 3% IEC compliance limit.',
+      color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
+      tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
+      accent: '#22C55E'
     },
     {
       id: 'fuse-lab',
       tab: 'fuse_lab',
       title: 'Fuse Lab (IEC 60269)',
-      badge: 'IEC 60269',
+      badge: 'Level 1 • Foundation',
+      difficulty: 'FOUNDATION',
       learning: 'Sub-cycle adiabatic melting, gG / aM / aR / gS curves, voltage rating & I²t let-through energy.',
-      color: 'border-emerald-500/50 hover:border-emerald-400',
-      tagColor: 'bg-emerald-950/80 text-emerald-400 border-emerald-800/60',
+      color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
+      tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
       accent: '#22C55E'
     },
     {
       id: 'mcb-lab',
       tab: 'mcb_lab',
       title: 'MCB Lab (IEC 60898-1)',
-      badge: 'IEC 60898',
+      badge: 'Level 1 • Foundation',
+      difficulty: 'FOUNDATION',
       learning: 'Compare instantaneous magnetic thresholds: Type B (3–5×), Type C (5–10×), and Type D (10–20× In).',
-      color: 'border-blue-500/50 hover:border-blue-400',
-      tagColor: 'bg-blue-950/80 text-blue-400 border-blue-800/60',
-      accent: '#5B8DEF'
-    },
-    {
-      id: 'mccb-lab',
-      tab: 'mccb_lab',
-      title: 'MCCB Lab (IEC 60947-2)',
-      badge: 'LSI TRIP UNIT',
-      learning: 'Electronic LSI dials (Ir, Isd, tsd, Ii), breaking capacities (25-70kA), and Category A/B selectivity.',
-      color: 'border-teal-500/50 hover:border-teal-400 ring-1 ring-teal-500/30',
-      tagColor: 'bg-teal-950/80 text-teal-300 border-teal-800/60 font-bold',
-      accent: '#14B8A6'
-    },
-    {
-      id: 'acb-lab',
-      tab: 'acb_lab',
-      title: 'ACB Lab (IEC 60947-2 Cat B)',
-      badge: 'INCOMER WITHSTAND',
-      learning: 'In 400A–2500A, Icw 50kA (1s/3s) withstand, 230V UV coil release, and 3-position Drawout rails.',
-      color: 'border-blue-500 hover:border-blue-400 ring-1 ring-blue-500/50 shadow-blue-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold border-blue-400 shadow-md',
-      accent: '#3B82F6'
-    },
-    {
-      id: 'relay-lab',
-      tab: 'relay_lab',
-      title: 'Relay Lab (IEC 60255 & IEEE)',
-      badge: 'ANSI 51 NUMERICAL',
-      learning: 'CT Ratio 100/5–800/5, Pickup Is (0.5–2.0x), TMS/TDS (0.05–1.0), SI/VI/EI/LTI curves & fault injection.',
-      color: 'border-indigo-500 hover:border-indigo-400 ring-1 ring-indigo-500/50 shadow-indigo-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold border-indigo-400 shadow-md',
-      accent: '#6366F1'
-    },
-    {
-      id: 'cable-lab',
-      tab: 'cable_lab',
-      title: 'Cable Sizing Lab (IEC 60364-5-52)',
-      badge: 'CABLE DROP & SIZING',
-      learning: 'Iz current capacity, R=ρL/A, X=0.08mΩ/m, live Vd bar chart growth with length, & 3% IEC compliance limit.',
-      color: 'border-cyan-500 hover:border-cyan-400 ring-1 ring-cyan-500/50 shadow-cyan-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-cyan-600 to-emerald-600 text-white font-extrabold border-cyan-400 shadow-md',
-      accent: '#06B6D4'
+      color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
+      tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
+      accent: '#22C55E'
     },
     {
       id: 'rcd-lab',
       tab: 'rcd_lab',
       title: 'RCD / RCCB Lab (IEC 61008 / 62423)',
-      badge: 'RESIDUAL CURRENT LAB',
+      badge: 'Level 1 • Foundation',
+      difficulty: 'FOUNDATION',
       learning: 'Type AC / A / F / B residual current detection, 30mA–300mA sensitivity, human body contact shock & Id waveform oscilloscope.',
-      color: 'border-yellow-500/60 hover:border-yellow-400 ring-1 ring-yellow-500/40 shadow-yellow-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-yellow-600 to-amber-600 text-white font-extrabold border-yellow-400 shadow-md',
-      accent: '#EAB308'
+      color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
+      tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
+      accent: '#22C55E'
+    },
+    // Level 2 Intermediate
+    {
+      id: 'acb-lab',
+      tab: 'acb_lab',
+      title: 'ACB Lab (IEC 60947-2 Cat B)',
+      badge: 'Level 2 • Intermediate',
+      difficulty: 'INTERMEDIATE',
+      learning: 'In 400A–2500A, Icw 50kA (1s/3s) withstand, 230V UV coil release, and 3-position Drawout rails.',
+      color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
+      tagColor: 'bg-amber-950/90 text-amber-300 border-amber-700/60 font-bold',
+      accent: '#F59E0B'
+    },
+    {
+      id: 'mccb-lab',
+      tab: 'mccb_lab',
+      title: 'MCCB Lab (IEC 60947-2)',
+      badge: 'Level 2 • Intermediate',
+      difficulty: 'INTERMEDIATE',
+      learning: 'Electronic LSI dials (Ir, Isd, tsd, Ii), breaking capacities (25-70kA), and Category A/B selectivity.',
+      color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
+      tagColor: 'bg-amber-950/90 text-amber-300 border-amber-700/60 font-bold',
+      accent: '#F59E0B'
+    },
+    {
+      id: 'motor-lab',
+      tab: 'motor_lab',
+      title: 'Motor Starting Lab (IEC 60034)',
+      badge: 'Level 2 • Intermediate',
+      difficulty: 'INTERMEDIATE',
+      learning: 'Motor 5-200kW, DOL 6-8x inrush, Star-Delta 2-step profile, SCR Soft-Starter & VFD 1.1x In, upstream cable & breaker glow.',
+      color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
+      tagColor: 'bg-amber-950/90 text-amber-300 border-amber-700/60 font-bold',
+      accent: '#F59E0B'
     },
     {
       id: 'selectivity-lab',
       tab: 'selectivity_lab',
       title: 'Selectivity & Coordination Lab',
-      badge: 'MOST USEFUL',
-      isFeatured: true,
+      badge: 'Level 2 • Intermediate',
+      difficulty: 'INTERMEDIATE',
       learning: 'Main Fuse (100A) → Feeder MCCB (63A) → Branch MCB (16A). CTI ≥ 0.3s check & auto-coordination.',
-      color: 'border-purple-500 hover:border-purple-400 ring-1 ring-purple-500/50 shadow-purple-950/50 shadow-xl',
-      tagColor: 'bg-gradient-to-r from-purple-600 to-pink-600 text-white font-extrabold border-purple-400 shadow-md',
+      color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
+      tagColor: 'bg-amber-950/90 text-amber-300 border-amber-700/60 font-bold',
+      accent: '#F59E0B'
+    },
+    // Level 3 Advanced
+    {
+      id: 'arcflash-lab',
+      tab: 'arcflash_lab',
+      title: 'Arc Flash Lab (IEEE 1584 / NFPA 70E)',
+      badge: 'Level 3 • Advanced',
+      difficulty: 'ADVANCED',
+      learning: '208-600V, 1-50kA, clearing time 0.1-1s, working distance 450mm, Box/Open Air, Incident Energy E (cal/cm²), PPE Category 1-4.',
+      color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
+      tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
+      accent: '#A855F7'
+    },
+    {
+      id: 'loadflow-lab',
+      tab: 'loadflow_lab',
+      title: 'Load Flow Lab (2-Bus AC)',
+      badge: 'Level 3 • Advanced',
+      difficulty: 'ADVANCED',
+      learning: '2-Bus analytical power flow, line R/X impedance, P-V nose curve, reactive compensation & voltage collapse limits.',
+      color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
+      tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
+      accent: '#A855F7'
+    },
+    {
+      id: 'relay-lab',
+      tab: 'relay_lab',
+      title: 'Relay Lab (IEC 60255 & IEEE)',
+      badge: 'Level 3 • Advanced',
+      difficulty: 'ADVANCED',
+      learning: 'CT Ratio 100/5–800/5, Pickup Is (0.5–2.0x), TMS/TDS (0.05–1.0), SI/VI/EI/LTI curves & fault injection.',
+      color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
+      tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
+      accent: '#A855F7'
+    },
+    {
+      id: 'shortcircuit-lab',
+      tab: 'shortcircuit_lab',
+      title: 'Short-Circuit Lab (IEC 60909)',
+      badge: 'Level 3 • Advanced',
+      difficulty: 'ADVANCED',
+      learning: 'Grid Ssc (100-1000MVA), X/R ratio (5-20), Bus1/Bus2/Line 50% fault locations, 3ph/LG/LL/LLG types, Ik\'\', Ip peak & κ chart.',
+      color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
+      tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
+      accent: '#A855F7'
+    },
+    {
+      id: 'transformer-lab',
+      tab: 'transformer_lab',
+      title: 'Transformer Lab (IEC 60076)',
+      badge: 'Level 3 • Advanced',
+      difficulty: 'ADVANCED',
+      learning: '0.1-2.5MVA, %Z 4-6%, Dyn11 vector group, 8-12x inrush current waveform with 2nd harmonic FFT restraint & 87T zone.',
+      color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
+      tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
       accent: '#A855F7'
     }
   ];
@@ -252,12 +312,10 @@ export default function HomePage({ onSelectLab }) {
   ];
 
   return (
-    <div className="w-full min-h-full bg-[#080A0F] text-slate-100 overflow-y-auto pb-24 selection:bg-[#5B8DEF]/30">
-      {/* Launch Banner */}
-      <LaunchBanner />
-
+    <div className="w-full min-h-full bg-[#080A0F] text-slate-100 selection:bg-[#5B8DEF]/30">
+      
       {/* 1. HERO SECTION */}
-      <section className="relative w-full px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16 pb-12 sm:pb-20 border-b border-[#1E2538] overflow-hidden">
+      <section className="relative w-full px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16 pb-12 sm:pb-16 border-b border-[#1E2538] overflow-hidden">
         {/* Ambient background glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-b from-[#5B8DEF]/15 via-blue-950/10 to-transparent blur-3xl pointer-events-none" />
 
@@ -304,6 +362,7 @@ export default function HomePage({ onSelectLab }) {
           >
             {nextLabConfig ? (
               <button
+                type="button"
                 onClick={() => startLab(nextLabConfig.id)}
                 className="w-full sm:w-auto min-h-[56px] px-8 bg-gradient-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white font-black text-base rounded-2xl shadow-xl shadow-emerald-950/50 flex items-center justify-center gap-3 cursor-pointer active:scale-95 transition-all border border-emerald-300/40"
               >
@@ -313,21 +372,26 @@ export default function HomePage({ onSelectLab }) {
               </button>
             ) : (
               <button
-                onClick={() => startLab('arcflash_lab')}
-                className="w-full sm:w-auto min-h-[56px] px-8 bg-gradient-to-r from-[#5B8DEF] to-blue-600 hover:from-blue-500 hover:to-blue-600 text-white font-bold text-base rounded-2xl shadow-xl shadow-blue-900/40 flex items-center justify-center gap-3 cursor-pointer active:scale-95 transition-all border border-blue-400/40"
+                type="button"
+                onClick={() => startLab('fuse_lab')}
+                className="w-full sm:w-auto min-h-[56px] px-8 bg-gradient-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white font-black text-base rounded-2xl shadow-xl shadow-emerald-950/50 flex items-center justify-center gap-3 cursor-pointer active:scale-95 transition-all border border-emerald-300/40"
               >
-                <Flame className="w-5 h-5 text-amber-300" />
-                <span>Launch Arc Flash Lab</span>
+                <Play className="w-5 h-5 text-emerald-200 fill-emerald-200" />
+                <span>Start Learning Path (Level 1)</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             )}
 
             <button
-              onClick={() => startLab('fuse_lab')}
+              type="button"
+              onClick={() => {
+                const el = document.getElementById('sandbox-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="w-full sm:w-auto min-h-[56px] px-8 bg-[#12151E] hover:bg-[#1E2538] text-blue-300 hover:text-white font-bold text-base rounded-2xl border border-blue-800/60 flex items-center justify-center gap-3 cursor-pointer transition-all active:scale-95 shadow-lg"
             >
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
-              <span>Explore All Labs</span>
+              <Compass className="w-5 h-5 text-cyan-400" />
+              <span>Explore Sandbox Grid</span>
             </button>
           </motion.div>
 
@@ -373,8 +437,9 @@ export default function HomePage({ onSelectLab }) {
 
                 {/* Certificates Button */}
                 <button
+                  type="button"
                   onClick={() => startLab('certificates')}
-                  className="px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#FDE047] font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#FDE047] font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer min-h-[36px]"
                 >
                   <Award className="w-4 h-4 text-[#D4AF37]" />
                   <span>Certificates</span>
@@ -393,203 +458,275 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 2. LEARNING PATH ROADMAP */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
-          <div>
-            <div className="text-xs font-bold font-mono text-[#5B8DEF] uppercase tracking-wider mb-1">
-              Curriculum Roadmap
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Interactive Protection & Power Flow Path
-            </h2>
+      {/* 2. HOW IT WORKS STRIP */}
+      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 border-b border-[#1E2538]">
+        <div className="text-center mb-6">
+          <div className="text-[11px] font-mono font-bold text-[#5B8DEF] uppercase tracking-widest">
+            Simple 3-Step Learning Process
           </div>
-          <p className="text-xs text-slate-400 max-w-xs">
-            From fundamental Joule integrals to MCB dual-release electromagnetic dynamics.
-          </p>
+          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+            How Power Systems Lab Works
+          </h2>
         </div>
 
-        <div className="flex items-stretch gap-3.5 overflow-x-auto pb-4 pt-1 snap-x scrollbar-none">
-          {learningNodes.map((node) => {
-            const Icon = node.icon;
-            const isCompleted = completedLabs.includes(node.id);
-            const timeSpentSecs = labTimeSpent[node.id] || 0;
-            const labConfig = LAB_XP_CONFIG[node.id] || { xp: 100 };
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Card 1 */}
+          <div className="p-4 rounded-2xl bg-[#101420] border border-[#1E273C] flex items-center gap-3.5 min-h-[48px] shadow-md hover:border-blue-500/50 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 font-mono font-extrabold text-sm shrink-0">
+              1
+            </div>
+            <div>
+              <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <span>Pick a Lab</span>
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                Choose a protection device or power study from the guided learning path.
+              </p>
+            </div>
+          </div>
 
-            return (
-              <div
-                key={node.title}
-                onClick={() => startLab(node.id)}
-                className={`snap-start shrink-0 w-[185px] p-3.5 rounded-2xl border transition-all duration-300 relative z-10 flex flex-col justify-between cursor-pointer ${
-                  isCompleted
-                    ? 'bg-[#0E1A1B] border-emerald-500/80 shadow-lg shadow-emerald-950/40 ring-1 ring-emerald-500/40 hover:border-emerald-400'
-                    : 'bg-[#101824] border-[#222B42] hover:border-blue-500/60 shadow-md'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2.5">
-                    <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                      isCompleted 
-                        ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/60' 
-                        : 'bg-[#182030] text-slate-400 border border-[#26334D]'
-                    }`}>
-                      {node.num}
-                    </span>
-                    {isCompleted ? (
-                      <span className="text-[9px] font-mono font-bold text-emerald-400 flex items-center gap-1 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800/50">
-                        <Check className="w-3 h-3" /> Done
-                      </span>
-                    ) : (
-                      <span className="text-[9px] font-mono font-bold text-amber-400/90 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-800/40">
-                        +{labConfig.xp} XP
-                      </span>
-                    )}
-                  </div>
+          {/* Card 2 */}
+          <div className="p-4 rounded-2xl bg-[#101420] border border-[#1E273C] flex items-center gap-3.5 min-h-[48px] shadow-md hover:border-amber-500/50 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-extrabold text-sm shrink-0">
+              2
+            </div>
+            <div>
+              <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>Inject Faults &amp; Watch Physics</span>
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                Adjust parameters, inject short circuits, and observe real-time standard curves.
+              </p>
+            </div>
+          </div>
 
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 ${
-                    isCompleted 
-                      ? 'bg-emerald-500/20 text-emerald-400 ring-2 ring-emerald-500/40' 
-                      : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-                  }`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-
-                  <div className="flex items-center gap-1 mb-1">
-                    <h3 className="text-xs font-bold text-white line-clamp-1">
-                      {node.title}
-                    </h3>
-                    {isCompleted && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
-                  </div>
-                  <p className="text-[10px] text-slate-400 line-clamp-2 leading-relaxed">
-                    {node.desc}
-                  </p>
-                </div>
-
-                <div className="mt-3 pt-2 border-t border-[#1e2538]/60 flex items-center justify-between text-[10px] font-mono">
-                  {isCompleted ? (
-                    <span className="text-emerald-400 font-bold flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> {formatTimeSpent(timeSpentSecs)}
-                    </span>
-                  ) : timeSpentSecs > 0 ? (
-                    <span className="text-blue-400 font-medium flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> {formatTimeSpent(timeSpentSecs)}
-                    </span>
-                  ) : (
-                    <span className="text-slate-500">Not started</span>
-                  )}
-                  <span className="text-slate-400 hover:text-white font-bold">Launch →</span>
-                </div>
-              </div>
-            );
-          })}
+          {/* Card 3 */}
+          <div className="p-4 rounded-2xl bg-[#101420] border border-[#1E273C] flex items-center gap-3.5 min-h-[48px] shadow-md hover:border-emerald-500/50 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-extrabold text-sm shrink-0">
+              3
+            </div>
+            <div>
+              <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Pass Quiz, Earn Certificate</span>
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                Master standard concepts, complete quizzes, and claim verifiable certificates.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* CONTRACTOR PRE-BUILT SLD TEMPLATES SECTION */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+      {/* 3. GUIDED PATH SECTION (Replaces old roadmap) */}
+      <section id="guided-path" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold font-mono text-purple-400 uppercase tracking-wider mb-1">
-              <Layers className="w-4 h-4 text-purple-400" />
-              <span>Contractor &amp; Engineer SLDs</span>
+            <div className="text-xs font-bold font-mono text-[#5B8DEF] uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <Compass className="w-4 h-4 text-[#5B8DEF]" />
+              <span>Protection Learning Path</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Pre-Built Single-Line Diagrams (SLD Templates)
+            <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+              Your Guided Path — from Easy to Expert
             </h2>
-            <p className="text-xs text-slate-400 mt-1 max-w-xl">
-              Standard electrical schematics ready for simulation. Test series discrimination, inject prospective fault currents, or share verified specs with site teams on WhatsApp.
+            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
+              Structured step-by-step from single component physics to multi-bus power system studies.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => startLab('templates')}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 text-purple-200 text-xs font-bold font-mono cursor-pointer transition-all hover:text-white shrink-0 shadow-md min-h-[40px]"
-          >
-            <span>View All 4 SLD Templates</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-slate-400 bg-[#121622] px-3 py-1.5 rounded-xl border border-[#1E273C] shrink-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400" /> Foundation
+            <span className="w-2 h-2 rounded-full bg-amber-400 ml-2" /> Intermediate
+            <span className="w-2 h-2 rounded-full bg-purple-400 ml-2" /> Advanced
+          </div>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {TEMPLATES_DATA.map((template) => (
-            <div
-              key={template.id}
-              className="p-4 rounded-2xl bg-[#0f121b] border border-[#1E2538] hover:border-purple-500/60 transition-all duration-300 flex flex-col justify-between shadow-lg space-y-3 group"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${template.badgeColor}`}>
-                    {template.badge}
+        {/* Vertical Journey Map Container with Connector Line */}
+        <div className="relative space-y-12">
+          {/* Vertical Connector Line (Desktop) */}
+          <div className="hidden md:block absolute left-8 top-10 bottom-10 w-0.5 bg-gradient-to-b from-emerald-500 via-amber-500 to-purple-500 opacity-40 z-0 pointer-events-none" />
+
+          {pathLevels.map((lvl) => (
+            <div key={lvl.level} className="relative z-10 space-y-4">
+              {/* Level Block Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#1C2436]">
+                <div className="flex items-center gap-3">
+                  <span className={`text-xs font-mono font-extrabold px-3 py-1 rounded-xl border ${lvl.badgeColor} shadow-md`}>
+                    {lvl.name}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400 bg-[#161B29] px-1.5 py-0.5 rounded border border-[#232B40]">
-                    {template.standard.split('/')[0]}
+                  <span className="text-xs sm:text-sm font-bold text-slate-300">
+                    Target Outcome: <span className="text-white font-extrabold">"{lvl.outcome}"</span>
                   </span>
                 </div>
-
-                <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                  {template.title}
-                </h3>
-                <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
-                  {template.subtitle}
-                </p>
-
-                <div className="p-2 rounded-xl bg-[#080A0F] border border-[#1E2538] text-[10px] font-mono space-y-0.5">
-                  <div className="flex justify-between text-slate-400">
-                    <span>Incomer:</span>
-                    <strong className="text-slate-200 truncate max-w-[110px]">{template.specs.mainIncomer}</strong>
-                  </div>
-                  <div className="flex justify-between text-slate-400">
-                    <span>Target:</span>
-                    <strong className="text-emerald-400">{template.specs.discrimination || '100% Selective'}</strong>
-                  </div>
+                <div className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5 self-end sm:self-auto">
+                  <span>{lvl.labs.length} Labs</span>
+                  <span>•</span>
+                  <span className="text-slate-300 font-semibold">{lvl.difficultyLabel}</span>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#1E2538] flex items-center gap-1.5">
-                <a
-                  href={getWhatsAppShareUrl(template)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-800 text-emerald-300 border border-emerald-700/60 flex items-center justify-center cursor-pointer transition-all min-w-[36px] min-h-[36px]"
-                  title="Share on WhatsApp"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                </a>
+              {/* Horizontal Scroll / Grid of Cards */}
+              <div className="relative group">
+                {/* Mobile Edge Fade Gradient Hints */}
+                <div className="md:hidden absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#080A0F] to-transparent z-20 pointer-events-none" />
 
-                <button
-                  type="button"
-                  onClick={() => openTemplateInLab(template)}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold cursor-pointer transition-all shadow-md shadow-purple-950/50 min-h-[36px]"
-                >
-                  <Zap className="w-3.5 h-3.5 text-yellow-300" />
-                  <span>Load in Lab</span>
-                </button>
+                <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto pb-3 snap-x scrollbar-none">
+                  {lvl.labs.map((lab) => {
+                    const isCompleted = completedLabs.includes(lab.id);
+                    const isNext = nextLabKey === lab.id;
+                    const isExpanded = !!expandedLabs[lab.id];
+                    const labConfig = LAB_XP_CONFIG[lab.id] || { xp: lab.xp };
+                    const labUrl = getLabUrl(lab.id);
+
+                    return (
+                      <div
+                        key={lab.id}
+                        onClick={() => startLab(lab.id)}
+                        className={`snap-start shrink-0 w-[270px] sm:w-[280px] md:w-auto p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between cursor-pointer relative group/card min-h-[220px] ${
+                          isNext
+                            ? 'bg-[#121929] border-blue-400 ring-2 ring-blue-500/60 shadow-2xl shadow-blue-950/80 scale-[1.02]'
+                            : isCompleted
+                            ? 'bg-[#0D1617] border-emerald-500/60 hover:border-emerald-400 shadow-lg shadow-emerald-950/30'
+                            : 'bg-[#101420] border-[#1E2638] hover:border-slate-500 shadow-md'
+                        }`}
+                      >
+                        {/* Glow indicator for NEXT lab */}
+                        {isNext && (
+                          <div className="absolute -top-3 right-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 text-white font-mono font-black text-[10px] tracking-wider uppercase shadow-lg shadow-blue-950 flex items-center gap-1 border border-blue-300 animate-pulse">
+                            <Sparkles className="w-3 h-3 text-yellow-300" />
+                            <span>START HERE</span>
+                          </div>
+                        )}
+
+                        <div>
+                          {/* Top Row: Index number + Difficulty chip + Status */}
+                          <div className="flex items-center justify-between mb-3 gap-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-mono text-sm font-black text-slate-400 bg-[#161C2C] px-2 py-0.5 rounded-md border border-[#232D46]">
+                                {lab.num}
+                              </span>
+                              <span className={`text-[9.5px] font-mono font-bold px-2 py-0.5 rounded border ${lvl.diffBg}`}>
+                                {lvl.difficultyLabel}
+                              </span>
+                            </div>
+
+                            {/* Status Pill */}
+                            {isCompleted ? (
+                              <span className="text-[10px] font-mono font-extrabold text-emerald-300 bg-emerald-950/90 border border-emerald-600/70 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                <Check className="w-3 h-3 text-emerald-400" /> Done
+                              </span>
+                            ) : isNext ? (
+                              <span className="text-[10px] font-mono font-extrabold text-blue-300 bg-blue-950/90 border border-blue-500 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                <Play className="w-3 h-3 text-blue-400 fill-blue-400" /> Next
+                              </span>
+                            ) : (
+                              <span className="text-[10px] font-mono text-slate-400 bg-[#161B28] border border-[#222B40] px-2 py-0.5 rounded-full">
+                                ○ Todo
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Lab Title & Standard */}
+                          <div className="mb-2">
+                            <a
+                              href={labUrl}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                startLab(lab.id);
+                              }}
+                              className="text-sm font-extrabold text-white group-hover/card:text-[#5B8DEF] transition-colors leading-snug hover:underline block"
+                            >
+                              {lab.title}
+                            </a>
+                            <div className="text-[10.5px] font-mono text-slate-400 mt-0.5">
+                              {lab.standard}
+                            </div>
+                          </div>
+
+                          {/* XP & Est Time Chips */}
+                          <div className="flex items-center gap-2 font-mono text-[10px] mb-3">
+                            <span className="text-amber-400 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-800/40 font-bold">
+                              +{labConfig.xp} XP
+                            </span>
+                            <span className="text-slate-400 bg-[#161C2C] px-2 py-0.5 rounded border border-[#232D46] flex items-center gap-1">
+                              <Clock className="w-3 h-3 text-slate-400" /> ⏱ {lab.estTime}
+                            </span>
+                          </div>
+
+                          {/* Expandable "What you'll learn" chevron */}
+                          <div className="pt-2 border-t border-[#1C2436]">
+                            <button
+                              type="button"
+                              onClick={(e) => toggleExpand(lab.id, e)}
+                              className="w-full flex items-center justify-between text-[11px] text-slate-400 hover:text-slate-200 font-mono py-1 cursor-pointer transition-colors"
+                            >
+                              <span>What you'll learn</span>
+                              {isExpanded ? (
+                                <ChevronUp className="w-3.5 h-3.5 text-blue-400" />
+                              ) : (
+                                <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                              )}
+                            </button>
+
+                            {isExpanded && (
+                              <p className="text-[11px] text-slate-300 leading-relaxed pt-1.5 pb-1 font-sans border-t border-[#161D2E] mt-1">
+                                {lab.desc}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* ONE CTA Button (Full Width 48px target) */}
+                        <div className="mt-4 pt-2">
+                          <div
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              startLab(lab.id);
+                            }}
+                            className={`w-full min-h-[44px] sm:min-h-[48px] px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md ${
+                              isNext
+                                ? 'bg-gradient-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white shadow-emerald-950/50'
+                                : isCompleted
+                                ? 'bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60'
+                                : 'bg-[#182032] hover:bg-[#202B42] text-blue-300 hover:text-white border border-[#263450]'
+                            }`}
+                          >
+                            <span>{isCompleted ? 'Review Lab' : isNext ? 'Open Lab (Next)' : 'Open Lab'}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 3. LABS GRID SECTION */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
+      {/* 4. SANDBOX SECTION (Existing 13-card rich grid) */}
+      <section id="sandbox-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
           <div>
-            <div className="text-xs font-bold font-mono text-emerald-400 uppercase tracking-wider mb-1">
-              Virtual Testing Benches
+            <div className="text-xs font-bold font-mono text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <FlaskConical className="w-4 h-4 text-emerald-400" />
+              <span>Full Engineering Suite</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Hands-On Engineering Labs
+            <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+              Sandbox — Explore Any Lab Freely
             </h2>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
+              Already know your topic? Jump straight into any of our 13 interactive IEC &amp; IEEE laboratory simulators.
+            </p>
           </div>
-          <p className="text-xs text-slate-400 max-w-xs">
-            Tap any lab card to open the interactive SLD simulator and dual-channel oscilloscope.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {labCards.map((card) => {
+          {sandboxCards.map((card) => {
             const isCompleted = completedLabs.includes(card.tab);
             const timeSpentSecs = labTimeSpent[card.tab] || 0;
             const labConfig = LAB_XP_CONFIG[card.tab] || { xp: 100 };
@@ -668,14 +805,104 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 4. STANDARDS COMPLIANCE BAR */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      {/* 5. CHALLENGE SCENARIOS (Pre-Built SLD Templates Moved Below Sandbox) */}
+      <section id="challenge-scenarios" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-bold font-mono text-purple-400 uppercase tracking-wider mb-1">
+              <Layers className="w-4 h-4 text-purple-400" />
+              <span>System Verification</span>
+            </div>
+            <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+              Challenge Scenarios — Prove Your Skills
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl leading-relaxed">
+              Pre-built contractor single-line diagrams (SLD templates) ready for selectivity testing, fault injection, and site verification. <span className="text-purple-300 font-semibold">Best after Level 2</span>.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => startLab('templates')}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 text-purple-200 text-xs font-bold font-mono cursor-pointer transition-all hover:text-white shrink-0 shadow-md min-h-[40px]"
+          >
+            <span>View All 4 SLD Templates</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* 4 Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {TEMPLATES_DATA.map((template) => (
+            <div
+              key={template.id}
+              className="p-4 rounded-2xl bg-[#0f121b] border border-[#1E2538] hover:border-purple-500/60 transition-all duration-300 flex flex-col justify-between shadow-lg space-y-3 group"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-1">
+                  <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${template.badgeColor}`}>
+                    {template.badge}
+                  </span>
+                  <span className="text-[9.5px] font-mono text-amber-300 bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-800/60 font-semibold">
+                    Best after Lvl 2
+                  </span>
+                </div>
+
+                <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                  {template.title}
+                </h3>
+                <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                  {template.subtitle}
+                </p>
+
+                <div className="p-2 rounded-xl bg-[#080A0F] border border-[#1E2538] text-[10px] font-mono space-y-0.5">
+                  <div className="flex justify-between text-slate-400">
+                    <span>Incomer:</span>
+                    <strong className="text-slate-200 truncate max-w-[110px]">{template.specs.mainIncomer}</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-400">
+                    <span>Target:</span>
+                    <strong className="text-emerald-400">{template.specs.discrimination || '100% Selective'}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-[#1E2538] flex items-center gap-1.5">
+                <a
+                  href={getWhatsAppShareUrl(template)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-800 text-emerald-300 border border-emerald-700/60 flex items-center justify-center cursor-pointer transition-all min-w-[36px] min-h-[36px]"
+                  title="Share on WhatsApp"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => openTemplateInLab(template)}
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold cursor-pointer transition-all shadow-md shadow-purple-950/50 min-h-[36px]"
+                >
+                  <Zap className="w-3.5 h-3.5 text-yellow-300" />
+                  <span>Load in Lab</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. STANDARDS & CONCEPTS COMPLIANCE BAR */}
+      <section id="standards-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>International Electrotechnical Commission &amp; IEEE Standards</span>
             </div>
+            <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight mt-0.5">
+              Standards &amp; Verification Benchmarks
+            </h2>
             <p className="text-xs text-slate-400 mt-0.5">
               Educational implementation of public curves, not certified compliance. Always verify with datasheet.
             </p>
@@ -684,7 +911,7 @@ export default function HomePage({ onSelectLab }) {
           <button
             type="button"
             onClick={() => startLab('standards')}
-            className="px-4 py-2 rounded-xl bg-[#161C2C] hover:bg-[#1F273D] text-blue-300 hover:text-white border border-blue-800/40 text-xs font-bold font-mono flex items-center gap-2 cursor-pointer transition-all shrink-0 self-start sm:self-auto"
+            className="px-4 py-2 rounded-xl bg-[#161C2C] hover:bg-[#1F273D] text-blue-300 hover:text-white border border-blue-800/40 text-xs font-bold font-mono flex items-center gap-2 cursor-pointer transition-all shrink-0 self-start sm:self-auto min-h-[40px]"
           >
             <span>View All Standards &amp; ETAP Benchmarks</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -696,7 +923,7 @@ export default function HomePage({ onSelectLab }) {
             <div
               key={std.code}
               onClick={() => startLab('standards')}
-              className="px-3.5 py-2 rounded-xl bg-[#12151E] hover:bg-[#181D2C] hover:border-blue-500/40 border border-[#1E2538] flex items-center gap-2 text-xs cursor-pointer transition-all"
+              className="px-3.5 py-2 rounded-xl bg-[#12151E] hover:bg-[#181D2C] hover:border-blue-500/40 border border-[#1E2538] flex items-center gap-2 text-xs cursor-pointer transition-all min-h-[36px]"
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span className="font-mono font-bold text-slate-200">{std.code}</span>
@@ -706,14 +933,17 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 5. ENGINEERING BLOG & GUIDES PREVIEW */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-[#1E2538]">
+      {/* 7. ENGINEERING BLOG & ARTICLES PREVIEW */}
+      <section id="articles-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
               <BookOpen className="w-4 h-4 text-cyan-400" />
               <span>Engineering Guides &amp; Deep Dives</span>
             </div>
+            <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight mt-0.5">
+              Engineering Articles &amp; Protection Guides
+            </h2>
             <p className="text-xs text-slate-400 mt-0.5">
               5 In-depth technical articles with math, standards formulas, and interactive lab integration.
             </p>
@@ -722,7 +952,7 @@ export default function HomePage({ onSelectLab }) {
           <button
             type="button"
             onClick={() => startLab('blog')}
-            className="px-4 py-2 rounded-xl bg-[#141B2C] hover:bg-[#1C263F] text-cyan-300 hover:text-white border border-cyan-800/50 text-xs font-bold font-mono flex items-center gap-2 cursor-pointer transition-all shrink-0 self-start sm:self-auto"
+            className="px-4 py-2 rounded-xl bg-[#141B2C] hover:bg-[#1C263F] text-cyan-300 hover:text-white border border-cyan-800/50 text-xs font-bold font-mono flex items-center gap-2 cursor-pointer transition-all shrink-0 self-start sm:self-auto min-h-[40px]"
           >
             <span>Read All 5 Articles</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -760,8 +990,8 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* Global Legal & Trademark Disclaimer Footer */}
-      <GlobalFooter />
+      {/* 8. FOOTER */}
+      <Footer />
     </div>
   );
 }

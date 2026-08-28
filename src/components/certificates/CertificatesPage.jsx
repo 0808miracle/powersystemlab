@@ -16,8 +16,7 @@ import {
 import { useQuizStore } from '../../store/useQuizStore.js';
 import { useLabStore } from '../../store/useLabStore.js';
 import { LAB_XP_CONFIG, LAB_ORDER, TOTAL_LABS } from '../../core/learning/progressConfig.js';
-import CertificateModal from '../quiz/CertificateModal.jsx';
-import GlobalFooter from '../layout/GlobalFooter.jsx';
+import Footer from '../layout/Footer.jsx';
 
 export default function CertificatesPage({ onSelectLab, onBackHome }) {
   const earnedCertificates = useQuizStore((s) => s.earnedCertificates) || [];
@@ -216,8 +215,8 @@ export default function CertificatesPage({ onSelectLab, onBackHome }) {
         </div>
       </div>
 
-      {/* Global Legal & Trademark Disclaimer Footer */}
-      <GlobalFooter />
+      {/* Footer */}
+      <Footer />
 
       {/* Selected Certificate Modal Preview */}
       <AnimatePresence>

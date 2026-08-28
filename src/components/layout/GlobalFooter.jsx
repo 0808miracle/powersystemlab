@@ -22,8 +22,8 @@ export default function GlobalFooter() {
         </div>
 
         <div className="pt-2 border-t border-[#141B2D] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-slate-500 font-mono">
-          <span>© {new Date().getFullYear()} PowerSystemLab • Free Educational Simulator</span>
-          <span>Educational models based on published standard methods</span>
+          <span>© {new Date().getFullYear()} PowerSystemLab • Engineered &amp; Created by <strong className="text-slate-300">Anil Sharma</strong></span>
+          <span>Contact: <a href="mailto:0808miracle@gmail.com" className="text-cyan-400 hover:underline">0808miracle@gmail.com</a></span>
         </div>
       </div>
     </footer>

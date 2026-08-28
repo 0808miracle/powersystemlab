@@ -61,6 +61,7 @@ import CertificatesPage from '../certificates/CertificatesPage.jsx';
 import TemplatesPage from '../templates/TemplatesPage.jsx';
 import StandardsPage from '../standards/StandardsPage.jsx';
 import BlogPage from '../blog/BlogPage.jsx';
+import LegalPage from './LegalPage.jsx';
 import SeoHead from '../ui/SeoHead.jsx';
 import TccShareModal from '../ui/TccShareModal.jsx';
 import LandscapeLabView from './LandscapeLabView.jsx';
@@ -294,6 +295,8 @@ export default function AppShell() {
         } else {
           setSelectedBlogSlug(null);
         }
+      } else if (path.includes('/terms') || path.includes('/privacy')) {
+        setMobileNavTab('terms');
       } else if (path.includes('/standards')) {
         setMobileNavTab('standards');
       } else if (path.includes('/templates')) {
@@ -374,6 +377,8 @@ export default function AppShell() {
       } else {
         window.history.pushState(null, '', '/blog');
       }
+    } else if (cleanTab === 'terms' || cleanTab === 'privacy') {
+      window.history.pushState(null, '', '/terms');
     } else if (cleanTab === 'standards') {
       window.history.pushState(null, '', '/standards');
     } else if (cleanTab === 'templates') {
@@ -421,6 +426,7 @@ export default function AppShell() {
   const isCertificatesView = mobileNavTab === 'certificates';
   const isTemplatesView = mobileNavTab === 'templates';
   const isStandardsView = mobileNavTab === 'standards';
+  const isLegalView = mobileNavTab === 'terms' || mobileNavTab === 'privacy';
   const isArcFlashLab = mobileNavTab === 'arcflash_lab';
   const isTransformerLab = mobileNavTab === 'transformer_lab';
   const isMotorLab = mobileNavTab === 'motor_lab';
@@ -1260,7 +1266,7 @@ export default function AppShell() {
 
       {/* Main Responsive Body Area */}
       {isHomeView ? (
-        <div className="flex-1 h-full overflow-hidden">
+        <div className="flex-1 h-full overflow-y-auto">
           <HomePage onSelectLab={(tab) => handleNavChange(tab)} />
         </div>
       ) : isBlogView ? (
@@ -1289,6 +1295,12 @@ export default function AppShell() {
         <div className="flex-1 h-full overflow-y-auto">
           <TemplatesPage 
             onSelectLab={(tab) => handleNavChange(tab)} 
+            onBackHome={() => handleNavChange('home')} 
+          />
+        </div>
+      ) : isLegalView ? (
+        <div className="flex-1 h-full overflow-y-auto">
+          <LegalPage 
             onBackHome={() => handleNavChange('home')} 
           />
         </div>
