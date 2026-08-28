@@ -161,7 +161,11 @@ export const useMcbStore = create((set, get) => {
 
     // Live TCC marker point
     liveOperatingPoint: { i: defaultFaultCurrentA, t: 0.01 },
-    waveformSeries: null,
+    waveformSeries: {
+      timeMs: [0, 5, 10, 15, 20],
+      currentA: [10, 14.1, 0, -14.1, 0],
+      voltageV: [0, 325.2, 0, -325.2, 0]
+    },
 
     // Dynamic Comparison Matrix
     comparisonMatrix: getMcbComparisonMatrix(defaultFaultCurrentA, defaultIn),
@@ -371,8 +375,32 @@ export const useMcbStore = create((set, get) => {
         edges: buildMcbLabEdges(state.loadCurrentA, true, faultI, false, In)
       });
 
-      const startTime = performance.now();
-      const omega = 2 * Math.PI * 0.05; // rad/ms for 50Hz AC
+      // Requirement 4: Check if prospective fault current exceeds rated breaking capacity (Icu)
+      const isIcuExceeded = faultI > (state.icukA * 1000);
+      if (isIcuExceeded) {
+        setTimeout(() => {
+          set((s) => ({
+            mcbState: 'FAILED_EXPLODED',
+            isSimulating: false,
+            isFaultActive: false,
+            tripMechanism: 'ICU_EXCEEDED',
+            tripTimeSec: 0.005,
+            elapsedTimeSec: 0.005,
+            totalI2t: Math.round(Math.pow(faultI, 2) * 0.005),
+            bimetalTempC: 300,
+            liveOperatingPoint: { i: faultI, t: 0.005 },
+            nodes: buildMcbLabNodes(s.systemVoltageV, s.ratingA, s.loadCurrentA, 'TRIPPED', s.curve, s.icukA),
+            edges: buildMcbLabEdges(s.loadCurrentA, false, s.faultCurrentA, true, s.ratingA)
+          }));
+          triggerPhysicsFeedback('explosion', 'mcb');
+          useFocusModeStore.getState().markTripped({
+            tripTitle: `💥 CATASTROPHIC FAIL — ICU EXCEEDED`,
+            tripMechanism: 'EQUIPMENT DESTRUCTION',
+            tripSubtitle: `Prospective fault ${faultI}A exceeds rated Icu (${state.icukA}kA)`
+          });
+        }, 100);
+        return;
+      }
 
       // If magnetic trip, it snaps instantaneously (~10ms)
       if (mechanism === 'MAGNETIC') {
@@ -420,7 +448,7 @@ export const useMcbStore = create((set, get) => {
           triggerPhysicsFeedback('magnetic', 'mcb');
 
           useFocusModeStore.getState().markTripped({
-            tripTitle: `TRIPPED in 0.01s - MAGNETIC`,
+            tripTitle: `TRIPPED in ≤10ms - MAGNETIC`,
             tripMechanism: 'MAGNETIC SOLENOID',
             tripSubtitle: `Instantaneous Clearance • In = ${In}A (${multiple}× In)`
           });

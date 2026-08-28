@@ -596,8 +596,12 @@ export default function LiveTeachingBadge({ labId: explicitLabId }) {
               <div className="flex items-center justify-end pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowDetailModal(false)}
-                  className="px-4 py-2 rounded-xl bg-[#1C2336] hover:bg-[#28324E] text-white font-bold text-xs cursor-pointer transition-colors border border-[#2B354F]"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setShowDetailModal(false);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#1C2336] hover:bg-[#28324E] text-white font-bold text-xs cursor-pointer transition-colors border border-[#2B354F] active:scale-95"
                 >
                   Understood (Close)
                 </button>

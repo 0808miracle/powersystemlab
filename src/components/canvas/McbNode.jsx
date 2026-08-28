@@ -17,9 +17,11 @@ export default function McbNode({ data, isConnectable }) {
   const triggerFault = useMcbStore((s) => s.triggerFault);
   const resetMcb = useMcbStore((s) => s.resetMcb);
 
-  const isTripped = mcbState === 'TRIPPED';
+  const isExploded = mcbState === 'FAILED_EXPLODED';
+  const isTripped = mcbState === 'TRIPPED' || isExploded;
   const isThermalTrip = tripMechanism === 'THERMAL';
   const isMagneticTrip = tripMechanism === 'MAGNETIC';
+  const isIcuExploded = tripMechanism === 'ICU_EXCEEDED' || isExploded;
 
   const curveColors = {
     B: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60',
@@ -30,7 +32,9 @@ export default function McbNode({ data, isConnectable }) {
   return (
     <div 
       className={`relative px-4 py-3 rounded-2xl border transition-all duration-300 shadow-2xl min-w-[240px] ${
-        isTripped
+        isExploded
+          ? 'bg-[#29080d] border-rose-500 shadow-rose-950/90 ring-2 ring-rose-500 animate-pulse'
+          : isTripped
           ? 'bg-[#1a0f12] border-red-500/80 shadow-red-950/60 ring-1 ring-red-500/40'
           : isSimulating
           ? 'bg-[#1e1710] border-amber-400 shadow-amber-500/50 ring-2 ring-amber-400/60'
@@ -48,7 +52,9 @@ export default function McbNode({ data, isConnectable }) {
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-1.5">
           <div className={`w-2.5 h-2.5 rounded-full ${
-            isTripped 
+            isExploded
+              ? 'bg-rose-500 animate-ping'
+              : isTripped 
               ? 'bg-red-400' 
               : isSimulating 
               ? 'bg-amber-400 animate-pulse' 
@@ -139,7 +145,7 @@ export default function McbNode({ data, isConnectable }) {
                 animate={{
                   y: isTripped ? 14 : -2,
                   rotate: isTripped ? 25 : 0,
-                  backgroundColor: isTripped ? '#DC2626' : '#16A34A'
+                  backgroundColor: isExploded ? '#BE123C' : isTripped ? '#DC2626' : '#16A34A'
                 }}
                 transition={{ type: 'spring', stiffness: 600, damping: 22 }}
                 className="w-8 h-6 rounded-md shadow-lg border border-black/40 flex items-center justify-center cursor-pointer group-hover:brightness-110"
@@ -156,7 +162,12 @@ export default function McbNode({ data, isConnectable }) {
       {/* Live Status & Actions */}
       <div className="flex items-center justify-between text-xs pt-1">
         <div>
-          {isTripped ? (
+          {isExploded ? (
+            <span className="text-rose-400 font-bold flex items-center gap-1 text-[11px]">
+              <AlertTriangle className="w-3.5 h-3.5 text-rose-500 animate-bounce" />
+              💥 ICU EXCEEDED (EXPLODED)
+            </span>
+          ) : isTripped ? (
             <span className="text-red-400 font-bold flex items-center gap-1 text-[11px]">
               <AlertTriangle className="w-3.5 h-3.5 text-red-500" />
               {isMagneticTrip ? 'TRIPPED (Magnetic)' : isThermalTrip ? 'TRIPPED (Thermal)' : 'OPEN (Manual)'}

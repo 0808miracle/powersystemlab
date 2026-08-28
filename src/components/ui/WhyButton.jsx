@@ -134,8 +134,12 @@ export function WhyButton({ topicKey, className = '', label }) {
               <div className="p-3.5 bg-[#13192B] border-t border-[#1F2B44] flex justify-end shrink-0">
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white text-xs font-bold rounded-xl transition-all shadow-md cursor-pointer"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setIsOpen(false);
+                  }}
+                  className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white text-xs font-bold rounded-xl transition-all shadow-md cursor-pointer active:scale-95"
                 >
                   Got It
                 </button>

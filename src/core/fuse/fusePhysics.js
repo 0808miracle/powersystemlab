@@ -5,7 +5,7 @@
  * and conventional fusing checks.
  */
 
-import fuseDataJson from './iec60269-gG.json';
+import fuseDataJson from './iec60269-gG.json' with { type: 'json' };
 
 export const FUSE_CATALOG = fuseDataJson.fuses;
 export const FUSE_TYPES = fuseDataJson.fuseTypes;
