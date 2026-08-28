@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Power Systems Protection Lab - Free Interactive Simulator per IEC Standards</title>
+    <meta name="description" content="Free interactive power systems protection simulator per IEC 60269, IEC 60898, and IEC 60947. Interactive Single-Line Diagrams (SLD), fuse physics, MCB dual-zone tripping, series selectivity co-ordination, and log-log TCC curves." />
+    <meta name="keywords" content="power systems, electrical engineering, IEC 60269, IEC 60898, IEC 60947, fuse simulator, MCB tripping, selectivity co-ordination, time-current characteristic, TCC curves, single-line diagram, SLD" />
+    
+    <!-- PWA & Mobile Web App Settings -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#080A0F" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PowerLab" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+
+    <!-- Open Graph SEO -->
+    <meta property="og:title" content="Power Systems Protection Lab - Free Interactive Simulator per IEC Standards" />
+    <meta property="og:description" content="Interactive SLD, real IEC fuse thermal physics, MCB electromagnetic tripping, series co-ordination, and log-log TCC curves." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icon.svg" />
+
+    <!-- JSON-LD SoftwareApplication Schema for Search Engines & LLMs -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PowerSystemLab",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "offers": {"@type": "Offer", "price": "0"},
+      "description": "Free interactive power system simulator covering IEC 60909 short circuit, IEEE 1584 arc flash, and protection coordination.",
+      "keywords": "ETAP alternative, free short circuit calculator, TCC curve generator, IEC 60269 fuse simulator"
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#080A0F] text-slate-100 font-sans antialiased overflow-hidden select-none touch-manipulation">
+    <div id="root" class="h-full w-full"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (var registration of registrations) {
+            registration.unregister();
+          }
+        });
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          for (var name of names) {
+            caches.delete(name);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+

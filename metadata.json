@@ -1,0 +1,6 @@
+{
+  "name": "Power Systems Lab",
+  "description": "Interactive power systems simulator featuring pre-built contractor SLD templates with WhatsApp sharing (2BHK DB, Small Factory, Solar Rooftop, Data Center), IEC & IEEE verified standards page with ETAP error <2% benchmarks, 5 deep-dive engineering blog articles with dynamic SEO & FAQ schema, IEEE 1584 Arc Flash Incident Energy & Boundary simulator, IEC 60076 transformer lab, IEC 60034 motor starting transients, IEC 60909 short-circuit analysis, 2-Bus load flow, IEC 60269 fuse physics, IEC 60898 MCBs, IEC 60947-2 MCCBs, ACBs, IEC 60255 IDMT relays, IEC 60364 cable sizing, IEC 61008 RCDs, series selectivity coordination, interactive 10-MCQ quizzes, and downloadable IEEE/IEC certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

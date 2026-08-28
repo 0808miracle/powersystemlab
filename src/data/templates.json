@@ -1,0 +1,176 @@
+[
+  {
+    "id": "2bhk-house-db",
+    "title": "2BHK House Distribution Board (DB)",
+    "category": "Residential",
+    "badge": "RESIDENTIAL DB",
+    "badgeColor": "text-emerald-300 bg-emerald-950/80 border-emerald-800",
+    "color": "from-emerald-600 to-teal-700",
+    "accentColor": "#10B981",
+    "subtitle": "230V Single-Phase Consumer Unit with 30mA RCD Shock Protection",
+    "standard": "IEC 60364-4-41 / IEC 60898-1",
+    "targetAudience": "Residential Electricians, Building Contractors, Homeowners",
+    "description": "Standard 2BHK residential distribution panel featuring a 63A main DP MCCB/Isolator, high-sensitivity 30mA Class A RCD for life safety against electric shock, and 6 dedicated branch MCBs for lighting, kitchen power, and bedroom air conditioners.",
+    "specs": {
+      "systemVoltage": "230V AC, 1-Phase 50/60Hz",
+      "mainIncomer": "63A Double Pole MCCB / Isolator (Icu = 10kA)",
+      "rcdProtection": "63A / 30mA Class A Residual Current Device (30ms trip)",
+      "branchCircuits": "6 Circuits: 3x 16A Type C (Power) + 3x 10A Type B (Lighting/Fans)",
+      "prospectiveFault": "1.5 kA to 3.0 kA at Meter Board",
+      "discrimination": "Total Discrimination between Branch MCB 16A and Main 63A MCCB"
+    },
+    "circuitSchedule": [
+      { "circuit": "C1", "name": "Kitchen Power Sockets & Microwave", "device": "MCB 16A Type C", "ratingA": 16, "curve": "C", "wireSize": "4.0 mm² Cu", "loadA": 12.5, "type": "Power" },
+      { "circuit": "C2", "name": "Master Bedroom 1.5-Ton Inverter AC", "device": "MCB 16A Type C", "ratingA": 16, "curve": "C", "wireSize": "4.0 mm² Cu", "loadA": 9.2, "type": "HVAC" },
+      { "circuit": "C3", "name": "Guest Bedroom 1.0-Ton AC & Geyser", "device": "MCB 16A Type C", "ratingA": 16, "curve": "C", "wireSize": "4.0 mm² Cu", "loadA": 11.0, "type": "HVAC" },
+      { "circuit": "C4", "name": "Living Room & Balcony LED Lighting", "device": "MCB 10A Type B", "ratingA": 10, "curve": "B", "wireSize": "1.5 mm² Cu", "loadA": 3.4, "type": "Lighting" },
+      { "circuit": "C5", "name": "Bedrooms & Bathrooms Lighting/Exhaust", "device": "MCB 10A Type B", "ratingA": 10, "curve": "B", "wireSize": "1.5 mm² Cu", "loadA": 2.8, "type": "Lighting" },
+      { "circuit": "C6", "name": "Refrigerator, WiFi Router & Utility UPS", "device": "MCB 16A Type C", "ratingA": 16, "curve": "C", "wireSize": "2.5 mm² Cu", "loadA": 4.5, "type": "Critical Socket" }
+    ],
+    "protectionHierarchy": [
+      { "level": "Service Incomer", "device": "Service Fuse 80A gG (Electricity Board Cutout)" },
+      { "level": "Main Switch", "device": "63A 2P MCCB / Isolator (Overload & Backup SC)" },
+      { "level": "Earth Leakage", "device": "30mA Class A RCD (Direct Contact Human Safety)" },
+      { "level": "Sub-Branch", "device": "16A / 10A MCB (Individual Cable Thermal & Magnetic Trip)" }
+    ],
+    "labConfig": {
+      "mainFuse": { "ratingA": 80, "type": "gG" },
+      "mccb": { "ratingA": 63, "curve": "C", "iMult": 8, "tsd": 0.15, "name": "Main 63A MCCB" },
+      "branchMcb": { "ratingA": 16, "curve": "C", "name": "Kitchen Power MCB 16A" },
+      "systemVoltageV": 230,
+      "faultCurrentA": 320,
+      "faultLocation": "LOAD",
+      "loadCurrentA": 12,
+      "notes": "When 320A short circuit occurs at kitchen appliance, 16A MCB trips in 6ms. Main 63A MCCB and 80A Fuse remain CLOSED. Zero blackout in other rooms!"
+    }
+  },
+  {
+    "id": "small-factory",
+    "title": "Small Factory Industrial LT Distribution Panel",
+    "category": "Industrial",
+    "badge": "INDUSTRIAL 415V",
+    "badgeColor": "text-rose-300 bg-rose-950/80 border-rose-800",
+    "color": "from-rose-600 to-amber-700",
+    "accentColor": "#F43F5E",
+    "subtitle": "400A Category B Air Circuit Breaker Incomer with Motor Feeders",
+    "standard": "IEC 60947-2 (Cat B) / IEC 60034-1",
+    "targetAudience": "Industrial Electrical Contractors, Plant Engineers, Switchboard Builders",
+    "description": "Heavy-duty manufacturing plant main LT panel with a 400A drawout Air Circuit Breaker (ACB) featuring 50kA short-time withstand (Icw) for time-delayed discrimination, feeding 3 dedicated 100A MCCB sub-distribution motor control centers (MCC).",
+    "specs": {
+      "systemVoltage": "415V AC, 3-Phase 4-Wire 50Hz",
+      "mainIncomer": "400A 4P Category B ACB (Icw = 50kA 1s, LSI Microprocessor Trip)",
+      "subFeeders": "3x 100A 3P MCCBs with Electronic TMD Units (Ir = 0.8-1.0, Isd = 6-10x)",
+      "motorLoads": "45kW CNC VMC Machine, 30kW Rotary Screw Compressor, 22kW Cooling Pumps",
+      "prospectiveFault": "18 kA to 25 kA at Main Busbar",
+      "discrimination": "Time-graded Category B ACB withstand (tsd = 200ms) allows MCCB to isolate faulted feeder"
+    },
+    "circuitSchedule": [
+      { "circuit": "F1", "name": "45kW CNC Milling & Turning Center", "device": "MCCB 100A Type C + Star-Delta Starter", "ratingA": 100, "curve": "C", "wireSize": "35 mm² 3.5C XLPE", "loadA": 78.0, "type": "Heavy Motor" },
+      { "circuit": "F2", "name": "30kW Industrial Screw Compressor", "device": "MCCB 100A Type C + Soft Starter", "ratingA": 100, "curve": "C", "wireSize": "25 mm² 3.5C XLPE", "loadA": 54.0, "type": "Compressor" },
+      { "circuit": "F3", "name": "22kW Water Chillers & Process Pumps", "device": "MCCB 100A Type D (High Inrush)", "ratingA": 100, "curve": "D", "wireSize": "16 mm² 3.5C XLPE", "loadA": 41.5, "type": "Pumps/HVAC" },
+      { "circuit": "F4", "name": "Plant Office Lighting & Administrative UPS", "device": "MCB 32A Type C (Sub-DB)", "ratingA": 32, "curve": "C", "wireSize": "6.0 mm² Cu", "loadA": 18.0, "type": "Auxiliary" }
+    ],
+    "protectionHierarchy": [
+      { "level": "Substation Incomer", "device": "500A gG HRC Fuses (Distribution Transformer Secondary)" },
+      { "level": "Main LT Panel", "device": "400A Cat B ACB (LSI Settings: Ir=400A, Isd=6x, tsd=0.25s)" },
+      { "level": "Feeder MCCB", "device": "100A 3P MCCB (Settings: Ir=90A, Im=8x, Instantaneous)" },
+      { "level": "Motor Terminal", "device": "Bimetallic Overload Relay + Fast Magnetic Trip" }
+    ],
+    "labConfig": {
+      "mainFuse": { "ratingA": 500, "type": "gG" },
+      "mccb": { "ratingA": 100, "curve": "C", "iMult": 8, "tsd": 0.20, "name": "Feeder 100A MCCB" },
+      "branchMcb": { "ratingA": 32, "curve": "D", "name": "Motor Branch MCB 32A" },
+      "systemVoltageV": 400,
+      "faultCurrentA": 1400,
+      "faultLocation": "LOAD",
+      "loadCurrentA": 32,
+      "notes": "1.4kA fault on CNC branch trips 32A/100A feeder instantaneously in 8ms. The 400A ACB withstands fault energy safely for 250ms, maintaining 100% factory continuity."
+    }
+  },
+  {
+    "id": "solar-rooftop",
+    "title": "Commercial Solar Rooftop & ACDB System",
+    "category": "Renewable",
+    "badge": "SOLAR PV 50kW",
+    "badgeColor": "text-amber-300 bg-amber-950/80 border-amber-800",
+    "color": "from-amber-500 to-orange-700",
+    "accentColor": "#F59E0B",
+    "subtitle": "50kW Grid-Tied Inverter with Bi-directional Protection & SPD",
+    "standard": "IEC 62109-1 / IEC 60269-6 (gPV) / IEEE 1547",
+    "targetAudience": "Solar EPC Contractors, Rooftop Installers, Energy Auditors",
+    "description": "Grid-interactive 50kW commercial solar rooftop system with DC string combiner boxes (1000V gPV fuses), Type II DC Surge Protective Devices, 50kW 3-phase string inverter, and an AC Distribution Box (ACDB) with bidirectional metering protection.",
+    "specs": {
+      "systemVoltage": "415V AC Grid / 1000V DC String Voltage",
+      "solarCapacity": "50 kWp Mono PERC Bifacial Strings (80A AC max output)",
+      "dcProtection": "1000V DC 15A gPV Fuses + 1000V Type II DC SPD",
+      "acdbPanel": "100A gG Fuse + 80A 4P MCCB + 63A Inverter MCB + Class II AC SPD",
+      "gridIntertie": "Bidirectional Net Meter with Anti-Islanding Protection (IEC 62116)",
+      "prospectiveFault": "10 kA Grid Fault Level"
+    },
+    "circuitSchedule": [
+      { "circuit": "PV-AC1", "name": "50kW String Inverter Main AC Output", "device": "MCB 63A 4P Type C (Bidirectional)", "ratingA": 63, "curve": "C", "wireSize": "25 mm² 4C Cu Flexible", "loadA": 72.2, "type": "Solar Inverter" },
+      { "circuit": "SPD-1", "name": "Class II 40kA AC Surge Protective Device", "device": "MCB 32A 3P Type C (SPD Backup)", "ratingA": 32, "curve": "C", "wireSize": "10 mm² Earth/Phase", "loadA": 0.0, "type": "Surge Protection" },
+      { "circuit": "IoT-1", "name": "Weather Station, Pyranometer & Data Logger", "device": "MCB 6A 2P Type B", "ratingA": 6, "curve": "B", "wireSize": "1.5 mm² Shielded", "loadA": 0.8, "type": "Monitoring & SCADA" },
+      { "circuit": "AUX-1", "name": "Module Cleaning Water Pump & Socket", "device": "MCB 16A 2P Type C", "ratingA": 16, "curve": "C", "wireSize": "2.5 mm² Cu", "loadA": 6.5, "type": "Maintenance" }
+    ],
+    "protectionHierarchy": [
+      { "level": "Grid Intertie", "device": "100A gG HRC Fuse at Transformer Secondary Bus" },
+      { "level": "Solar ACDB Main", "device": "80A 4P MCCB (Anti-Islanding & Overload Trip)" },
+      { "level": "Inverter Output", "device": "63A 4P MCB (Bidirectional Short-Circuit Guard)" },
+      { "level": "PV DC Array", "device": "15A 1000V gPV Fuse + Optocoupled Ground Fault Detector" }
+    ],
+    "labConfig": {
+      "mainFuse": { "ratingA": 100, "type": "gG" },
+      "mccb": { "ratingA": 80, "curve": "C", "iMult": 7, "tsd": 0.15, "name": "Solar ACDB Main MCCB" },
+      "branchMcb": { "ratingA": 63, "curve": "C", "name": "50kW Inverter Output MCB" },
+      "systemVoltageV": 400,
+      "faultCurrentA": 680,
+      "faultLocation": "LOAD",
+      "loadCurrentA": 63,
+      "notes": "Under a 680A AC bus fault, the 63A inverter MCB trips immediately in 7ms, isolating the inverter bridge before sensitive IGBT bridge diodes suffer thermal puncture."
+    }
+  },
+  {
+    "id": "data-center",
+    "title": "Tier III Data Center 2N Redundant Power Architecture",
+    "category": "Critical Infrastructure",
+    "badge": "TIER III 2N",
+    "badgeColor": "text-purple-300 bg-purple-950/80 border-purple-800",
+    "color": "from-purple-600 to-indigo-700",
+    "accentColor": "#A855F7",
+    "subtitle": "Dual-Redundant Incomers with 100% Total Selectivity & Zero Downtime",
+    "standard": "TIA-942 Tier III / IEEE 242 (Buff Book) / IEC 60947-2",
+    "targetAudience": "Data Center Facility Managers, MEP Consultants, Mission-Critical Engineers",
+    "description": "High-reliability Tier III 2N redundant dual-bus distribution with two independent 800A ACB incomers (Source A Utility & Source B DG/Backup), static transfer switch (STS), 250A UPS input MCCBs, and 32A PDU rack MCBs engineered for 100% total discrimination.",
+    "specs": {
+      "systemVoltage": "400V / 230V AC, 3-Phase 4-Wire Dual Independent Feeds",
+      "redundancyLevel": "2N Dual-System Isolated Architecture (99.982% Availability)",
+      "mainIncomers": "Dual 800A Category B ACBs with ZSI (Zone Selective Interlocking)",
+      "upsDistribution": "2x 250A MCCBs with Microprocessor LSI Units (tsd = 300ms)",
+      "rackPdus": "Dual 32A Type C Single-Phase Branch MCBs per Server Rack",
+      "selectivityGuarantee": "100% Discrimination (Coordination Time Interval CTI > 200ms)"
+    },
+    "circuitSchedule": [
+      { "circuit": "PDU-A1", "name": "Server Rack Rows 1-5 Primary Feed (A-Side)", "device": "MCB 32A 1P Type C", "ratingA": 32, "curve": "C", "wireSize": "6.0 mm² LSFOH Cu", "loadA": 22.4, "type": "Mission Critical IT" },
+      { "circuit": "PDU-B1", "name": "Server Rack Rows 1-5 Redundant Feed (B-Side)", "device": "MCB 32A 1P Type C", "ratingA": 32, "curve": "C", "wireSize": "6.0 mm² LSFOH Cu", "loadA": 22.4, "type": "Mission Critical IT" },
+      { "circuit": "CRAC-1", "name": "Precision In-Row CRAC Cooling Unit A", "device": "MCCB 63A 3P Type D", "ratingA": 63, "curve": "D", "wireSize": "16 mm² 4C Cu", "loadA": 44.0, "type": "Precision Cooling" },
+      { "circuit": "VESDA-1", "name": "Aspirating Smoke Detection & Gas Suppression", "device": "MCB 16A 2P Type B", "ratingA": 16, "curve": "B", "wireSize": "2.5 mm² Fire-Resistant", "loadA": 2.2, "type": "Life Safety" }
+    ],
+    "protectionHierarchy": [
+      { "level": "Substation Main", "device": "Dual 500A gG Fuses at Utility Transformer Transformers" },
+      { "level": "2N Incomer ACB", "device": "800A Cat B ACB (ZSI Enabled, tsd = 0.40s, Icw = 65kA)" },
+      { "level": "UPS Feeder MCCB", "device": "250A Electronic MCCB (LSI: Ir=220A, Isd=8x, tsd=0.25s)" },
+      { "level": "Server Rack PDU", "device": "32A Type C MCB (< 8ms Instantaneous Branch Clearing)" }
+    ],
+    "labConfig": {
+      "mainFuse": { "ratingA": 500, "type": "gG" },
+      "mccb": { "ratingA": 250, "curve": "C", "iMult": 10, "tsd": 0.30, "name": "UPS Input MCCB 250A" },
+      "branchMcb": { "ratingA": 32, "curve": "C", "name": "Server Rack PDU MCB 32A" },
+      "systemVoltageV": 400,
+      "faultCurrentA": 1800,
+      "faultLocation": "LOAD",
+      "loadCurrentA": 24,
+      "notes": "A massive 1.8kA dead short inside a faulty server power supply trips the 32A PDU MCB in 5ms. The upstream 250A UPS MCCB and 800A ACB remain energized without flinching, guaranteeing zero downtime to surrounding cloud compute servers."
+    }
+  }
+]

@@ -1,0 +1,218 @@
+import React from 'react';
+import { Handle, Position } from '@xyflow/react';
+import { motion } from 'motion/react';
+import { Power, RotateCcw, Zap, AlertTriangle, CheckCircle2, ShieldCheck, Flame, Sliders, Cpu } from 'lucide-react';
+import { useMccbStore } from '../../store/useMccbStore.js';
+
+export default function MccbNode({ data, isConnectable }) {
+  const mccbState = useMccbStore((s) => s.mccbState);
+  const ratingA = useMccbStore((s) => s.ratingA);
+  const tripUnitType = useMccbStore((s) => s.tripUnitType);
+  const irMultiplier = useMccbStore((s) => s.irMultiplier);
+  const isdMultiplier = useMccbStore((s) => s.isdMultiplier);
+  const tsdSec = useMccbStore((s) => s.tsdSec);
+  const iiMultiplier = useMccbStore((s) => s.iiMultiplier);
+  const icukA = useMccbStore((s) => s.icukA);
+  const icsPercent = useMccbStore((s) => s.icsPercent);
+  const systemVoltageV = useMccbStore((s) => s.systemVoltageV);
+  const tripMechanism = useMccbStore((s) => s.tripMechanism);
+  const tripZone = useMccbStore((s) => s.tripZone);
+  const isSimulating = useMccbStore((s) => s.isSimulating);
+  const injectFault = useMccbStore((s) => s.injectFault);
+  const resetMccb = useMccbStore((s) => s.resetMccb);
+
+  const isTripped = mccbState === 'TRIPPED';
+  const Ir = (ratingA * irMultiplier).toFixed(0);
+  const Isd = (ratingA * irMultiplier * isdMultiplier).toFixed(0);
+  const Ii = (ratingA * irMultiplier * iiMultiplier).toFixed(0);
+
+  return (
+    <div 
+      className={`relative px-4 py-3.5 rounded-2xl border transition-all duration-300 shadow-2xl min-w-[300px] ${
+        isTripped
+          ? 'bg-[#1a0f12] border-red-500/90 shadow-red-950/70 ring-2 ring-red-500/40'
+          : isSimulating
+          ? 'bg-[#1e1710] border-amber-400 shadow-amber-500/50 ring-2 ring-amber-400/60'
+          : 'bg-[#0E121B] border-[#222B3F] hover:border-[#10B981]/60'
+      }`}
+    >
+      <Handle 
+        type="target" 
+        position={Position.Left} 
+        isConnectable={isConnectable} 
+        className="w-3.5 h-3.5 bg-[#10B981] border-2 border-[#080A0F]" 
+      />
+
+      {/* Header Info: IEC 60947-2 + Frame Rating + Trip Unit */}
+      <div className="flex items-center justify-between gap-2 mb-2.5">
+        <div className="flex items-center gap-1.5">
+          <div className={`w-2.5 h-2.5 rounded-full ${
+            isTripped 
+              ? 'bg-red-500 animate-pulse' 
+              : isSimulating 
+              ? 'bg-amber-400 animate-ping' 
+              : 'bg-emerald-400'
+          }`} />
+          <span className="text-xs font-bold tracking-wider text-slate-100 uppercase font-mono">
+            MCCB • IEC 60947-2
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <span className="text-[11px] font-mono px-2 py-0.5 rounded-md font-bold border bg-emerald-950/80 text-emerald-300 border-emerald-700/60 shadow-sm">
+            {ratingA}A Frame • {icukA}kA
+          </span>
+        </div>
+      </div>
+
+      {/* Industrial Molded Case Body with LSI Dials & Heavy Lever */}
+      <div className="relative my-2 py-2.5 px-3 bg-[#07090e] rounded-xl border border-[#1e2538] overflow-hidden shadow-inner flex flex-col gap-2.5">
+        
+        {/* Top Row: Device Nameplate & Lever */}
+        <div className="flex items-center justify-between">
+          <div className="space-y-0.5">
+            <div className="text-[11px] font-mono font-black text-white flex items-center gap-1">
+              <span>Compact NSX{ratingA}</span>
+              <span className="text-[9px] px-1 py-0.2 rounded bg-blue-950 text-blue-300 border border-blue-800">
+                {tripUnitType === 'ELECTRONIC_LSI' ? 'MicroLogic LSI' : 'TMD'}
+              </span>
+            </div>
+            <div className="text-[9px] font-mono text-slate-400">
+              Ue: {systemVoltageV}V ~ | Ics = {icsPercent}% Icu ({((icukA * icsPercent) / 100).toFixed(0)}kA)
+            </div>
+            <div className="text-[9px] font-mono text-slate-500">
+              Cat A (Current-Limiting) | 50/60Hz
+            </div>
+          </div>
+
+          {/* Heavy-Duty Molded Case Toggle Lever */}
+          <div className="flex flex-col items-center">
+            <div 
+              onClick={() => isTripped ? resetMccb() : injectFault()}
+              className="group cursor-pointer focus:outline-none"
+              title={isTripped ? 'Click to reset MCCB' : 'Click to test / trip'}
+            >
+              <div className="w-14 h-14 bg-[#141824] rounded-xl border border-[#2B354F] p-1 flex flex-col items-center justify-between shadow-md relative overflow-hidden">
+                <span className="text-[7px] font-mono font-bold text-slate-500 uppercase tracking-tighter">I (ON)</span>
+                
+                {/* Snapping Industrial Lever Handle with 3 positions: ON (Top), TRIPPED (Middle/Angle), OFF (Bottom) */}
+                <motion.div
+                  layout
+                  initial={false}
+                  animate={{
+                    y: isTripped ? 11 : -1,
+                    rotate: isTripped ? 30 : 0,
+                    backgroundColor: isTripped ? '#DC2626' : '#16A34A'
+                  }}
+                  transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                  className="w-9 h-6 rounded-md shadow-xl border border-black/50 flex items-center justify-center cursor-pointer group-hover:brightness-110"
+                >
+                  <div className="w-5 h-1 bg-white/40 rounded-full" />
+                </motion.div>
+
+                <span className="text-[7px] font-mono font-bold text-slate-500 uppercase tracking-tighter">
+                  {isTripped ? 'TRIP' : 'O (OFF)'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Row: Visible LSI Trip Unit Dials */}
+        {tripUnitType === 'ELECTRONIC_LSI' ? (
+          <div className="pt-2 border-t border-[#1a202c] grid grid-cols-4 gap-1.5 text-center">
+            {/* Dial 1: Ir (Long Time) */}
+            <div className="bg-[#10141f] p-1.5 rounded-lg border border-[#1e2538] flex flex-col items-center">
+              <span className="text-[8px] font-mono font-bold text-emerald-400">Ir (L)</span>
+              <div className="w-6 h-6 rounded-full border border-emerald-500/50 bg-[#161c2b] flex items-center justify-center text-[8px] font-mono font-black text-white shadow-inner my-0.5">
+                {irMultiplier}
+              </div>
+              <span className="text-[8px] font-mono text-slate-400">{Ir}A</span>
+            </div>
+
+            {/* Dial 2: Isd (Short Time) */}
+            <div className="bg-[#10141f] p-1.5 rounded-lg border border-[#1e2538] flex flex-col items-center">
+              <span className="text-[8px] font-mono font-bold text-blue-400">Isd (S)</span>
+              <div className="w-6 h-6 rounded-full border border-blue-500/50 bg-[#161c2b] flex items-center justify-center text-[8px] font-mono font-black text-white shadow-inner my-0.5">
+                {isdMultiplier}×
+              </div>
+              <span className="text-[8px] font-mono text-slate-400">{Isd}A</span>
+            </div>
+
+            {/* Dial 3: tsd (Time Delay) */}
+            <div className="bg-[#10141f] p-1.5 rounded-lg border border-[#1e2538] flex flex-col items-center">
+              <span className="text-[8px] font-mono font-bold text-amber-400">tsd</span>
+              <div className="w-6 h-6 rounded-full border border-amber-500/50 bg-[#161c2b] flex items-center justify-center text-[8px] font-mono font-black text-white shadow-inner my-0.5">
+                {tsdSec}s
+              </div>
+              <span className="text-[8px] font-mono text-slate-400">Delay</span>
+            </div>
+
+            {/* Dial 4: Ii (Instantaneous) */}
+            <div className="bg-[#10141f] p-1.5 rounded-lg border border-[#1e2538] flex flex-col items-center">
+              <span className="text-[8px] font-mono font-bold text-purple-400">Ii (I)</span>
+              <div className="w-6 h-6 rounded-full border border-purple-500/50 bg-[#161c2b] flex items-center justify-center text-[8px] font-mono font-black text-white shadow-inner my-0.5">
+                {iiMultiplier}×
+              </div>
+              <span className="text-[8px] font-mono text-slate-400">{Ii}A</span>
+            </div>
+          </div>
+        ) : (
+          <div className="pt-1.5 border-t border-[#1a202c] flex items-center justify-between text-[9px] font-mono px-1">
+            <span className="text-slate-400">Thermal setting: <strong className="text-emerald-400">{Ir}A</strong></span>
+            <span className="text-slate-400">Magnetic pickup: <strong className="text-purple-400">{Ii}A</strong></span>
+          </div>
+        )}
+      </div>
+
+      {/* Live Status & Quick Action */}
+      <div className="flex items-center justify-between text-xs pt-1">
+        <div>
+          {isTripped ? (
+            <span className="text-red-400 font-bold flex items-center gap-1 text-[11px]">
+              <AlertTriangle className="w-3.5 h-3.5 text-red-500" />
+              <span>TRIPPED: {tripZone || tripMechanism}</span>
+            </span>
+          ) : isSimulating ? (
+            <span className="text-amber-400 font-bold flex items-center gap-1 text-[11px] animate-pulse">
+              <Zap className="w-3.5 h-3.5" /> Clearing Fault...
+            </span>
+          ) : (
+            <span className="text-emerald-400 font-semibold flex items-center gap-1 text-[11px]">
+              <CheckCircle2 className="w-3.5 h-3.5" /> Closed & Latched (I)
+            </span>
+          )}
+        </div>
+
+        {isTripped ? (
+          <button
+            onClick={resetMccb}
+            className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-emerald-950 hover:bg-emerald-900 text-emerald-200 rounded-lg border border-emerald-700/60 cursor-pointer shadow-md active:scale-95 transition-all"
+            title="Reset MCCB mechanism"
+          >
+            <RotateCcw className="w-3 h-3" /> Reset MCCB
+          </button>
+        ) : (
+          <button
+            onClick={injectFault}
+            disabled={isSimulating}
+            className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border cursor-pointer transition-all active:scale-95 ${
+              isSimulating 
+                ? 'bg-amber-950/60 text-amber-300 border-amber-800/50' 
+                : 'bg-[#1E2538] hover:bg-red-950/80 text-slate-300 hover:text-red-300 border-[#2B354F]'
+            }`}
+          >
+            {isSimulating ? 'Testing...' : 'Inject Fault'}
+          </button>
+        )}
+      </div>
+
+      <Handle 
+        type="source" 
+        position={Position.Right} 
+        isConnectable={isConnectable} 
+        className="w-3.5 h-3.5 bg-[#10B981] border-2 border-[#080A0F]" 
+      />
+    </div>
+  );
+}

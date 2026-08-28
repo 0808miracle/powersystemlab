@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+@import "./components/layout/AppShell.css";
+
+@layer base {
+  :root {
+    --bg-main: #080A0F;
+    --panel-bg: #12151E;
+    --panel-border: #1E2538;
+    --primary: #5B8DEF;
+    --success: #22C55E;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+  }
+
+  html {
+    font-size: 15px; /* Minimum body readability ≥14px */
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #080A0F;
+    color: #F1F5F9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari 16px auto-zoom when tapping inputs */
+  input, select, textarea, button {
+    font-size: 16px;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Visually Hidden Screen Reader & LLM Crawler Utility */
+  .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border-width: 0 !important;
+  }
+}
+
+/* Canvas pull-to-refresh suppression & touch gestures */
+.react-flow, .react-flow__pane {
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1017;
+}
+::-webkit-scrollbar-thumb {
+  background: #242c42;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #384566;
+}
+
+/* Touch-friendly Native Range Sliders Fallback */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #1e2538;
+  border-radius: 8px;
+  height: 10px;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #5B8DEF;
+  border: 3px solid #0f172a;
+  box-shadow: 0 0 12px rgba(91, 141, 239, 0.6);
+  cursor: grab;
+  transition: transform 0.1s, background-color 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+  background: #84b0ff;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #5B8DEF;
+  border: 3px solid #0f172a;
+  box-shadow: 0 0 12px rgba(91, 141, 239, 0.6);
+  cursor: grab;
+}
+
+/* Safe area padding utilities for iPhone notch / Dynamic Island and home indicator */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.safe-area-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* React Flow custom dark styling */
+.react-flow__background {
+  background-color: #080A0F !important;
+}
+
+.react-flow__controls {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+  border: 1px solid #1E2538 !important;
+  background: #12151E !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: #12151E !important;
+  border-bottom: 1px solid #1E2538 !important;
+  fill: #94A3B8 !important;
+  color: #94A3B8 !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #1e2538 !important;
+  fill: #F1F5F9 !important;
+}
+
+.react-flow__minimap {
+  background-color: #12151E !important;
+  border: 1px solid #1E2538 !important;
+  border-radius: 12px !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}

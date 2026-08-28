@@ -1,0 +1,19 @@
+{
+  "name": "Power Systems Lab",
+  "short_name": "Power Systems Lab",
+  "description": "Free Interactive Power Systems Protection Simulator per IEC Standards (IEC 60269, IEC 60898, IEC 60947)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080A0F",
+  "theme_color": "#080A0F",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "engineering", "utilities"]
+}

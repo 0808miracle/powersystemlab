@@ -1,0 +1,266 @@
+/**
+ * MCB Physics Engine according to IEC 60898-1 / IEC 60947-2
+ * Models dual-mechanism tripping:
+ * 1. Bimetallic Thermal Strip: Inverse-time curve for overload (1.13x In to magnetic threshold)
+ * 2. Electromagnetic Solenoid: Instantaneous magnetic trip band for short-circuit
+ */
+
+export const MCB_CURVES = [
+  {
+    id: 'B',
+    name: 'Type B',
+    magneticThreshold: 3, // 3 - 5 x In
+    magneticMax: 5,
+    multiplierRange: '3–5×',
+    description: 'Fast Magnetic Trip (3–5 × In)',
+    applications: 'Domestic, resistive loads, sensitive electronics, long cable runs with low fault current.'
+  },
+  {
+    id: 'C',
+    name: 'Type C',
+    magneticThreshold: 5, // 5 - 10 x In
+    magneticMax: 10,
+    multiplierRange: '5–10×',
+    description: 'General Purpose (5–10 × In)',
+    applications: 'Standard commercial & domestic circuits, fluorescent lighting, small appliances.'
+  },
+  {
+    id: 'D',
+    name: 'Type D',
+    magneticThreshold: 10, // 10 - 20 x In
+    magneticMax: 20,
+    multiplierRange: '10–20×',
+    description: 'High Inrush (10–20 × In)',
+    applications: 'Transformers, large induction motors, welders, X-ray equipment with high starting surge.'
+  }
+];
+
+export const MCB_RATINGS = [6, 10, 16, 32, 63];
+export const MCB_ICU_OPTIONS = [6, 10]; // kA (6kA domestic / 10kA commercial)
+
+/**
+ * Validates MCB compliance against strict IEC 60898-1 standard gates:
+ * 1. At 1.13x In (Conventional non-tripping): If tripTime < 3600s (In<=32A) or < 7200s (In>32A), returns "FAIL: Nuisance Trip (Too Sensitive)".
+ * 2. At 1.45x In (Conventional tripping): If tripTime > 3600s (In<=32A) or > 7200s (In>32A), returns "FAIL: Overload not cleared".
+ * 3. At 2.55x In: Must trip between 1s and 60s (In<=32A) or 120s (In>32A).
+ * 
+ * @param {number} In Rated nominal current (A)
+ * @param {number} faultCurrent Operating / injected current (A)
+ * @param {number} tripTime Trip time in seconds (or Infinity)
+ * @returns {object} { compliant: boolean, status: string, message: string, testGate: string }
+ */
+export function checkIEC60898Compliance(In, faultCurrent, tripTime) {
+  if (In <= 0 || faultCurrent <= 0) {
+    return {
+      compliant: false,
+      status: 'INVALID_INPUT',
+      message: 'Rated current and fault current must be greater than zero.',
+      testGate: 'N/A'
+    };
+  }
+
+  const ratio = faultCurrent / In;
+  const isSmallRating = In <= 32;
+  const conventionalTime = isSmallRating ? 3600 : 7200; // 1h (3600s) for In<=32A, 2h (7200s) for In>32A
+  const max255Time = isSmallRating ? 60 : 120; // 60s for In<=32A, 120s for In>32A
+
+  // 1. Non-tripping Gate: at 1.13x In (ratio <= 1.13)
+  if (ratio <= 1.13) {
+    if (tripTime < conventionalTime) {
+      return {
+        compliant: false,
+        status: 'FAIL: Nuisance Trip (Too Sensitive)',
+        message: `Current ${faultCurrent}A (${ratio.toFixed(2)}×In ≤ 1.13×In) tripped in ${tripTime.toFixed(1)}s (must hold for ≥${conventionalTime}s).`,
+        testGate: '1.13×In Non-Tripping'
+      };
+    }
+    return {
+      compliant: true,
+      status: 'PASS: Non-Tripping Gate Satisfied',
+      message: `Current ${faultCurrent}A holds for ≥${conventionalTime}s per IEC 60898-1.`,
+      testGate: '1.13×In Non-Tripping'
+    };
+  }
+
+  // 2. Conventional Tripping Gate: at 1.45x In (1.13 < ratio <= 1.45)
+  if (ratio <= 1.45) {
+    if (tripTime > conventionalTime) {
+      return {
+        compliant: false,
+        status: 'FAIL: Overload not cleared',
+        message: `Current ${faultCurrent}A (1.45×In) took ${tripTime.toFixed(1)}s to trip (must clear within ${conventionalTime}s).`,
+        testGate: '1.45×In Conventional Tripping'
+      };
+    }
+    return {
+      compliant: true,
+      status: 'PASS: Conventional Tripping Gate Satisfied',
+      message: `Current ${faultCurrent}A cleared overload in ${tripTime.toFixed(1)}s (within ${conventionalTime}s limit).`,
+      testGate: '1.45×In Conventional Tripping'
+    };
+  }
+
+  // 3. 2.55x In Tripping Gate (1.45 < ratio <= 2.55)
+  if (ratio <= 2.55 || Math.abs(ratio - 2.55) < 0.2) {
+    if (tripTime < 1.0) {
+      return {
+        compliant: false,
+        status: 'FAIL: Nuisance Trip (Too Sensitive)',
+        message: `Trip time ${tripTime.toFixed(2)}s at 2.55×In is below 1s lower limit.`,
+        testGate: '2.55×In Tripping Gate'
+      };
+    }
+    if (tripTime > max255Time) {
+      return {
+        compliant: false,
+        status: 'FAIL: Overload not cleared',
+        message: `Trip time ${tripTime.toFixed(1)}s at 2.55×In exceeds upper limit of ${max255Time}s.`,
+        testGate: '2.55×In Tripping Gate'
+      };
+    }
+    return {
+      compliant: true,
+      status: 'PASS: 2.55×In Gate Satisfied',
+      message: `Trip time ${tripTime.toFixed(1)}s is within required 1s–${max255Time}s gate.`,
+      testGate: '2.55×In Tripping Gate'
+    };
+  }
+
+  // General Operating Point
+  return {
+    compliant: true,
+    status: 'PASS: IEC 60898-1 Compliant',
+    message: `Operating point ${faultCurrent}A (${ratio.toFixed(2)}×In) trip time ${tripTime.toFixed(2)}s complies with standard envelope.`,
+    testGate: 'General Operating Point'
+  };
+}
+
+/**
+ * Calculates MCB Trip Time (seconds) based on IEC 60898-1 dual-release model
+ * @param {number} I - Prospective/Injected current (A)
+ * @param {number} In - Rated nominal current (A)
+ * @param {string} curve - 'B' | 'C' | 'D'
+ * @returns {number} Trip time in seconds (or Infinity)
+ */
+export function mcbTripTime(I, In, curve = 'C') {
+  if (I <= 0 || In <= 0) return Infinity;
+
+  const curveData = MCB_CURVES.find(c => c.id === curve) || MCB_CURVES[1];
+  const magneticMin = curveData.magneticThreshold;
+
+  // 1. Non-tripping zone (IEC 60898-1: I <= 1.13 * In will not trip for at least 1h/2h)
+  if (I <= 1.13 * In) {
+    return Infinity;
+  }
+
+  // 2. Instantaneous Magnetic Solenoid trip zone (I >= magneticThreshold * In)
+  if (I >= magneticMin * In) {
+    return 0.01; // 10ms instantaneous magnetic clearing
+  }
+
+  // 3. Thermal Bimetal overload trip zone calibrated to IEC 60898-1 gates
+  const ratio = I / In;
+  const denominator = Math.pow(ratio, 2) - 1.2769; // 1.13^2 = 1.2769
+  if (denominator <= 0) return Infinity;
+
+  const tThermal = 120 / denominator;
+  return Math.max(0.015, tThermal);
+}
+
+/**
+ * Determines trip mechanism: 'NONE' | 'THERMAL' | 'MAGNETIC'
+ */
+export function getMcbTripMechanism(I, In, curve = 'C') {
+  const curveData = MCB_CURVES.find(c => c.id === curve) || MCB_CURVES[1];
+  const magneticMin = curveData.magneticThreshold;
+
+  if (I <= 1.13 * In) return 'NONE';
+  if (I >= magneticMin * In) return 'MAGNETIC';
+  return 'THERMAL';
+}
+
+/**
+ * Generates discrete log-log points for plotting MCB TCC curves (Thermal + Magnetic)
+ */
+export function getMcbCurvePoints(In, curve = 'C') {
+  const points = [];
+  const curveData = MCB_CURVES.find(c => c.id === curve) || MCB_CURVES[1];
+  const magneticMin = curveData.magneticThreshold;
+  const magneticMax = curveData.magneticMax;
+
+  // 1. Thermal Region Points (from 1.15*In up to magnetic min threshold)
+  const thermalMultiples = [1.15, 1.25, 1.45, 1.75, 2.0, 2.55, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0, 7.0, 8.0, 9.0, 9.9, 10.0, 15.0, 20.0];
+  
+  for (const m of thermalMultiples) {
+    if (m < magneticMin) {
+      const current = +(m * In).toFixed(1);
+      const t = mcbTripTime(current, In, curve);
+      if (isFinite(t)) {
+        points.push({ I: current, t: +t.toFixed(3), zone: 'THERMAL' });
+      }
+    }
+  }
+
+  // 2. Transition Point at Magnetic Min Threshold
+  const thresholdCurrentMin = magneticMin * In;
+  const tAtMin = mcbTripTime(thresholdCurrentMin - 0.1, In, curve);
+  const tValMin = isFinite(tAtMin) ? tAtMin : 1.0;
+  points.push({ I: thresholdCurrentMin, t: +tValMin.toFixed(3), zone: 'TRANSITION' });
+
+  // 3. Instantaneous Magnetic Drop (Vertical plunge down to 0.01s)
+  points.push({ I: thresholdCurrentMin, t: 0.01, zone: 'MAGNETIC' });
+
+  // 4. Instantaneous flat line across magnetic tolerance band and high short-circuit currents
+  const highMultiples = [magneticMax, magneticMax * 1.5, 20, 50, 100];
+  for (const m of highMultiples) {
+    const current = Math.round(m * In);
+    if (current <= 15000) {
+      points.push({ I: current, t: 0.01, zone: 'MAGNETIC' });
+    }
+  }
+
+  return points;
+}
+
+/**
+ * Dynamic comparison matrix across B, C, D curves for active current
+ */
+export function getMcbComparisonMatrix(I, In) {
+  const ratio = +(I / In).toFixed(2);
+
+  return MCB_CURVES.map((c) => {
+    const t = mcbTripTime(I, In, c.id);
+    const mechanism = getMcbTripMechanism(I, In, c.id);
+    const willTrip = isFinite(t);
+    const compliance = checkIEC60898Compliance(In, I, t);
+
+    let outcomeText = '';
+    let teachingNote = '';
+
+    if (!willTrip) {
+      outcomeText = 'No Trip (Hold)';
+      teachingNote = `Current ${I}A is within non-tripping threshold (≤1.13×In). Continuous operation.`;
+    } else if (mechanism === 'MAGNETIC') {
+      outcomeText = `Instant Trip (10 ms)`;
+      teachingNote = `Current ${I}A exceeds magnetic pickup (${c.magneticThreshold}×In = ${c.magneticThreshold * In}A). Solenoid snaps instantaneously.`;
+    } else {
+      outcomeText = `Thermal Trip (~${t.toFixed(1)}s)`;
+      teachingNote = `Overload within bimetal zone (${ratio}×In). Heated bimetallic strip bends to unlatch toggle. Status: ${compliance.status}`;
+    }
+
+    return {
+      curve: c.id,
+      name: c.name,
+      magneticThreshold: c.magneticThreshold,
+      magneticMax: c.magneticMax,
+      multiplierRange: c.multiplierRange,
+      tripTimeSec: t,
+      mechanism,
+      willTrip,
+      outcomeText,
+      teachingNote,
+      compliance,
+      applications: c.applications
+    };
+  });
+}

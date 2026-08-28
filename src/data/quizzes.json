@@ -1,0 +1,1008 @@
+{
+  "fuse_lab": [
+    {
+      "id": "fuse_1",
+      "question": "According to IEC 60269, at 1.25x In (conventional non-fusing current Inf), a gG fuse must NOT melt for at least how long?",
+      "options": ["1 minute", "1 hour", "10 seconds", "24 hours"],
+      "correct": 1,
+      "explanation": "IEC 60269 defines the conventional non-fusing current Inf = 1.25 x In for fuses up to 63A, during which the fuse must carry current for 1 hour without melting."
+    },
+    {
+      "id": "fuse_2",
+      "question": "What does the fuse utilization category 'gG' signify?",
+      "options": ["General purpose full-range breaking capacity for cables and general loads", "Back-up motor protection only", "Semiconductor ultra-fast protection", "Transformer partial-range protection"],
+      "correct": 0,
+      "explanation": "'g' indicates full-range breaking capacity (can break all currents from melting current up to rated breaking capacity), and 'G' indicates general application."
+    },
+    {
+      "id": "fuse_3",
+      "question": "What is the primary difference between a 'gG' and an 'aM' fuse?",
+      "options": ["gG is for semiconductors; aM is for transformers", "aM is a partial-range fuse designed specifically for motor circuit short-circuit protection", "aM melts faster during low overload conditions", "gG cannot handle short circuits"],
+      "correct": 1,
+      "explanation": "'aM' (accompanied Motor) is an accompanied/partial-range fuse that withstands motor start inrush and only clears short circuits above approx. 4x In."
+    },
+    {
+      "id": "fuse_4",
+      "question": "At what conventional fusing current (I2) must a gG fuse (up to 63A) melt within 1 hour per IEC 60269?",
+      "options": ["1.25x In", "1.6x In", "2.0x In", "3.0x In"],
+      "correct": 1,
+      "explanation": "For fuses <= 63A, the conventional fusing current I2 is 1.6 x In, at which melting must occur within the conventional time of 1 hour."
+    },
+    {
+      "id": "fuse_5",
+      "question": "Total clearing I²t of a fuse equals which of the following?",
+      "options": ["Pre-arcing I²t minus Arcing I²t", "Pre-arcing (melting) I²t + Arcing I²t", "Rated Current squared times Voltage", "Arc resistance multiplied by peak current"],
+      "correct": 1,
+      "explanation": "Total clearing energy let-through is the sum of pre-arcing (melting) thermal energy and the energy dissipated during arc extinction."
+    },
+    {
+      "id": "fuse_6",
+      "question": "Why do High Rupturing Capacity (HRC) fuses contain high-purity silica sand?",
+      "options": ["To conduct current when overloaded", "To absorb heat, rapidly cool and quench the electrical arc by turning into quartz glass (fulgurite)", "To prevent mechanical vibrations", "To provide electrostatic shielding"],
+      "correct": 1,
+      "explanation": "Quartz sand absorbs the arc plasma heat, melting into an insulating fulgurite glass body that rapidly extinguishes the arc."
+    },
+    {
+      "id": "fuse_7",
+      "question": "For discrimination between two series gG fuses, what is the typical recommended ratio of upstream to downstream rated current?",
+      "options": ["1.1 : 1", "1.6 : 1", "3.0 : 1", "5.0 : 1"],
+      "correct": 1,
+      "explanation": "Per standard coordination tables, an upstream to downstream fuse rating ratio of >= 1.6:1 generally ensures total clearing I²t of downstream < pre-arcing I²t of upstream."
+    },
+    {
+      "id": "fuse_8",
+      "question": "What is the typical rated breaking capacity (Icu) of modern industrial NH gG fuses?",
+      "options": ["6 kA", "10 kA", "120 kA", "500 A"],
+      "correct": 2,
+      "explanation": "Industrial NH low-voltage fuses typically offer extremely high rupturing capacity, commonly 100 kA to 120 kA at 500V AC."
+    },
+    {
+      "id": "fuse_9",
+      "question": "What happens during current limitation in an HRC fuse under a high prospective short circuit?",
+      "options": ["The fuse cuts off the fault current before it reaches its theoretical peak value", "The fuse allows 10 cycles before disconnecting", "The fuse increases the system voltage", "The current increases exponentially for 1 second"],
+      "correct": 0,
+      "explanation": "Current-limiting fuses melt within less than a quarter cycle, clipping the peak prospective short-circuit current (Cut-off current Ic < Ip)."
+    },
+    {
+      "id": "fuse_10",
+      "question": "Which fuse element material has a sharp melting point and high electrical conductivity?",
+      "options": ["Pure Silver (Ag) or Copper (Cu)", "Iron (Fe)", "Carbon", "Tungsten"],
+      "correct": 0,
+      "explanation": "Silver and copper with notched constriction geometry provide precision I²t characteristics and stable melting behavior."
+    },
+    {
+      "id": "fuse_11",
+      "question": "What is the 'M-effect' (Metcalf effect) used in low-voltage fuses?",
+      "options": ["A magnetic blowout coil", "Applying a small bead of low-melting-point tin/lead alloy on the silver element to lower melting temperature during overloads", "An mechanical spring mechanism", "An electronic sensor"],
+      "correct": 1,
+      "explanation": "The M-effect uses a solder alloy bead that diffuses into silver at lower temperatures (~180°C-230°C), allowing controlled overload melting without overheating the fuse body."
+    },
+    {
+      "id": "fuse_12",
+      "question": "Which standard specifies low-voltage fuses for industrial and commercial installations?",
+      "options": ["IEC 60898-1", "IEC 60269", "IEC 60947-2", "IEEE 1584"],
+      "correct": 1,
+      "explanation": "IEC 60269 (parts 1-4) is the international standard governing low-voltage fuses."
+    },
+    {
+      "id": "fuse_13",
+      "question": "What does a 'gR' or 'aR' fuse classification designate?",
+      "options": ["Railway DC traction", "High-speed / ultra-fast semiconductor protection", "Residential distribution boards", "Submersible water pumps"],
+      "correct": 1,
+      "explanation": "'R' stands for semiconductor Rectifier protection, featuring ultra-low I²t let-through to protect diodes, thyristors, and IGBTs."
+    },
+    {
+      "id": "fuse_14",
+      "question": "When replacing a blown fuse, why is it strictly forbidden to bridge it with copper wire?",
+      "options": ["It causes low power factor", "It eliminates short-circuit breaking capacity and fire/explosion protection", "It lowers the voltage drop", "It changes the frequency"],
+      "correct": 1,
+      "explanation": "Copper wire lacks arc quenching and calibrated I²t, creating severe risk of switchboard explosion, arc flash, and catastrophic fire."
+    },
+    {
+      "id": "fuse_15",
+      "question": "In a TCC (Time-Current Characteristic) curve for a fuse, what axes are plotted?",
+      "options": ["Voltage vs Current on linear scales", "Time (seconds) vs Current (Amperes) on log-log scales", "Power vs Power Factor", "Impedance vs Temperature"],
+      "correct": 1,
+      "explanation": "TCC curves are standard log-log plots of operating time (0.01s to 10000s) versus prospective RMS current."
+    },
+    {
+      "id": "fuse_16",
+      "question": "What is meant by 'pre-arcing time' of a fuse?",
+      "options": ["The time taken to install the fuse", "The interval between current initiation and the instant when an arc initiates", "The duration of the arc", "The total cooling time"],
+      "correct": 1,
+      "explanation": "Pre-arcing time is the duration required for the element to heat up to its melting/vaporization point before the electrical arc starts."
+    },
+    {
+      "id": "fuse_17",
+      "question": "If a cable's thermal withstand is I²t_cable = k² * S², what must hold true for fuse protection?",
+      "options": ["Fuse Total Clearing I²t <= k² * S²", "Fuse Total Clearing I²t > k² * S²", "Cable area must equal fuse rating", "k must be zero"],
+      "correct": 0,
+      "explanation": "Per adiabatic cable protection criteria, the fuse's maximum let-through energy (I²t) must not exceed the thermal withstand capacity of the cable (k²S²)."
+    },
+    {
+      "id": "fuse_18",
+      "question": "How does ambient temperature affect a thermal fuse link?",
+      "options": ["Higher ambient temperature increases current carrying capacity", "Higher ambient temperature accelerates melting, effectively derating the fuse", "Ambient temperature has zero effect", "Fuses only work at 0°C"],
+      "correct": 1,
+      "explanation": "Higher ambient temperatures reduce heat dissipation, causing the element to reach melting point at lower continuous currents (derating required)."
+    },
+    {
+      "id": "fuse_19",
+      "question": "What is the purpose of the trip indicator pin (striker pin) on some industrial fuses?",
+      "options": ["To measure voltage", "To mechanically trigger a switch-disconnector or microswitch when the fuse blows", "To earth the circuit", "To reset the fuse"],
+      "correct": 1,
+      "explanation": "Striker pins provide visual indication and can trip three-phase disconnectors to prevent single-phasing of motors."
+    },
+    {
+      "id": "fuse_20",
+      "question": "Can a blown fuse link be reset or reused after clearing a severe fault?",
+      "options": ["Yes, by cooling down", "No, it must be replaced with a genuine fuse of identical rating and type", "Yes, with a reset tool", "Only if it is a gG type"],
+      "correct": 1,
+      "explanation": "Fuses are sacrificial one-time protection devices that must be discarded and replaced after melting."
+    }
+  ],
+  "mcb_lab": [
+    {
+      "id": "mcb_1",
+      "question": "What are the standard magnetic instantaneous trip ranges for Type B, C, and D MCBs according to IEC 60898-1?",
+      "options": ["B: 1-2x In, C: 2-3x In, D: 4-5x In", "B: 3-5x In, C: 5-10x In, D: 10-20x In", "B: 10x In, C: 20x In, D: 50x In", "B: 2-4x In, C: 4-8x In, D: 8-12x In"],
+      "correct": 1,
+      "explanation": "IEC 60898-1 standardizes instantaneous magnetic trip thresholds: Type B is 3-5x In, Type C is 5-10x In, and Type D is 10-20x In."
+    },
+    {
+      "id": "mcb_2",
+      "question": "Which MCB trip curve type is recommended for domestic resistive loads and long cable runs with low prospective fault currents?",
+      "options": ["Type D", "Type B", "Type K", "Type Z"],
+      "correct": 1,
+      "explanation": "Type B (3-5x In) is ideal for domestic circuits, resistive heating/lighting, and long cable runs where fault currents are relatively low."
+    },
+    {
+      "id": "mcb_3",
+      "question": "Which MCB curve is standard for general commercial lighting, fluorescent banks, and small motor loads?",
+      "options": ["Type B", "Type C", "Type D", "Type A"],
+      "correct": 1,
+      "explanation": "Type C (5-10x In) handles moderate inrush currents typical of commercial fluorescent lighting, IT equipment, and small fractional HP motors."
+    },
+    {
+      "id": "mcb_4",
+      "question": "What is the primary role of the arc chute (de-ion plates) inside an MCB?",
+      "options": ["To measure current harmonics", "To split, cool, and extinguish the electric arc into series sub-arcs within milliseconds", "To provide mechanical damping", "To adjust the thermal bimetal"],
+      "correct": 1,
+      "explanation": "The arc chute consists of magnetic steel splitter plates that magnetically draw the arc, divide it into series sub-arcs, and cool it below re-ignition voltage."
+    },
+    {
+      "id": "mcb_5",
+      "question": "In an MCB, what handles the inverse-time overload protection?",
+      "options": ["Magnetic plunger solenoid", "Thermal bimetallic strip", "Arc chute", "Toggle latch handle"],
+      "correct": 1,
+      "explanation": "The bimetallic strip bends due to resistive I²R heating, releasing the latch with an inverse-time response (higher current = faster deflection)."
+    },
+    {
+      "id": "mcb_6",
+      "question": "What does an MCB breaking capacity marked as '[6000]' inside a rectangle represent?",
+      "options": ["Rated current of 6000A", "Rated short-circuit capacity Icn of 6,000 A (6 kA) per IEC 60898-1", "6000 operations before maintenance", "6000 Volts insulation level"],
+      "correct": 1,
+      "explanation": "A number in a rectangle (e.g. 6000 or 10000) specifies the rated short-circuit capacity Icn in Amperes under domestic standard IEC 60898-1."
+    },
+    {
+      "id": "mcb_7",
+      "question": "What is the Energy Limiting Class 3 marking on a modern MCB?",
+      "options": ["Energy efficiency star rating", "The highest performance class with lowest maximum let-through I²t during short circuit", "Class 3 insulation voltage", "Triple pole configuration"],
+      "correct": 1,
+      "explanation": "Energy Limiting Class 3 designates the most restrictive permissible I²t let-through energy under short circuit conditions according to IEC 60898."
+    },
+    {
+      "id": "mcb_8",
+      "question": "Under what condition would a Type D MCB be selected instead of Type C?",
+      "options": ["For an incandescent bedside lamp", "For high inrush loads such as industrial transformers, X-ray machines, and large induction motors", "For battery UPS DC outputs", "To trip faster on low overloads"],
+      "correct": 1,
+      "explanation": "Type D (10-20x In magnetic trip) prevents nuisance tripping during severe initial inrush spikes of transformers and heavy motors."
+    },
+    {
+      "id": "mcb_9",
+      "question": "What is the non-tripping current (Int) boundary for standard MCBs under IEC 60898-1?",
+      "options": ["1.05x In", "1.13x In", "1.45x In", "2.0x In"],
+      "correct": 1,
+      "explanation": "The conventional non-tripping current is 1.13 x In, during which the MCB must not trip for at least 1 hour (for In <= 63A)."
+    },
+    {
+      "id": "mcb_10",
+      "question": "What is the conventional tripping current (It) boundary for MCBs where tripping must occur within 1 hour?",
+      "options": ["1.13x In", "1.45x In", "2.5x In", "5.0x In"],
+      "correct": 1,
+      "explanation": "The conventional tripping current It = 1.45 x In, at which the thermal mechanism must trip within 1 hour (for In <= 63A)."
+    }
+  ],
+  "mccb_lab": [
+    {
+      "id": "mccb_1",
+      "question": "What is the fundamental difference between Icu and Ics in IEC 60947-2 for an MCCB?",
+      "options": ["Icu is rated AC current; Ics is DC current", "Icu is Ultimate breaking capacity (O-t-CO); Ics is Service breaking capacity (O-t-CO-t-CO) after which the breaker remains fully serviceable", "Ics is always greater than Icu", "There is no difference"],
+      "correct": 1,
+      "explanation": "Icu is ultimate breaking capacity where breaker clears fault but may need replacement. Ics is service breaking capacity where the breaker retains continuous service capability."
+    },
+    {
+      "id": "mccb_2",
+      "question": "What parameter does the 'Ir' dial on an adjustable MCCB trip unit configure?",
+      "options": ["Short-time pick-up current", "Thermal / Long-time Overload pick-up current (typically 0.4 to 1.0 x In)", "Instantaneous magnetic trip", "Ground fault delay"],
+      "correct": 1,
+      "explanation": "Ir sets the continuous overload threshold as a fraction of the frame rating In (e.g. 0.8 x 250A = 200A)."
+    },
+    {
+      "id": "mccb_3",
+      "question": "What does the 'Isd' (or Im) setting on an electronic MCCB control?",
+      "options": ["Instantaneous earth leakage", "Short-time delayed pick-up current for selective tripping (e.g. 1.5 to 10x Ir)", "Auxiliary contact timing", "Under-voltage coil release"],
+      "correct": 1,
+      "explanation": "Isd (Short-time Delay) sets the threshold for intentional short-time delayed tripping (tsd) to achieve time selectivity with downstream devices."
+    },
+    {
+      "id": "mccb_4",
+      "question": "What is the purpose of MCCB Utilization Category B per IEC 60947-2?",
+      "options": ["Category B is for residential use only", "Category B MCCBs have a rated short-time withstand current (Icw) with intentional delay for selectivity", "Category B cannot clear short circuits", "Category B has no thermal trip"],
+      "correct": 1,
+      "explanation": "Category B circuit breakers are specifically designed for discrimination by means of an intentional short-time delay and have a rated Icw withstand."
+    },
+    {
+      "id": "mccb_5",
+      "question": "What technology is commonly used in modern electronic trip units (MicroLogic / ETU)?",
+      "options": ["Mercury switches", "Microprocessor with Rogowski coils / current transformers executing true RMS digital measurement", "Vacuum tubes", "Simple bimetallic strips"],
+      "correct": 1,
+      "explanation": "Electronic trip units use internal CTs/Rogowski coils and microprocessors to perform true RMS integration for LSI/LSIG protection."
+    },
+    {
+      "id": "mccb_6",
+      "question": "What is the typical current rating range for Molded Case Circuit Breakers (MCCB)?",
+      "options": ["1A to 6A", "16A up to 1600A / 2500A", "5000A to 50000A", "0.1mA to 10mA"],
+      "correct": 1,
+      "explanation": "MCCBs span from 16A sub-distribution feeders up to 1600A-2500A main low-voltage switchboard incoming breakers."
+    },
+    {
+      "id": "mccb_7",
+      "question": "What is 'Cascading' (Backup Protection) in IEC 60947-2?",
+      "options": ["Connecting breakers in parallel", "Using upstream current-limiting MCCB to allow a downstream breaker of lower Icu than prospective fault level", "Using two fuses in series", "Resetting all breakers simultaneously"],
+      "correct": 1,
+      "explanation": "Cascading uses the energy-limiting ability of the upstream breaker to protect downstream devices installed at points with higher prospective fault levels."
+    },
+    {
+      "id": "mccb_8",
+      "question": "What is the meaning of the 'Ii' setting on an MCCB trip unit?",
+      "options": ["Inrush current", "Instantaneous override protection without intentional delay", "Insulation index", "Incomer identifier"],
+      "correct": 1,
+      "explanation": "Ii is the Instantaneous protection pickup that opens the breaker without any intentional time delay under severe short circuits."
+    },
+    {
+      "id": "mccb_9",
+      "question": "What is the function of an Under-Voltage Release (UVR) coil inside an MCCB?",
+      "options": ["To boost voltage during brownouts", "To trip the breaker automatically if supply voltage drops below 35-70% of nominal or for emergency stops", "To measure harmonics", "To charge the closing spring"],
+      "correct": 1,
+      "explanation": "A UVR coil is a fail-safe release that automatically opens the breaker when control voltage drops, commonly wired to E-stop circuits."
+    },
+    {
+      "id": "mccb_10",
+      "question": "Why are MCCB housings made from glass-reinforced thermoset polyester resin?",
+      "options": ["To conduct electricity", "For high dielectric strength, mechanical shock resistance, and non-flammability under arc blast pressures", "To reduce cost with soft plastic", "For optical transparency"],
+      "correct": 1,
+      "explanation": "The molded case must withstand extreme internal gas pressures, thermal shock, and mechanical stresses during high kA fault interruptions."
+    }
+  ],
+  "acb_lab": [
+    {
+      "id": "acb_1",
+      "question": "What does 'Icw' (Rated short-time withstand current) signify for an Air Circuit Breaker (ACB)?",
+      "options": ["Maximum continuous load current", "The short-circuit current the ACB can carry in closed position for a specified time (e.g. 1s or 3s) without damage", "Dielectric insulation voltage", "Arc voltage during interruption"],
+      "correct": 1,
+      "explanation": "Icw is the critical rating under IEC 60947-2 Category B indicating the thermal and electrodynamic withstand capacity for 1s or 3s to guarantee full selectivity."
+    },
+    {
+      "id": "acb_2",
+      "question": "What are the three mechanical positions of a Drawout ACB chassis?",
+      "options": ["High, Medium, Low", "Connected, Test, Disconnected (Withdrawn)", "Open, Closed, Tripped", "Forward, Reverse, Neutral"],
+      "correct": 1,
+      "explanation": "Drawout ACBs have Connected (power & control engaged), Test (control engaged, main stabs isolated), and Disconnected (fully isolated) positions."
+    },
+    {
+      "id": "acb_3",
+      "question": "What does LSIG protection in an ACB electronic trip unit stand for?",
+      "options": ["Low, Slow, Instant, Ground", "Long-time (L), Short-time (S), Instantaneous (I), Ground-fault (G)", "Load, Source, Incomer, Generator", "Line, System, Interlock, Grid"],
+      "correct": 1,
+      "explanation": "LSIG represents the four fundamental protection functions: Long-time overload, Short-time delay, Instantaneous short circuit, and Ground fault."
+    },
+    {
+      "id": "acb_4",
+      "question": "What is Zone Selective Interlocking (ZSI) used in ACB power distribution networks?",
+      "options": ["A physical lock and key system", "A fast communication signal between upstream and downstream breakers to clear in-zone faults instantly while maintaining selectivity", "A GPS time synchronization", "A load shedding sequence"],
+      "correct": 1,
+      "explanation": "ZSI transmits digital restraint signals so the upstream breaker trips without time delay ONLY if the fault is on the main busbar (no downstream restraint received)."
+    },
+    {
+      "id": "acb_5",
+      "question": "Why are ACBs equipped with stored-energy spring mechanisms?",
+      "options": ["To make the breaker lighter", "To ensure rapid contact closing and opening speed independent of operator effort (making capacity)", "To provide electrical heating", "To eliminate the need for arc chutes"],
+      "correct": 1,
+      "explanation": "Spring-charged mechanisms provide high-speed contact making (<80ms) and breaking to safely withstand high short-circuit electromagnetic forces."
+    },
+    {
+      "id": "acb_6",
+      "question": "What is the typical current rating range for Air Circuit Breakers (ACBs)?",
+      "options": ["1A to 16A", "630A up to 6300A", "10,000A to 100,000A", "50mA to 500mA"],
+      "correct": 1,
+      "explanation": "ACBs are the standard incomers and heavy feeder breakers for low-voltage main switchboards from 630A up to 6300A."
+    },
+    {
+      "id": "acb_7",
+      "question": "What medium is used for arc extinction in an Air Circuit Breaker?",
+      "options": ["SF6 gas under pressure", "Atmospheric air with de-ionizing splitter arc chutes", "Transformer mineral oil", "High vacuum chamber"],
+      "correct": 1,
+      "explanation": "ACBs operate in atmospheric air, driving the arc via electromagnetic loop forces into wide multi-plate de-ion chutes."
+    },
+    {
+      "id": "acb_8",
+      "question": "What is the role of an ACB Shunt Trip (MX) coil?",
+      "options": ["To charge the spring", "To remotely open (trip) the breaker via an electrical pulse command", "To regulate busbar voltage", "To lock the racking handle"],
+      "correct": 1,
+      "explanation": "The shunt trip coil mechanically releases the opening latch upon receiving a remote signal from a PLC, protection relay, or push-button."
+    },
+    {
+      "id": "acb_9",
+      "question": "In an ACB trip unit, what is the 'I²t ON/OFF' setting in the Short-Time protection curve?",
+      "options": ["Turns the whole breaker ON or OFF", "Selects between an inverse-time (I²t = constant) slope for fuse coordination or a definite flat time delay", "Toggles WiFi communications", "Enables power factor correction"],
+      "correct": 1,
+      "explanation": "When I²t is ON, the short-time delay curve has an inverse slope (t ∝ 1/I²), which facilitates coordination with downstream thermal devices/fuses."
+    },
+    {
+      "id": "acb_10",
+      "question": "What safety feature prevents racking in an ACB while its main contacts are closed?",
+      "options": ["Thermal sensor", "Mechanical interlock between the racking mechanism and the main contact shaft", "Glass window", "Audible buzzer only"],
+      "correct": 1,
+      "explanation": "Mandatory safety interlocks mechanically lock the racking carriage or automatically trip the breaker if an operator attempts racking while closed."
+    }
+  ],
+  "relay_lab": [
+    {
+      "id": "relay_1",
+      "question": "Which standard formula defines the IEC Standard Inverse (SI) IDMT relay curve per IEC 60255?",
+      "options": ["t = TMS * (0.14 / ( (I/Is)^0.02 - 1 ))", "t = TMS * (13.5 / ( (I/Is) - 1 ))", "t = TMS * (80 / ( (I/Is)^2 - 1 ))", "t = TMS * (120 / ( (I/Is) + 1 ))"],
+      "correct": 0,
+      "explanation": "IEC 60255 Standard Inverse formula is t = TMS * (0.14 / ((I/Is)^0.02 - 1)), where Is is pickup current and TMS is Time Multiplier Setting."
+    },
+    {
+      "id": "relay_2",
+      "question": "What is the primary function of the Time Multiplier Setting (TMS / TDS) in an IDMT relay?",
+      "options": ["Adjust the pickup current threshold", "Shift the entire time-current operating curve vertically to grade protection with adjacent relays", "Set the CT primary rating", "Calibrate frequency"],
+      "correct": 1,
+      "explanation": "TMS acts as a vertical multiplier on operating time, allowing the protection engineer to set the grading margin (typically 0.3s-0.4s) between series relays."
+    },
+    {
+      "id": "relay_3",
+      "question": "Which IEC IDMT curve is most suitable for grading with high-voltage fuses on transformer feeders?",
+      "options": ["Standard Inverse", "Very Inverse (t = TMS * 13.5 / ((I/Is) - 1))", "Extremely Inverse (t = TMS * 80 / ((I/Is)² - 1))", "Long-time Inverse"],
+      "correct": 2,
+      "explanation": "Extremely Inverse has a steep I²t characteristic matching the heating and melting curve of upstream/downstream fuses."
+    },
+    {
+      "id": "relay_4",
+      "question": "What does ANSI device code 50 designate?",
+      "options": ["Instantaneous Overcurrent Relay", "Time-Delay Overcurrent Relay (51)", "Differential Relay (87)", "Directional Relay (67)"],
+      "correct": 0,
+      "explanation": "ANSI 50 is Instantaneous Overcurrent, whereas ANSI 51 is Time-delayed AC Overcurrent."
+    },
+    {
+      "id": "relay_5",
+      "question": "What is ANSI device code 51N / 50N?",
+      "options": ["Phase overcurrent", "Neutral / Ground (Earth) Fault Overcurrent", "Under-frequency", "Thermal replica"],
+      "correct": 1,
+      "explanation": "Suffix 'N' designates Neutral / Residual Ground fault detection (51N = time delayed ground, 50N = instantaneous ground)."
+    },
+    {
+      "id": "relay_6",
+      "question": "What is the typical discrimination time margin (grading margin Δt) between consecutive electromechanical / numerical relays?",
+      "options": ["0.01 seconds", "0.2 to 0.4 seconds", "5.0 seconds", "10 milliseconds"],
+      "correct": 1,
+      "explanation": "Modern numerical relays use a grading margin of 0.2s to 0.3s (0.4s for electromechanical) to account for breaker clearing time, overshoot, and CT errors."
+    },
+    {
+      "id": "relay_7",
+      "question": "What is the Plug Setting Multiplier (PSM) in overcurrent relay calculation?",
+      "options": ["PSM = Fault Current / (Relay Pickup Current Is)", "PSM = Voltage / Resistance", "PSM = TMS * Frequency", "PSM = CT Ratio / 100"],
+      "correct": 0,
+      "explanation": "PSM = Primary Fault Current / (CT Primary Rating * Plug Setting fraction) = Secondary Fault Current / Relay Setting Is."
+    },
+    {
+      "id": "relay_8",
+      "question": "What happens if a current transformer (CT) secondary is left open-circuit while primary current flows?",
+      "options": ["Current increases to infinity safely", "Extremely high dangerous peak voltages are induced across the secondary, risking insulation breakdown and fatal shock", "The CT simply cools down", "The relay trips normally"],
+      "correct": 1,
+      "explanation": "Without secondary demagnetizing mmf, the core saturates deeply, generating lethal peak voltages (several kV) across the open secondary terminals."
+    },
+    {
+      "id": "relay_9",
+      "question": "What does ANSI code 87 designate in power transformer and generator protection?",
+      "options": ["Distance protection", "Differential Protection (comparing current entering vs leaving the protected zone)", "Overvoltage protection", "Reverse power"],
+      "correct": 1,
+      "explanation": "ANSI 87 is Differential Protection based on Kirchhoff's current law, providing fast, highly sensitive unit protection with absolute selectivity."
+    },
+    {
+      "id": "relay_10",
+      "question": "What is the reset ratio (drop-off to pick-up ratio) of a high-quality numerical protection relay?",
+      "options": ["50%", ">= 95% to 98%", "150%", "10%"],
+      "correct": 1,
+      "explanation": "Numerical relays achieve very high reset ratios (approx. 97%), preventing overshoot and allowing operation close to full-load current without nuisance tripping."
+    }
+  ],
+  "selectivity_lab": [
+    {
+      "id": "sel_1",
+      "question": "What is Total Selectivity (Total Discrimination) between two protective devices in series?",
+      "options": ["Both upstream and downstream devices trip simultaneously", "For all prospective fault currents up to the maximum system short circuit, only the downstream breaker trips", "The upstream breaker trips first", "Only earth faults are cleared"],
+      "correct": 1,
+      "explanation": "Total Selectivity guarantees that for any fault downstream of device B, only device B opens, preserving power continuity to all other feeder branches."
+    },
+    {
+      "id": "sel_2",
+      "question": "What is Partial Selectivity (Selectivity Limit Current Is)?",
+      "options": ["Selectivity is guaranteed only up to a specific fault current Is; above Is both devices may trip", "The circuit only trips during daytime", "Only 50% of the phases trip", "Fuses and MCBs cannot be coordinated"],
+      "correct": 0,
+      "explanation": "Partial Selectivity means selectivity is maintained up to a threshold Is (limit current), but for faults exceeding Is, upstream also trips."
+    },
+    {
+      "id": "sel_3",
+      "question": "What is Energy Discrimination (I²t discrimination) between current-limiting circuit breakers?",
+      "options": ["Coordinating based purely on breaker dimensions", "Ensuring total let-through energy I²t of downstream breaker is less than the energy required to trip the upstream breaker", "Using solar energy to trip breakers", "Measuring DC resistance"],
+      "correct": 1,
+      "explanation": "Energy discrimination evaluates let-through I²t curves in the instantaneous zone where downstream clears before upstream mechanism absorbs enough tripping energy."
+    },
+    {
+      "id": "sel_4",
+      "question": "What is Chronometric (Time-Based) Discrimination?",
+      "options": ["Setting an intentional time delay on the upstream breaker so the downstream breaker clears first", "Tripping at a specific hour of the day", "Synchronizing clocks with GPS", "Using a stopwatch to test fuses"],
+      "correct": 0,
+      "explanation": "Chronometric selectivity assigns progressive intentional time delays (e.g. 0ms -> 100ms -> 300ms) moving upstream toward the source."
+    },
+    {
+      "id": "sel_5",
+      "question": "When coordinating a downstream MCB with an upstream Fuse, what condition must be met on the TCC curves?",
+      "options": ["The MCB curve must lie entirely below and to the left of the Fuse pre-arcing curve", "The curves must overlap completely", "The fuse must be rated lower than the MCB", "The voltage must be halved"],
+      "correct": 0,
+      "explanation": "To ensure discrimination, the maximum total clearing time curve of the MCB must not intersect the minimum pre-arcing curve of the upstream fuse."
+    },
+    {
+      "id": "sel_6",
+      "question": "What is Logic Selectivity (Zone Selective Interlocking - ZSI)?",
+      "options": ["Using hardwired/bus digital communication between breakers to inhibit upstream tripping when downstream detects the fault", "Writing Boolean equations on paper", "Installing mechanical padlock keys", "Using smart meters"],
+      "correct": 0,
+      "explanation": "Logic discrimination eliminates intentional time delays for busbar faults while maintaining total selectivity via digital restraint signals."
+    },
+    {
+      "id": "sel_7",
+      "question": "Why is the downstream breaker's instantaneous trip setting (Ii) critical for selectivity with an upstream breaker?",
+      "options": ["If upstream Ii is set lower than the downstream fault level, upstream will trip instantaneously and break selectivity", "Ii has no impact on selectivity", "Downstream Ii should always be disabled", "Only thermal settings matter"],
+      "correct": 0,
+      "explanation": "If the fault current exceeds the upstream breaker's instantaneous threshold Ii, the upstream will trip without delay, causing a blackout."
+    },
+    {
+      "id": "sel_8",
+      "question": "What is the typical time grading interval between an incoming ACB and an outgoing MCCB?",
+      "options": ["10 ms", "100 ms to 200 ms", "2000 ms", "10 seconds"],
+      "correct": 1,
+      "explanation": "For modern electronic trip units with fast clearing MCCBs, a grading step of 100ms to 200ms provides reliable discrimination."
+    },
+    {
+      "id": "sel_9",
+      "question": "What role do manufacturer coordination tables play in electrical engineering design?",
+      "options": ["They provide verified laboratory test data for selectivity limits (Is) and cascading ratings between breaker combinations", "They give pricing information", "They replace cable calculations", "They list shipping weights"],
+      "correct": 0,
+      "explanation": "Manufacturers publish laboratory-verified tables per IEC 60947-2 Annex A giving exact selectivity limit currents for breaker pairings."
+    },
+    {
+      "id": "sel_10",
+      "question": "What is Amperometric (Current-Based) Discrimination?",
+      "options": ["Using different current pickup thresholds where impedance between devices creates a significant fault current difference", "Measuring current with an ammeter", "Setting all breakers to the same rating", "Using DC currents only"],
+      "correct": 0,
+      "explanation": "Amperometric discrimination relies on the difference in fault levels at two points separated by significant line/transformer impedance."
+    }
+  ],
+  "arcflash_lab": [
+    {
+      "id": "arc_1",
+      "question": "What is Incident Energy in an arc flash study according to IEEE 1584?",
+      "options": ["Total sound decibels produced", "The thermal energy per unit area received at a working distance from an electric arc, expressed in cal/cm² (or J/cm²)", "The electrical resistance of the arc", "The voltage drop across the switchboard"],
+      "correct": 1,
+      "explanation": "Incident energy is measured in cal/cm² (or Joules/cm²) at the worker's working distance (e.g. 18 inches / 457 mm)."
+    },
+    {
+      "id": "arc_2",
+      "question": "What is the threshold incident energy that causes onset of a second-degree burn on bare skin?",
+      "options": ["0.1 cal/cm²", "1.2 cal/cm² (5.0 J/cm²)", "8.0 cal/cm²", "40 cal/cm²"],
+      "correct": 1,
+      "explanation": "1.2 cal/cm² is the recognized threshold in NFPA 70E and IEEE 1584 for curable second-degree skin burns and defines the Arc Flash Boundary."
+    },
+    {
+      "id": "arc_3",
+      "question": "How is the Arc Flash Boundary (AFB) defined?",
+      "options": ["The physical fence around the substation", "The distance from the arc source at which incident energy drops to 1.2 cal/cm²", "The distance at which noise drops below 80dB", "The length of the breaker handle"],
+      "correct": 1,
+      "explanation": "The Arc Flash Boundary is the radial distance from energized conductors where unprotected personnel would be exposed to 1.2 cal/cm²."
+    },
+    {
+      "id": "arc_4",
+      "question": "Which parameter has the greatest and most direct linear influence on reducing total incident energy?",
+      "options": ["Increasing ambient humidity", "Decreasing fault clearing time (t) of the upstream protective device", "Painting the switchboard white", "Using copper instead of aluminum busbars"],
+      "correct": 1,
+      "explanation": "Incident energy is directly proportional to arc clearing time (E ∝ t). Fast clearing via optical arc sensors or maintenance switches drastically reduces arc hazard."
+    },
+    {
+      "id": "arc_5",
+      "question": "What is an Arc Flash Maintenance Switch (ERMS - Energy Reducing Maintenance Switch)?",
+      "options": ["A manual disconnect switch", "A temporary mode that temporarily removes intentional time delays to clear faults instantaneously while personnel work live", "A switch that turns off the building lights", "A battery backup switch"],
+      "correct": 1,
+      "explanation": "ERMS sets the trip unit to instantaneous trip with zero intentional time delay during maintenance, slashing incident energy from e.g. 35 cal/cm² to <4 cal/cm²."
+    },
+    {
+      "id": "arc_6",
+      "question": "What are the four PPE Categories under NFPA 70E and their minimum arc ratings?",
+      "options": ["Cat 1 (4 cal), Cat 2 (8 cal), Cat 3 (25 cal), Cat 4 (40 cal/cm²)", "Cat 1 (1 cal), Cat 2 (2 cal), Cat 3 (3 cal), Cat 4 (4 cal)", "Cat 1 (10 cal), Cat 2 (20 cal), Cat 3 (30 cal), Cat 4 (40 cal)", "Cat A, B, C, D with no ratings"],
+      "correct": 0,
+      "explanation": "NFPA 70E PPE Categories are: Cat 1 (4 cal/cm²), Cat 2 (8 cal/cm²), Cat 3 (25 cal/cm²), and Cat 4 (40 cal/cm²)."
+    },
+    {
+      "id": "arc_7",
+      "question": "What electrode configuration in IEEE 1584-2018 produces the highest incident energy pointing directly toward the worker?",
+      "options": ["VCB (Vertical Conductor in Box)", "VCBB (Vertical Conductor with Barrier in Box)", "HCB (Horizontal Conductor in Box)", "VOA (Vertical Open Air)"],
+      "correct": 2,
+      "explanation": "HCB (Horizontal Conductors pointing toward the box opening) propels the plasma plume directly outward toward the worker, resulting in maximum incident energy."
+    },
+    {
+      "id": "arc_8",
+      "question": "What is an optical arc detection system in modern switchgear?",
+      "options": ["A security video camera", "Point sensors / fiber optic loops that detect intense arc light combined with instantaneous overcurrent to trip in <5ms", "Infrared thermal imaging", "A smoke detector"],
+      "correct": 1,
+      "explanation": "Optical sensors detect the bright flash within 1-2ms; when corroborated by overcurrent, they issue a trip signal in <5ms to quench the arc."
+    },
+    {
+      "id": "arc_9",
+      "question": "What extreme physical phenomena occur during an arc flash blast?",
+      "options": ["Only silent sparks", "Temperatures reaching up to 20,000°K (hotter than sun surface), copper vaporizing with 67,000x expansion, blast pressure waves, and UV radiation", "Sub-zero cooling", "Magnetic levitation"],
+      "correct": 1,
+      "explanation": "Arc plasma reaches up to 20,000°K, vaporizing solid copper into expanding gas creating devastating pressure waves and molten shrapnel."
+    },
+    {
+      "id": "arc_10",
+      "question": "What information is mandatory on an IEEE 1584 / NFPA 70E Arc Flash Warning Label?",
+      "options": ["Nominal system voltage, Arc Flash Boundary, Incident energy at working distance (cal/cm²), and required PPE level", "Switchboard brand name only", "Contractor phone number only", "Utility billing rate"],
+      "correct": 0,
+      "explanation": "Labels must clearly display Nominal Voltage, Arc Flash Boundary distance, Incident Energy (cal/cm² at working distance), and PPE requirements."
+    }
+  ],
+  "transformer_lab": [
+    {
+      "id": "tx_1",
+      "question": "What is the primary cause of transformer inrush current during energization?",
+      "options": ["High dielectric breakdown", "Magnetic core saturation caused by prospective flux demand up to 2x peak plus residual flux (remanence)", "Winding insulation failure", "Low oil temperature"],
+      "correct": 1,
+      "explanation": "When energized near voltage zero, the core flux must double (2*Bmax + residual flux), deeply saturating the steel core and drawing 8-12x In inrush."
+    },
+    {
+      "id": "tx_2",
+      "question": "Which harmonic component is characteristic of transformer magnetizing inrush and used for relay restraint?",
+      "options": ["3rd harmonic", "2nd harmonic (100Hz / 120Hz)", "5th harmonic", "7th harmonic"],
+      "correct": 1,
+      "explanation": "Differential relays (ANSI 87T) use 2nd harmonic cross-blocking (typically 15% threshold) to prevent false tripping during transformer inrush."
+    },
+    {
+      "id": "tx_3",
+      "question": "What does a Buchholz relay protect against in oil-immersed transformers?",
+      "options": ["External line lightning strikes", "Slow gas accumulation from minor internal faults and rapid oil surges from severe internal winding flashovers", "High ambient temperature", "Low power factor"],
+      "correct": 1,
+      "explanation": "Installed in the pipe to the conservator, Buchholz relays detect gas bubbles (alarm) and violent oil velocity surges (instantaneous trip)."
+    },
+    {
+      "id": "tx_4",
+      "question": "What is the percentage impedance (%Z or Uk%) of a transformer?",
+      "options": ["The voltage drop across the secondary at no load", "The percentage of rated primary voltage required to circulate rated full-load current through short-circuited secondary", "Core loss divided by copper loss", "Efficiency percentage"],
+      "correct": 1,
+      "explanation": "%Z (e.g. 5% or 6%) is the percentage of nominal voltage applied to the primary to drive rated current when secondary is shorted, governing fault level."
+    },
+    {
+      "id": "tx_5",
+      "question": "How is the symmetrical short-circuit current on a transformer secondary calculated (infinite bus)?",
+      "options": ["Isc = In / (%Z / 100)", "Isc = In * %Z", "Isc = In / 3", "Isc = Voltage * Current"],
+      "correct": 0,
+      "explanation": "Secondary prospective fault current is Isc = I_rated_secondary / (Uk% / 100). For a 6% impedance, Isc = 16.67 x In."
+    },
+    {
+      "id": "tx_6",
+      "question": "What does vector group 'Dyn11' mean?",
+      "options": ["Delta HV, star LV with neutral, LV leads HV by 30° (11 o'clock)", "Delta LV, star HV, 110V output", "Direct current transformer", "Dual winding star-star at 11kV"],
+      "correct": 0,
+      "explanation": "'D' = Delta primary, 'y' = Star secondary, 'n' = neutral brought out, '11' = secondary line voltage leads primary by 330° (-30° or 11 o'clock)."
+    },
+    {
+      "id": "tx_7",
+      "question": "What is the purpose of a Pressure Relief Device (PRD) on a transformer tank?",
+      "options": ["To bleed air during filling", "To rapidly vent sudden extreme hydraulic pressure during internal arc faults to prevent tank rupture", "To measure oil level", "To cool the radiator fins"],
+      "correct": 1,
+      "explanation": "Spring-loaded PRDs pop open in milliseconds during violent internal arcing, releasing pressure to protect the tank against catastrophic rupture."
+    },
+    {
+      "id": "tx_8",
+      "question": "What type of protection is provided by a Winding Temperature Indicator (WTI)?",
+      "options": ["Direct measurement of current", "Thermal replica simulation using oil temperature plus a heating element fed from a secondary CT", "Magnetic flux measurement", "Vibration monitoring"],
+      "correct": 1,
+      "explanation": "WTI uses a thermal well in top oil heated additionally by a CT proportional to load current to calculate real-time hotspot temperature."
+    },
+    {
+      "id": "tx_9",
+      "question": "What harmonic is used by 87T differential relays to detect transformer overexcitation (overfluxing V/Hz)?",
+      "options": ["2nd harmonic", "5th harmonic", "9th harmonic", "Fundamental only"],
+      "correct": 1,
+      "explanation": "Overexcitation saturation produces prominent 5th harmonic currents, which modern differential relays use for 5th harmonic restraint/alarm."
+    },
+    {
+      "id": "tx_10",
+      "question": "Why is silica gel breather used on oil conservator tanks?",
+      "options": ["To add oxygen to the oil", "To absorb moisture and humidity from atmospheric air drawn in during thermal contraction of oil", "To filter soot", "To scent the transformer room"],
+      "correct": 1,
+      "explanation": "Silica gel removes moisture from 'breathing' air to maintain oil dielectric breakdown strength (>60 kV/2.5mm)."
+    }
+  ],
+  "motor_lab": [
+    {
+      "id": "mot_1",
+      "question": "What is the typical Direct-On-Line (DOL) starting current of a standard squirrel-cage induction motor?",
+      "options": ["1.0 to 1.2x FLC", "6.0 to 8.0x FLC (Full Load Current)", "20x to 50x FLC", "0.5x FLC"],
+      "correct": 1,
+      "explanation": "During DOL starting at standstill (slip s=1), induction motors draw locked-rotor currents between 6x and 8x rated full load current."
+    },
+    {
+      "id": "mot_2",
+      "question": "By what factor are the starting current and starting torque reduced when using Star-Delta (Y-Δ) starting?",
+      "options": ["Reduced to 50% (1/2)", "Reduced to 33.3% (1/3)", "Reduced to 70.7% (1/√2)", "Reduced to 10%"],
+      "correct": 1,
+      "explanation": "Phase voltage in Star is V_line / √3, so line current and torque (proportional to V²) are both reduced to exactly 1/3 (33%) of DOL values."
+    },
+    {
+      "id": "mot_3",
+      "question": "What happens during the open transition from Star to Delta in conventional Star-Delta starters?",
+      "options": ["The motor stops completely", "A severe transient current and torque spike occurs when reconnection occurs out-of-phase with residual rotor EMF", "The power factor goes to unity", "The frequency doubles"],
+      "correct": 1,
+      "explanation": "During open transition, decaying rotor flux can be 180° out of phase upon Delta closing, generating transient current spikes exceeding DOL starting current."
+    },
+    {
+      "id": "mot_4",
+      "question": "How does a Soft Starter reduce motor starting current?",
+      "options": ["By reducing frequency", "By phase-angle controlling back-to-back thyristors (SCRs) to ramp up applied terminal voltage smoothly", "By adding physical resistors to the rotor", "By lowering supply voltage permanently"],
+      "correct": 1,
+      "explanation": "Soft starters use solid-state SCR phase control to progressively ramp up RMS voltage from an initial pedestal (e.g. 40% to 100%)."
+    },
+    {
+      "id": "mot_5",
+      "question": "What is the primary advantage of a Variable Frequency Drive (VFD / Inverter) over a soft starter during starting?",
+      "options": ["VFDs are much cheaper", "VFD maintains constant V/f ratio, delivering 100-150% rated starting torque while limiting starting current to <= 100-150% FLC", "VFD eliminates all harmonics", "VFD requires no cabling"],
+      "correct": 1,
+      "explanation": "By controlling frequency and voltage together, VFDs produce full rated torque at nominal current without excessive inrush."
+    },
+    {
+      "id": "mot_6",
+      "question": "What is the thermal trip class (e.g. Class 10, 20, 30) of a motor overload relay?",
+      "options": ["Operating voltage level", "The maximum trip time in seconds when carrying 7.2x rated current from cold state", "The number of poles", "The ambient temperature range"],
+      "correct": 1,
+      "explanation": "Under IEC 60947-4-1, Trip Class 10/20/30 defines tripping within 10s / 20s / 30s at 7.2x current to match motor thermal withstand under locked rotor."
+    },
+    {
+      "id": "mot_7",
+      "question": "What type of coordination is 'Type 2 Coordination' per IEC 60947-4-1 for motor starters?",
+      "options": ["The contactor and overload relay may be damaged and need replacement", "Under short circuit, no danger to personnel, and the contactor/overload must be suitable for further service without replacement (contacts may be lightly separated)", "The starter requires two operators", "Double insulation is used"],
+      "correct": 1,
+      "explanation": "Type 2 coordination requires that after a short-circuit fault, the starter remains operational without replacing contactor or overload relay."
+    },
+    {
+      "id": "mot_8",
+      "question": "What is Single-Phasing in a 3-phase induction motor, and what danger does it present?",
+      "options": ["Normal operation", "Loss of one supply phase, causing line currents in remaining two phases to surge to ~1.73x FLC, rapidly overheating windings", "Motor speeds up 3x", "Voltage increases to 690V"],
+      "correct": 1,
+      "explanation": "Single-phasing forces the remaining two phases to carry excessive current to maintain mechanical power, causing rapid thermal burnout if not tripped."
+    },
+    {
+      "id": "mot_9",
+      "question": "What is the function of a thermal replica algorithm in a digital motor protection relay?",
+      "options": ["Measures room temperature", "Continuously computes thermal heating and cooling time constants (tau) to account for past load history and prevent hot restart burnout", "Prints a 3D model", "Adjusts grid frequency"],
+      "correct": 1,
+      "explanation": "Thermal replica tracking models the I²t heating and exponential cooling curves of stator and rotor to prevent restarting while hot."
+    },
+    {
+      "id": "mot_10",
+      "question": "Why is an 'aM' fuse used instead of a 'gG' fuse in motor starter feeder circuits?",
+      "options": ["aM fuses have no short-circuit capacity", "aM fuses withstand the 6-8x In motor starting inrush without aging or melting, while providing fast short-circuit clearance", "aM fuses provide overload protection", "aM fuses are cheaper"],
+      "correct": 1,
+      "explanation": "aM fuses withstand prolonged motor inrush currents without fatigue, leaving thermal overload protection to the dedicated motor protection relay."
+    }
+  ],
+  "shortcircuit_lab": [
+    {
+      "id": "sc_1",
+      "question": "According to IEC 60909, what is the voltage factor 'c' used for maximum short-circuit current calculations in LV systems?",
+      "options": ["c = 0.95", "c = 1.00", "c = 1.05 (or 1.10 for nominal 400V)", "c = 2.00"],
+      "correct": 2,
+      "explanation": "IEC 60909 specifies cmax = 1.05 (or 1.10) to account for operating voltages above nominal, unloaded conditions, and transformer tap changes."
+    },
+    {
+      "id": "sc_2",
+      "question": "What is the Peak Short-Circuit Current (ip) and why is it critical in electrical design?",
+      "options": ["The average thermal current", "The maximum instantaneous value of the asymmetric fault current including DC offset, governing maximum electrodynamic mechanical stress", "The DC component alone", "The current after 1 second"],
+      "correct": 1,
+      "explanation": "ip is the highest initial crest value (including DC offset kappa factor), generating peak electrodynamic forces (F ∝ ip²) on busbars and supports."
+    },
+    {
+      "id": "sc_3",
+      "question": "What is the factor 'kappa' (κ) in IEC 60909?",
+      "options": ["Transformer efficiency", "Peak factor derived from system R/X ratio (ranging from 1.02 for high R/X up to ~1.95 for high X/R) to calculate ip = κ * √2 * Ik''", "Power factor under full load", "Cable insulation derating"],
+      "correct": 1,
+      "explanation": "κ = 1.02 + 0.98 * e^(-3*R/X), calculating the maximum peak current ip based on the system resistance-to-reactance ratio."
+    },
+    {
+      "id": "sc_4",
+      "question": "What is the initial symmetrical short-circuit current (Ik'') in IEC 60909?",
+      "options": ["The RMS value of the AC symmetrical component of prospective fault current at the instant of short circuit", "The DC leakage current", "The breaking current after 5 seconds", "The residual earth fault current"],
+      "correct": 0,
+      "explanation": "Ik'' is the RMS value of the symmetrical AC component calculated using subtransient impedances at time t=0."
+    },
+    {
+      "id": "sc_5",
+      "question": "Which type of short circuit typically produces the highest fault current in solidly grounded low-voltage systems close to the transformer?",
+      "options": ["Line-to-Ground fault", "Three-phase symmetrical short circuit (3-Ph)", "Line-to-Line without ground", "Double line to ground"],
+      "correct": 1,
+      "explanation": "Close to the transformer terminals, the three-phase bolted short circuit generally yields the highest symmetrical current (Ik3 = c*Un / (√3 * Zk))."
+    },
+    {
+      "id": "sc_6",
+      "question": "What is the thermal equivalent short-circuit current (Ith) used for?",
+      "options": ["Calculating mechanical bracing", "Verifying thermal withstand of cables and conductors over fault duration tk (Ith² * tk <= k²S²)", "Calculating acoustic noise", "Measuring lightning strikes"],
+      "correct": 1,
+      "explanation": "Ith is the equivalent RMS current producing the same Joule heating (I²t) as the actual asymmetrical fault current over duration tk."
+    },
+    {
+      "id": "sc_7",
+      "question": "How do running induction motors contribute to a short circuit during the first few cycles?",
+      "options": ["They absorb the fault current", "Trapped rotor magnetic flux turns rotating motors into induction generators, feeding additional subtransient current into the fault", "They disconnect immediately", "They convert AC to DC"],
+      "correct": 1,
+      "explanation": "Rotating induction motors act as generators for 1-4 cycles, contributing roughly 4-6x rated motor current to the initial fault current Ik''."
+    },
+    {
+      "id": "sc_8",
+      "question": "What is the breaking current (Ib) of a circuit breaker in IEC 60909?",
+      "options": ["The current at the instant of contact separation (including decayed DC component)", "The nominal load current", "The testing current in laboratory", "The DC component alone"],
+      "correct": 0,
+      "explanation": "Ib is the symmetrical/asymmetrical RMS current at the exact moment the breaker contacts part (typically 20ms-80ms after fault inception)."
+    },
+    {
+      "id": "sc_9",
+      "question": "Why is the X/R ratio of an electrical installation crucial for short-circuit calculations?",
+      "options": ["It determines cable color", "Higher X/R increases DC time constant (tau = L/R), slowing DC decay and producing higher peak currents and harder breaker interruption", "X/R has no influence on peak current", "It only affects frequency"],
+      "correct": 1,
+      "explanation": "High X/R means low damping, causing prolonged DC offset, severe peak forces, and delayed current zero crossings for the breaker."
+    },
+    {
+      "id": "sc_10",
+      "question": "What method is used to calculate minimum short-circuit current (Ik_min) to verify touch voltage and magnetic trip reach?",
+      "options": ["Using cmin (0.95), maximum conductor operating temperature (e.g. 70°C or 80°C to increase resistance R), and Phase-to-Neutral fault", "Using minimum ambient temperature", "Using infinite bus with zero resistance", "Assuming zero impedance"],
+      "correct": 0,
+      "explanation": "Ik_min calculations use cmin=0.95 and high conductor resistance at max operating temperature to ensure breakers still trip magnetically at line ends."
+    }
+  ],
+  "loadflow_lab": [
+    {
+      "id": "lf_1",
+      "question": "In power flow analysis, what quantities are specified at a 'Slack Bus' (Reference / Swing Bus)?",
+      "options": ["Real Power (P) and Reactive Power (Q)", "Voltage Magnitude (|V|) and Voltage Phase Angle (delta = 0°)", "Active Power (P) and Voltage (|V|)", "Impedance (Z) and Current (I)"],
+      "correct": 1,
+      "explanation": "The Slack bus sets the reference angle (0°) and fixed voltage magnitude (|V| = 1.0 pu), balancing all network active/reactive power losses."
+    },
+    {
+      "id": "lf_2",
+      "question": "What is a 'PV Bus' (Generator Bus) in power flow studies?",
+      "options": ["A bus with Solar Photovoltaics only", "A bus where Active Power generation (P) and Voltage Magnitude (|V|) are specified, while Reactive Power (Q) is computed within limits", "A bus with zero power", "A load bus with constant power factor"],
+      "correct": 1,
+      "explanation": "PV buses model synchronous generators and voltage-regulated plants where P and |V| are held constant."
+    },
+    {
+      "id": "lf_3",
+      "question": "What numerical method is famous for quadratic convergence in non-linear AC load flow equations?",
+      "options": ["Euler forward method", "Newton-Raphson method (using the Jacobian matrix)", "Gauss-Seidel method", "Trapezoidal rule"],
+      "correct": 1,
+      "explanation": "The Newton-Raphson algorithm updates voltage angles and magnitudes via the Jacobian matrix, achieving fast quadratic convergence."
+    },
+    {
+      "id": "lf_4",
+      "question": "What is the European Standard EN 50160 permissible continuous voltage variation limit for low-voltage distribution grids?",
+      "options": ["±1%", "Un ± 10% for 95% of each week (10-minute mean RMS values)", "±30%", "Zero tolerance"],
+      "correct": 1,
+      "explanation": "EN 50160 requires standard supply voltage to remain within Un ± 10% (i.e. 207V to 253V for 230V systems) under normal conditions."
+    },
+    {
+      "id": "lf_5",
+      "question": "What is Power Factor Correction (PFC) using shunt capacitor banks designed to achieve?",
+      "options": ["Increase active power generation", "Provide local reactive power (kVAR), reducing total apparent power (kVA), line currents, I²R losses, and voltage drop", "Increase grid frequency", "Convert AC to DC"],
+      "correct": 1,
+      "explanation": "Capacitors supply leading reactive power locally, cancelling inductive motor demand and relieving upstream cables and transformers."
+    },
+    {
+      "id": "lf_6",
+      "question": "What is the 'PQ Bus' (Load Bus) in load flow studies?",
+      "options": ["A bus where Active Power (P) and Reactive Power (Q) demanded by the load are specified, and voltage (|V|, delta) is calculated", "A generator bus", "A reference bus", "A disconnected bus"],
+      "correct": 0,
+      "explanation": "At PQ buses, the real power P and reactive power Q consumed are known constants, while the complex voltage is the solved state variable."
+    },
+    {
+      "id": "lf_7",
+      "question": "What is the consequence of low voltage (< 0.90 pu) at a heavily loaded motor bus?",
+      "options": ["Motor runs cooler", "Induction motors draw higher current to maintain shaft power, causing increased heating, risk of stall, and voltage collapse", "Frequency increases", "Capacitor banks output more kVAR"],
+      "correct": 1,
+      "explanation": "Because mechanical load is constant, voltage reduction causes motors to draw more current (P = √3*V*I*cosφ), accelerating thermal degradation."
+    },
+    {
+      "id": "lf_8",
+      "question": "How does shunt capacitor reactive power output (Q_cap) vary with busbar voltage?",
+      "options": ["It remains strictly constant", "It is proportional to the square of voltage (Q = V² * omega * C)", "It decreases when voltage rises", "It is inversely proportional to voltage"],
+      "correct": 1,
+      "explanation": "Capacitive reactive power is proportional to V². During low voltage emergencies, capacitors deliver less support, worsening voltage drop."
+    },
+    {
+      "id": "lf_9",
+      "question": "What does the Jacobian matrix in the Newton-Raphson load flow contain?",
+      "options": ["Circuit breaker ratings", "Partial derivatives of active and reactive power mismatches with respect to voltage phase angles and magnitudes", "Transformer tap positions only", "Line resistance values only"],
+      "correct": 1,
+      "explanation": "The Jacobian consists of four submatrices [dP/dδ, dP/d|V|, dQ/dδ, dQ/d|V|] linearized around the operating point."
+    },
+    {
+      "id": "lf_10",
+      "question": "What is On-Load Tap Changer (OLTC) control in power transformers?",
+      "options": ["Changing oil while energized", "Adjusting winding turns ratio under load to regulate secondary busbar voltage within target bandwidth", "Switching between Star and Delta", "Emergency stop system"],
+      "correct": 1,
+      "explanation": "OLTC alters the effective primary/secondary turns ratio under full load to keep secondary bus voltage stable despite fluctuating grid voltages."
+    }
+  ],
+  "cable_lab": [
+    {
+      "id": "cab_1",
+      "question": "According to IEC 60364-5-52, what is the maximum recommended voltage drop for low-voltage lighting circuits?",
+      "options": ["1%", "3% (from origin of installation to load)", "10%", "20%"],
+      "correct": 1,
+      "explanation": "IEC 60364-5-52 recommends a maximum voltage drop of 3% for lighting installations and 5% for other general power loads."
+    },
+    {
+      "id": "cab_2",
+      "question": "What is the adiabatic equation for minimum conductor cross-section (S) under short circuit?",
+      "options": ["S = (I² * t) / k", "S = (I * √t) / k", "S = k / (I * t)", "S = Voltage / Current"],
+      "correct": 1,
+      "explanation": "The adiabatic equation per IEC 60364-5-54 is S >= (I * √t) / k, where k is the material thermal withstand factor (e.g. 115 for PVC copper, 143 for XLPE copper)."
+    },
+    {
+      "id": "cab_3",
+      "question": "What is the maximum continuous conductor operating temperature for XLPE vs PVC insulated cables?",
+      "options": ["XLPE: 90°C, PVC: 70°C", "XLPE: 70°C, PVC: 90°C", "Both are 50°C", "XLPE: 200°C, PVC: 180°C"],
+      "correct": 0,
+      "explanation": "Thermosetting XLPE operates continuously up to 90°C (250°C short circuit), while thermoplastic PVC is limited to 70°C (160°C short circuit)."
+    },
+    {
+      "id": "cab_4",
+      "question": "How do installation grouping factors affect cable current-carrying capacity (Iz)?",
+      "options": ["They increase ampacity", "They derate (reduce) cable ampacity due to mutual thermal heating from adjacent loaded cables in trays/conduits", "Grouping has zero effect", "They double the voltage rating"],
+      "correct": 1,
+      "explanation": "Multiple cables grouped together trap heat, requiring grouping derating factors (e.g. 0.70 for 4 circuits on a tray) per IEC 60364 tables."
+    },
+    {
+      "id": "cab_5",
+      "question": "What is the electrical resistivity (rho) of copper at 20°C?",
+      "options": ["0.0175 ohm·mm²/m", "1.5 ohm·mm²/m", "0.100 ohm·mm²/m", "0.0001 ohm·mm²/m"],
+      "correct": 0,
+      "explanation": "Standard electrolytic copper resistivity at 20°C is approx. 0.0175 to 0.0178 Ω·mm²/m (increasing to ~0.0225 Ω·mm²/m at 70°C operating temperature)."
+    },
+    {
+      "id": "cab_6",
+      "question": "In a 3-phase symmetrical circuit, what is the formula for line-to-line voltage drop (ΔU)?",
+      "options": ["ΔU = 2 * I * L * (R*cosφ + X*sinφ)", "ΔU = √3 * I * L * (R*cosφ + X*sinφ)", "ΔU = I * R", "ΔU = V / I"],
+      "correct": 1,
+      "explanation": "For balanced three-phase AC systems, the line-to-line voltage drop is ΔU = √3 * I * L * (R'cosφ + X'sinφ)."
+    },
+    {
+      "id": "cab_7",
+      "question": "What fundamental condition must be satisfied between protective device rating (In), design current (Ib), and cable capacity (Iz)?",
+      "options": ["Ib <= In <= Iz", "Iz <= Ib <= In", "In <= Ib <= Iz", "Ib = Iz = 2*In"],
+      "correct": 0,
+      "explanation": "Rule 1 of IEC 60364-4-43 requires Design Current (Ib) <= Nominal Rating of Breaker (In) <= Continuous Cable Ampacity (Iz)."
+    },
+    {
+      "id": "cab_8",
+      "question": "What second condition (Rule 2) governs overload protection of cables in IEC 60364?",
+      "options": ["I2 <= 1.45 * Iz", "I2 >= 2.0 * Iz", "In = 0.5 * Iz", "Iz must equal zero"],
+      "correct": 0,
+      "explanation": "The conventional operating current I2 of the protective device (e.g. 1.45*In for MCBs) must not exceed 1.45 times the cable ampacity Iz."
+    },
+    {
+      "id": "cab_9",
+      "question": "Why is conductor skin effect significant in large cross-section AC cables (>185 mm²)?",
+      "options": ["It cools the outer jacket", "AC current concentrates near the conductor outer surface due to internal magnetic flux, increasing effective AC resistance Rac over DC resistance Rdc", "It reduces cable weight", "It converts AC to DC"],
+      "correct": 1,
+      "explanation": "Skin and proximity effects force high-frequency / 50-60Hz currents toward the periphery, increasing resistance in large conductors."
+    },
+    {
+      "id": "cab_10",
+      "question": "What is the purpose of armouring (SWA - Steel Wire Armour) on low-voltage cables?",
+      "options": ["To conduct phase current", "To provide heavy mechanical protection against impact, crushing, direct burial stress, and an effective earth fault return path", "To insulate the copper", "To reduce capacitance"],
+      "correct": 1,
+      "explanation": "Steel Wire Armour provides robust mechanical impact protection for underground or industrial routing and serves as a CPC grounding conductor."
+    }
+  ],
+  "rcd_lab": [
+    {
+      "id": "rcd_1",
+      "question": "What residual operating current (IΔn) is mandated by IEC 60364 for additional direct contact human protection in socket-outlet circuits?",
+      "options": ["100 mA", "300 mA", "30 mA", "500 mA"],
+      "correct": 2,
+      "explanation": "30 mA (0.03A) is the international standard threshold for human safety because 30mA is below the threshold of irreversible ventricular fibrillation."
+    },
+    {
+      "id": "rcd_2",
+      "question": "What is the maximum permissible tripping time for a 30mA general RCD at 1x IΔn per IEC 61008?",
+      "options": ["10 seconds", "300 ms (0.3 seconds)", "1000 ms", "5 seconds"],
+      "correct": 1,
+      "explanation": "IEC 61008 / IEC 61009 requires general non-delayed RCDs to trip within 300 ms at 1x IΔn and within 40 ms at 5x IΔn."
+    },
+    {
+      "id": "rcd_3",
+      "question": "Which RCD Type is capable of detecting sinusoidal AC residual currents PLUS pulsating DC AND smooth pure DC residual currents (e.g. EV chargers, 3-phase VFDs)?",
+      "options": ["Type AC", "Type A", "Type B", "Type F"],
+      "correct": 2,
+      "explanation": "Type B RCDs contain specialized multi-core electronics capable of sensing smooth pure DC, high-frequency AC, and pulsating DC fault currents."
+    },
+    {
+      "id": "rcd_4",
+      "question": "Why is Type AC RCD banned or restricted in many modern European national standards?",
+      "options": ["It is too expensive", "Type AC can be blinded / desensitized (magnetic saturation of core) by DC leakage components produced by modern electronic power supplies", "It trips too fast", "It consumes too much power"],
+      "correct": 1,
+      "explanation": "Modern home appliances (inverters, laptops, washing machines) create DC offset leakage that saturates Type AC magnetic cores, preventing them from tripping."
+    },
+    {
+      "id": "rcd_5",
+      "question": "What is the fundamental operating principle of a Core Balance Current Transformer (CBCT) in an RCD?",
+      "options": ["Measures voltage drop across line", "Vectors sum of all live conductors (L1+L2+L3+N) = 0 under healthy conditions; any leakage to Earth creates net flux inducing voltage in secondary trip coil", "Measures total power consumption", "Monitors ambient temperature"],
+      "correct": 1,
+      "explanation": "By Kirchhoff's current law, healthy circuit currents sum to zero. Leakage current to ground creates an unbalance flux that triggers the polarized relay."
+    },
+    {
+      "id": "rcd_6",
+      "question": "What does a 300 mA or 500 mA RCD typically protect against?",
+      "options": ["Direct human touch protection", "Fire protection against sustained electrical insulation leakage arcing in buildings (IEC 60364-4-42)", "Lightning strikes", "Motor overspeed"],
+      "correct": 1,
+      "explanation": "Sustained leakage currents as low as 300 mA can ignite wood and dust; 300mA RCDs are standard for building electrical fire prevention."
+    },
+    {
+      "id": "rcd_7",
+      "question": "What is an 'S-Type' (Selective) RCD?",
+      "options": ["An ultra-fast RCD for hospitals", "A time-delayed RCD (with intentional delay e.g. 130-500ms) installed upstream to achieve selectivity with downstream 30mA RCDs", "A single-pole device", "A manual switch without tripping"],
+      "correct": 1,
+      "explanation": "Type S RCDs feature an intentional time delay to ensure downstream instantaneous 30mA RCDs clear branch faults without tripping the main incomer."
+    },
+    {
+      "id": "rcd_8",
+      "question": "What happens when a user presses the 'TEST' button (T) on an RCD?",
+      "options": ["It connects phase directly to earth rod", "It routes a small test current from Phase to Neutral via a calibrated internal resistor bypassing the CBCT core to mechanically verify trip function", "It resets the breaker", "It tests the battery"],
+      "correct": 1,
+      "explanation": "The test button connects an internal resistor across the CT core to simulate a genuine residual fault current and exercise the mechanical trip linkage."
+    },
+    {
+      "id": "rcd_9",
+      "question": "Does a standard RCD (RCCB) provide overcurrent or short-circuit protection on its own?",
+      "options": ["Yes, it replaces all fuses", "No, an RCCB detects ONLY residual leakage currents and must be backed up by an MCB/fuse, unless it is an RCBO", "Yes, up to 100kA", "Only on DC circuits"],
+      "correct": 1,
+      "explanation": "An RCCB has zero overcurrent protection and can be destroyed by overload; an RCBO (Residual Current Breaker with Overcurrent) combines both RCCB + MCB."
+    },
+    {
+      "id": "rcd_10",
+      "question": "What is the maximum allowed earth loop resistance (RA) in a TT earthing system protected by a 30mA RCD (50V touch limit)?",
+      "options": ["RA <= 50V / 0.03A = 1666 Ohms", "RA <= 1 Ohm", "RA must be zero", "RA <= 10 Ohms"],
+      "correct": 0,
+      "explanation": "Under IEC 60364-4-41 for TT systems, RA <= UL / IΔn = 50V / 0.03A = 1666 Ω, ensuring touch voltage never exceeds safety limit of 50V."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+/* AppShell.css - iOS Safari Dynamic Viewport Height (dvh) & Mobile Layout Fixes */
+
+/* Eliminate 300ms tap delay on mobile */
+body {
+  touch-action: manipulation;
+}
+
+/* Mobile Media Queries (@media max-width: 768px) using dvh with vh fallback */
+@media (max-width: 768px) {
+  /* PowerCanvas Viewport Heights */
+  .power-canvas-container,
+  .mobile-power-canvas,
+  [data-mobile-canvas] {
+    height: 42vh;
+    height: 42dvh;
+    min-height: 42vh;
+    min-height: 42dvh;
+  }
+
+  /* Controls / BottomSheet Viewport Heights */
+  .mobile-controls-container,
+  .mobile-bottom-sheet,
+  .bottom-sheet-content,
+  [data-mobile-controls] {
+    height: 58vh;
+    height: 58dvh;
+  }
+
+  /* General mobile viewport height utilities with dvh */
+  .mobile-full-height {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .mobile-sheet-peek {
+    height: 32vh;
+    height: 32dvh;
+  }
+
+  .mobile-sheet-normal {
+    height: 58vh;
+    height: 58dvh;
+  }
+
+  .mobile-sheet-full {
+    height: 95vh;
+    height: 95dvh;
+  }
+}
+
+/* BottomSheet drag handle grabbability padding */
+.bottom-sheet-drag-handle,
+.drag-handle-bar,
+.mobile-drag-handle {
+  padding: 12px 0 !important;
+}

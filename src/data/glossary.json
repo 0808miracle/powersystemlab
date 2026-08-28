@@ -1,0 +1,442 @@
+{
+  "In": {
+    "term": "In (Rated Nominal Current)",
+    "plainEnglish": "The maximum continuous current a circuit breaker or fuse can carry indefinitely at standard ambient temperature without tripping or overheating.",
+    "iecRef": "Per IEC 60898-1 Clause 5.2 & IEC 60947-2 Clause 4.3.1",
+    "realExample": "In a 2BHK residential apartment, we use an In = 16A MCB for 1.5mm² lighting sub-circuits and In = 32A for 4.0mm² AC or geyser circuits.",
+    "formula": "Ib ≤ In ≤ Iz (Design load current ≤ Breaker rating ≤ Cable ampacity)",
+    "category": "Ratings"
+  },
+  "Icu": {
+    "term": "Icu (Ultimate Short-Circuit Breaking Capacity)",
+    "plainEnglish": "The absolute maximum fault current an industrial breaker can interrupt safely once. After clearing an Icu fault, the breaker may be damaged and require inspection or replacement.",
+    "iecRef": "Per IEC 60947-2 Clause 4.3.5.2 (Test sequence O - t - CO)",
+    "realExample": "An industrial MCCB at the main transformer LV switchboard typically has Icu = 50 kA to survive dead short-circuits directly on the main busbars.",
+    "formula": "Icu ≥ Ik'' (Substation prospective 3-phase symmetrical short-circuit current)",
+    "category": "Ratings"
+  },
+  "Ics": {
+    "term": "Ics (Service Short-Circuit Breaking Capacity)",
+    "plainEnglish": "The fault current a breaker can interrupt repeatedly (O - t - CO - t - CO) while remaining fully operational with normal contact resistance and thermal calibration.",
+    "iecRef": "Per IEC 60947-2 Clause 4.3.5.3 (Rated as 25%, 50%, 75%, or 100% of Icu)",
+    "realExample": "Critical data centers and hospital mains mandate breakers with Ics = 100% Icu (e.g. 65 kA) so power can be instantly restored after fault clearance without breaker replacement.",
+    "formula": "Ics = k · Icu (where k = 0.5, 0.75, or 1.0)",
+    "category": "Ratings"
+  },
+  "Icw": {
+    "term": "Icw (Rated Short-Time Withstand Current)",
+    "plainEnglish": "The maximum current an Air Circuit Breaker or heavy MCCB (Category B) can carry without opening for an intentional delay (e.g., 1.0 second) to allow downstream breakers to clear the fault first.",
+    "iecRef": "Per IEC 60947-2 Clause 4.3.5.4 (Category B selectivity requirement)",
+    "realExample": "A 3200A Air Circuit Breaker has Icw = 65 kA for 1s, enabling time-graded selective coordination with downstream feeder MCCBs.",
+    "formula": "Thermal energy withstand = Icw² · t",
+    "category": "Selectivity"
+  },
+  "Icn": {
+    "term": "Icn (Rated Residential Short-Circuit Capacity)",
+    "plainEnglish": "The maximum short-circuit interrupting capacity of household miniature circuit breakers (MCBs) operated by uninstructed persons.",
+    "iecRef": "Per IEC 60898-1 Clause 5.3.4",
+    "realExample": "Domestic consumer units in apartments use 6 kA (6000A) or 10 kA MCBs to withstand local terminal short-circuits.",
+    "formula": "Standard ratings: 4.5 kA, 6 kA, 10 kA, 15 kA",
+    "category": "Ratings"
+  },
+  "PSM": {
+    "term": "PSM (Plug Setting Multiplier)",
+    "plainEnglish": "The ratio of secondary fault current flowing into an overcurrent relay to the relay's current pick-up setting.",
+    "iecRef": "Per IEC 60255-151 / British Standard BS 142",
+    "realExample": "If a CT has 1000/5A ratio, relay plug is set at 100% (5A), and a 5000A fault occurs, the CT secondary is 25A, giving a PSM = 25A / 5A = 5.0.",
+    "formula": "PSM = (Primary Fault Current) / (CT Ratio × Relay Current Setting Is)",
+    "category": "Relays"
+  },
+  "TDS": {
+    "term": "TDS / TMS (Time Dial Setting / Time Multiplier Setting)",
+    "plainEnglish": "A scaling knob on an inverse-time (IDMT) relay that shifts the operating curve vertically to achieve time grading with upstream and downstream protective devices.",
+    "iecRef": "Per IEC 60255-151 Clause 5.2.2 (ANSI/IEEE C37.112)",
+    "realExample": "Downstream 11kV feeder relay is set at TMS = 0.15 (trips in 0.25s at 5kA), while upstream substation incomer relay is set at TMS = 0.35 (trips in 0.55s), giving a 300ms grading margin.",
+    "formula": "t(I) = TMS × [0.14 / ((I/Is)^0.02 - 1)] (IEC Standard Inverse)",
+    "category": "Relays"
+  },
+  "TMS": {
+    "term": "TMS (Time Multiplier Setting)",
+    "plainEnglish": "The IEC term synonymous with Time Dial Setting (TDS), used to scale the trip delay of an IDMT overcurrent or earth fault relay.",
+    "iecRef": "Per IEC 60255-151",
+    "realExample": "In an industrial plant ring feeder, TMS ranges from 0.05 at the furthest motor feeder to 0.45 at the main 33kV incomer.",
+    "formula": "t_actual = TMS × t_curve(PSM)",
+    "category": "Relays"
+  },
+  "CTI": {
+    "term": "CTI (Coordination Time Interval)",
+    "plainEnglish": "The safety time gap between upstream and downstream protection curves to prevent both breakers tripping simultaneously on a branch fault.",
+    "iecRef": "Per IEEE 242 (Buff Book) Section 15.4 / IEC 60255",
+    "realExample": "For numerical relays and modern circuit breakers, a CTI of 200 ms to 300 ms accounts for breaker opening time (60ms), relay overshoot (30ms), CT errors (50ms), and safety factor (60ms).",
+    "formula": "CTI = t_breaker + t_overshoot + t_CT_error + t_safety ≥ 250 ms",
+    "category": "Selectivity"
+  },
+  "I2t": {
+    "term": "I²t (Joule Integral / Let-Through Energy)",
+    "plainEnglish": "A measure of the thermal energy dissipated in conductors, contacts, and components during fault clearance, expressed in Ampere-squared-seconds.",
+    "iecRef": "Per IEC 60364-4-43 Clause 434.5.2 & IEC 60269-1",
+    "realExample": "When a 16A gG fuse clears a 2kA fault, its total clearing I²t is 420 A²s, keeping cable insulation below its 160°C thermal degradation threshold.",
+    "formula": "I²t = ∫ i(t)² dt ≤ k² · S² (Adiabatic cable constraint)",
+    "category": "Physics"
+  },
+  "Ip": {
+    "term": "Ip (Peak Short-Circuit Current)",
+    "plainEnglish": "The maximum instantaneous peak amplitude of the fault current in the first half-cycle, determining maximum electrodynamic mechanical crushing forces on busbars and cables.",
+    "iecRef": "Per IEC 60909-0 Clause 4.3",
+    "realExample": "At a transformer secondary with Ik'' = 25 kA RMS and X/R = 6, the peak current reaches Ip = κ · √2 · Ik'' = 1.74 · 1.414 · 25kA = 61.5 kA peak.",
+    "formula": "Ip = κ · √2 · Ik'' (where κ is the peak factor 1.02 + 0.98 · e^(-3R/X))",
+    "category": "Short Circuit"
+  },
+  "Ik''": {
+    "term": "Ik'' (Initial Symmetrical Short-Circuit Current)",
+    "plainEnglish": "The AC symmetrical RMS current calculated at the instant of fault inception (t = 0), before subtransient generator and motor reactances decay.",
+    "iecRef": "Per IEC 60909-0 Clause 3.2",
+    "realExample": "For a 1000 kVA 400V transformer with 5% impedance, the prospective busbar short-circuit current is Ik'' = 1000kVA / (√3 × 400V × 0.05) = 28.87 kA.",
+    "formula": "Ik'' = (c · Un) / (√3 · |Zk|)",
+    "category": "Short Circuit"
+  },
+  "Ir": {
+    "term": "Ir (Long-Time Overload Pick-Up)",
+    "plainEnglish": "The adjustable thermal or electronic continuous current threshold setting of an MCCB or ACB trip unit.",
+    "iecRef": "Per IEC 60947-2 Clause 4.7.1",
+    "realExample": "A 400A MCCB protecting a 300A feeder cable has its dial set to Ir = 0.75 × In = 300A to prevent cable thermal damage.",
+    "formula": "Ir = dial_setting × In (range typically 0.4 to 1.0 × In)",
+    "category": "MCCB"
+  },
+  "Isd": {
+    "term": "Isd (Short-Time Delay Pick-Up Current)",
+    "plainEnglish": "The intermediate current threshold at which an electronic MCCB/ACB enters its short-time delayed tripping stage (tsd) for selectivity.",
+    "iecRef": "Per IEC 60947-2 Category B",
+    "realExample": "Setting Isd = 4 × Ir (1200A for a 300A breaker) with tsd = 0.2s allows downstream branch MCBs to trip on small short circuits while providing backup.",
+    "formula": "Isd = factor × Ir (range typically 1.5 to 10 × Ir)",
+    "category": "MCCB"
+  },
+  "Ii": {
+    "term": "Ii (Instantaneous Magnetic Pick-Up)",
+    "plainEnglish": "The instantaneous short-circuit trip threshold that opens breaker contacts within 10 to 30 milliseconds with zero intentional delay.",
+    "iecRef": "Per IEC 60947-2 Clause 4.7.3",
+    "realExample": "Setting Ii = 10 × In (4000A on a 400A breaker) guarantees immediate clearance of massive busbar flashovers before cable insulation melts.",
+    "formula": "Ii = factor × In (range typically 2 to 15 × In or OFF)",
+    "category": "MCCB"
+  },
+  "Ig": {
+    "term": "Ig (Ground/Earth Fault Pick-Up)",
+    "plainEnglish": "The pick-up current setting for sensing phase-to-earth leakage faults using residual summation or external neutral CT.",
+    "iecRef": "Per IEC 60947-2 Annex B & IEC 60364-4-41",
+    "realExample": "On a 1600A main ACB, Ig is set to 0.2 × In (320A) with a 0.3s delay to detect arcing ground faults inside the main switchboard.",
+    "formula": "Ig = (0.2 to 1.0) × In",
+    "category": "MCCB"
+  },
+  "tsd": {
+    "term": "tsd (Short-Time Delay)",
+    "plainEnglish": "The intentional time delay (typically 50ms to 400ms) applied during short-time overcurrents (Isd) to allow downstream breakers to clear branch faults first.",
+    "iecRef": "Per IEC 60947-2 Category B",
+    "realExample": "Upstream main breaker tsd = 300ms, sub-distribution feeder tsd = 100ms, downstream branch MCB has zero delay (instantaneous 10ms).",
+    "formula": "tsd selectable in steps: 0.05s, 0.1s, 0.2s, 0.3s, 0.4s",
+    "category": "MCCB"
+  },
+  "tg": {
+    "term": "tg (Ground Fault Time Delay)",
+    "plainEnglish": "The intentional delay applied to ground fault tripping (Ig) to coordinate with downstream RCDs or branch earth-fault relays.",
+    "iecRef": "Per IEC 60364-5-53",
+    "realExample": "In an industrial facility, the main breaker ground delay is set to tg = 0.4s while sub-feeders are set to tg = 0.1s.",
+    "formula": "tg selectable between 0.1s and 1.0s",
+    "category": "MCCB"
+  },
+  "AFB": {
+    "term": "AFB (Arc Flash Boundary)",
+    "plainEnglish": "The distance from an energized arc source at which incident energy drops to 1.2 cal/cm² (5.0 J/cm²), the threshold for onset of second-degree skin burns.",
+    "iecRef": "Per IEEE 1584-2018 & NFPA 70E Article 130.5",
+    "realExample": "A 480V motor control center with 25kA fault and 0.2s clearing time has an AFB of 1.45 meters; anyone closer must wear arc-rated PPE.",
+    "formula": "AFB = Dist_ref × (Incident_Energy / 1.2)^(1 / exponent)",
+    "category": "Arc Flash"
+  },
+  "ERMS": {
+    "term": "ERMS (Energy Reducing Maintenance Switch)",
+    "plainEnglish": "A manual switch or optical sensor on an electronic breaker that disables short-time delays (tsd) and sets instantaneous trip (Ii) to minimum during maintenance to protect electricians from arc flash.",
+    "iecRef": "Per NFPA 70E Article 130.5(C) / NEC 240.87",
+    "realExample": "Before racking in an ACB, an electrician flips the ERMS switch, reducing clearing time from 350ms to 25ms and dropping arc flash energy from 22 cal/cm² to 1.8 cal/cm².",
+    "formula": "Incident Energy E ∝ Clearing Time t_clear",
+    "category": "Arc Flash"
+  },
+  "Dyn11": {
+    "term": "Dyn11 (Transformer Vector Group)",
+    "plainEnglish": "A 3-phase transformer connection where the high-voltage primary is Delta (D), low-voltage secondary is Star (y) with accessible Neutral (n), and LV voltage lags HV by 30° (11 o'clock).",
+    "iecRef": "Per IEC 60076-1 Clause 6",
+    "realExample": "Standard distribution substation step-down transformer (11kV to 400V/230V) utilizes Dyn11 to trap 3rd harmonic currents in the Delta primary while providing a solid neutral for single-phase loads.",
+    "formula": "Phase displacement = 11 × 30° = 330° (-30° lag)",
+    "category": "Transformer"
+  },
+  "Uk%": {
+    "term": "Uk% / %Z (Transformer Short-Circuit Impedance)",
+    "plainEnglish": "The percentage of rated primary voltage required to circulate rated full-load current in the short-circuited secondary winding.",
+    "iecRef": "Per IEC 60076-5 Clause 4",
+    "realExample": "A 1000 kVA transformer with Uk = 5.0% will have a maximum prospective secondary short-circuit current of exactly 100 / 5.0 = 20 times its full-load current.",
+    "formula": "Ik_sec = (FLC × 100) / Uk%",
+    "category": "Transformer"
+  },
+  "FLC": {
+    "term": "FLC (Full Load Current)",
+    "plainEnglish": "The continuous rated current drawn by an electric motor, transformer, or electrical machine under nominal mechanical load and voltage.",
+    "iecRef": "Per IEC 60034-1 Clause 7",
+    "realExample": "A 37 kW (50 HP) 400V 3-phase induction motor with 91% efficiency and 0.86 power factor has an FLC of approximately 68 Amperes.",
+    "formula": "FLC = P_kW × 1000 / (√3 × V_LL × η × cos φ)",
+    "category": "Motor"
+  },
+  "LRC": {
+    "term": "LRC (Locked Rotor Current)",
+    "plainEnglish": "The heavy inrush current drawn by an induction motor at the instant of starting when the rotor is at zero rotational speed (slip s = 1.0).",
+    "iecRef": "Per IEC 60034-12 / NEMA MG-1 Code G",
+    "realExample": "A 400V motor with FLC = 50A and 6× starting ratio draws 300A for 3 to 8 seconds during Direct-On-Line (DOL) starting.",
+    "formula": "LRC = (5.5 to 8.0) × FLC",
+    "category": "Motor"
+  },
+  "DOL": {
+    "term": "DOL (Direct-On-Line Starting)",
+    "plainEnglish": "Starting an AC induction motor by connecting its stator terminals directly across the full supply voltage in a single step.",
+    "iecRef": "Per IEC 60947-4-1",
+    "realExample": "Small workshop pumps and fans up to 7.5 kW commonly use DOL starters, experiencing 6× inrush current and 100% starting torque.",
+    "formula": "I_start = 6 × FLC; T_start = 1.5 × T_rated",
+    "category": "Motor"
+  },
+  "VFD": {
+    "term": "VFD (Variable Frequency Drive / Inverter)",
+    "plainEnglish": "A solid-state power electronic converter that smoothly controls AC motor speed, acceleration, and torque by modulating voltage and frequency.",
+    "iecRef": "Per IEC 61800-3",
+    "realExample": "Modern HVAC chilled water pumps use VFDs to limit starting current to 1.0× FLC and save up to 40% annual energy by slowing down off-peak.",
+    "formula": "Speed N = 120 × f / p",
+    "category": "Motor"
+  },
+  "RCD": {
+    "term": "RCD (Residual Current Device / RCCB)",
+    "plainEnglish": "A high-speed differential protection device that detects dangerous earth leakage current by comparing phase and neutral currents through a core balance transformer.",
+    "iecRef": "Per IEC 61008-1 & IEC 60364-4-41 Clause 411.3.3",
+    "realExample": "Bathrooms and outdoor socket outlets require a 30 mA RCD that trips in < 40 ms to prevent fatal human ventricular fibrillation during electric shock.",
+    "formula": "Vector sum: |I_L1 + I_L2 + I_L3 + I_N| ≥ IΔn (trips when balance fails)",
+    "category": "RCD"
+  },
+  "IΔn": {
+    "term": "IΔn (Rated Residual Operating Current)",
+    "plainEnglish": "The sensitivity threshold of an RCD, representing the minimum leakage current to earth that triggers disconnection.",
+    "iecRef": "Per IEC 61008-1 Clause 5.2.3",
+    "realExample": "30 mA is standard for human life protection against direct contact; 300 mA is used at main incomers for fire protection (500 W arc prevention).",
+    "formula": "Standard values: 10mA, 30mA, 100mA, 300mA, 500mA",
+    "category": "RCD"
+  },
+  "Type B": {
+    "term": "Type B MCB (Tripping Curve)",
+    "plainEnglish": "A miniature circuit breaker with instantaneous magnetic trip calibrated between 3× and 5× rated current (In), designed for non-inductive resistive circuits.",
+    "iecRef": "Per IEC 60898-1 Clause 5.3.5",
+    "realExample": "Used for electric water heaters, domestic baseboard heating, and long cable runs where fault current is limited by loop impedance.",
+    "formula": "Magnetic trip range: 3 In to 5 In (t < 0.1s)",
+    "category": "MCB"
+  },
+  "Type C": {
+    "term": "Type C MCB (Tripping Curve)",
+    "plainEnglish": "A miniature circuit breaker with instantaneous magnetic trip calibrated between 5× and 10× rated current (In), standard for general lighting and commercial feeds.",
+    "iecRef": "Per IEC 60898-1 Clause 5.3.5",
+    "realExample": "The universal choice for residential socket rings, office LED driver banks, and small refrigerator motors.",
+    "formula": "Magnetic trip range: 5 In to 10 In (t < 0.1s)",
+    "category": "MCB"
+  },
+  "Type D": {
+    "term": "Type D MCB (Tripping Curve)",
+    "plainEnglish": "A miniature circuit breaker with high instantaneous magnetic trip calibrated between 10× and 20× rated current (In), for loads with severe transient inrush.",
+    "iecRef": "Per IEC 60898-1 Clause 5.3.5",
+    "realExample": "Installed for industrial welding transformers, heavy 3-phase induction motors, and MRI / X-ray medical imaging machines.",
+    "formula": "Magnetic trip range: 10 In to 20 In (t < 0.1s)",
+    "category": "MCB"
+  },
+  "Type AC": {
+    "term": "Type AC RCD",
+    "plainEnglish": "A basic RCD designed exclusively for detecting pure sinusoidal alternating 50/60 Hz residual currents.",
+    "iecRef": "Per IEC 61008-1",
+    "realExample": "Standard for simple incandescent lighting and resistive ovens; prohibited in Germany/Austria for modern electronic appliances.",
+    "formula": "Tripping current: Sinusoidal AC 50Hz only",
+    "category": "RCD"
+  },
+  "Type A": {
+    "term": "Type A RCD",
+    "plainEnglish": "An RCD sensitive to both pure sinusoidal AC and pulsating rectified direct (DC) residual currents generated by single-phase electronics.",
+    "iecRef": "Per IEC 61008-1 / IEC 62423",
+    "realExample": "Required for modern domestic circuits supplying washing machines, dishwashers, induction cooktops, and computer workstations.",
+    "formula": "Tripping: Sinusoidal AC + Pulsating Half-wave DC (up to 6mA smooth DC)",
+    "category": "RCD"
+  },
+  "Type F": {
+    "term": "Type F RCD",
+    "plainEnglish": "An advanced RCD for 1-phase frequency-controlled loads that detects composite residual frequencies up to 1 kHz with 10 ms short-time immunity to nuisance tripping.",
+    "iecRef": "Per IEC 62423 Clause 4.1",
+    "realExample": "Mandated for inverter-driven heat pumps, modern variable-speed washing machines, and swimming pool pump controllers.",
+    "formula": "Tripping: 50Hz AC + mixed frequency 10Hz to 1kHz",
+    "category": "RCD"
+  },
+  "Type B (RCD)": {
+    "term": "Type B RCD (All-Current Sensitive)",
+    "plainEnglish": "The highest class of RCD, capable of detecting AC, high-frequency AC up to 100 kHz, and smooth pure DC leakage currents from 3-phase rectifiers and battery systems.",
+    "iecRef": "Per IEC 62423 & IEC 60364-7-722",
+    "realExample": "Mandatory for Electric Vehicle (EV) fast chargers, PV solar 3-phase inverters, and medical UPS systems with no galvanic isolation.",
+    "formula": "Tripping: AC 50Hz + High Frequency + Smooth Pure DC",
+    "category": "RCD"
+  },
+  "gG": {
+    "term": "gG Fuse (General Application)",
+    "plainEnglish": "A full-range breaking capacity HRC fuse link designed for protecting cables and distribution lines against both moderate overloads and severe short-circuits.",
+    "iecRef": "Per IEC 60269-1 & IEC 60269-2",
+    "realExample": "Standard NH fuse fitted in transformer pillar boxes and main street distribution feeder pillars (e.g., NH1 160A gG).",
+    "formula": "Full range: melts at continuous overload ≥ 1.3× In up to 120 kA short circuit",
+    "category": "Fuses"
+  },
+  "aM": {
+    "term": "aM Fuse (Motor Circuit / Partial Range)",
+    "plainEnglish": "A partial-range companion fuse designed strictly for short-circuit protection of electric motor circuits. It withstands heavy motor starting inrush without melting.",
+    "iecRef": "Per IEC 60269-1 Clause 5.7.1",
+    "realExample": "A 100A aM fuse will never melt at 1.5× In (150A), requiring a series thermal overload relay or motor circuit breaker to clear sustained motor stalls.",
+    "formula": "Partial range: melts only for I ≥ 4× In up to 120 kA",
+    "category": "Fuses"
+  },
+  "aR": {
+    "term": "aR / gR Fuse (Semiconductor Protection)",
+    "plainEnglish": "An ultra-fast acting fuse link featuring notched silver element ribbons and high-purity quartz sand to protect delicate silicon diodes, IGBTs, and thyristors from thermal destruction.",
+    "iecRef": "Per IEC 60269-4",
+    "realExample": "Installed inside UPS inverters and DC solar central inverters to clear in < 2 ms before expensive power MOSFETs explode.",
+    "formula": "Extremely low clearing I²t (approx. 10× to 20× lower than standard gG)",
+    "category": "Fuses"
+  },
+  "gS": {
+    "term": "gS Fuse (Combined Semiconductor / Cable)",
+    "plainEnglish": "A hybrid full-range fuse that combines semiconductor-grade rapid short-circuit clearance with overload protection for feeder cables.",
+    "iecRef": "Per IEC 60269-4 Clause 5",
+    "realExample": "Protects compact variable-speed drive cubicles without needing separate overload thermal relays.",
+    "formula": "Full range breaking + low let-through energy",
+    "category": "Fuses"
+  },
+  "HRC": {
+    "term": "HRC (High Rupturing Capacity Fuse)",
+    "plainEnglish": "An enclosed cartridge fuse filled with high-purity silica sand that cools and vitrifies electric arcs, safely breaking short-circuits up to 120 kA without bursting.",
+    "iecRef": "Per IEC 60269-2 (DIN NH system)",
+    "realExample": "DIN NH00, NH1, NH2 blade fuses used on utility substation low-voltage distribution boards.",
+    "formula": "Interrupting rating typically 80 kA to 120 kA RMS",
+    "category": "Fuses"
+  },
+  "ANSI 50": {
+    "term": "ANSI 50 (Instantaneous Overcurrent Relay)",
+    "plainEnglish": "A protection relay function that operates immediately with no intentional time delay when the sensed phase current exceeds a preset pickup threshold.",
+    "iecRef": "Per IEEE C37.2 & IEC 60255",
+    "realExample": "Set on an 11kV feeder to trip in 20 ms if a crane strikes the overhead power lines causing a 10 kA short circuit.",
+    "formula": "Trips when I_measured > I_set (t_trip = t_hardware ≈ 20ms)",
+    "category": "Relays"
+  },
+  "ANSI 51": {
+    "term": "ANSI 51 (AC Inverse Time Overcurrent Relay)",
+    "plainEnglish": "A protection function where trip time is inversely proportional to fault current magnitude: higher fault currents cause faster trips according to standardized mathematical curves.",
+    "iecRef": "Per IEC 60255-151 / IEEE C37.112",
+    "realExample": "Standard feeder overcurrent protection: trips in 3 seconds at 2× setting, but in 0.3 seconds at 10× setting.",
+    "formula": "t = TMS × [0.14 / ((I/Is)^0.02 - 1)] (Standard Inverse)",
+    "category": "Relays"
+  },
+  "ANSI 87T": {
+    "term": "ANSI 87T (Transformer Differential Relay)",
+    "plainEnglish": "A unit protection scheme that compares current entering the HV primary with current leaving the LV secondary. Any difference indicates an internal winding fault and triggers an instant trip.",
+    "iecRef": "Per IEC 60255-13 & IEEE C37.91",
+    "realExample": "Protects a 20 MVA power transformer, utilizing 2nd harmonic FFT restraint (typically 15%) to prevent false tripping during inrush energization.",
+    "formula": "I_diff = |I_HV - I_LV| > k · I_bias",
+    "category": "Relays"
+  },
+  "ANSI 67": {
+    "term": "ANSI 67 (Directional Overcurrent Relay)",
+    "plainEnglish": "An overcurrent relay that uses voltage phase angle polarization to determine whether current is flowing forward into a fault or backward into the grid.",
+    "iecRef": "Per IEC 60255-151",
+    "realExample": "Essential for parallel transformer feeds and ring distribution networks so only the damaged cable branch isolates.",
+    "formula": "Trips when I > Is AND angle(V, I) falls within maximum torque angle sector",
+    "category": "Relays"
+  },
+  "ANSI 27": {
+    "term": "ANSI 27 (Undervoltage Relay)",
+    "plainEnglish": "A voltage monitoring relay that trips or starts backup generators when busbar voltage drops below an acceptable operating limit (e.g., 80% nominal).",
+    "iecRef": "Per IEC 60255-127",
+    "realExample": "Used in motor control centers to shed large induction motors upon utility supply dip, preventing simultaneous uncoordinated stall inrush.",
+    "formula": "Trips when V_measured < V_set for duration t > t_delay",
+    "category": "Relays"
+  },
+  "ANSI 59": {
+    "term": "ANSI 59 (Overvoltage Relay)",
+    "plainExample": "Monitors electrical bus voltage and trips when voltage exceeds safe limits due to sudden load rejection, generator runaway, or solar PV grid back-feeding.",
+    "iecRef": "Per IEC 60255-127",
+    "realExample": "Solar farm grid-tie inverters trip on ANSI 59 if voltage climbs above 110% of nominal (253V) on sunny afternoons.",
+    "formula": "Trips when V_measured > V_set",
+    "category": "Relays"
+  },
+  "ZSI": {
+    "term": "ZSI (Zone Selective Interlocking)",
+    "plainEnglish": "A digital communication wire between upstream and downstream circuit breakers: when a downstream breaker senses a fault, it sends a block signal to the upstream breaker, achieving 50 ms instantaneous clearance with 100% selectivity.",
+    "iecRef": "Per IEC 60947-2 Annex A & IEEE 1584",
+    "realExample": "In an industrial switchboard, a main bus fault is cleared in 50 ms because no downstream breaker sends a restraint signal, drastically reducing arc flash risk.",
+    "formula": "t_trip = 50ms if unrestrained; t_trip = tsd if restraint signal received",
+    "category": "Selectivity"
+  },
+  "Cascading": {
+    "term": "Cascading / Back-Up Protection",
+    "plainEnglish": "An IEC design technique where an upstream current-limiting circuit breaker reduces the prospective peak fault current, allowing cheaper downstream breakers with lower breaking capacity (Icu < prospective fault) to be safely installed.",
+    "iecRef": "Per IEC 60947-2 Annex A & IEC 60364-4-43",
+    "realExample": "An upstream 50 kA Compact NSX MCCB limits a 35 kA fault to only 9 kA peak, allowing economical 10 kA Acti9 MCBs to be installed downstream.",
+    "formula": "Icu_enhanced ≥ Prospective Short-Circuit Current",
+    "category": "Selectivity"
+  },
+  "Arc Chute": {
+    "term": "Arc Chute (De-ion Plates)",
+    "plainEnglish": "A stack of insulated parallel steel splitter plates inside a circuit breaker that magnetically attracts, elongates, cools, and splits an electric arc into series sub-arcs to create high back-EMF and extinguish the plasma.",
+    "iecRef": "Per IEC 60947-2 / IEC 60898-1",
+    "realExample": "When a 10kA short circuit opens contact tips, the magnetic blowout field forces the 6000°C plasma arc into 12 de-ion splitter plates, splitting it into 12 mini-arcs of 30V each (360V total arc voltage) to quench the current in < 5 ms.",
+    "formula": "V_arc_total = N_plates × V_cathode_anode_drop",
+    "category": "Physics"
+  },
+  "Bimetal": {
+    "term": "Bimetallic Strip (Thermal Overload)",
+    "plainEnglish": "A mechanical element made of two bonded metals with different thermal expansion coefficients (e.g., brass and invar) that bends predictably as I²R heating increases, tripping a latch mechanism during sustained overloads.",
+    "iecRef": "Per IEC 60947-4-1 & IEC 60898-1",
+    "realExample": "Provides the inverse-time curve for domestic MCBs, deflecting over 30 seconds for a 2× overload or 10 minutes for a 1.25× overload.",
+    "formula": "Deflection δ = k · (α₁ - α₂) · ΔT · L² / d",
+    "category": "Physics"
+  },
+  "Rogowski Coil": {
+    "term": "Rogowski Coil (Electronic Current Sensor)",
+    "plainEnglish": "A non-magnetic air-core toroidal sensor placed around conductors that produces an output voltage strictly proportional to the rate of change of current (di/dt), offering infinite linearity with zero magnetic core saturation.",
+    "iecRef": "Per IEC 61869-10",
+    "realExample": "Modern electronic trip units (Micrologic, Ekip) use internal Rogowski coils to accurately measure faults up to 100 kA without heavy iron CTs.",
+    "formula": "v(t) = -M · (di / dt); i(t) = -(1/M) ∫ v(t) dt",
+    "category": "Relays"
+  },
+  "Buchholz Relay": {
+    "term": "Buchholz Relay (ANSI 63)",
+    "plainEnglish": "A mechanical gas-actuated safety relay mounted on the pipe between an oil-filled transformer tank and its oil conservator to detect slow gas accumulation (alarm) or rapid oil surge during internal arcing (instant trip).",
+    "iecRef": "Per IEC 60076-1 / DIN 42566",
+    "realExample": "An arcing inter-turn winding fault in a 33/11kV oil transformer generates hydrogen and methane gas that rises into the Buchholz chamber, tilting a mercury/reed switch to sound an alarm in the control room.",
+    "formula": "Gas volume threshold: 200 to 300 cm³; Oil surge velocity: 1.0 to 2.0 m/s",
+    "category": "Transformer"
+  },
+  "P-V Nose Curve": {
+    "term": "P-V Nose Curve (Voltage Stability & Saddle-Node Bifurcation)",
+    "plainEnglish": "A power systems curve plotting bus voltage versus real power transfer (MW). The curve features a top stable operating region and a 'nose point' (maximum loadability limit) below which progressive voltage collapse occurs.",
+    "iecRef": "Per IEEE PES Power System Stability Subcommittee / CIGRE 38.02.14",
+    "realExample": "During heavy air conditioning peak hours on long radial transmission lines, increasing load beyond the nose point causes voltage to spiral downward uncontrollably despite generator field boosting.",
+    "formula": "P_max = (E² / 2X) · [1 - sin(θ)] (Maximum transfer capability)",
+    "category": "Load Flow"
+  },
+  "Adiabatic Equation": {
+    "term": "Adiabatic Equation (Cable Thermal Withstand)",
+    "plainEnglish": "The fundamental thermodynamic equation that calculates the minimum conductor cross-sectional area required to survive a short-circuit without insulation melting, assuming all heat is retained in the copper conductor during fast clearance (< 5s).",
+    "iecRef": "Per IEC 60364-5-54 Clause 543.1.2 & BS 7671",
+    "realExample": "For a 10 kA fault cleared by an MCCB in 0.08 s protecting PVC copper cable (k = 115), the minimum safe cable size is S = √(10000² × 0.08) / 115 = 24.6 mm² (next standard: 25 mm²).",
+    "formula": "S = √(I² · t) / k  <=>  I²t ≤ k² · S²",
+    "category": "Physics"
+  },
+  "Touch Voltage (Ut)": {
+    "term": "Touch Voltage (Ut / Maximum Safe Voltage)",
+    "plainEnglish": "The electrical potential difference between conductive parts simultaneously accessible by a person's hands and feet during an insulation breakdown fault.",
+    "iecRef": "Per IEC 60364-4-41 Clause 411.3.2 & IEC 60479-1",
+    "realExample": "Under normal dry indoor conditions, conventional touch voltage limit is 50V AC (25V AC for wet locations like construction sites and swimming pools). Fault disconnection must occur within 0.4s at 230V TN systems.",
+    "formula": "Ut = Ifault × RE ≤ 50 V AC (for TN/TT systems)",
+    "category": "RCD"
+  }
+}
