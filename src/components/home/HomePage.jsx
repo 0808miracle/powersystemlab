@@ -311,13 +311,23 @@ export default function HomePage({ onSelectLab }) {
     { code: 'IEC 60479-1', title: 'Effects of Current on Human Beings' }
   ];
 
+  const primaryButtonClass = 'w-full sm:w-auto min-h-[56px] px-7 bg-gradient-to-r from-emerald-500 via-cyan-500 to-[#5B8DEF] hover:from-emerald-400 hover:via-cyan-400 hover:to-blue-500 text-white font-black text-base rounded-2xl shadow-[0_18px_40px_rgba(24,118,255,0.28)] flex items-center justify-center gap-3 cursor-pointer active:scale-[0.98] transition-all border border-emerald-300/30';
+  const secondaryButtonClass = 'w-full sm:w-auto min-h-[56px] px-7 bg-[#101827] hover:bg-[#162235] text-slate-100 hover:text-white font-bold text-base rounded-2xl border border-[#2C486F] hover:border-blue-500/70 flex items-center justify-center gap-3 cursor-pointer transition-all active:scale-[0.98] shadow-lg shadow-black/20';
+  const tertiaryButtonClass = 'px-3 py-1.5 rounded-xl bg-[#D4AF37]/12 hover:bg-[#D4AF37]/18 border border-[#D4AF37]/40 text-[#FDE047] font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer min-h-[36px]';
+  const sectionShellClass = 'relative overflow-hidden rounded-[28px] border border-[#1E2538] bg-[#0D121C] shadow-[0_20px_60px_rgba(2,6,23,0.35)]';
+  const featureBlocks = [
+    { label: 'Interactive Lab Count', value: '13', tone: 'blue', icon: Layers },
+    { label: 'Standards Covered', value: '7', tone: 'emerald', icon: ShieldCheck },
+    { label: 'Technical Guides', value: '5', tone: 'purple', icon: BookOpen }
+  ];
+
   return (
     <div className="w-full min-h-full bg-[#080A0F] text-slate-100 selection:bg-[#5B8DEF]/30">
       
       {/* 1. HERO SECTION */}
       <section className="relative w-full px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16 pb-12 sm:pb-16 border-b border-[#1E2538] overflow-hidden">
         {/* Ambient background glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-b from-[#5B8DEF]/15 via-blue-950/10 to-transparent blur-3xl pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-87.5 bg-linear-to-b from-[#5B8DEF]/15 via-blue-950/10 to-transparent blur-3xl pointer-events-none" />
 
         <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center">
           {/* Top Badge */}
@@ -338,7 +348,7 @@ export default function HomePage({ onSelectLab }) {
             className="text-[28px] sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white max-w-4xl"
           >
             Learn Protection Engineering by{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-blue-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">
               Breaking Circuits.
             </span>
           </motion.h1>
@@ -364,7 +374,7 @@ export default function HomePage({ onSelectLab }) {
               <button
                 type="button"
                 onClick={() => startLab(nextLabConfig.id)}
-                className="w-full sm:w-auto min-h-[56px] px-8 bg-gradient-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white font-black text-base rounded-2xl shadow-xl shadow-emerald-950/50 flex items-center justify-center gap-3 cursor-pointer active:scale-95 transition-all border border-emerald-300/40"
+                className={primaryButtonClass}
               >
                 <Sparkles className="w-5 h-5 text-amber-300" />
                 <span>Next Up: {nextLabConfig.name} (+{nextLabConfig.xp} XP)</span>
@@ -374,7 +384,7 @@ export default function HomePage({ onSelectLab }) {
               <button
                 type="button"
                 onClick={() => startLab('fuse_lab')}
-                className="w-full sm:w-auto min-h-[56px] px-8 bg-gradient-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white font-black text-base rounded-2xl shadow-xl shadow-emerald-950/50 flex items-center justify-center gap-3 cursor-pointer active:scale-95 transition-all border border-emerald-300/40"
+                className={primaryButtonClass}
               >
                 <Play className="w-5 h-5 text-emerald-200 fill-emerald-200" />
                 <span>Start Learning Path (Level 1)</span>
@@ -388,11 +398,28 @@ export default function HomePage({ onSelectLab }) {
                 const el = document.getElementById('sandbox-section');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="w-full sm:w-auto min-h-[56px] px-8 bg-[#12151E] hover:bg-[#1E2538] text-blue-300 hover:text-white font-bold text-base rounded-2xl border border-blue-800/60 flex items-center justify-center gap-3 cursor-pointer transition-all active:scale-95 shadow-lg"
+              className={secondaryButtonClass}
             >
               <Compass className="w-5 h-5 text-cyan-400" />
               <span>Explore Sandbox Grid</span>
             </button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-mono"
+          >
+            {['13 Interactive Labs', 'IEC & IEEE Standards', 'Live Fault Physics'].map((item) => (
+              <span
+                key={item}
+                className="inline-flex items-center gap-2 rounded-full border border-[#23314D] bg-[#0D1421]/80 px-3 py-1.5 text-slate-300 shadow-sm"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                {item}
+              </span>
+            ))}
           </motion.div>
 
           {/* Learning Progress Summary Dashboard Banner */}
@@ -400,11 +427,11 @@ export default function HomePage({ onSelectLab }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="mt-8 w-full max-w-2xl bg-[#121724]/90 border border-[#232D46] rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-md"
+            className="mt-8 w-full max-w-2xl border border-[#2B3B5C] rounded-3xl p-4 sm:p-5 shadow-[0_20px_45px_rgba(8,15,28,0.7)] backdrop-blur-md bg-[radial-gradient(circle_at_top_left,rgba(91,141,239,0.18),transparent_28%),linear-gradient(180deg,rgba(18,22,33,0.96),rgba(9,12,18,0.98))]"
           >
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4 w-full sm:w-auto">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-emerald-500/20 to-blue-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
                   <Award className="w-6 h-6 text-emerald-400" />
                 </div>
                 <div className="text-left flex-1">
@@ -435,22 +462,13 @@ export default function HomePage({ onSelectLab }) {
                   <span>{streak}d</span>
                 </div>
 
-                {/* Certificates Button */}
-                <button
-                  type="button"
-                  onClick={() => startLab('certificates')}
-                  className="px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#FDE047] font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer min-h-[36px]"
-                >
-                  <Award className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Certificates</span>
-                </button>
               </div>
             </div>
 
             {/* Progress Bar Track */}
             <div className="mt-3.5 w-full h-2 bg-[#090C13] rounded-full overflow-hidden border border-[#1A2234]">
               <div 
-                className="h-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-[#5B8DEF] rounded-full transition-all duration-700 shadow-sm"
+                className="h-full bg-linear-to-r from-emerald-500 via-cyan-400 to-[#5B8DEF] rounded-full transition-all duration-700 shadow-sm"
                 style={{ width: `${Math.max(3, (completedLabs.length / TOTAL_LABS) * 100)}%` }}
               />
             </div>
@@ -458,20 +476,56 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 2. HOW IT WORKS STRIP */}
+      {/* 2. FEATURE BLOCKS / HIGHLIGHTS */}
+      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {featureBlocks.map(({ label, value, tone, icon: Icon }) => (
+            <div
+              key={label}
+              className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-lg ${
+                tone === 'blue'
+                  ? 'border-blue-500/30 bg-linear-to-br from-blue-500/10 via-[#111827] to-[#0D121C]'
+                  : tone === 'emerald'
+                  ? 'border-emerald-500/30 bg-linear-to-br from-emerald-500/10 via-[#111827] to-[#0D121C]'
+                  : 'border-purple-500/30 bg-linear-to-br from-purple-500/10 via-[#111827] to-[#0D121C]'
+              }`}
+            >
+              <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-transparent via-white/60 to-transparent opacity-70" />
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-slate-400">{label}</div>
+                  <div className="mt-2 text-3xl sm:text-4xl font-black text-white leading-none">{value}</div>
+                </div>
+                <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${
+                  tone === 'blue'
+                    ? 'bg-blue-500/12 border-blue-500/30 text-blue-300'
+                    : tone === 'emerald'
+                    ? 'bg-emerald-500/12 border-emerald-500/30 text-emerald-300'
+                    : 'bg-purple-500/12 border-purple-500/30 text-purple-300'
+                }`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. HOW IT WORKS STRIP */}
       <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 border-b border-[#1E2538]">
         <div className="text-center mb-6">
-          <div className="text-[11px] font-mono font-bold text-[#5B8DEF] uppercase tracking-widest">
-            Simple 3-Step Learning Process
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] font-mono font-bold text-[#5B8DEF] uppercase tracking-widest shadow-lg shadow-blue-950/10">
+            <Layers className="w-3.5 h-3.5" />
+            <span>Simple 3-Step Learning Process</span>
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight mt-3">
             How Power Systems Lab Works
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1 */}
-          <div className="p-4 rounded-2xl bg-[#101420] border border-[#1E273C] flex items-center gap-3.5 min-h-[48px] shadow-md hover:border-blue-500/50 transition-colors">
+          <div className="p-4 rounded-2xl bg-linear-to-br from-blue-500/8 to-[#101420] border border-blue-500/20 flex items-center gap-3.5 min-h-12 shadow-[0_10px_30px_rgba(59,130,246,0.08)] hover:border-blue-500/50 hover:shadow-[0_18px_35px_rgba(59,130,246,0.18)] transition-all">
             <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 font-mono font-extrabold text-sm shrink-0">
               1
             </div>
@@ -487,7 +541,7 @@ export default function HomePage({ onSelectLab }) {
           </div>
 
           {/* Card 2 */}
-          <div className="p-4 rounded-2xl bg-[#101420] border border-[#1E273C] flex items-center gap-3.5 min-h-[48px] shadow-md hover:border-amber-500/50 transition-colors">
+          <div className="p-4 rounded-2xl bg-linear-to-br from-amber-500/8 to-[#101420] border border-amber-500/20 flex items-center gap-3.5 min-h-12 shadow-[0_10px_30px_rgba(245,158,11,0.08)] hover:border-amber-500/50 hover:shadow-[0_18px_35px_rgba(245,158,11,0.18)] transition-all">
             <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-extrabold text-sm shrink-0">
               2
             </div>
@@ -503,7 +557,7 @@ export default function HomePage({ onSelectLab }) {
           </div>
 
           {/* Card 3 */}
-          <div className="p-4 rounded-2xl bg-[#101420] border border-[#1E273C] flex items-center gap-3.5 min-h-[48px] shadow-md hover:border-emerald-500/50 transition-colors">
+          <div className="p-4 rounded-2xl bg-linear-to-br from-emerald-500/8 to-[#101420] border border-emerald-500/20 flex items-center gap-3.5 min-h-12 shadow-[0_10px_30px_rgba(16,185,129,0.08)] hover:border-emerald-500/50 hover:shadow-[0_18px_35px_rgba(16,185,129,0.18)] transition-all">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-extrabold text-sm shrink-0">
               3
             </div>
@@ -520,33 +574,35 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 3. GUIDED PATH SECTION (Replaces old roadmap) */}
-      <section id="guided-path" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
-          <div>
-            <div className="text-xs font-bold font-mono text-[#5B8DEF] uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <Compass className="w-4 h-4 text-[#5B8DEF]" />
-              <span>Protection Learning Path</span>
+      {/* 4. GUIDED PATH SECTION (Replaces old roadmap) */}
+      <section id="guided-path" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538] bg-linear-to-b from-[#0A0E16] via-[#0B111B] to-[#0A0D14]">
+        <div className={`${sectionShellClass} p-4 sm:p-5 mb-8`}>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold font-mono text-[#5B8DEF] uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-[#5B8DEF]" />
+                <span>Protection Learning Path</span>
+              </div>
+              <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+                Your Guided Path — from Easy to Expert
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                Structured step-by-step from single component physics to multi-bus power system studies.
+              </p>
             </div>
-            <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
-              Your Guided Path — from Easy to Expert
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
-              Structured step-by-step from single component physics to multi-bus power system studies.
-            </p>
-          </div>
 
-          <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-slate-400 bg-[#121622] px-3 py-1.5 rounded-xl border border-[#1E273C] shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" /> Foundation
-            <span className="w-2 h-2 rounded-full bg-amber-400 ml-2" /> Intermediate
-            <span className="w-2 h-2 rounded-full bg-purple-400 ml-2" /> Advanced
+            <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-slate-400 bg-[#121622] px-3 py-1.5 rounded-xl border border-[#1E273C] shrink-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" /> Foundation
+              <span className="w-2 h-2 rounded-full bg-amber-400 ml-2" /> Intermediate
+              <span className="w-2 h-2 rounded-full bg-purple-400 ml-2" /> Advanced
+            </div>
           </div>
         </div>
 
         {/* Vertical Journey Map Container with Connector Line */}
         <div className="relative space-y-12">
           {/* Vertical Connector Line (Desktop) */}
-          <div className="hidden md:block absolute left-8 top-10 bottom-10 w-0.5 bg-gradient-to-b from-emerald-500 via-amber-500 to-purple-500 opacity-40 z-0 pointer-events-none" />
+          <div className="hidden md:block absolute left-8 top-10 bottom-10 w-0.5 bg-linear-to-b from-emerald-500 via-amber-500 to-purple-500 opacity-40 z-0 pointer-events-none" />
 
           {pathLevels.map((lvl) => (
             <div key={lvl.level} className="relative z-10 space-y-4">
@@ -570,7 +626,7 @@ export default function HomePage({ onSelectLab }) {
               {/* Horizontal Scroll / Grid of Cards */}
               <div className="relative group">
                 {/* Mobile Edge Fade Gradient Hints */}
-                <div className="md:hidden absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#080A0F] to-transparent z-20 pointer-events-none" />
+                <div className="md:hidden absolute right-0 top-0 bottom-0 w-8 bg-linear-to-l from-[#080A0F] to-transparent z-20 pointer-events-none" />
 
                 <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto pb-3 snap-x scrollbar-none">
                   {lvl.labs.map((lab) => {
@@ -584,17 +640,24 @@ export default function HomePage({ onSelectLab }) {
                       <div
                         key={lab.id}
                         onClick={() => startLab(lab.id)}
-                        className={`snap-start shrink-0 w-[270px] sm:w-[280px] md:w-auto p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between cursor-pointer relative group/card min-h-[220px] ${
+                        className={`snap-start shrink-0 w-67.5 sm:w-70 md:w-auto p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between cursor-pointer relative group/card min-h-55 overflow-hidden ${
                           isNext
                             ? 'bg-[#121929] border-blue-400 ring-2 ring-blue-500/60 shadow-2xl shadow-blue-950/80 scale-[1.02]'
                             : isCompleted
                             ? 'bg-[#0D1617] border-emerald-500/60 hover:border-emerald-400 shadow-lg shadow-emerald-950/30'
-                            : 'bg-[#101420] border-[#1E2638] hover:border-slate-500 shadow-md'
+                            : lvl.level === 1
+                            ? 'bg-linear-to-br from-emerald-500/6 via-[#101420] to-[#101420] border-emerald-500/25 hover:border-emerald-400/60 shadow-[0_18px_30px_rgba(16,185,129,0.08)]'
+                            : lvl.level === 2
+                            ? 'bg-linear-to-br from-amber-500/6 via-[#101420] to-[#101420] border-amber-500/25 hover:border-amber-400/60 shadow-[0_18px_30px_rgba(245,158,11,0.08)]'
+                            : 'bg-linear-to-br from-purple-500/6 via-[#101420] to-[#101420] border-purple-500/25 hover:border-purple-400/60 shadow-[0_18px_30px_rgba(168,85,247,0.08)]'
                         }`}
                       >
+                        <div className={`absolute inset-x-0 top-0 h-1 ${
+                          lvl.level === 1 ? 'bg-linear-to-r from-emerald-400 to-emerald-500' : lvl.level === 2 ? 'bg-linear-to-r from-amber-400 to-amber-500' : 'bg-linear-to-r from-purple-400 to-purple-500'
+                        }`} />
                         {/* Glow indicator for NEXT lab */}
                         {isNext && (
-                          <div className="absolute -top-3 right-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 text-white font-mono font-black text-[10px] tracking-wider uppercase shadow-lg shadow-blue-950 flex items-center gap-1 border border-blue-300 animate-pulse">
+                          <div className="absolute -top-3 right-3 px-2.5 py-0.5 rounded-full bg-linear-to-r from-blue-600 to-emerald-500 text-white font-mono font-black text-[10px] tracking-wider uppercase shadow-lg shadow-blue-950 flex items-center gap-1 border border-blue-300 animate-pulse">
                             <Sparkles className="w-3 h-3 text-yellow-300" />
                             <span>START HERE</span>
                           </div>
@@ -686,9 +749,9 @@ export default function HomePage({ onSelectLab }) {
                               e.stopPropagation();
                               startLab(lab.id);
                             }}
-                            className={`w-full min-h-[44px] sm:min-h-[48px] px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md ${
+                            className={`w-full min-h-11 sm:min-h-12 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md ${
                               isNext
-                                ? 'bg-gradient-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white shadow-emerald-950/50'
+                                ? 'bg-linear-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white shadow-emerald-950/50'
                                 : isCompleted
                                 ? 'bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60'
                                 : 'bg-[#182032] hover:bg-[#202B42] text-blue-300 hover:text-white border border-[#263450]'
@@ -708,7 +771,7 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 4. SANDBOX SECTION (Existing 13-card rich grid) */}
+      {/* 5. SANDBOX SECTION (Existing 13-card rich grid) */}
       <section id="sandbox-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
           <div>
@@ -736,18 +799,29 @@ export default function HomePage({ onSelectLab }) {
                 key={card.id}
                 whileHover={{ y: -3 }}
                 onClick={() => startLab(card.tab)}
-                className={`p-4 sm:p-5 rounded-2xl bg-[#12151E] border ${
-                  isCompleted 
-                    ? 'border-emerald-500/70 ring-1 ring-emerald-500/40 shadow-emerald-950/40 shadow-xl' 
-                    : card.color
-                } transition-all duration-200 cursor-pointer shadow-lg flex flex-col justify-between relative overflow-hidden group min-h-[230px]`}
+                className={`p-4 sm:p-5 rounded-2xl bg-[#12151E] border relative overflow-hidden group min-h-57.5 transition-all duration-200 cursor-pointer shadow-lg flex flex-col justify-between ${
+                  isCompleted
+                    ? 'border-emerald-500/70 ring-1 ring-emerald-500/40 shadow-emerald-950/40 shadow-xl'
+                    : card.difficulty === 'FOUNDATION'
+                    ? 'border-emerald-500/30 bg-linear-to-br from-emerald-500/8 to-[#12151E] hover:border-emerald-400/70 shadow-emerald-950/20'
+                    : card.difficulty === 'INTERMEDIATE'
+                    ? 'border-amber-500/30 bg-linear-to-br from-amber-500/8 to-[#12151E] hover:border-amber-400/70 shadow-amber-950/20'
+                    : 'border-purple-500/30 bg-linear-to-br from-purple-500/8 to-[#12151E] hover:border-purple-400/70 shadow-purple-950/20'
+                }`}
               >
+                <div className={`absolute inset-x-0 top-0 h-1 ${
+                  card.difficulty === 'FOUNDATION'
+                    ? 'bg-linear-to-r from-emerald-400 to-emerald-500'
+                    : card.difficulty === 'INTERMEDIATE'
+                    ? 'bg-linear-to-r from-amber-400 to-amber-500'
+                    : 'bg-linear-to-r from-purple-400 to-purple-500'
+                }`} />
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between mb-3 pt-1">
                     <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${card.tagColor}`}>
                       {card.badge}
                     </span>
-                    
+
                     {/* Completion status badge */}
                     {isCompleted ? (
                       <span className="flex items-center gap-1 text-[10px] font-mono font-black text-emerald-300 bg-emerald-950/90 border border-emerald-600/70 px-2 py-0.5 rounded-full shadow-sm">
@@ -774,7 +848,13 @@ export default function HomePage({ onSelectLab }) {
 
                 <div>
                   {/* Stats & Time Spent Footer */}
-                  <div className="w-full h-10 bg-[#080A0F] rounded-xl border border-[#1e2538] px-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <div className={`w-full h-10 rounded-xl border px-3 flex items-center justify-between text-[11px] font-mono ${
+                    card.difficulty === 'FOUNDATION'
+                      ? 'bg-emerald-950/10 border-emerald-500/20 text-emerald-200'
+                      : card.difficulty === 'INTERMEDIATE'
+                      ? 'bg-amber-950/10 border-amber-500/20 text-amber-200'
+                      : 'bg-purple-950/10 border-purple-500/20 text-purple-200'
+                  }`}>
                     <div className="flex items-center gap-1.5">
                       {isCompleted ? (
                         <span className="text-emerald-400 font-bold flex items-center gap-1">
@@ -805,30 +885,24 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 5. CHALLENGE SCENARIOS (Pre-Built SLD Templates Moved Below Sandbox) */}
-      <section id="challenge-scenarios" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-bold font-mono text-purple-400 uppercase tracking-wider mb-1">
-              <Layers className="w-4 h-4 text-purple-400" />
-              <span>System Verification</span>
+      {/* 6. CHALLENGE SCENARIOS (Pre-Built SLD Templates Moved Below Sandbox) */}
+      <section id="challenge-scenarios" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538] bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.12),transparent_32%),linear-gradient(180deg,rgba(12,14,22,0.96),rgba(10,12,17,0.95))]">
+        <div className={`${sectionShellClass} p-4 sm:p-5 mb-8`}>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-bold font-mono text-purple-400 uppercase tracking-wider mb-1">
+                <Layers className="w-4 h-4 text-purple-400" />
+                <span>System Verification</span>
+              </div>
+              <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+                Challenge Scenarios — Prove Your Skills
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl leading-relaxed">
+                Pre-built contractor single-line diagrams (SLD templates) ready for selectivity testing, fault injection, and site verification. <span className="text-purple-300 font-semibold">Best after Level 2</span>.
+              </p>
             </div>
-            <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
-              Challenge Scenarios — Prove Your Skills
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl leading-relaxed">
-              Pre-built contractor single-line diagrams (SLD templates) ready for selectivity testing, fault injection, and site verification. <span className="text-purple-300 font-semibold">Best after Level 2</span>.
-            </p>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => startLab('templates')}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 text-purple-200 text-xs font-bold font-mono cursor-pointer transition-all hover:text-white shrink-0 shadow-md min-h-[40px]"
-          >
-            <span>View All 4 SLD Templates</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </div>
         </div>
 
         {/* 4 Cards Grid */}
@@ -858,7 +932,7 @@ export default function HomePage({ onSelectLab }) {
                 <div className="p-2 rounded-xl bg-[#080A0F] border border-[#1E2538] text-[10px] font-mono space-y-0.5">
                   <div className="flex justify-between text-slate-400">
                     <span>Incomer:</span>
-                    <strong className="text-slate-200 truncate max-w-[110px]">{template.specs.mainIncomer}</strong>
+                    <strong className="text-slate-200 truncate max-w-27.5">{template.specs.mainIncomer}</strong>
                   </div>
                   <div className="flex justify-between text-slate-400">
                     <span>Target:</span>
@@ -872,7 +946,7 @@ export default function HomePage({ onSelectLab }) {
                   href={getWhatsAppShareUrl(template)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-800 text-emerald-300 border border-emerald-700/60 flex items-center justify-center cursor-pointer transition-all min-w-[36px] min-h-[36px]"
+                  className="p-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-800 text-emerald-300 border border-emerald-700/60 flex items-center justify-center cursor-pointer transition-all min-w-9 min-h-9"
                   title="Share on WhatsApp"
                 >
                   <Share2 className="w-3.5 h-3.5" />
@@ -881,7 +955,7 @@ export default function HomePage({ onSelectLab }) {
                 <button
                   type="button"
                   onClick={() => openTemplateInLab(template)}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold cursor-pointer transition-all shadow-md shadow-purple-950/50 min-h-[36px]"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold cursor-pointer transition-all shadow-md shadow-purple-950/50 min-h-9"
                 >
                   <Zap className="w-3.5 h-3.5 text-yellow-300" />
                   <span>Load in Lab</span>
@@ -892,30 +966,24 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 6. STANDARDS & CONCEPTS COMPLIANCE BAR */}
-      <section id="standards-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <div className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>International Electrotechnical Commission &amp; IEEE Standards</span>
+      {/* 7. STANDARDS & CONCEPTS COMPLIANCE BAR */}
+      <section id="standards-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538] bg-linear-to-b from-[#0A1017] via-[#0B1019] to-[#0A0D14]">
+        <div className={`${sectionShellClass} p-4 sm:p-5 mb-6`}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>International Electrotechnical Commission &amp; IEEE Standards</span>
+              </div>
+              <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight mt-0.5">
+                Standards &amp; Verification Benchmarks
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Educational implementation of public curves, not certified compliance. Always verify with datasheet.
+              </p>
             </div>
-            <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight mt-0.5">
-              Standards &amp; Verification Benchmarks
-            </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Educational implementation of public curves, not certified compliance. Always verify with datasheet.
-            </p>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => startLab('standards')}
-            className="px-4 py-2 rounded-xl bg-[#161C2C] hover:bg-[#1F273D] text-blue-300 hover:text-white border border-blue-800/40 text-xs font-bold font-mono flex items-center gap-2 cursor-pointer transition-all shrink-0 self-start sm:self-auto min-h-[40px]"
-          >
-            <span>View All Standards &amp; ETAP Benchmarks</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -923,7 +991,7 @@ export default function HomePage({ onSelectLab }) {
             <div
               key={std.code}
               onClick={() => startLab('standards')}
-              className="px-3.5 py-2 rounded-xl bg-[#12151E] hover:bg-[#181D2C] hover:border-blue-500/40 border border-[#1E2538] flex items-center gap-2 text-xs cursor-pointer transition-all min-h-[36px]"
+              className="px-3.5 py-2 rounded-xl bg-[#12151E] hover:bg-[#181D2C] hover:border-blue-500/40 border border-[#1E2538] flex items-center gap-2 text-xs cursor-pointer transition-all min-h-9"
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span className="font-mono font-bold text-slate-200">{std.code}</span>
@@ -933,30 +1001,24 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 7. ENGINEERING BLOG & ARTICLES PREVIEW */}
-      <section id="articles-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <div className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
-              <BookOpen className="w-4 h-4 text-cyan-400" />
-              <span>Engineering Guides &amp; Deep Dives</span>
+      {/* 8. ENGINEERING BLOG & ARTICLES PREVIEW */}
+      <section id="articles-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538] bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),transparent_30%),linear-gradient(180deg,rgba(11,14,23,0.96),rgba(8,11,17,0.96))]">
+        <div className={`${sectionShellClass} p-4 sm:p-5 mb-6`}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
+                <BookOpen className="w-4 h-4 text-cyan-400" />
+                <span>Engineering Guides &amp; Deep Dives</span>
+              </div>
+              <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight mt-0.5">
+                Engineering Articles &amp; Protection Guides
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                5 In-depth technical articles with math, standards formulas, and interactive lab integration.
+              </p>
             </div>
-            <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight mt-0.5">
-              Engineering Articles &amp; Protection Guides
-            </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              5 In-depth technical articles with math, standards formulas, and interactive lab integration.
-            </p>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => startLab('blog')}
-            className="px-4 py-2 rounded-xl bg-[#141B2C] hover:bg-[#1C263F] text-cyan-300 hover:text-white border border-cyan-800/50 text-xs font-bold font-mono flex items-center gap-2 cursor-pointer transition-all shrink-0 self-start sm:self-auto min-h-[40px]"
-          >
-            <span>Read All 5 Articles</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -990,7 +1052,7 @@ export default function HomePage({ onSelectLab }) {
         </div>
       </section>
 
-      {/* 8. FOOTER */}
+      {/* 9. FOOTER */}
       <Footer />
     </div>
   );
