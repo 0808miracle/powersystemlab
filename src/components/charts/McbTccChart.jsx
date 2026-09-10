@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
 import { useMcbStore } from '../../store/useMcbStore.js';
 import { getMcbCurvePoints, MCB_CURVES } from '../../core/mcb/mcbPhysics.js';
@@ -93,7 +93,7 @@ export default function McbTccChart() {
         mode: 'lines',
         name: 'IEC 60898-1 Magnetic Tolerance Band',
         hoverinfo: 'text',
-        text: `IEC 60898-1 Magnetic Tolerance Band (${activeCurveInfo.multiplierRange}: ${magMinA}A – ${magMaxA}A)`
+        text: `IEC 60898-1 Magnetic Tolerance Band (${activeCurveInfo.multiplierRange}: ${magMinA}A â€“ ${magMaxA}A)`
       });
 
       ['B', 'C', 'D'].forEach((cType) => {
@@ -135,7 +135,7 @@ export default function McbTccChart() {
       y: [0.001, 10000],
       type: 'scatter',
       mode: 'lines',
-      name: `1.13×In Hold (${nonTripI}A)`,
+      name: `1.13Ã—In Hold (${nonTripI}A)`,
       line: { color: '#64748B', width: 1.2, dash: 'dash' }
     });
 
@@ -156,7 +156,7 @@ export default function McbTccChart() {
       type: 'scatter',
       mode: 'markers+text',
       name: 'Operating Point',
-      text: [isSimulating ? `⚡ ${currentI}A, ${currentT}s` : mcbState === 'TRIPPED' ? `💥 TRIP (${currentT}s)` : `${currentI}A`],
+      text: [isSimulating ? `âš¡ ${currentI}A, ${currentT}s` : mcbState === 'TRIPPED' ? `ðŸ’¥ TRIP (${currentT}s)` : `${currentI}A`],
       textposition: 'top center',
       textfont: { color: '#F87171', size: 11, family: 'JetBrains Mono' },
       marker: {
@@ -278,7 +278,7 @@ export default function McbTccChart() {
       )}
 
       {/* Plotly Canvas Container */}
-      <div className="flex-1 w-full min-h-[220px] max-h-[360px] relative">
+      <div className="flex-1 w-full min-h-55 max-h-[360px] relative">
         <PlotWrapper 
           data={plotData} 
           layout={layout} 
@@ -292,13 +292,14 @@ export default function McbTccChart() {
       <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] font-mono">
         <div className="p-2 rounded-lg bg-[#080A0F] border border-[#1E2538]">
           <span className="text-slate-400 block text-[10px]">1. Thermal Overload Zone:</span>
-          <span className="text-blue-300 font-semibold">1.13×In to {curveData.magneticThreshold}×In ({magThresh}A)</span>
+          <span className="text-blue-300 font-semibold">1.13Ã—In to {curveData.magneticThreshold}Ã—In ({magThresh}A)</span>
         </div>
         <div className="p-2 rounded-lg bg-[#080A0F] border border-[#1E2538]">
           <span className="text-slate-400 block text-[10px]">2. Magnetic Instantaneous Zone:</span>
-          <span className="text-amber-400 font-semibold">&ge; {curveData.magneticThreshold}×In (&le; 10 ms)</span>
+          <span className="text-amber-400 font-semibold">&ge; {curveData.magneticThreshold}Ã—In (&le; 10 ms)</span>
         </div>
       </div>
     </div>
   );
 }
+

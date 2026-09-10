@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -69,7 +69,7 @@ export default function ArcFlashLeftPanel() {
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-[#1E2538]">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-gradient-to-br from-amber-500/20 to-red-500/20 border border-amber-500/30 text-amber-400">
+          <div className="p-2 rounded-xl bg-linear-to-br from-amber-500/20 to-red-500/20 border border-amber-500/30 text-amber-400">
             <Flame className="w-5 h-5" />
           </div>
           <div>
@@ -413,10 +413,10 @@ export default function ArcFlashLeftPanel() {
           disabled={isBlasting}
           className={`w-full py-3 px-4 rounded-2xl font-black text-xs flex items-center justify-center gap-2 uppercase tracking-wider transition-all shadow-lg cursor-pointer ${
             isBlasting
-              ? 'bg-gradient-to-r from-red-600 via-amber-500 to-rose-600 text-white animate-pulse shadow-red-950/80 scale-[0.99]'
+              ? 'bg-linear-to-r from-red-600 via-amber-500 to-rose-600 text-white animate-pulse shadow-red-950/80 scale-[0.99]'
               : result.isDangerous
-              ? 'bg-gradient-to-r from-purple-600 via-red-600 to-pink-600 hover:from-purple-500 hover:to-red-500 text-white shadow-purple-950/80'
-              : 'bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-black shadow-amber-950/80'
+              ? 'bg-linear-to-r from-purple-600 via-red-600 to-pink-600 hover:from-purple-500 hover:to-red-500 text-white shadow-purple-950/80'
+              : 'bg-linear-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-black shadow-amber-950/80'
           }`}
         >
           <Flame className={`w-4 h-4 ${isBlasting ? 'animate-bounce' : ''}`} />
@@ -427,3 +427,4 @@ export default function ArcFlashLeftPanel() {
     </div>
   );
 }
+

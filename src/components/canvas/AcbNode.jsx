@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -70,16 +70,16 @@ export default function AcbNode({ isConnectable }) {
       {/* Main Rugged Industrial ACB Switchgear Enclosure (Bigger Size: 380px wide) */}
       <div className={`w-[360px] sm:w-[390px] rounded-3xl border-2 transition-all duration-300 shadow-2xl p-4 flex flex-col gap-3 relative overflow-hidden backdrop-blur-xl ${
         isTripped 
-          ? 'bg-gradient-to-b from-[#1c1214] via-[#12151e] to-[#0a0d14] border-red-600/90 shadow-red-950/60 ring-2 ring-red-500/30' 
+          ? 'bg-linear-to-b from-[#1c1214] via-[#12151e] to-[#0a0d14] border-red-600/90 shadow-red-950/60 ring-2 ring-red-500/30' 
           : isFaultActive 
-          ? 'bg-gradient-to-b from-[#241315] via-[#12151e] to-[#0a0d14] border-yellow-500 shadow-yellow-950/80 animate-pulse'
-          : 'bg-gradient-to-b from-[#141824] via-[#10131c] to-[#0a0c12] border-[#2B354F] shadow-black/80'
+          ? 'bg-linear-to-b from-[#241315] via-[#12151e] to-[#0a0d14] border-yellow-500 shadow-yellow-950/80 animate-pulse'
+          : 'bg-linear-to-b from-[#141824] via-[#10131c] to-[#0a0c12] border-[#2B354F] shadow-black/80'
       }`}>
 
         {/* Top Header: Brand, Model & Utilization Category B */}
         <div className="flex items-center justify-between pb-2 border-b border-[#232B40]">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white shadow-md">
+            <div className="p-2 rounded-xl bg-linear-to-br from-blue-600 to-indigo-800 text-white shadow-md">
               <Layers className="w-5 h-5" />
             </div>
             <div>
@@ -92,7 +92,7 @@ export default function AcbNode({ isConnectable }) {
                 </span>
               </div>
               <span className="text-[10px] text-slate-400 font-mono">
-                {ratingA}A Frame • Icu {icukA}kA • Icw 50kA ({icwDurationSec}s)
+                {ratingA}A Frame â€¢ Icu {icukA}kA â€¢ Icw 50kA ({icwDurationSec}s)
               </span>
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function AcbNode({ isConnectable }) {
             <motion.div
               animate={{ x: carriageOffset }}
               transition={{ type: 'spring', damping: 20, stiffness: 180 }}
-              className="relative z-10 px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-700 to-indigo-700 border border-blue-400 shadow-lg text-white text-[11px] font-bold font-mono flex items-center gap-1.5"
+              className="relative z-10 px-3 py-1.5 rounded-lg bg-linear-to-r from-blue-700 to-indigo-700 border border-blue-400 shadow-lg text-white text-[11px] font-bold font-mono flex items-center gap-1.5"
             >
               <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
               <span>Carriage ({drawoutPosition.slice(0, 4)})</span>
@@ -151,7 +151,7 @@ export default function AcbNode({ isConnectable }) {
             <button
               type="button"
               onClick={() => setDrawoutPosition('CONNECTED')}
-              className={`py-1.5 px-2 rounded-lg text-[10px] font-bold font-mono border transition-all cursor-pointer min-h-[36px] ${
+              className={`py-1.5 px-2 rounded-lg text-[10px] font-bold font-mono border transition-all cursor-pointer min-h-9 ${
                 isConnected
                   ? 'bg-emerald-900/70 text-emerald-200 border-emerald-500 shadow-sm'
                   : 'bg-[#121622] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -162,7 +162,7 @@ export default function AcbNode({ isConnectable }) {
             <button
               type="button"
               onClick={() => setDrawoutPosition('TEST')}
-              className={`py-1.5 px-2 rounded-lg text-[10px] font-bold font-mono border transition-all cursor-pointer min-h-[36px] ${
+              className={`py-1.5 px-2 rounded-lg text-[10px] font-bold font-mono border transition-all cursor-pointer min-h-9 ${
                 isTest
                   ? 'bg-amber-900/70 text-amber-200 border-amber-500 shadow-sm'
                   : 'bg-[#121622] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -173,7 +173,7 @@ export default function AcbNode({ isConnectable }) {
             <button
               type="button"
               onClick={() => setDrawoutPosition('DISCONNECTED')}
-              className={`py-1.5 px-2 rounded-lg text-[10px] font-bold font-mono border transition-all cursor-pointer min-h-[36px] ${
+              className={`py-1.5 px-2 rounded-lg text-[10px] font-bold font-mono border transition-all cursor-pointer min-h-9 ${
                 isDisconnected
                   ? 'bg-slate-800 text-slate-200 border-slate-500 shadow-sm'
                   : 'bg-[#121622] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -199,7 +199,7 @@ export default function AcbNode({ isConnectable }) {
           {/* Realistic Graphic Contact Mechanism & Arc Splitting Chamber */}
           <div className="relative h-24 rounded-xl bg-[#050608] border border-[#1e2538] p-3 flex items-center justify-between overflow-hidden">
             {/* Left Fixed Copper Contact Block */}
-            <div className="w-10 h-16 rounded bg-gradient-to-b from-amber-600 to-amber-800 border border-amber-400/80 shadow-md flex flex-col justify-between items-center py-1 z-10">
+            <div className="w-10 h-16 rounded bg-linear-to-b from-amber-600 to-amber-800 border border-amber-400/80 shadow-md flex flex-col justify-between items-center py-1 z-10">
               <span className="text-[8px] font-bold text-amber-200 font-mono">STAB L1</span>
               <div className="w-4 h-3 bg-slate-300 rounded-sm shadow-inner" title="Silver-Nickel Contact Pad" />
               <div className="w-2 h-2 bg-amber-400 rounded-full" />
@@ -212,7 +212,7 @@ export default function AcbNode({ isConnectable }) {
                 {[1, 2, 3, 4, 5, 6, 7].map((plate) => (
                   <div 
                     key={plate} 
-                    className="h-14 w-1.5 bg-gradient-to-b from-slate-400 via-slate-600 to-slate-700 rounded-sm border-t border-slate-300"
+                    className="h-14 w-1.5 bg-linear-to-b from-slate-400 via-slate-600 to-slate-700 rounded-sm border-t border-slate-300"
                     title={`De-ion Splitter Plate #${plate}`}
                   />
                 ))}
@@ -253,7 +253,7 @@ export default function AcbNode({ isConnectable }) {
                 y: isClosed ? 0 : -8
               }}
               transition={{ type: 'spring', damping: 18, stiffness: 220 }}
-              className="w-10 h-16 rounded bg-gradient-to-b from-amber-600 to-amber-800 border border-amber-400/80 shadow-md flex flex-col justify-between items-center py-1 origin-bottom-right z-10"
+              className="w-10 h-16 rounded bg-linear-to-b from-amber-600 to-amber-800 border border-amber-400/80 shadow-md flex flex-col justify-between items-center py-1 origin-bottom-right z-10"
             >
               <span className="text-[8px] font-bold text-amber-200 font-mono">MOVING</span>
               <div className="w-4 h-3 bg-slate-300 rounded-sm shadow-inner" title="Silver-Nickel Contact Pad" />
@@ -268,9 +268,9 @@ export default function AcbNode({ isConnectable }) {
             <span className="text-[10px] text-slate-400 block">Trip Unit: MicroLogic 6.0A</span>
             <div className="flex items-center gap-1 text-slate-200 font-bold">
               <span>Ir={Ir}A</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-slate-500">â€¢</span>
               <span>Isd={Isd}A</span>
-              <span className="text-slate-500">•</span>
+              <span className="text-slate-500">â€¢</span>
               <span>tsd={tsdSec}s</span>
             </div>
           </div>
@@ -301,7 +301,7 @@ export default function AcbNode({ isConnectable }) {
             type="button"
             onClick={chargeSpring}
             disabled={springCharged}
-            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1 active:scale-95 ${
+            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-11 flex items-center justify-center gap-1 active:scale-95 ${
               !springCharged
                 ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-400 shadow-md shadow-amber-950 animate-pulse'
                 : 'bg-[#121622] text-slate-500 border-[#1E2538] cursor-not-allowed'
@@ -316,7 +316,7 @@ export default function AcbNode({ isConnectable }) {
             type="button"
             onClick={closeAcb}
             disabled={isClosed}
-            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1 active:scale-95 ${
+            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-11 flex items-center justify-center gap-1 active:scale-95 ${
               isClosed
                 ? 'bg-[#121622] text-slate-500 border-[#1E2538] cursor-not-allowed'
                 : 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-950'
@@ -330,7 +330,7 @@ export default function AcbNode({ isConnectable }) {
           <button
             type="button"
             onClick={isTripped ? resetAcb : openAcb}
-            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1 active:scale-95 ${
+            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-11 flex items-center justify-center gap-1 active:scale-95 ${
               isTripped
                 ? 'bg-red-600 hover:bg-red-500 text-white border-red-400 shadow-md shadow-red-950 animate-pulse'
                 : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-600'
@@ -352,3 +352,4 @@ export default function AcbNode({ isConnectable }) {
     </div>
   );
 }
+

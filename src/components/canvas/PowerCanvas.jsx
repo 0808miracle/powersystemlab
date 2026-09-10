@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+﻿import React, { useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -88,9 +88,9 @@ function PowerCanvasInner() {
           ) : isSimulating ? (
             /* Live Mini-Pill Badge during simulation */
             <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-amber-300">
-              <span>🔥 {simProgressPercent}%</span>
-              <span>•</span>
-              <span className="text-red-400">{isEquilibrium ? '∞ no trip' : `T-${remainingSec}s`}</span>
+              <span>ðŸ”¥ {simProgressPercent}%</span>
+              <span>â€¢</span>
+              <span className="text-red-400">{isEquilibrium ? 'âˆž no trip' : `T-${remainingSec}s`}</span>
             </div>
           ) : (
             <div className="flex items-center gap-1 text-[11px] text-emerald-400 font-medium truncate">
@@ -106,18 +106,18 @@ function PowerCanvasInner() {
             <button
               type="button"
               onClick={abortSimulation}
-              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] bg-red-950/90 hover:bg-red-900 text-red-200 text-xs font-bold font-mono rounded-xl border border-red-700/80 shadow-lg cursor-pointer transition-all active:scale-95 animate-pulse"
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-10 bg-red-950/90 hover:bg-red-900 text-red-200 text-xs font-bold font-mono rounded-xl border border-red-700/80 shadow-lg cursor-pointer transition-all active:scale-95 animate-pulse"
               title="Abort simulation and restore link"
             >
-              <span>{isEquilibrium ? '∞ no trip' : `T-${remainingSec}s`}</span>
-              <span className="px-1.5 py-0.2 rounded bg-black/40 border border-red-500/40 text-[10px]">✕ Abort</span>
+              <span>{isEquilibrium ? 'âˆž no trip' : `T-${remainingSec}s`}</span>
+              <span className="px-1.5 py-0.2 rounded bg-black/40 border border-red-500/40 text-[10px]">âœ• Abort</span>
             </button>
           ) : (
             <div className="hidden sm:flex items-center gap-2">
               <button
                 type="button"
                 onClick={resetCircuit}
-                className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 min-h-10 bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
                 title="Reset circuit breakers and replace blown fuse links"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
@@ -128,10 +128,10 @@ function PowerCanvasInner() {
                 type="button"
                 onClick={triggerFault}
                 disabled={fuseState === 'CLEARED'}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[40px] text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-10 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
                   fuseState === 'CLEARED'
                     ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
+                    : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
                 }`}
               >
                 <Zap className="w-3.5 h-3.5 text-yellow-300" />
@@ -188,3 +188,4 @@ export default function PowerCanvas() {
     </ReactFlowProvider>
   );
 }
+

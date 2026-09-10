@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+﻿import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import html2canvas from 'html2canvas';
 import { 
@@ -172,7 +172,7 @@ export default function CertificateModal({ certificateData, onClose }) {
           <div className="overflow-x-auto pb-2 flex justify-center">
             <div
               ref={certRef}
-              className="w-[660px] min-w-[660px] h-[460px] bg-gradient-to-br from-[#0A0E1A] via-[#0E1526] to-[#070A12] text-white p-7 rounded-2xl relative border-[6px] border-[#D4AF37] shadow-2xl flex flex-col justify-between overflow-hidden select-none"
+              className="w-[660px] min-w-[660px] h-[460px] bg-linear-to-br from-[#0A0E1A] via-[#0E1526] to-[#070A12] text-white p-7 rounded-2xl relative border-[6px] border-[#D4AF37] shadow-2xl flex flex-col justify-between overflow-hidden select-none"
               style={{
                 boxShadow: '0 0 40px rgba(212, 175, 55, 0.25), inset 0 0 25px rgba(212, 175, 55, 0.15)'
               }}
@@ -189,14 +189,14 @@ export default function CertificateModal({ certificateData, onClose }) {
               {/* Certificate Header */}
               <div className="text-center relative z-10">
                 <div className="flex items-center justify-center gap-2 mb-1">
-                  <div className="h-0.5 w-12 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+                  <div className="h-0.5 w-12 bg-linear-to-r from-transparent to-[#D4AF37]" />
                   <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#E5C158] font-bold">
                     POWER SYSTEMS SIMULATION & PROTECTION LAB
                   </span>
-                  <div className="h-0.5 w-12 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+                  <div className="h-0.5 w-12 bg-linear-to-l from-transparent to-[#D4AF37]" />
                 </div>
 
-                <h1 className="text-2xl font-serif font-black tracking-wide bg-gradient-to-r from-[#FDE047] via-[#FFF] to-[#E5C158] bg-clip-text text-transparent uppercase mt-1">
+                <h1 className="text-2xl font-serif font-black tracking-wide bg-linear-to-r from-[#FDE047] via-[#FFF] to-[#E5C158] bg-clip-text text-transparent uppercase mt-1">
                   CERTIFICATE OF COMPLETION
                 </h1>
                 <p className="text-[11px] font-sans text-slate-400 tracking-wider uppercase mt-0.5">
@@ -217,7 +217,7 @@ export default function CertificateModal({ certificateData, onClose }) {
                 <p className="text-xs font-serif italic text-slate-300 mt-2">
                   has completed the educational laboratory exercise in
                 </p>
-                <div className="mt-1.5 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500/20 via-blue-500/20 to-amber-500/20 border border-[#D4AF37]/50 shadow-inner">
+                <div className="mt-1.5 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-linear-to-r from-amber-500/20 via-blue-500/20 to-amber-500/20 border border-[#D4AF37]/50 shadow-inner">
                   <span className="text-sm font-bold text-[#FDE047] tracking-wide">
                     {labConfig.name} &bull; {labConfig.standard} Methods
                   </span>
@@ -243,7 +243,7 @@ export default function CertificateModal({ certificateData, onClose }) {
                 </div>
 
                 {/* Center: Gold Foil Seal Badge */}
-                <div className="w-18 h-18 rounded-full bg-gradient-to-tr from-[#996515] via-[#D4AF37] to-[#FFF8DC] p-0.5 shadow-xl flex items-center justify-center shrink-0">
+                <div className="w-18 h-18 rounded-full bg-linear-to-tr from-[#996515] via-[#D4AF37] to-[#FFF8DC] p-0.5 shadow-xl flex items-center justify-center shrink-0">
                   <div className="w-full h-full rounded-full bg-[#0B0F19] border border-[#D4AF37] flex flex-col items-center justify-center text-center p-1">
                     <Sparkles className="w-4 h-4 text-[#FDE047] mb-0.5" />
                     <span className="text-[7px] font-black uppercase text-[#D4AF37] leading-tight">
@@ -295,7 +295,7 @@ export default function CertificateModal({ certificateData, onClose }) {
             <button
               onClick={handleDownloadPng}
               disabled={isDownloading}
-              className="flex-1 sm:flex-initial min-h-[44px] px-6 bg-gradient-to-r from-[#D4AF37] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-amber-950/40 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 disabled:opacity-50"
+              className="flex-1 sm:flex-initial min-h-11 px-6 bg-linear-to-r from-[#D4AF37] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-amber-950/40 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>{isDownloading ? 'Generating Image...' : 'Download as PNG'}</span>
@@ -306,3 +306,4 @@ export default function CertificateModal({ certificateData, onClose }) {
     </div>
   );
 }
+

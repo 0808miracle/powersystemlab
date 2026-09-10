@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useLabStore } from '../../store/useLabStore.js';
 import { Activity, LineChart, Share2, Sparkles, Sliders, Play, Layers, Download } from 'lucide-react';
 import CanvasOscilloscope from './CanvasOscilloscope.jsx';
@@ -29,11 +29,11 @@ export default function StackedWaveformCharts() {
       if (typeof navigator !== 'undefined' && navigator.share) {
         navigator.share({
           title: 'Power Systems Lab - DFR Event Waveform',
-          text: `⚡ Fault Event Captured: ${faultCurrentA}A fault on ${fuseRatingA}A Fuse. Cleared in ${totalClearingTimeMs}ms (IEC 60269 Model).`,
+          text: `âš¡ Fault Event Captured: ${faultCurrentA}A fault on ${fuseRatingA}A Fuse. Cleared in ${totalClearingTimeMs}ms (IEC 60269 Model).`,
           url: window.location.href
         }).catch(() => {});
       } else {
-        const shareText = `⚡ Power Systems Lab DFR Waveform: ${faultCurrentA}A fault on ${fuseRatingA}A Fuse. Pre-arc: ${preArcingTimeMs}ms, Total clearing: ${totalClearingTimeMs}ms. Simulated live at ${window.location.href}`;
+        const shareText = `âš¡ Power Systems Lab DFR Waveform: ${faultCurrentA}A fault on ${fuseRatingA}A Fuse. Pre-arc: ${preArcingTimeMs}ms, Total clearing: ${totalClearingTimeMs}ms. Simulated live at ${window.location.href}`;
         navigator.clipboard.writeText(shareText);
         alert('DFR Event text copied to clipboard! Paste in WhatsApp or chat.');
       }
@@ -96,7 +96,7 @@ export default function StackedWaveformCharts() {
         <button
           type="button"
           onClick={handleShareDfr}
-          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-emerald-300 border border-emerald-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-[44px]"
+          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-emerald-300 border border-emerald-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-11"
           title="Share DFR event waveform PNG"
         >
           <Share2 className="w-4 h-4 text-emerald-400" />
@@ -106,7 +106,7 @@ export default function StackedWaveformCharts() {
         <button
           type="button"
           onClick={handleShareTcc}
-          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-blue-300 border border-blue-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-[44px]"
+          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-blue-300 border border-blue-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-11"
           title="View & Share TCC Curve PNG"
         >
           <Download className="w-4 h-4 text-blue-400" />
@@ -144,3 +144,4 @@ export default function StackedWaveformCharts() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Sliders, 
   Layers, 
@@ -37,7 +37,7 @@ const TOUR_STEPS = [
     subtitle: 'Right Telemetry Panel',
     icon: Activity,
     color: 'from-purple-600 to-pink-600',
-    description: 'Analyze log-log Time-Current Characteristic (TCC) curves with your live operating point, view 50Hz oscilloscope transient waveforms, and check I²t energy let-through.',
+    description: 'Analyze log-log Time-Current Characteristic (TCC) curves with your live operating point, view 50Hz oscilloscope transient waveforms, and check IÂ²t energy let-through.',
     positionClasses: 'top-16 right-4 md:right-6 max-w-sm'
   }
 ];
@@ -97,7 +97,7 @@ export default function TourGuide({ isFuseLab, forceOpen, onCloseTour }) {
         className="w-full max-w-md bg-[#12151E] border border-[#2B354F] rounded-3xl shadow-2xl p-5 sm:p-6 space-y-4 text-left animate-in zoom-in-95 duration-150 relative overflow-hidden"
       >
         {/* Top Gradient Banner */}
-        <div className={`h-1.5 w-full bg-gradient-to-r ${currentStep.color} absolute top-0 left-0`} />
+        <div className={`h-1.5 w-full bg-linear-to-r ${currentStep.color} absolute top-0 left-0`} />
 
         {/* Step Indicator & Skip Button */}
         <div className="flex items-center justify-between pt-1">
@@ -133,7 +133,7 @@ export default function TourGuide({ isFuseLab, forceOpen, onCloseTour }) {
 
         {/* Step Header */}
         <div className="flex items-start gap-3 pt-1">
-          <div className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${currentStep.color} flex items-center justify-center shadow-lg text-white shrink-0`}>
+          <div className={`w-10 h-10 rounded-2xl bg-linear-to-br ${currentStep.color} flex items-center justify-center shadow-lg text-white shrink-0`}>
             <StepIcon className="w-5 h-5" />
           </div>
           <div>
@@ -170,7 +170,7 @@ export default function TourGuide({ isFuseLab, forceOpen, onCloseTour }) {
           <button
             type="button"
             onClick={handleNext}
-            className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#5B8DEF] to-blue-600 hover:from-blue-500 hover:to-blue-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-950/50 transition-all cursor-pointer active:scale-95"
+            className="flex items-center gap-1.5 px-4 py-2 bg-linear-to-r from-[#5B8DEF] to-blue-600 hover:from-blue-500 hover:to-blue-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-950/50 transition-all cursor-pointer active:scale-95"
           >
             <span>{currentStepIndex === TOUR_STEPS.length - 1 ? 'Got it! Start Lab' : 'Next Step'}</span>
             {currentStepIndex === TOUR_STEPS.length - 1 ? (
@@ -184,3 +184,4 @@ export default function TourGuide({ isFuseLab, forceOpen, onCloseTour }) {
     </div>
   );
 }
+

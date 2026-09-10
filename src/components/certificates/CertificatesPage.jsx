@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Award, 
@@ -104,7 +104,7 @@ export default function CertificatesPage({ onSelectLab, onBackHome }) {
               </p>
               <button
                 onClick={() => handleStartLabQuiz('fuse_lab')}
-                className="px-6 py-3 bg-gradient-to-r from-[#D4AF37] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm rounded-xl shadow-xl shadow-amber-950/40 flex items-center gap-2 mx-auto cursor-pointer transition-all active:scale-95"
+                className="px-6 py-3 bg-linear-to-r from-[#D4AF37] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm rounded-xl shadow-xl shadow-amber-950/40 flex items-center gap-2 mx-auto cursor-pointer transition-all active:scale-95"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Take Fuse Protection Exam</span>
@@ -118,7 +118,7 @@ export default function CertificatesPage({ onSelectLab, onBackHome }) {
                   <motion.div
                     key={cert.id || cert.certId}
                     whileHover={{ y: -3 }}
-                    className="p-5 rounded-2xl bg-gradient-to-b from-[#111728] to-[#0A0E1A] border-2 border-[#D4AF37]/60 shadow-xl shadow-amber-950/20 flex flex-col justify-between relative group"
+                    className="p-5 rounded-2xl bg-linear-to-b from-[#111728] to-[#0A0E1A] border-2 border-[#D4AF37]/60 shadow-xl shadow-amber-950/20 flex flex-col justify-between relative group"
                   >
                     <div>
                       {/* Top Badges */}
@@ -203,7 +203,7 @@ export default function CertificatesPage({ onSelectLab, onBackHome }) {
 
                   <button
                     onClick={() => handleStartLabQuiz(labKey)}
-                    className="px-3 py-1.5 bg-gradient-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1 shrink-0 cursor-pointer"
+                    className="px-3 py-1.5 bg-linear-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1 shrink-0 cursor-pointer"
                   >
                     <span>Take Quiz</span>
                     <ArrowRight className="w-3 h-3" />
@@ -230,3 +230,4 @@ export default function CertificatesPage({ onSelectLab, onBackHome }) {
     </div>
   );
 }
+

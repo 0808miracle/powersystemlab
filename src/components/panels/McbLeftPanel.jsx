@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  * 
@@ -157,7 +157,7 @@ export default function McbLeftPanel() {
           <button
             type="button"
             onClick={resetMcb}
-            className="p-1.5 rounded-lg bg-[#0a0d14] border border-[#1E2538] text-slate-400 hover:text-slate-200 hover:border-slate-600 transition-all cursor-pointer flex items-center justify-center min-w-[36px] min-h-[36px]"
+            className="p-1.5 rounded-lg bg-[#0a0d14] border border-[#1E2538] text-slate-400 hover:text-slate-200 hover:border-slate-600 transition-all cursor-pointer flex items-center justify-center min-w-9 min-h-9"
             title="Reset Breaker"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -224,7 +224,7 @@ export default function McbLeftPanel() {
           <button
             type="button"
             onClick={() => setActiveSheet('curve')}
-            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[48px]"
+            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-12"
           >
             <div className="text-[9px] font-mono text-slate-400 font-bold uppercase flex items-center justify-between">
               <span>Curve</span>
@@ -239,7 +239,7 @@ export default function McbLeftPanel() {
           <button
             type="button"
             onClick={() => setActiveSheet('rating')}
-            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[48px]"
+            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-12"
           >
             <div className="text-[9px] font-mono text-slate-400 font-bold uppercase flex items-center justify-between">
               <span>Rating In</span>
@@ -254,7 +254,7 @@ export default function McbLeftPanel() {
           <button
             type="button"
             onClick={() => setActiveSheet('icu')}
-            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[48px]"
+            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-12"
           >
             <div className="text-[9px] font-mono text-slate-400 font-bold uppercase flex items-center justify-between">
               <span>Capacity Icu</span>
@@ -269,7 +269,7 @@ export default function McbLeftPanel() {
           <button
             type="button"
             onClick={() => setActiveSheet('voltage')}
-            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[48px]"
+            className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] hover:border-blue-500/50 text-left transition-all cursor-pointer flex flex-col justify-between min-h-12"
           >
             <div className="text-[9px] font-mono text-slate-400 font-bold uppercase flex items-center justify-between">
               <span>Voltage Un</span>
@@ -292,7 +292,7 @@ export default function McbLeftPanel() {
           step={1}
           unit=" A"
           onChange={updateLoadCurrent}
-          subtext={`Normal load draw • In = ${ratingA}A (${(loadCurrentA / ratingA).toFixed(2)}× In)`}
+          subtext={`Normal load draw â€¢ In = ${ratingA}A (${(loadCurrentA / ratingA).toFixed(2)}Ã— In)`}
         />
 
         <TouchSlider
@@ -303,7 +303,7 @@ export default function McbLeftPanel() {
           step={5}
           unit=" A"
           onChange={updateFaultCurrent}
-          subtext={`Current multiple: ${faultMultiple}× In (${predictedMechanism === 'MAGNETIC' ? '⚡ Instant Magnetic' : '🔥 Thermal Delay'})`}
+          subtext={`Current multiple: ${faultMultiple}Ã— In (${predictedMechanism === 'MAGNETIC' ? 'âš¡ Instant Magnetic' : 'ðŸ”¥ Thermal Delay'})`}
           colorClass={faultMultiple >= curveInfo.magneticThreshold ? 'accent-red-500 text-red-400' : 'accent-amber-500 text-amber-400'}
         />
       </div>
@@ -326,9 +326,9 @@ export default function McbLeftPanel() {
               : 'bg-emerald-950 text-emerald-300 border-emerald-800'
           }`}>
             {mcbState === 'FAILED_EXPLODED'
-              ? '💥 ICU EXCEEDED — EXPLODES'
+              ? 'ðŸ’¥ ICU EXCEEDED â€” EXPLODES'
               : predictedMechanism === 'MAGNETIC'
-              ? '≤10 ms — INSTANTANEOUS (solenoid)'
+              ? 'â‰¤10 ms â€” INSTANTANEOUS (solenoid)'
               : faultMultiple >= 1.13
               ? 'THERMAL MELTING'
               : 'SAFE STEADY LOAD'}
@@ -354,7 +354,7 @@ export default function McbLeftPanel() {
         {faultCurrentA > icukA * 1000 && (
           <div className="p-1.5 rounded-lg bg-rose-950/60 border border-rose-800 text-[9.5px] font-mono text-rose-300 font-bold flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0 animate-bounce" />
-            <span>MCB WILL EXPLODE — prospective fault exceeds breaking capacity (increase Icu)</span>
+            <span>MCB WILL EXPLODE â€” prospective fault exceeds breaking capacity (increase Icu)</span>
           </div>
         )}
 
@@ -365,7 +365,7 @@ export default function McbLeftPanel() {
               <Sparkles className="w-3 h-3 text-cyan-400" />
               <span>Cooling down (reclose ready in ~{Math.ceil((bimetalTempC - 30) / 3)}s)</span>
             </span>
-            <span className="text-[8.5px] text-amber-400 font-bold">⚠️ Pre-heated</span>
+            <span className="text-[8.5px] text-amber-400 font-bold">âš ï¸ Pre-heated</span>
           </div>
         )}
 
@@ -374,7 +374,7 @@ export default function McbLeftPanel() {
           <div className="p-1.5 rounded-lg bg-[#12151E] border border-[#1E2538]">
             <div className="text-slate-400 text-[9px]">Predicted t_trip:</div>
             <div className="text-slate-100 font-bold">
-              {predictedMechanism === 'MAGNETIC' ? '≤10 ms (solenoid)' : isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(2)} s` : 'Hold (No Trip)'}
+              {predictedMechanism === 'MAGNETIC' ? 'â‰¤10 ms (solenoid)' : isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(2)} s` : 'Hold (No Trip)'}
             </div>
           </div>
           <div className="p-1.5 rounded-lg bg-[#12151E] border border-[#1E2538]">
@@ -390,13 +390,13 @@ export default function McbLeftPanel() {
             MCB Physics Tips:
           </div>
           <p className="text-[10px] text-slate-400 leading-tight">
-            • <strong className="text-slate-200">Bimetal Thermal Memory:</strong> Overload heating causes residual thermal deflection. Cooling time constant τ ≈ 120s.
+            â€¢ <strong className="text-slate-200">Bimetal Thermal Memory:</strong> Overload heating causes residual thermal deflection. Cooling time constant Ï„ â‰ˆ 120s.
           </p>
           <p className="text-[10px] text-slate-400 leading-tight">
-            • <strong className="text-slate-200">Band Meaning:</strong> Type C magnetic pickup (5–10×In) guarantees non-tripping at 5× and instant trip at 10×.
+            â€¢ <strong className="text-slate-200">Band Meaning:</strong> Type C magnetic pickup (5â€“10Ã—In) guarantees non-tripping at 5Ã— and instant trip at 10Ã—.
           </p>
           <p className="text-[10px] text-slate-400 leading-tight">
-            • <strong className="text-slate-200">Nuisance Coordination:</strong> Select Type D for motor starting inrush to prevent nuisance magnetic tripping.
+            â€¢ <strong className="text-slate-200">Nuisance Coordination:</strong> Select Type D for motor starting inrush to prevent nuisance magnetic tripping.
           </p>
         </div>
 
@@ -440,7 +440,7 @@ export default function McbLeftPanel() {
               ? 'bg-amber-600 text-white animate-pulse cursor-wait'
               : isTripped
               ? 'bg-red-600 hover:bg-red-500 text-white shadow-red-950/50'
-              : 'bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white shadow-rose-950/50'
+              : 'bg-linear-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white shadow-rose-950/50'
           }`}
         >
           <Zap className="w-4 h-4 fill-current" />
@@ -494,3 +494,4 @@ export default function McbLeftPanel() {
     </div>
   );
 }
+

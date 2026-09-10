@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -61,16 +61,16 @@ export default function RelayNode({ isConnectable }) {
       {/* Main Container: Complete Feeder Bay with CT + Numerical Relay + Circuit Breaker */}
       <div className={`w-[400px] sm:w-[440px] rounded-3xl border-2 transition-all duration-300 shadow-2xl p-4 flex flex-col gap-3 relative overflow-hidden backdrop-blur-xl ${
         isTripped 
-          ? 'bg-gradient-to-b from-[#1f1013] via-[#12151e] to-[#0a0d14] border-red-600 shadow-red-950/80 ring-2 ring-red-500/40' 
+          ? 'bg-linear-to-b from-[#1f1013] via-[#12151e] to-[#0a0d14] border-red-600 shadow-red-950/80 ring-2 ring-red-500/40' 
           : isFaultActive 
-          ? 'bg-gradient-to-b from-[#241510] via-[#12151e] to-[#0a0d14] border-amber-500 shadow-amber-950/80 animate-pulse'
-          : 'bg-gradient-to-b from-[#141824] via-[#10131c] to-[#0a0c12] border-[#2B354F] shadow-black/80'
+          ? 'bg-linear-to-b from-[#241510] via-[#12151e] to-[#0a0d14] border-amber-500 shadow-amber-950/80 animate-pulse'
+          : 'bg-linear-to-b from-[#141824] via-[#10131c] to-[#0a0c12] border-[#2B354F] shadow-black/80'
       }`}>
 
         {/* Top Bay Header: Substation Feeder Bay Tag */}
         <div className="flex items-center justify-between pb-2 border-b border-[#232B40]">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-700 text-white shadow-md">
+            <div className="p-2 rounded-xl bg-linear-to-br from-blue-600 to-cyan-700 text-white shadow-md">
               <Cpu className="w-5 h-5" />
             </div>
             <div>
@@ -83,7 +83,7 @@ export default function RelayNode({ isConnectable }) {
                 </span>
               </div>
               <span className="text-[10px] text-slate-400 font-mono">
-                Feeder Bay #01 • CT {ctRatioId} • TMS {tms.toFixed(2)}
+                Feeder Bay #01 â€¢ CT {ctRatioId} â€¢ TMS {tms.toFixed(2)}
               </span>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function RelayNode({ isConnectable }) {
           {/* Backlit LCD Screen Matrix Display */}
           <div className="p-3 rounded-xl bg-[#092218] border border-[#124d35] shadow-inner font-mono text-emerald-300 space-y-2 relative overflow-hidden">
             {/* Screen Scanlines Texture */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-950/10 to-transparent pointer-events-none opacity-40" />
+            <div className="absolute inset-0 bg-linear-to-b from-transparent via-emerald-950/10 to-transparent pointer-events-none opacity-40" />
 
             {/* Row 1: Primary & Secondary Current */}
             <div className="flex items-center justify-between text-xs font-bold border-b border-emerald-900/60 pb-1.5">
@@ -168,7 +168,7 @@ export default function RelayNode({ isConnectable }) {
               <div>
                 <span className="text-[9px] text-emerald-500 block">PLUG MULTIPLIER (PSM)</span>
                 <span className={`font-extrabold text-sm ${psm > 1.0 ? 'text-amber-300' : 'text-emerald-300'}`}>
-                  {psm.toFixed(2)} × Is
+                  {psm.toFixed(2)} Ã— Is
                 </span>
               </div>
 
@@ -189,7 +189,7 @@ export default function RelayNode({ isConnectable }) {
                     ? `${countdownRemainingSec.toFixed(3)} s` 
                     : tripTimeSec 
                     ? `${tripTimeSec.toFixed(3)} s` 
-                    : 'STANDBY (PSM≤1)'}
+                    : 'STANDBY (PSMâ‰¤1)'}
                 </span>
               </div>
 
@@ -310,10 +310,10 @@ export default function RelayNode({ isConnectable }) {
             type="button"
             onClick={injectFault}
             disabled={isSimulating}
-            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1 active:scale-95 ${
+            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-11 flex items-center justify-center gap-1 active:scale-95 ${
               isSimulating
                 ? 'bg-amber-600 text-black border-amber-400 animate-pulse'
-                : 'bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 text-white border-orange-400 shadow-md'
+                : 'bg-linear-to-r from-orange-500 to-red-600 hover:from-orange-400 text-white border-orange-400 shadow-md'
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
@@ -324,7 +324,7 @@ export default function RelayNode({ isConnectable }) {
           <button
             type="button"
             onClick={toggleBreaker}
-            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1 active:scale-95 ${
+            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-11 flex items-center justify-center gap-1 active:scale-95 ${
               isCbOpen
                 ? 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-md'
                 : 'bg-[#121622] hover:bg-[#1a2030] text-slate-300 border-[#2B354F]'
@@ -338,7 +338,7 @@ export default function RelayNode({ isConnectable }) {
           <button
             type="button"
             onClick={resetRelay}
-            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-1 active:scale-95 ${
+            className={`py-2 px-2 rounded-xl text-xs font-bold font-mono border transition-all cursor-pointer min-h-11 flex items-center justify-center gap-1 active:scale-95 ${
               isTripped
                 ? 'bg-red-600 hover:bg-red-500 text-white border-red-400 shadow-md shadow-red-950 animate-pulse'
                 : 'bg-[#121622] hover:bg-[#1a2030] text-slate-300 border-[#2B354F]'
@@ -360,3 +360,4 @@ export default function RelayNode({ isConnectable }) {
     </div>
   );
 }
+

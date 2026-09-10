@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -79,7 +79,7 @@ export default function TransformerLeftPanel() {
       {/* Header */}
       <div className="p-3.5 border-b border-[#1E2538] flex items-center justify-between bg-[#111624]">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-indigo-600 flex items-center justify-center shadow-md shadow-amber-950/40 text-white">
+          <div className="w-8 h-8 rounded-xl bg-linear-to-tr from-amber-600 to-indigo-600 flex items-center justify-center shadow-md shadow-amber-950/40 text-white">
             <Zap className="w-4 h-4" />
           </div>
           <div>
@@ -244,7 +244,7 @@ export default function TransformerLeftPanel() {
               <span>Vector Group (IEC 60076):</span>
             </span>
             <span className="text-xs font-black text-purple-300 bg-purple-950/80 px-2 py-0.5 rounded border border-purple-800">
-              {specs.vectorGroup.id} (+30° Lead)
+              {specs.vectorGroup.id} (+30Â° Lead)
             </span>
           </div>
 
@@ -273,7 +273,7 @@ export default function TransformerLeftPanel() {
                       )}
                     </span>
                     <span className="text-[10px] text-purple-300 font-bold">
-                      {vg.clock === 0 ? '0° (12 o\'clock)' : vg.clock === 11 ? '+30° (11 o\'clock)' : '-150° (5 o\'clock)'}
+                      {vg.clock === 0 ? '0Â° (12 o\'clock)' : vg.clock === 11 ? '+30Â° (11 o\'clock)' : '-150Â° (5 o\'clock)'}
                     </span>
                   </div>
                   <div className="text-[9.5px] text-slate-400 mt-1 line-clamp-1">
@@ -285,7 +285,7 @@ export default function TransformerLeftPanel() {
           </div>
 
           <p className="text-[10px] text-slate-400 leading-relaxed pt-1">
-            <strong>Dyn11</strong>: Delta HV blocks triplen (3rd) harmonics; Star LV provides grounded neutral for distribution. LV phase leads HV phase by 30° (+30°).
+            <strong>Dyn11</strong>: Delta HV blocks triplen (3rd) harmonics; Star LV provides grounded neutral for distribution. LV phase leads HV phase by 30Â° (+30Â°).
           </p>
         </div>
 
@@ -325,8 +325,8 @@ export default function TransformerLeftPanel() {
           <div className="grid grid-cols-2 gap-2 pt-1">
             <div className="space-y-1">
               <label className="text-[10px] text-slate-400 flex justify-between">
-                <span>Switching θsw:</span>
-                <span className="text-amber-400 font-bold">{switchingAngleDeg}°</span>
+                <span>Switching Î¸sw:</span>
+                <span className="text-amber-400 font-bold">{switchingAngleDeg}Â°</span>
               </label>
               <input
                 type="range"
@@ -337,12 +337,12 @@ export default function TransformerLeftPanel() {
                 onChange={(e) => setSwitchingAngleDeg(Number(e.target.value))}
                 className="w-full accent-amber-500 cursor-pointer h-1.5 bg-[#1E2538] rounded-lg"
               />
-              <span className="text-[8.5px] text-slate-500 block">0° = Worst (Zero Crossing)</span>
+              <span className="text-[8.5px] text-slate-500 block">0Â° = Worst (Zero Crossing)</span>
             </div>
 
             <div className="space-y-1">
               <label className="text-[10px] text-slate-400 flex justify-between">
-                <span>Remanence Φr:</span>
+                <span>Remanence Î¦r:</span>
                 <span className="text-cyan-400 font-bold">{(remanenceRatio * 100).toFixed(0)}%</span>
               </label>
               <input
@@ -370,11 +370,11 @@ export default function TransformerLeftPanel() {
 
           <div className="grid grid-cols-1 gap-1.5 text-[11px]">
             {[
-              { id: 'inrush', label: '⚡ Transformer Energization (Inrush + 2nd Harmonic Restraint)', color: 'text-amber-300' },
-              { id: 'internal_fault', label: '🔥 Internal Tank Short-Circuit (87T Instantaneous Trip)', color: 'text-rose-400' },
-              { id: 'through_fault', label: '🛡️ External Through Fault (87T Dual-Slope Restrained)', color: 'text-cyan-300' },
-              { id: 'incipient_gas', label: '⚠️ Buchholz Gas Accumulation Alarm (Partial Discharge)', color: 'text-amber-400' },
-              { id: 'heavy_arc_surge', label: '💥 Buchholz Oil Surge Trip (High Energy Arc Flash)', color: 'text-red-400' }
+              { id: 'inrush', label: 'âš¡ Transformer Energization (Inrush + 2nd Harmonic Restraint)', color: 'text-amber-300' },
+              { id: 'internal_fault', label: 'ðŸ”¥ Internal Tank Short-Circuit (87T Instantaneous Trip)', color: 'text-rose-400' },
+              { id: 'through_fault', label: 'ðŸ›¡ï¸ External Through Fault (87T Dual-Slope Restrained)', color: 'text-cyan-300' },
+              { id: 'incipient_gas', label: 'âš ï¸ Buchholz Gas Accumulation Alarm (Partial Discharge)', color: 'text-amber-400' },
+              { id: 'heavy_arc_surge', label: 'ðŸ’¥ Buchholz Oil Surge Trip (High Energy Arc Flash)', color: 'text-red-400' }
             ].map((s) => (
               <button
                 key={s.id}
@@ -434,3 +434,4 @@ export default function TransformerLeftPanel() {
     </div>
   );
 }
+

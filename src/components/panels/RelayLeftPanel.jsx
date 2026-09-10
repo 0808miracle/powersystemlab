@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useRelayStore } from '../../store/useRelayStore.js';
 import { CT_RATIOS, RELAY_CURVES } from '../../core/relay/relayPhysics.js';
 import WhyButton from '../ui/WhyButton.jsx';
@@ -54,7 +54,7 @@ export default function RelayLeftPanel() {
   return (
     <div className="flex flex-col h-full bg-[#0c0f17] border-r border-[#1E2538] overflow-y-auto p-4 space-y-4 select-none text-slate-200">
       {/* Header Banner */}
-      <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/80 border border-blue-800/60 shadow-lg flex items-center justify-between">
+      <div className="p-3.5 rounded-2xl bg-linear-to-r from-blue-950/80 via-slate-900 to-indigo-950/80 border border-blue-800/60 shadow-lg flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-xl bg-blue-600/30 text-blue-400 border border-blue-500/40">
             <Cpu className="w-5 h-5" />
@@ -102,9 +102,9 @@ export default function RelayLeftPanel() {
               key={ct.id}
               type="button"
               onClick={() => setCtRatio(ct.id)}
-              className={`min-h-[48px] py-2 px-2.5 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center active:scale-95 ${
+              className={`min-h-12 py-2 px-2.5 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center active:scale-95 ${
                 ctRatioId === ct.id
-                  ? 'bg-gradient-to-br from-blue-600 to-indigo-700 text-white border-blue-400 shadow-md shadow-blue-950'
+                  ? 'bg-linear-to-br from-blue-600 to-indigo-700 text-white border-blue-400 shadow-md shadow-blue-950'
                   : 'bg-[#0a0d14] text-slate-400 border-[#1E2538] hover:text-slate-200 hover:border-slate-700'
               }`}
             >
@@ -124,7 +124,7 @@ export default function RelayLeftPanel() {
             <WhyButton topic="relayIs" />
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-emerald-400 font-bold text-sm">{pickupMultiplier.toFixed(2)} × In</span>
+            <span className="text-emerald-400 font-bold text-sm">{pickupMultiplier.toFixed(2)} Ã— In</span>
             <span className="text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">
               ({pickupPrimaryA}A Pri / {pickupSecA}A Sec)
             </span>
@@ -142,15 +142,15 @@ export default function RelayLeftPanel() {
         />
 
         <div className="flex justify-between text-[10px] font-mono text-slate-500">
-          <span>0.50× ({ctPrimaryA * 0.5}A)</span>
-          <span>1.00× ({ctPrimaryA * 1.0}A)</span>
-          <span>1.50× ({ctPrimaryA * 1.5}A)</span>
-          <span>2.00× ({ctPrimaryA * 2.0}A)</span>
+          <span>0.50Ã— ({ctPrimaryA * 0.5}A)</span>
+          <span>1.00Ã— ({ctPrimaryA * 1.0}A)</span>
+          <span>1.50Ã— ({ctPrimaryA * 1.5}A)</span>
+          <span>2.00Ã— ({ctPrimaryA * 2.0}A)</span>
         </div>
       </div>
 
       {/* SECTION 3: TIME DIAL SETTING (TDS / TMS: 0.05 to 1.0) - Large with Value Bubble */}
-      <div className="p-4 rounded-2xl bg-gradient-to-b from-[#161a29] to-[#0f121d] border-2 border-purple-500/40 shadow-lg shadow-purple-950/30 space-y-3 relative overflow-hidden">
+      <div className="p-4 rounded-2xl bg-linear-to-b from-[#161a29] to-[#0f121d] border-2 border-purple-500/40 shadow-lg shadow-purple-950/30 space-y-3 relative overflow-hidden">
         <div className="flex items-center justify-between text-xs font-mono">
           <span className="text-purple-200 font-bold flex items-center gap-1.5">
             <Clock className="w-4 h-4 text-purple-400" />
@@ -171,7 +171,7 @@ export default function RelayLeftPanel() {
               left: `${Math.min(96, Math.max(4, ((tms - 0.05) / 0.95) * 100))}%` 
             }}
           >
-            <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-extrabold font-mono px-2.5 py-1 rounded-xl shadow-lg shadow-purple-900 border border-purple-300 ring-2 ring-purple-500/50 whitespace-nowrap">
+            <div className="bg-linear-to-r from-purple-600 to-indigo-600 text-white text-xs font-extrabold font-mono px-2.5 py-1 rounded-xl shadow-lg shadow-purple-900 border border-purple-300 ring-2 ring-purple-500/50 whitespace-nowrap">
               TDS = {tms.toFixed(2)}
             </div>
             <div className="w-2 h-2 bg-indigo-600 rotate-45 -mt-1 border-r border-b border-purple-300"></div>
@@ -251,7 +251,7 @@ export default function RelayLeftPanel() {
                 key={curve.id}
                 type="button"
                 onClick={() => setCurveId(curve.id)}
-                className={`min-h-[44px] py-2 px-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center active:scale-95 ${
+                className={`min-h-11 py-2 px-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center active:scale-95 ${
                   curveId === curve.id
                     ? 'bg-blue-600 text-white border-blue-400 shadow-md shadow-blue-950'
                     : 'bg-[#0a0d14] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -275,7 +275,7 @@ export default function RelayLeftPanel() {
                 key={curve.id}
                 type="button"
                 onClick={() => setCurveId(curve.id)}
-                className={`min-h-[44px] py-2 px-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center active:scale-95 ${
+                className={`min-h-11 py-2 px-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center active:scale-95 ${
                   curveId === curve.id
                     ? 'bg-purple-600 text-white border-purple-400 shadow-md shadow-purple-950'
                     : 'bg-[#0a0d14] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -296,7 +296,7 @@ export default function RelayLeftPanel() {
       </div>
 
       {/* SECTION 5: FAULT CURRENT INJECTION SLIDER (100 - 5000 A) & BUTTON */}
-      <div className="p-3.5 rounded-2xl bg-gradient-to-b from-[#141824] to-[#0f121d] border border-blue-500/40 shadow-xl space-y-3">
+      <div className="p-3.5 rounded-2xl bg-linear-to-b from-[#141824] to-[#0f121d] border border-blue-500/40 shadow-xl space-y-3">
         <div className="flex items-center justify-between text-xs font-mono">
           <span className="text-slate-200 font-bold flex items-center gap-1.5">
             <Flame className="w-4 h-4 text-orange-400" />
@@ -322,7 +322,7 @@ export default function RelayLeftPanel() {
               key={amps}
               type="button"
               onClick={() => setFaultCurrentA(amps)}
-              className={`py-1 px-1 rounded-lg text-[10px] font-mono font-bold border transition-all cursor-pointer min-h-[36px] ${
+              className={`py-1 px-1 rounded-lg text-[10px] font-mono font-bold border transition-all cursor-pointer min-h-9 ${
                 faultCurrentA === amps
                   ? 'bg-orange-500/30 text-orange-300 border-orange-400'
                   : 'bg-[#0a0d14] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -338,14 +338,14 @@ export default function RelayLeftPanel() {
           <div>
             <span className="text-[10px] text-slate-400 block">Plug Setting Multiplier:</span>
             <span className={`font-bold ${psm > 1.0 ? 'text-amber-400' : 'text-slate-400'}`}>
-              PSM = {psm.toFixed(2)}× {psm > 1.0 ? '(Pickup Exceeded)' : '(Below Pickup)'}
+              PSM = {psm.toFixed(2)}Ã— {psm > 1.0 ? '(Pickup Exceeded)' : '(Below Pickup)'}
             </span>
           </div>
 
           <div className="text-right">
             <span className="text-[10px] text-slate-400 block">Calculated Trip Time:</span>
             <span className={`font-bold text-sm ${tripTimeSec ? 'text-cyan-400' : 'text-slate-500'}`}>
-              {tripTimeSec ? `${tripTimeSec.toFixed(3)} s` : '∞ (No Trip)'}
+              {tripTimeSec ? `${tripTimeSec.toFixed(3)} s` : 'âˆž (No Trip)'}
             </span>
           </div>
         </div>
@@ -356,10 +356,10 @@ export default function RelayLeftPanel() {
             type="button"
             onClick={injectFault}
             disabled={isSimulating}
-            className={`min-h-[48px] py-2.5 px-4 rounded-xl text-xs font-mono font-extrabold uppercase border shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 ${
+            className={`min-h-12 py-2.5 px-4 rounded-xl text-xs font-mono font-extrabold uppercase border shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 ${
               isSimulating
                 ? 'bg-amber-600 text-black border-amber-400 animate-pulse'
-                : 'bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white border-orange-400 shadow-orange-950/60'
+                : 'bg-linear-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white border-orange-400 shadow-orange-950/60'
             }`}
           >
             <Zap className="w-4 h-4" />
@@ -369,7 +369,7 @@ export default function RelayLeftPanel() {
           <button
             type="button"
             onClick={resetRelay}
-            className="min-h-[48px] py-2.5 px-4 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex items-center justify-center gap-2 bg-[#121622] hover:bg-[#1a2030] text-slate-200 border-[#2B354F] active:scale-95"
+            className="min-h-12 py-2.5 px-4 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex items-center justify-center gap-2 bg-[#121622] hover:bg-[#1a2030] text-slate-200 border-[#2B354F] active:scale-95"
           >
             <RotateCcw className="w-4 h-4 text-blue-400" />
             <span>Reset Relay</span>
@@ -380,3 +380,4 @@ export default function RelayLeftPanel() {
     </div>
   );
 }
+

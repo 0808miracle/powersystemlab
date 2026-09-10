@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -71,7 +71,7 @@ export default function MotorLeftPanel() {
       <div className="p-3.5 border-b border-[#1E2538] bg-[#0A0D15] space-y-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-amber-600 to-rose-600 flex items-center justify-center text-white shadow-md">
+            <div className="w-6 h-6 rounded-lg bg-linear-to-tr from-amber-600 to-rose-600 flex items-center justify-center text-white shadow-md">
               <Zap className="w-3.5 h-3.5" />
             </div>
             <h2 className="text-sm font-black text-white tracking-tight uppercase font-mono">
@@ -155,7 +155,7 @@ export default function MotorLeftPanel() {
               <span>Starting Method:</span>
             </span>
             <span className="text-[10px] text-slate-400">
-              {startMethod === 'dol' ? '6x Inrush' : startMethod === 'star_delta' ? '2x Star → Delta' : startMethod === 'soft_starter' ? '1.5x In Ramp' : '1.1x VFD'}
+              {startMethod === 'dol' ? '6x Inrush' : startMethod === 'star_delta' ? '2x Star â†’ Delta' : startMethod === 'soft_starter' ? '1.5x In Ramp' : '1.1x VFD'}
             </span>
           </label>
 
@@ -286,7 +286,7 @@ export default function MotorLeftPanel() {
                     resumeSimulation();
                   }
                 }}
-                className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-950/60 cursor-pointer active:scale-95"
+                className="flex-1 py-2 px-3 rounded-xl bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-950/60 cursor-pointer active:scale-95"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>{simTimeSec > 0.2 && simTimeSec < 9.8 ? 'Resume' : 'Start Motor'}</span>
@@ -364,7 +364,7 @@ export default function MotorLeftPanel() {
               >
                 {STANDARD_CABLES.map((c) => (
                   <option key={c.sizeMm2} value={c.sizeMm2}>
-                    {c.sizeMm2} mm² (Iz = {c.izA}A)
+                    {c.sizeMm2} mmÂ² (Iz = {c.izA}A)
                   </option>
                 ))}
               </select>
@@ -436,3 +436,4 @@ export default function MotorLeftPanel() {
     </div>
   );
 }
+

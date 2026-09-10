@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -65,15 +65,15 @@ export default function ShortCircuitLeftPanel() {
     useFocusModeStore.getState().startFocusInjection({
       labId: 'shortcircuit_lab',
       faultText: `Simulating ${result.faultTypeLabel} @ ${locLabel}...`,
-      tripTitle: `SHORT-CIRCUIT BURST • Ik'' = ${result.ikInitialRmskA.toFixed(2)} kA`,
+      tripTitle: `SHORT-CIRCUIT BURST â€¢ Ik'' = ${result.ikInitialRmskA.toFixed(2)} kA`,
       tripMechanism: 'IEC 60909 FAULT DYNAMICS',
-      tripSubtitle: `Ip Peak = ${result.ipPeakKa.toFixed(2)} kA • Peak Factor κ = ${result.kappa.toFixed(2)} • Ith = ${result.ithThermalKa.toFixed(2)} kA`,
+      tripSubtitle: `Ip Peak = ${result.ipPeakKa.toFixed(2)} kA â€¢ Peak Factor Îº = ${result.kappa.toFixed(2)} â€¢ Ith = ${result.ithThermalKa.toFixed(2)} kA`,
       subtransientText: `${result.ikInitialRmskA.toFixed(2)} kA`,
       peakText: `${result.ipPeakKa.toFixed(2)} kA`,
       badges: [
         { label: "Ik'' Initial RMS", val: `${result.ikInitialRmskA.toFixed(2)} kA` },
         { label: "Ip Peak Current", val: `${result.ipPeakKa.toFixed(2)} kA` },
-        { label: "Peak Factor κ", val: `${result.kappa.toFixed(2)}` },
+        { label: "Peak Factor Îº", val: `${result.kappa.toFixed(2)}` },
         { label: "Thermal Ith", val: `${result.ithThermalKa.toFixed(2)} kA` }
       ],
       autoTripAfterMs: 350,
@@ -98,7 +98,7 @@ export default function ShortCircuitLeftPanel() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+            <div className="w-8 h-8 rounded-xl bg-linear-to-br from-amber-500 to-rose-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
               <Zap className="w-4 h-4 text-white" />
             </div>
             <div>
@@ -140,7 +140,7 @@ export default function ShortCircuitLeftPanel() {
                 className="px-2 py-1.5 text-left rounded-lg bg-[#141A29] hover:bg-[#1C253B] border border-[#222C44] text-[11px] font-mono text-slate-300 transition-colors flex flex-col cursor-pointer"
               >
                 <span className="font-bold text-slate-100 truncate">{p.name}</span>
-                <span className="text-[9.5px] text-slate-400 truncate">{p.gridMvaSc} MVA • {p.faultType.toUpperCase()}</span>
+                <span className="text-[9.5px] text-slate-400 truncate">{p.gridMvaSc} MVA â€¢ {p.faultType.toUpperCase()}</span>
               </button>
             ))}
           </div>
@@ -250,7 +250,7 @@ export default function ShortCircuitLeftPanel() {
                 onClick={() => setFaultLocation(loc.id)}
                 className={`py-2 px-1 rounded-xl text-center border font-bold transition-all flex flex-col items-center justify-center cursor-pointer ${
                   faultLocation === loc.id
-                    ? 'bg-gradient-to-b from-rose-950 to-rose-900 text-rose-200 border-rose-500 shadow-md shadow-rose-950/50'
+                    ? 'bg-linear-to-b from-rose-950 to-rose-900 text-rose-200 border-rose-500 shadow-md shadow-rose-950/50'
                     : 'bg-[#181F30] text-slate-400 border-[#26314A] hover:bg-[#1E273D] hover:text-white'
                 }`}
               >
@@ -286,7 +286,7 @@ export default function ShortCircuitLeftPanel() {
                 onClick={() => setFaultType(ft.id)}
                 className={`py-2 px-0.5 rounded-xl text-center border font-bold transition-all flex flex-col items-center justify-center cursor-pointer ${
                   faultType === ft.id
-                    ? 'bg-gradient-to-b from-amber-950 to-amber-900 text-amber-200 border-amber-500 shadow-md shadow-amber-950/50'
+                    ? 'bg-linear-to-b from-amber-950 to-amber-900 text-amber-200 border-amber-500 shadow-md shadow-amber-950/50'
                     : 'bg-[#181F30] text-slate-400 border-[#26314A] hover:bg-[#1E273D] hover:text-white'
                 }`}
               >
@@ -362,7 +362,7 @@ export default function ShortCircuitLeftPanel() {
         <button
           type="button"
           onClick={handleInjectFault}
-          className="w-full h-14 bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 active:scale-[0.98] text-white font-black text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-red-950/80 border border-red-400/40 flex items-center justify-center gap-2.5 cursor-pointer transition-all min-h-[56px]"
+          className="w-full h-14 bg-linear-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 active:scale-[0.98] text-white font-black text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-red-950/80 border border-red-400/40 flex items-center justify-center gap-2.5 cursor-pointer transition-all min-h-14"
         >
           <Zap className="w-5 h-5 text-yellow-300 fill-yellow-300 animate-bounce" />
           <span>INJECT SHORT-CIRCUIT FAULT</span>
@@ -376,10 +376,11 @@ export default function ShortCircuitLeftPanel() {
           <span>IEC 60909 Core Physics:</span>
         </div>
         <p className="text-[10px] text-slate-300">
-          Zth = √(Rth²+Xth²), Ik = c·Un/(√3·Zth) [c=1.1 max], Ip = κ·√2·Ik, κ = 1.02 + 0.98·e^(-3·R/X).
+          Zth = âˆš(RthÂ²+XthÂ²), Ik = cÂ·Un/(âˆš3Â·Zth) [c=1.1 max], Ip = ÎºÂ·âˆš2Â·Ik, Îº = 1.02 + 0.98Â·e^(-3Â·R/X).
         </p>
       </div>
       <LabCompactFooter />
     </div>
   );
 }
+

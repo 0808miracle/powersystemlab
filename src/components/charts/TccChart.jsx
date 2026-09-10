@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
 import { getCurvePointsForType, getFuseByRating } from '../../core/fuse/fusePhysics.js';
@@ -82,7 +82,7 @@ export default function TccChart() {
               y: [0.0001, 10000],
               type: 'scatter',
               mode: 'lines',
-              name: `4×In Limit (${limit4x}A - No Overload Trip)`,
+              name: `4Ã—In Limit (${limit4x}A - No Overload Trip)`,
               line: { color: '#F59E0B', width: 1.5, dash: 'dash' }
             });
           }
@@ -117,7 +117,7 @@ export default function TccChart() {
       type: 'scatter',
       mode: 'markers+text',
       name: 'Operating Point',
-      text: [isSimulating ? `⚡ ${currentI}A, ${currentT}s` : fuseState === 'CLEARED' ? `💥 TRIP (${currentT}s)` : `${currentI}A`],
+      text: [isSimulating ? `âš¡ ${currentI}A, ${currentT}s` : fuseState === 'CLEARED' ? `ðŸ’¥ TRIP (${currentT}s)` : `${currentI}A`],
       textposition: 'top center',
       textfont: { color: '#F87171', size: 11, family: 'JetBrains Mono' },
       marker: {
@@ -236,7 +236,7 @@ export default function TccChart() {
       )}
 
       {/* Plotly Canvas Container */}
-      <div className="flex-1 w-full min-h-[220px] max-h-[360px] relative">
+      <div className="flex-1 w-full min-h-55 max-h-[360px] relative">
         <PlotWrapper 
           data={plotData} 
           layout={layout} 
@@ -261,3 +261,4 @@ export default function TccChart() {
     </div>
   );
 }
+

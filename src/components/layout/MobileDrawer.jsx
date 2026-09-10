@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -48,7 +48,7 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
           {/* Header */}
           <div className="p-4 bg-[#121622] border-b border-[#1E2538] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center shadow-md">
+              <div className="w-8 h-8 rounded-xl bg-linear-to-tr from-blue-600 to-purple-600 flex items-center justify-center shadow-md">
                 <Zap className="w-4 h-4 text-white" />
               </div>
               <div>
@@ -64,7 +64,7 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl bg-[#1C2234] hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="p-2 rounded-xl bg-[#1C2234] hover:bg-slate-800 text-slate-400 hover:text-white cursor-pointer min-w-[44px] min-h-11 flex items-center justify-center"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -76,7 +76,7 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
             <button
               type="button"
               onClick={() => { onSelectLab('home'); onClose(); }}
-              className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-[44px] cursor-pointer"
+              className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-11 cursor-pointer"
             >
               <Home className="w-4 h-4 text-blue-400" />
               <span>Home</span>
@@ -84,7 +84,7 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
             <button
               type="button"
               onClick={() => { onSelectLab('standards'); onClose(); }}
-              className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-[44px] cursor-pointer"
+              className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-11 cursor-pointer"
             >
               <BookOpen className="w-4 h-4 text-emerald-400" />
               <span>Standards</span>
@@ -113,7 +113,7 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
                             onSelectLab(lab.id);
                             onClose();
                           }}
-                          className={`w-full min-h-[48px] px-3 py-2.5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
+                          className={`w-full min-h-12 px-3 py-2.5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                             isCurrent
                               ? 'bg-[#1C2336] border-blue-500/80 text-white ring-1 ring-blue-500/40 shadow-lg'
                               : 'bg-[#12151E] border-[#1E2538] hover:bg-[#181D2C] text-slate-300'
@@ -160,3 +160,4 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
     </AnimatePresence>
   );
 }
+

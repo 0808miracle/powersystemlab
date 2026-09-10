@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -124,7 +124,7 @@ export default function LoadflowLeftPanel() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <div className="w-9 h-9 rounded-xl bg-linear-to-br from-indigo-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
               <Network className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -165,7 +165,7 @@ export default function LoadflowLeftPanel() {
               onClick={() => setBusCount(2)}
               className={`py-2 px-3 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 busCount === 2 
-                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-600/30' 
+                  ? 'bg-linear-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-600/30' 
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -178,7 +178,7 @@ export default function LoadflowLeftPanel() {
               onClick={() => setBusCount(3)}
               className={`py-2 px-3 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 busCount === 3 
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30' 
+                  ? 'bg-linear-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30' 
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -221,7 +221,7 @@ export default function LoadflowLeftPanel() {
             <Zap className="w-4 h-4 text-cyan-400" />
             <span>Bus 1: Grid Source (Slack)</span>
           </span>
-          <span className="text-[10px] font-mono text-slate-400">V1 ∠ 0.0°</span>
+          <span className="text-[10px] font-mono text-slate-400">V1 âˆ  0.0Â°</span>
         </div>
 
         {/* Large Touch-Friendly Source Voltage Slider */}
@@ -310,7 +310,7 @@ export default function LoadflowLeftPanel() {
           />
           <div className="flex justify-between text-[10px] font-mono text-slate-500">
             <span>0.01 pu</span>
-            <span>0.25 pu (I·R drop)</span>
+            <span>0.25 pu (IÂ·R drop)</span>
             <span>0.50 pu</span>
           </div>
         </div>
@@ -539,10 +539,10 @@ export default function LoadflowLeftPanel() {
         <div className={`p-3 rounded-2xl border flex items-center justify-between text-xs font-mono ${(result.en50160?.isCompliant ?? result.en50160_b2?.isCompliant) ? 'bg-emerald-950/70 border-emerald-500 text-emerald-300' : 'bg-red-950/90 border-red-500 text-red-300 animate-pulse'}`}>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4" />
-            <span className="font-bold">EN 50160: V within ±10%?</span>
+            <span className="font-bold">EN 50160: V within Â±10%?</span>
           </div>
           <span className="font-black px-2 py-0.5 rounded bg-black/40 uppercase">
-            {(result.en50160?.isCompliant ?? result.en50160_b2?.isCompliant) ? 'PASS (±10%)' : 'FAIL'}
+            {(result.en50160?.isCompliant ?? result.en50160_b2?.isCompliant) ? 'PASS (Â±10%)' : 'FAIL'}
           </span>
         </div>
       ) : null}
@@ -550,4 +550,5 @@ export default function LoadflowLeftPanel() {
     </div>
   );
 }
+
 

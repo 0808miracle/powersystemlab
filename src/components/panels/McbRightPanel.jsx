@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  * 
@@ -91,9 +91,9 @@ export default function McbRightPanel() {
         }
       ],
       engineeringNotes: [
-        `• IEC 60898-1 Tripping: Operating under ${tripMechanism || 'Normal'} mode with magnetic instantaneous trip point at ${magThreshA}A (${curveData.magneticThreshold}x In).`,
-        `• Breaking Capacity: Rated at ${icukA}kA (Energy Limiting Class 3), prospective short-circuit fault of ${faultCurrentA}A is ${isWithinIcu ? 'within rated limit (SAFE)' : 'EXCEEDS RATED ICU (DANGEROUS)'}.`,
-        `• Bimetal Thermal State: Equilibrium element temperature ${bimetalTempC}°C with total I²t let-through energy ${totalI2t.toLocaleString()} A²s.`
+        `â€¢ IEC 60898-1 Tripping: Operating under ${tripMechanism || 'Normal'} mode with magnetic instantaneous trip point at ${magThreshA}A (${curveData.magneticThreshold}x In).`,
+        `â€¢ Breaking Capacity: Rated at ${icukA}kA (Energy Limiting Class 3), prospective short-circuit fault of ${faultCurrentA}A is ${isWithinIcu ? 'within rated limit (SAFE)' : 'EXCEEDS RATED ICU (DANGEROUS)'}.`,
+        `â€¢ Bimetal Thermal State: Equilibrium element temperature ${bimetalTempC}Â°C with total IÂ²t let-through energy ${totalI2t.toLocaleString()} AÂ²s.`
       ]
     };
   };
@@ -116,7 +116,7 @@ export default function McbRightPanel() {
             <button
               key={tab.id}
               onClick={() => setActiveRightTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-[44px] ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-11 ${
                 isActive
                   ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
@@ -184,7 +184,7 @@ export default function McbRightPanel() {
                   </h4>
                 </div>
                 <span className="text-[10px] font-mono text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/40">
-                  {multipleOfIn}×<GlossaryTerm term="In">In</GlossaryTerm>
+                  {multipleOfIn}Ã—<GlossaryTerm term="In">In</GlossaryTerm>
                 </span>
               </div>
 
@@ -204,7 +204,7 @@ export default function McbRightPanel() {
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-1.5">
                           <span className="font-bold text-slate-100"><GlossaryTerm term={`Type ${item.curve}`}>Type {item.curve}</GlossaryTerm></span>
-                          <span className="text-[10px] text-slate-400 font-sans">(Mag: &ge;{item.magneticThreshold}×<GlossaryTerm term="In">In</GlossaryTerm>)</span>
+                          <span className="text-[10px] text-slate-400 font-sans">(Mag: &ge;{item.magneticThreshold}Ã—<GlossaryTerm term="In">In</GlossaryTerm>)</span>
                           {isSelected && (
                             <span className="text-[9px] px-1.5 py-0.2 rounded bg-blue-600 text-white font-sans font-bold">
                               ACTIVE
@@ -235,11 +235,11 @@ export default function McbRightPanel() {
                   setMobileNavTab('selectivity_lab');
                   window.history.pushState(null, '', '/lab/selectivity');
                 }}
-                className="w-full min-h-[48px] p-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-between shadow-xl shadow-purple-950/60 border border-purple-400/40 cursor-pointer active:scale-95 transition-all"
+                className="w-full min-h-12 p-3.5 rounded-2xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-between shadow-xl shadow-purple-950/60 border border-purple-400/40 cursor-pointer active:scale-95 transition-all"
               >
                 <div className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-purple-200" />
-                  <span>Next: Learn Selectivity →</span>
+                  <span>Next: Learn Selectivity â†’</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-white" />
               </button>
@@ -277,3 +277,4 @@ export default function McbRightPanel() {
     </div>
   );
 }
+

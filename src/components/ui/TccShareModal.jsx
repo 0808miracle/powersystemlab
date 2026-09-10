@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Share2, 
@@ -92,7 +92,7 @@ export default function TccShareModal({ isOpen, onClose, labName = 'Protection L
   };
 
   const handleWebShare = async () => {
-    const shareText = `⚡ Simulated ${labName} Time-Current Curve (TCC) on Power Systems Lab:`;
+    const shareText = `âš¡ Simulated ${labName} Time-Current Curve (TCC) on Power Systems Lab:`;
     const shareUrl = window.location.href;
 
     if (navigator.canShare && blobFile && navigator.canShare({ files: [blobFile] })) {
@@ -140,12 +140,12 @@ export default function TccShareModal({ isOpen, onClose, labName = 'Protection L
 
   const handleLinkedInShare = () => {
     const url = encodeURIComponent(window.location.href);
-    const summary = encodeURIComponent(`⚡ Check out my live ${labName} Time-Current Curve (TCC) simulation on Power Systems Lab:`);
+    const summary = encodeURIComponent(`âš¡ Check out my live ${labName} Time-Current Curve (TCC) simulation on Power Systems Lab:`);
     window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&summary=${summary}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleTwitterShare = () => {
-    const text = encodeURIComponent(`⚡ Just simulated ${labName} Time-Current Curve on Power Systems Lab:`);
+    const text = encodeURIComponent(`âš¡ Just simulated ${labName} Time-Current Curve on Power Systems Lab:`);
     const url = encodeURIComponent(window.location.href);
     window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener,noreferrer');
   };
@@ -171,7 +171,7 @@ export default function TccShareModal({ isOpen, onClose, labName = 'Protection L
                 <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                   <span>Share this TCC Curve</span>
                   <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/70 border border-emerald-800/60 px-2 py-0.2 rounded-full">
-                    Plotly 2× HD
+                    Plotly 2Ã— HD
                   </span>
                 </h3>
                 <p className="text-xs text-slate-400">{labName}</p>
@@ -214,7 +214,7 @@ export default function TccShareModal({ isOpen, onClose, labName = 'Protection L
                 type="button"
                 onClick={handleWebShare}
                 disabled={isGenerating}
-                className="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm font-mono flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer transition-all active:scale-95 disabled:opacity-50"
+                className="w-full min-h-12 rounded-xl bg-linear-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm font-mono flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer transition-all active:scale-95 disabled:opacity-50"
               >
                 <Smartphone className="w-4 h-4 text-blue-200" />
                 <span>Share to Apps (WhatsApp / Slack / AirDrop)</span>
@@ -277,3 +277,4 @@ export default function TccShareModal({ isOpen, onClose, labName = 'Protection L
     </AnimatePresence>
   );
 }
+

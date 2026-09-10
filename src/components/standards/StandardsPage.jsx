@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ShieldCheck, 
@@ -46,8 +46,8 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       details: [
         { label: 'Curves Implemented', value: 'gG (General Purpose Cable), aM (Motor Backup), aR / gR (Ultra-Rapid Semiconductor), gS (Solar/Semiconductor)' },
         { label: 'Data Source & Gates', value: 'Exact Mersen EduPack standard gate coordinates (10ms, 100ms, 1s, 5s, 100s, 3600s limits per IEC 60269-1 Table 2 & 3)' },
-        { label: 'Thermal & Arc Physics', value: 'Adiabatic melting Joule integral I²t = ∫ i² dt and dynamic arc voltage quench (V_arc = V_source + L di/dt)' },
-        { label: 'Selectivity Ratio', value: '1.6:1 rule for upstream-to-downstream gG fuse discrimination based on pre-arcing and total clearing I²t' }
+        { label: 'Thermal & Arc Physics', value: 'Adiabatic melting Joule integral IÂ²t = âˆ« iÂ² dt and dynamic arc voltage quench (V_arc = V_source + L di/dt)' },
+        { label: 'Selectivity Ratio', value: '1.6:1 rule for upstream-to-downstream gG fuse discrimination based on pre-arcing and total clearing IÂ²t' }
       ],
       equations: [
         'I^2 t_{melting} = \\int_{0}^{t_m} i(t)^2 dt = \\text{const (Adiabatic Zone)}',
@@ -109,10 +109,10 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       labId: 'relay_lab',
       summary: 'IEC 60255 and IEEE C37 inverse definite minimum time (IDMT) mathematical curves with time multiplier setting (TMS) and CT ratio scaling.',
       details: [
-        { label: 'Standard Inverse (SI)', value: 't = TMS · [ 0.14 / ( (I/Is)^0.02 - 1 ) ] (α = 0.02, β = 0.14) — Sourced from ABB REF610 / Schneider MiCOM' },
-        { label: 'Very Inverse (VI)', value: 't = TMS · [ 13.5 / ( (I/Is)^1.0 - 1 ) ] (α = 1.00, β = 13.5) — Recommended for long feeders with steep fault drop' },
-        { label: 'Extremely Inverse (EI)', value: 't = TMS · [ 80.0 / ( (I/Is)^2.0 - 1 ) ] (α = 2.00, β = 80.0) — Optimal for grading with power fuses and transformer inrush' },
-        { label: 'Long-Time Inverse (LTI)', value: 't = TMS · [ 120.0 / ( (I/Is)^1.0 - 1 ) ] (α = 1.00, β = 120.0) — Transformer neutral grounding protection' }
+        { label: 'Standard Inverse (SI)', value: 't = TMS Â· [ 0.14 / ( (I/Is)^0.02 - 1 ) ] (Î± = 0.02, Î² = 0.14) â€” Sourced from ABB REF610 / Schneider MiCOM' },
+        { label: 'Very Inverse (VI)', value: 't = TMS Â· [ 13.5 / ( (I/Is)^1.0 - 1 ) ] (Î± = 1.00, Î² = 13.5) â€” Recommended for long feeders with steep fault drop' },
+        { label: 'Extremely Inverse (EI)', value: 't = TMS Â· [ 80.0 / ( (I/Is)^2.0 - 1 ) ] (Î± = 2.00, Î² = 80.0) â€” Optimal for grading with power fuses and transformer inrush' },
+        { label: 'Long-Time Inverse (LTI)', value: 't = TMS Â· [ 120.0 / ( (I/Is)^1.0 - 1 ) ] (Î± = 1.00, Î² = 120.0) â€” Transformer neutral grounding protection' }
       ],
       equations: [
         't(I) = \\text{TMS} \\cdot \\left[ \\frac{\\beta}{\\left(\\frac{I}{I_s}\\right)^\\alpha - 1} + L \\right]',
@@ -134,8 +134,8 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       summary: 'Rigorous calculation of initial symmetrical short-circuit current Ik\'\', peak making current Ip, breaking current Ib, and thermal energy Ith.',
       details: [
         { label: 'Voltage Factor (c)', value: 'c_max = 1.10 (High Voltage / Medium Voltage) and c_max = 1.05 (Low Voltage 230/400V per Table 1)' },
-        { label: 'Peak Dynamic Factor (κ)', value: 'κ = 1.02 + 0.98 · e^(-3 / (X/R)) based on exact R/X ratio of Thevenin equivalent impedance' },
-        { label: 'Thermal Joule Energy', value: 'I²t = (Ik\'\')² · (m + n) · tk for short-circuit thermal withstand verification of cables and busbars' },
+        { label: 'Peak Dynamic Factor (Îº)', value: 'Îº = 1.02 + 0.98 Â· e^(-3 / (X/R)) based on exact R/X ratio of Thevenin equivalent impedance' },
+        { label: 'Thermal Joule Energy', value: 'IÂ²t = (Ik\'\')Â² Â· (m + n) Â· tk for short-circuit thermal withstand verification of cables and busbars' },
         { label: 'Fault Topologies', value: 'Three-phase symmetrical (3-ph), line-to-line (L-L), and line-to-earth (L-E) faults supported' }
       ],
       equations: [
@@ -153,12 +153,12 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       badge: 'IEEE 1584 & NFPA 70E',
       badgeColor: 'bg-rose-950/80 text-rose-300 border-rose-700/60',
       labId: 'arcflash_lab',
-      summary: 'Calculates incident energy E (cal/cm²), Arc Flash Boundary (AFB), arcing current Iarc, and classifies PPE Categories 1 to 4.',
+      summary: 'Calculates incident energy E (cal/cmÂ²), Arc Flash Boundary (AFB), arcing current Iarc, and classifies PPE Categories 1 to 4.',
       details: [
         { label: 'Enclosure Types', value: 'Open Air (air switchboards) and Box Enclosures (switchgear panels, motor control centers VCB/VCBB)' },
         { label: 'Electrode Gaps', value: '25 mm (LV Motor Control Centers), 32 mm (LV Switchboards), 104 mm (MV Switchgear)' },
         { label: 'Working Distance (D)', value: '450 mm (18 in) standard for LV panels; 610 mm (24 in) for MV switchgear; 910 mm for high voltage' },
-        { label: 'NFPA 70E PPE Matrix', value: 'Cat 1 (4 cal/cm²), Cat 2 (8 cal/cm²), Cat 3 (25 cal/cm²), Cat 4 (40 cal/cm²), Dangerous (> 40 cal/cm² - NO WORK)' }
+        { label: 'NFPA 70E PPE Matrix', value: 'Cat 1 (4 cal/cmÂ²), Cat 2 (8 cal/cmÂ²), Cat 3 (25 cal/cmÂ²), Cat 4 (40 cal/cmÂ²), Dangerous (> 40 cal/cmÂ² - NO WORK)' }
       ],
       equations: [
         '\\log_{10}(I_{arc}) = k_1 + k_2 \\log_{10}(I_{bf}) + k_3 \\log_{10}(G) + \\dots',
@@ -177,8 +177,8 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       labId: 'transformer_lab',
       summary: 'Transformer rated currents, %Z impedance, magnetizing inrush decay envelope (8-12x In), and 87T dual-slope differential stabilization.',
       details: [
-        { label: 'Vector Group Comp', value: 'Software matrix compensation (+30° for Dyn11) and zero-sequence current filtering on star-neutral windings' },
-        { label: 'Inrush Envelope', value: 'I_inrush(t) = I_peak · exp(-t / τ_inrush) · |sin(ωt)| with 15-30% 2nd harmonic content' },
+        { label: 'Vector Group Comp', value: 'Software matrix compensation (+30Â° for Dyn11) and zero-sequence current filtering on star-neutral windings' },
+        { label: 'Inrush Envelope', value: 'I_inrush(t) = I_peak Â· exp(-t / Ï„_inrush) Â· |sin(Ï‰t)| with 15-30% 2nd harmonic content' },
         { label: '87T Dual Slope', value: 'Slope 1 (15-30%) for CT tap mismatches; Slope 2 (50-80%) for through-fault CT saturation restraint' },
         { label: 'Tank Protection', value: 'Buchholz gas accumulation threshold (200 ml) and rapid oil surge velocity (1.0 m/s trip)' }
       ],
@@ -199,9 +199,9 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       summary: 'Dynamic torque-speed and current-speed curves, acceleration duration, starter transition voltage dips, and feeder cable sizing.',
       details: [
         { label: 'Starting Methods', value: 'DOL (6-8x In, full torque), Star-Delta (2.0-2.6x In, 33% starting torque), Soft-Starter (2.5-3.5x In), VFD (1.1x In)' },
-        { label: 'Starting Duration', value: 't_start = (2π · J · Δn) / (60 · (T_motor - T_load)) based on total combined rotational inertia' },
+        { label: 'Starting Duration', value: 't_start = (2Ï€ Â· J Â· Î”n) / (60 Â· (T_motor - T_load)) based on total combined rotational inertia' },
         { label: 'Feeder Protection', value: 'Class 10/20 thermal overload trip curves, magnetic breaker trip discrimination on starting inrush' },
-        { label: 'Voltage Dip Impact', value: 'I_start ∝ V_terminal, T_start ∝ (V_terminal)² according to induction machine flux dynamics' }
+        { label: 'Voltage Dip Impact', value: 'I_start âˆ V_terminal, T_start âˆ (V_terminal)Â² according to induction machine flux dynamics' }
       ],
       equations: [
         'T_e(s) = \\frac{3}{\\omega_s} \\cdot \\frac{V^2 \\cdot (R_2\' / s)}{(R_1 + R_2\'/s)^2 + (X_1 + X_2\')^2}',
@@ -220,9 +220,9 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       summary: 'Continuous current carrying capacity Iz, installation methods (conduit, ladder, direct buried), copper/aluminum conductors, XLPE/PVC insulation.',
       details: [
         { label: 'Installation Methods', value: 'Method A1 (in insulated wall), B1/B2 (in conduit), C (clipped direct), E (free air ladder), D1/D2 (buried)' },
-        { label: 'Correction Factors', value: 'k_total = k_temp · k_group · k_soil · k_depth. Continuous capacity Iz = Iz_table · k_total ≥ Ib' },
-        { label: 'Voltage Drop Limit', value: 'Lighting circuits: ≤ 3.0%; Power & general socket circuits: ≤ 5.0% of nominal voltage Un' },
-        { label: 'Thermal Resistance', value: 'R_ac = R_20 · [1 + α_20 (θ_max - 20)] · (1 + y_s + y_p) considering skin and proximity effects' }
+        { label: 'Correction Factors', value: 'k_total = k_temp Â· k_group Â· k_soil Â· k_depth. Continuous capacity Iz = Iz_table Â· k_total â‰¥ Ib' },
+        { label: 'Voltage Drop Limit', value: 'Lighting circuits: â‰¤ 3.0%; Power & general socket circuits: â‰¤ 5.0% of nominal voltage Un' },
+        { label: 'Thermal Resistance', value: 'R_ac = R_20 Â· [1 + Î±_20 (Î¸_max - 20)] Â· (1 + y_s + y_p) considering skin and proximity effects' }
       ],
       equations: [
         'I_z = I_{z,0} \\cdot k_{temp} \\cdot k_{group} \\cdot k_{soil} \\ge I_b',
@@ -239,12 +239,12 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       badge: 'IEC 61008 & 60479',
       badgeColor: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60',
       labId: 'rcd_lab',
-      summary: 'Core-balance CT sum flux ΔΦ detection, sensitivity IΔn (30mA, 100mA, 300mA), DC saturation blindness, and human body shock hazard zones.',
+      summary: 'Core-balance CT sum flux Î”Î¦ detection, sensitivity IÎ”n (30mA, 100mA, 300mA), DC saturation blindness, and human body shock hazard zones.',
       details: [
         { label: 'RCD Types', value: 'Type AC (sinusoidal AC only), Type A (pulsating DC), Type F (composite frequencies), Type B (smooth DC & high frequency)' },
         { label: 'DC Blindness Risk', value: 'Pure DC leakage saturates Type AC ferromagnetic toroid cores, disabling shock protection completely' },
         { label: 'IEC 60479-1 Zones', value: 'Zone 1 (< 0.5mA imperceptible), Zone 2 (0.5-10mA perceptible), Zone 3 (10-30mA muscle contraction), Zone 4 (> 30mA VF risk)' },
-        { label: 'Operating Speed', value: 'Standard trip: ≤ 300 ms at 1x IΔn; ≤ 150 ms at 2x IΔn; ≤ 40 ms at 5x IΔn for human life protection' }
+        { label: 'Operating Speed', value: 'Standard trip: â‰¤ 300 ms at 1x IÎ”n; â‰¤ 150 ms at 2x IÎ”n; â‰¤ 40 ms at 5x IÎ”n for human life protection' }
       ],
       equations: [
         '\\vec{i}_{residual}(t) = \\vec{i}_{L1}(t) + \\vec{i}_{L2}(t) + \\vec{i}_{L3}(t) + \\vec{i}_{N}(t) = i_{earth\\text{-}leakage}(t)',
@@ -257,16 +257,16 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       code: 'EN 50160 / IEEE 1547',
       category: 'loadflow',
       title: 'Voltage Quality in Distribution Systems & Newton-Raphson Power Flow',
-      sourcing: '±10% permissible voltage band, reactive shunt compensation & PQ nose curves',
+      sourcing: 'Â±10% permissible voltage band, reactive shunt compensation & PQ nose curves',
       badge: 'EN 50160 Voltage Quality',
       badgeColor: 'bg-cyan-950/80 text-cyan-300 border-cyan-700/60',
       labId: 'loadflow_lab',
-      summary: 'Analytical AC load flow calculation, bus voltage magnitudes V pu, voltage angles δ, transmission losses, and reactive power compensation.',
+      summary: 'Analytical AC load flow calculation, bus voltage magnitudes V pu, voltage angles Î´, transmission losses, and reactive power compensation.',
       details: [
-        { label: 'Voltage Band Limits', value: 'Un ± 10% (0.90 pu to 1.10 pu) for 95% of weekly 10-minute rms measurements per EN 50160' },
+        { label: 'Voltage Band Limits', value: 'Un Â± 10% (0.90 pu to 1.10 pu) for 95% of weekly 10-minute rms measurements per EN 50160' },
         { label: 'Power Flow Engine', value: 'Exact Newton-Raphson analytical Jacobian formulation with active (P) and reactive (Q) power balance' },
         { label: 'Voltage Stability', value: 'P-V and Q-V nose curve bifurcation point determining maximum power transfer limit before voltage collapse' },
-        { label: 'Reactive Shunt Impact', value: 'Capacitor bank injection Q_cap reduces line reactive current, boosting terminal voltage by ΔV ≈ (Q·X) / V' }
+        { label: 'Reactive Shunt Impact', value: 'Capacitor bank injection Q_cap reduces line reactive current, boosting terminal voltage by Î”V â‰ˆ (QÂ·X) / V' }
       ],
       equations: [
         'P_i = \\sum_{j=1}^n |V_i| |V_j| (G_{ij} \\cos(\\delta_i - \\delta_j) + B_{ij} \\sin(\\delta_i - \\delta_j))',
@@ -315,15 +315,15 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       parameter: 'Arc Flash Incident Energy (E)',
       system: '415V VCB Box Enclosure, Ibf = 25 kA, clearing time t = 0.10s, Distance D = 450 mm',
       standard: 'IEEE 1584-2018',
-      etapValue: '3.48 cal/cm²',
-      ourValue: '3.52 cal/cm²',
+      etapValue: '3.48 cal/cmÂ²',
+      ourValue: '3.52 cal/cmÂ²',
       error: '+1.15%',
       status: 'VERIFIED',
-      note: 'Within ±2% tolerance of IEEE 1584-2018 empirical coefficients for VCB box.'
+      note: 'Within Â±2% tolerance of IEEE 1584-2018 empirical coefficients for VCB box.'
     },
     {
       id: 'test_5',
-      parameter: 'Arc Flash Boundary (AFB at 1.2 cal/cm²)',
+      parameter: 'Arc Flash Boundary (AFB at 1.2 cal/cmÂ²)',
       system: '415V Switchboard, Ibf = 25 kA, clearing time t = 0.10s, Box enclosure',
       standard: 'IEEE 1584-2018',
       etapValue: '852 mm',
@@ -357,7 +357,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
     {
       id: 'test_8',
       parameter: '2-Bus AC Load Flow Receiving Bus Voltage (V2)',
-      system: '33 kV Feeder (10 km, R=0.2Ω/km, X=0.35Ω/km), Load P=25MW, Q=10Mvar',
+      system: '33 kV Feeder (10 km, R=0.2Î©/km, X=0.35Î©/km), Load P=25MW, Q=10Mvar',
       standard: 'EN 50160 / IEEE 1547',
       etapValue: '0.942 pu (31.09 kV)',
       ourValue: '0.943 pu (31.12 kV)',
@@ -368,13 +368,13 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
     {
       id: 'test_9',
       parameter: 'Cable Feeder Voltage Drop %',
-      system: '50m 70 mm² Cu/XLPE 3-Core Cable carrying 120A, cos φ = 0.85 inductive',
+      system: '50m 70 mmÂ² Cu/XLPE 3-Core Cable carrying 120A, cos Ï† = 0.85 inductive',
       standard: 'IEC 60364-5-52',
       etapValue: '1.48%',
       ourValue: '1.47%',
       error: '-0.68%',
       status: 'VERIFIED',
-      note: 'Complies with IEC 60364 R=ρL/A and reactive reactance X=0.08mΩ/m parameters.'
+      note: 'Complies with IEC 60364 R=ÏL/A and reactive reactance X=0.08mÎ©/m parameters.'
     }
   ];
 
@@ -420,7 +420,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-xs font-mono text-[#5B8DEF] uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4 text-[#5B8DEF]" />
-            <span>Power Systems Simulation Core • Standards &amp; Validation</span>
+            <span>Power Systems Simulation Core â€¢ Standards &amp; Validation</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -787,7 +787,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
                         window.history.pushState(null, '', `/lab/${selectedStdObj.labId.replace('_lab', '')}`);
                       }
                     }}
-                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#5B8DEF] to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer transition-all active:scale-[0.99]"
+                    className="w-full py-3 px-4 rounded-xl bg-linear-to-r from-[#5B8DEF] to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer transition-all active:scale-[0.99]"
                   >
                     <Zap className="w-4 h-4 text-yellow-300" />
                     <span>Open {selectedStdObj.code.split('/')[0]} Virtual Simulation Bench</span>
@@ -839,3 +839,4 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -26,7 +26,7 @@ export default function LoadflowTheoryCard({
     <div className="space-y-4 text-slate-200">
       
       {/* 1. KEY TAKEAWAY HERO QUESTION: Why voltage drops when load increases? */}
-      <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/90 via-[#0D1222] to-slate-900 border-2 border-indigo-500/50 shadow-xl space-y-3">
+      <div className="p-4 rounded-2xl bg-linear-to-br from-indigo-950/90 via-[#0D1222] to-slate-900 border-2 border-indigo-500/50 shadow-xl space-y-3">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/50 flex items-center justify-center shrink-0">
             <HelpCircle className="w-5 h-5 text-indigo-400" />
@@ -36,7 +36,7 @@ export default function LoadflowTheoryCard({
               Why Voltage Drops When Load Increases?
             </h3>
             <span className="text-[11px] text-amber-400 font-bold font-mono">
-              Direct Answer: I · R &amp; I · X Line Drop
+              Direct Answer: I Â· R &amp; I Â· X Line Drop
             </span>
           </div>
         </div>
@@ -52,17 +52,17 @@ export default function LoadflowTheoryCard({
               <span>Voltage Drop Equation:</span>
             </div>
             <div className="text-sm font-black text-amber-300">
-              ΔV = V₁ - V₂ ≈ I · R + I · X = (P·R + Q·X) / V₁
+              Î”V = Vâ‚ - Vâ‚‚ â‰ˆ I Â· R + I Â· X = (PÂ·R + QÂ·X) / Vâ‚
             </div>
             <div className="text-[10px] text-slate-400 font-sans">
-              As I surges from higher MW demand, the I · R series resistance drop burns watts as heat, while I · X inductive drop collapses voltage magnitude.
+              As I surges from higher MW demand, the I Â· R series resistance drop burns watts as heat, while I Â· X inductive drop collapses voltage magnitude.
             </div>
           </div>
         </div>
       </div>
 
       {/* 2. KEY TAKEAWAY HERO QUESTION: Why Need Capacitor? */}
-      <div className="p-4 rounded-2xl bg-gradient-to-br from-purple-950/90 via-[#130E24] to-slate-900 border-2 border-purple-500/50 shadow-xl space-y-3">
+      <div className="p-4 rounded-2xl bg-linear-to-br from-purple-950/90 via-[#130E24] to-slate-900 border-2 border-purple-500/50 shadow-xl space-y-3">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center shrink-0">
             <BatteryCharging className="w-5 h-5 text-purple-400" />
@@ -89,7 +89,7 @@ export default function LoadflowTheoryCard({
                 <span>Without Local Capacitor:</span>
               </div>
               <p className="text-[10px] text-slate-300 font-sans">
-                All Q must travel hundreds of km from the central power plant generator through the transmission lines. This causes high line current I, massive I²R heat losses, and severe bus voltage sag.
+                All Q must travel hundreds of km from the central power plant generator through the transmission lines. This causes high line current I, massive IÂ²R heat losses, and severe bus voltage sag.
               </p>
             </div>
 
@@ -99,7 +99,7 @@ export default function LoadflowTheoryCard({
                 <span>With Local Shunt Capacitor (Q_cap):</span>
               </div>
               <p className="text-[10px] text-slate-200 font-sans">
-                The capacitor supplies the lagging VARs <strong>locally directly at the customer bus</strong> (Q_net = Q_load - Q_cap). The line current drops, reducing line I · R losses and boosting receiving voltage V₂ back to nominal 1.0 pu.
+                The capacitor supplies the lagging VARs <strong>locally directly at the customer bus</strong> (Q_net = Q_load - Q_cap). The line current drops, reducing line I Â· R losses and boosting receiving voltage Vâ‚‚ back to nominal 1.0 pu.
               </p>
             </div>
           </div>
@@ -114,14 +114,15 @@ export default function LoadflowTheoryCard({
             <span>EN 50160 European Grid Standard</span>
           </span>
           <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-950 border border-cyan-700 text-cyan-300">
-            ±10% Range
+            Â±10% Range
           </span>
         </div>
         <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
-          Under standard <strong>EN 50160</strong>, 95% of 10-minute rms voltage measurements must stay within <strong>Un ± 10% (0.90 pu to 1.10 pu)</strong> during normal operations. Voltages below 0.90 pu trip industrial undervoltage relays and overheat AC induction motors.
+          Under standard <strong>EN 50160</strong>, 95% of 10-minute rms voltage measurements must stay within <strong>Un Â± 10% (0.90 pu to 1.10 pu)</strong> during normal operations. Voltages below 0.90 pu trip industrial undervoltage relays and overheat AC induction motors.
         </p>
       </div>
 
     </div>
   );
 }
+

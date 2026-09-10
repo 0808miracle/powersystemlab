@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from 'react';
+﻿import React, { useMemo, useState, useEffect } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
 import { useRelayStore } from '../../store/useRelayStore.js';
 import { curves, tripTime, generatePsmTccPoints } from '../../core/relay/idmt.js';
@@ -54,7 +54,7 @@ export default function RelayTccChart() {
             y: siPoints.map((p) => p.timeSec),
             type: 'scatter',
             mode: 'lines',
-            name: `Standard Inverse (SI) • TDS=${tms.toFixed(2)}`,
+            name: `Standard Inverse (SI) â€¢ TDS=${tms.toFixed(2)}`,
             line: { color: '#3B82F6', width: curveId === 'SI' ? 4 : 2.5 },
             hoverinfo: 'x+y+name'
           });
@@ -66,7 +66,7 @@ export default function RelayTccChart() {
             y: viPoints.map((p) => p.timeSec),
             type: 'scatter',
             mode: 'lines',
-            name: `Very Inverse (VI) • TDS=${tms.toFixed(2)}`,
+            name: `Very Inverse (VI) â€¢ TDS=${tms.toFixed(2)}`,
             line: { color: '#10B981', width: curveId === 'VI' ? 4 : 2.5 },
             hoverinfo: 'x+y+name'
           });
@@ -78,7 +78,7 @@ export default function RelayTccChart() {
             y: eiPoints.map((p) => p.timeSec),
             type: 'scatter',
             mode: 'lines',
-            name: `Extremely Inverse (EI) • TDS=${tms.toFixed(2)}`,
+            name: `Extremely Inverse (EI) â€¢ TDS=${tms.toFixed(2)}`,
             line: { color: '#EC4899', width: curveId === 'EI' ? 4 : 2.5 },
             hoverinfo: 'x+y+name'
           });
@@ -122,7 +122,7 @@ export default function RelayTccChart() {
         y: [0.05, 50],
         type: 'scatter',
         mode: 'lines',
-        name: 'Pickup Threshold (1.0× Is)',
+        name: 'Pickup Threshold (1.0Ã— Is)',
         line: { color: '#64748B', width: 1.5, dash: 'dash' },
         hoverinfo: 'name+x'
       });
@@ -134,7 +134,7 @@ export default function RelayTccChart() {
           y: [tripTimeSec],
           type: 'scatter',
           mode: 'markers',
-          name: `Live Dot (${psm.toFixed(2)}×, ${tripTimeSec.toFixed(3)}s)`,
+          name: `Live Dot (${psm.toFixed(2)}Ã—, ${tripTimeSec.toFixed(3)}s)`,
           marker: {
             size: pulse ? 20 : 15,
             color: isSimulating ? '#F59E0B' : '#EF4444',
@@ -145,15 +145,15 @@ export default function RelayTccChart() {
             }
           },
           hoverinfo: 'text',
-          text: `<b>LIVE OPERATING POINT</b><br>Fault: ${faultCurrentA}A<br>PSM: <b>${psm.toFixed(2)}×</b><br>Trip Time: <b>${tripTimeSec.toFixed(3)}s</b>`
+          text: `<b>LIVE OPERATING POINT</b><br>Fault: ${faultCurrentA}A<br>PSM: <b>${psm.toFixed(2)}Ã—</b><br>Trip Time: <b>${tripTimeSec.toFixed(3)}s</b>`
         });
       }
 
       const chartLayout = {
         title: {
           text: overlayCurves 
-            ? `IDMT Curves Comparison [SI vs VI vs EI] • TDS=${tms.toFixed(2)}`
-            : `IDMT Characteristic • ${currentCurve.name} [TDS=${tms.toFixed(2)}]`,
+            ? `IDMT Curves Comparison [SI vs VI vs EI] â€¢ TDS=${tms.toFixed(2)}`
+            : `IDMT Characteristic â€¢ ${currentCurve.name} [TDS=${tms.toFixed(2)}]`,
           font: { color: '#F1F5F9', size: 12, family: 'monospace' },
           x: 0.05
         },
@@ -284,7 +284,7 @@ export default function RelayTccChart() {
             }
           },
           hoverinfo: 'text',
-          text: `Ik: ${faultCurrentA}A<br>PSM: ${psm.toFixed(2)}×<br>Trip Time: ${tripTimeSec.toFixed(3)}s`
+          text: `Ik: ${faultCurrentA}A<br>PSM: ${psm.toFixed(2)}Ã—<br>Trip Time: ${tripTimeSec.toFixed(3)}s`
         });
       }
 
@@ -292,7 +292,7 @@ export default function RelayTccChart() {
         title: {
           text: overlayCurves
             ? `IDMT Curves Comparison (CT ${ctRatioId}, Is=${pickupA}A, TDS=${tms.toFixed(2)})`
-            : `IDMT Curve • ${currentCurve.name} (CT ${ctRatioId}, Is=${pickupA}A, TDS=${tms.toFixed(2)})`,
+            : `IDMT Curve â€¢ ${currentCurve.name} (CT ${ctRatioId}, Is=${pickupA}A, TDS=${tms.toFixed(2)})`,
           font: { color: '#F1F5F9', size: 12, family: 'monospace' },
           x: 0.05
         },
@@ -344,7 +344,7 @@ export default function RelayTccChart() {
         <div className="flex items-center gap-2">
           <Activity className="w-3.5 h-3.5 text-indigo-400" />
           <span className="text-xs font-mono font-bold text-slate-200">
-            {axisMode === 'psm' ? 'IEC IDMT Normalized PSM Plane (1–20×)' : 'Primary Current RMS Plane (Amperes)'}
+            {axisMode === 'psm' ? 'IEC IDMT Normalized PSM Plane (1â€“20Ã—)' : 'Primary Current RMS Plane (Amperes)'}
           </span>
         </div>
 
@@ -355,7 +355,7 @@ export default function RelayTccChart() {
             onClick={toggleOverlayCurves}
             className={`min-h-[32px] px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 ${
               overlayCurves
-                ? 'bg-gradient-to-r from-blue-600 via-emerald-600 to-pink-600 text-white border-white/40 shadow-md ring-1 ring-purple-400'
+                ? 'bg-linear-to-r from-blue-600 via-emerald-600 to-pink-600 text-white border-white/40 shadow-md ring-1 ring-purple-400'
                 : 'bg-[#12151E] text-slate-300 border-[#2B354F] hover:text-white hover:border-slate-500'
             }`}
           >
@@ -374,7 +374,7 @@ export default function RelayTccChart() {
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              PSM (1–20)
+              PSM (1â€“20)
             </button>
             <button
               type="button"
@@ -399,9 +399,9 @@ export default function RelayTccChart() {
       <div className="mt-2 pt-2 border-t border-[#1E2538] flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
         <div className="flex items-center gap-2">
           <span className="text-slate-500">Live Dot:</span>
-          <span className="text-indigo-300 font-bold">PSM = {psm.toFixed(2)}×</span>
-          <span>•</span>
-          <span className="text-emerald-400 font-bold">t = {tripTimeSec ? `${tripTimeSec.toFixed(3)}s` : '∞ (No Trip)'}</span>
+          <span className="text-indigo-300 font-bold">PSM = {psm.toFixed(2)}Ã—</span>
+          <span>â€¢</span>
+          <span className="text-emerald-400 font-bold">t = {tripTimeSec ? `${tripTimeSec.toFixed(3)}s` : 'âˆž (No Trip)'}</span>
         </div>
         <div className="text-[10px] text-slate-500 hidden sm:block">
           Drag TDS slider to observe live curve translation
@@ -410,3 +410,4 @@ export default function RelayTccChart() {
     </div>
   );
 }
+

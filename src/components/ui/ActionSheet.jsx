@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, X, ChevronDown } from 'lucide-react';
 
@@ -43,7 +43,7 @@ export default function ActionSheet({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-2 rounded-xl bg-[#1C2234] text-slate-400 hover:text-white border border-[#2B354F] cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  className="p-2 rounded-xl bg-[#1C2234] text-slate-400 hover:text-white border border-[#2B354F] cursor-pointer min-w-[44px] min-h-11 flex items-center justify-center"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -64,7 +64,7 @@ export default function ActionSheet({
                       onSelect?.(opt.value);
                       onClose?.();
                     }}
-                    className={`w-full min-h-[52px] p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
+                    className={`w-full min-h-13 p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-blue-600/20 border-blue-500/80 text-blue-100 ring-1 ring-blue-500/50 shadow-lg'
                         : 'bg-[#181D2D] border-[#22293C] text-slate-300 hover:bg-[#1E253A]'
@@ -122,7 +122,7 @@ export function ActionSheetTrigger({
     <button
       type="button"
       onClick={onClick}
-      className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-[#12151E] border border-[#1E2538] hover:border-slate-600 text-left flex items-center justify-between transition-all cursor-pointer ${className}`}
+      className={`w-full min-h-12 px-3.5 py-2.5 rounded-xl bg-[#12151E] border border-[#1E2538] hover:border-slate-600 text-left flex items-center justify-between transition-all cursor-pointer ${className}`}
     >
       <div className="flex items-center gap-2.5">
         {Icon && <Icon className="w-4 h-4 text-blue-400" />}
@@ -135,3 +135,4 @@ export function ActionSheetTrigger({
     </button>
   );
 }
+

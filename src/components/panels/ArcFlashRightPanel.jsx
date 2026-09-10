@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -104,16 +104,16 @@ export default function ArcFlashRightPanel() {
       devices: [
         {
           device: `Busbar (Gap ${gapMm}mm, ${config})`,
-          rating: `Incident Energy = ${result.incidentEnergyCal} cal/cm²`,
+          rating: `Incident Energy = ${result.incidentEnergyCal} cal/cmÂ²`,
           faultCurrent: `${boltedFaultKa} kA`,
           tripTime: `${clearingTimeSec} s`,
-          result: result.isDangerous ? 'DANGER (>40 cal/cm²)' : `PPE CAT ${result.ppeCategory} (${result.ppeRatingMinCal} cal/cm²)`
+          result: result.isDangerous ? 'DANGER (>40 cal/cmÂ²)' : `PPE CAT ${result.ppeCategory} (${result.ppeRatingMinCal} cal/cmÂ²)`
         }
       ],
       engineeringNotes: [
-        `• IEEE 1584-2018 Incident Energy: Calculated at ${result.incidentEnergyCal} cal/cm² at ${workingDistanceMm}mm working distance.`,
-        `• Arc Flash Boundary (AFB): ${result.boundaryDistMm} mm (${result.boundaryDistInches} in) at 1.2 cal/cm² onset of 2nd degree burn threshold.`,
-        `• NFPA 70E Compliance: ${result.isDangerous ? 'NO ENERGIZED WORK PERMITTED (Hazard exceeds 40 cal/cm²).' : `Mandatory PPE Category ${result.ppeCategory} (${result.ppeSummary}).`}`
+        `â€¢ IEEE 1584-2018 Incident Energy: Calculated at ${result.incidentEnergyCal} cal/cmÂ² at ${workingDistanceMm}mm working distance.`,
+        `â€¢ Arc Flash Boundary (AFB): ${result.boundaryDistMm} mm (${result.boundaryDistInches} in) at 1.2 cal/cmÂ² onset of 2nd degree burn threshold.`,
+        `â€¢ NFPA 70E Compliance: ${result.isDangerous ? 'NO ENERGIZED WORK PERMITTED (Hazard exceeds 40 cal/cmÂ²).' : `Mandatory PPE Category ${result.ppeCategory} (${result.ppeSummary}).`}`
       ]
     };
   };
@@ -155,7 +155,7 @@ export default function ArcFlashRightPanel() {
                 ? 'SAFETY WARNING: HIGH ARC FLASH HAZARD (PPE CAT 3-4)'
                 : result.incidentEnergyCal >= 1.2
                 ? 'SAFETY WARNING: ARC FLASH & SHOCK HAZARD - PPE REQUIRED'
-                : 'SAFETY STATUS: LOW ENERGY HAZARD (< 1.2 CAL/CM²)'}
+                : 'SAFETY STATUS: LOW ENERGY HAZARD (< 1.2 CAL/CMÂ²)'}
             </span>
           </div>
           <span className="text-[9.5px] font-mono px-2 py-0.5 rounded font-black bg-black/50 border border-current">
@@ -191,17 +191,17 @@ export default function ArcFlashRightPanel() {
             {/* BIG NUMBER */}
             <div className="text-3xl font-black font-mono tracking-tight flex items-baseline gap-1" style={{ color: result.energyColor }}>
               <span>{result.incidentEnergyCal}</span>
-              <span className="text-xs font-bold text-slate-400">cal/cm²</span>
+              <span className="text-xs font-bold text-slate-400">cal/cmÂ²</span>
             </div>
 
             {/* Threshold Guide Badge */}
             <div className="flex items-center justify-between text-[9.5px] font-mono pt-1">
-              <span className="text-slate-400">= {result.incidentEnergyJ} J/cm²</span>
+              <span className="text-slate-400">= {result.incidentEnergyJ} J/cmÂ²</span>
               <span 
                 className="text-[9px] font-black px-1.5 py-0.2 rounded"
                 style={{ color: result.energyColor, backgroundColor: `${result.energyColor}20` }}
               >
-                {result.incidentEnergyCal < 1.2 ? '🟢 Safe' : result.incidentEnergyCal <= 8.0 ? '🟡 Moderate' : '🔴 High'}
+                {result.incidentEnergyCal < 1.2 ? 'ðŸŸ¢ Safe' : result.incidentEnergyCal <= 8.0 ? 'ðŸŸ¡ Moderate' : 'ðŸ”´ High'}
               </span>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function ArcFlashRightPanel() {
           <div className="p-3 rounded-2xl bg-[#0F1422] border border-[#1E273D] space-y-1">
             <div className="flex justify-between items-center text-[10px] text-slate-400">
               <span className="font-bold">Arc Flash Boundary:</span>
-              <span className="font-mono text-[9px] text-amber-400 font-bold">1.2 cal/cm²</span>
+              <span className="font-mono text-[9px] text-amber-400 font-bold">1.2 cal/cmÂ²</span>
             </div>
             <div className="text-3xl font-black font-mono text-amber-300 tracking-tight flex items-baseline gap-1">
               <span>{result.boundaryDistMm}</span>
@@ -237,7 +237,7 @@ export default function ArcFlashRightPanel() {
               ? 'bg-yellow-950/90 text-yellow-300 border-yellow-500 font-black shadow-sm'
               : 'bg-[#0D121D] text-slate-500 border-[#1E2538]'
           }`}>
-            1.2 – 8 cal (Yellow)
+            1.2 â€“ 8 cal (Yellow)
           </div>
           <div className={`py-1 px-1 rounded border transition-all ${
             result.incidentEnergyCal > 8.0
@@ -326,16 +326,16 @@ export default function ArcFlashRightPanel() {
         {activeTab === 'learn_relay' && (
           <div className="space-y-3.5">
             {/* Core Principle Headline Banner */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/20 via-[#121829] to-red-500/20 border-2 border-amber-500/60 shadow-xl space-y-2">
+            <div className="p-3.5 rounded-2xl bg-linear-to-br from-amber-500/20 via-[#121829] to-red-500/20 border-2 border-amber-500/60 shadow-xl space-y-2">
               <div className="flex items-center gap-2 text-amber-300 font-black text-xs uppercase tracking-wide">
                 <Sparkles className="w-4 h-4 text-amber-400 animate-spin" style={{ animationDuration: '4s' }} />
                 <span>Core Safety Principle:</span>
               </div>
               <p className="text-sm font-black text-white leading-snug">
-                "If clearing time goes from 0.3s to 0.6s, energy doubles from 4 to 8 cal — PPE goes from Cat 2 to Cat 4. That's why fast relay matters."
+                "If clearing time goes from 0.3s to 0.6s, energy doubles from 4 to 8 cal â€” PPE goes from Cat 2 to Cat 4. That's why fast relay matters."
               </p>
               <p className="text-[11px] text-slate-300 leading-relaxed">
-                Incident energy is directly proportional to time (<strong className="text-amber-300">E ∝ t</strong>). A slow clearing protection relay turns a routine maintenance task into a deadly blast hazard.
+                Incident energy is directly proportional to time (<strong className="text-amber-300">E âˆ t</strong>). A slow clearing protection relay turns a routine maintenance task into a deadly blast hazard.
               </p>
             </div>
 
@@ -369,7 +369,7 @@ export default function ArcFlashRightPanel() {
                   </div>
                   
                   <div className="text-lg font-black font-mono text-yellow-400">
-                    {calc03s.incidentEnergyCal} <span className="text-xs font-normal text-slate-400">cal/cm²</span>
+                    {calc03s.incidentEnergyCal} <span className="text-xs font-normal text-slate-400">cal/cmÂ²</span>
                   </div>
                   <div className="text-[10px] text-yellow-200 font-bold mt-1">
                     PPE Category 2
@@ -409,7 +409,7 @@ export default function ArcFlashRightPanel() {
                   </div>
 
                   <div className="text-lg font-black font-mono text-red-500">
-                    {calc06s.incidentEnergyCal} <span className="text-xs font-normal text-slate-400">cal/cm²</span>
+                    {calc06s.incidentEnergyCal} <span className="text-xs font-normal text-slate-400">cal/cmÂ²</span>
                   </div>
                   <div className="text-[10px] text-red-300 font-bold mt-1">
                     {calc06s.incidentEnergyCal > 8.0 ? 'PPE Category 3/4 (High)' : 'PPE Category 2'}
@@ -440,7 +440,7 @@ export default function ArcFlashRightPanel() {
               </span>
               <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
                 <li><strong className="text-amber-300">Instantaneous Relay Pickups (ANSI 50):</strong> Eliminating intentional time delays at high fault currents cuts arcing time below 0.1s.</li>
-                <li><strong className="text-cyan-300">Optical Arc Flash Relays:</strong> Using point light sensors or fiber optic loops trips breakers in 2–4ms, slashing incident energy to &lt; 1.2 cal/cm².</li>
+                <li><strong className="text-cyan-300">Optical Arc Flash Relays:</strong> Using point light sensors or fiber optic loops trips breakers in 2â€“4ms, slashing incident energy to &lt; 1.2 cal/cmÂ².</li>
                 <li><strong className="text-purple-300">Maintenance Switches (ARMS):</strong> Enable instantaneous trip curves during energized work to guarantee PPE Category 1 protection.</li>
               </ul>
             </div>
@@ -559,7 +559,7 @@ export default function ArcFlashRightPanel() {
                   />
                   <Tooltip 
                     contentStyle={{ backgroundColor: '#0B0F19', borderColor: '#232E47', borderRadius: '8px', fontSize: '10px' }}
-                    formatter={(val) => [`${val} cal/cm²`, 'Incident Energy']}
+                    formatter={(val) => [`${val} cal/cmÂ²`, 'Incident Energy']}
                     labelFormatter={(label) => `Clearing Time: ${label}s (${(label * 1000).toFixed(0)}ms)`}
                   />
                   {/* Category Threshold Reference Lines */}
@@ -639,7 +639,7 @@ export default function ArcFlashRightPanel() {
                   />
                   <Tooltip 
                     contentStyle={{ backgroundColor: '#0B0F19', borderColor: '#232E47', borderRadius: '8px', fontSize: '10px' }}
-                    formatter={(val) => [`${val} cal/cm²`, 'Incident Energy']}
+                    formatter={(val) => [`${val} cal/cmÂ²`, 'Incident Energy']}
                     labelFormatter={(label) => `Distance: ${label} mm (${(label/25.4).toFixed(1)}")`}
                   />
                   <ReferenceLine y={1.2} stroke="#10B981" strokeDasharray="3 3" label={{ value: '1.2 cal (AFB Limit)', fill: '#10B981', fontSize: 8, position: 'insideTopRight' }} />
@@ -715,11 +715,11 @@ export default function ArcFlashRightPanel() {
               <div className="grid grid-cols-2 gap-2 text-[10px] leading-tight pt-1">
                 <div className="space-y-1 border-r border-slate-300 pr-2">
                   <div className="font-black text-slate-900 uppercase text-[9.5px]">ARC FLASH HAZARD:</div>
-                  <div>Incident Energy: <strong className="text-black font-black" style={{ color: result.energyColor === '#10B981' ? '#047857' : result.energyColor === '#EAB308' ? '#B45309' : '#DC2626' }}>{result.incidentEnergyCal} cal/cm²</strong></div>
+                  <div>Incident Energy: <strong className="text-black font-black" style={{ color: result.energyColor === '#10B981' ? '#047857' : result.energyColor === '#EAB308' ? '#B45309' : '#DC2626' }}>{result.incidentEnergyCal} cal/cmÂ²</strong></div>
                   <div>Working Distance: <strong className="text-black">{result.workingDistanceMm} mm ({(result.workingDistanceMm / 25.4).toFixed(1)}")</strong></div>
                   <div>Arc Flash Boundary: <strong className="text-black">{result.boundaryDistMm} mm ({result.boundaryDistInches}")</strong></div>
                   <div>PPE Category: <strong className="text-black">{result.isDangerous ? 'NO ENERGIZED WORK' : `Cat ${result.ppeCategory}`}</strong></div>
-                  <div>Min Arc Rating: <strong className="text-black">{result.ppeRatingMinCal} cal/cm²</strong></div>
+                  <div>Min Arc Rating: <strong className="text-black">{result.ppeRatingMinCal} cal/cmÂ²</strong></div>
                 </div>
 
                 <div className="space-y-1 pl-1">
@@ -757,3 +757,4 @@ export default function ArcFlashRightPanel() {
     </div>
   );
 }
+

@@ -45,6 +45,7 @@ export default function LandscapeLabView({
   // Landscape Drawer States
   const [leftOpen, setLeftOpen] = useState(false);
   const [rightOpen, setRightOpen] = useState(false);
+  const [panelCompactState, setPanelCompactState] = useState({ left: false, right: true });
 
   // Touch gesture tracking for smooth mobile drag handle
   const touchStartYRef = useRef(null);
@@ -135,13 +136,125 @@ export default function LandscapeLabView({
   // Pill bar label when sheet is collapsed
   const pillLabel = isFocusActive ? faultText : `${shortLeftTitle} & Inject Fault`;
 
+  const renderPanelShell = ({
+    panel,
+    title,
+    accent,
+    compactLabel,
+    actionSlot,
+    mobileOnly = false,
+    compactKey = 'left'
+  }) => {
+    const isBlue = accent === 'blue';
+    const isCompact = !!panelCompactState[compactKey];
+    const quickMetrics = isBlue
+      ? [
+          { label: 'Fault', value: '3Ø' },
+          { label: 'Load', value: '100%' },
+          { label: 'Trip', value: 'Stable' }
+        ]
+      : [
+          { label: 'Curve', value: 'TCC' },
+          { label: 'Peak', value: 'Imax' },
+          { label: 'Status', value: 'OK' }
+        ];
+    const accentClasses = isBlue
+      ? {
+          chip: 'bg-blue-500/10 text-blue-200 border-blue-500/30',
+          dot: 'bg-blue-400',
+          header: 'border-blue-500/30 bg-[#111827]/90 text-blue-200',
+          action: 'from-blue-600 via-cyan-600 to-blue-700 text-white border-blue-300/30',
+          ghost: 'bg-blue-500/10 text-blue-200 border-blue-500/30 hover:bg-blue-500/15',
+          metric: 'border-blue-500/25 bg-blue-500/8 text-blue-200'
+        }
+      : {
+          chip: 'bg-purple-500/10 text-purple-200 border-purple-500/30',
+          dot: 'bg-purple-400',
+          header: 'border-purple-500/30 bg-[#17142a]/90 text-purple-200',
+          action: 'from-violet-600 via-purple-600 to-indigo-700 text-white border-purple-300/30',
+          ghost: 'bg-purple-500/10 text-purple-200 border-purple-500/30 hover:bg-purple-500/15',
+          metric: 'border-purple-500/25 bg-purple-500/8 text-purple-200'
+        };
+
+    return (
+      <div className="h-full flex flex-col bg-[#0E111A]">
+        <div className={`sticky top-0 z-10 border-b backdrop-blur-md ${accentClasses.header}`}>
+          <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className={`w-2 h-2 rounded-full ${accentClasses.dot} shadow-[0_0_10px_rgba(96,165,250,0.8)]`} />
+              <span className="text-[10px] font-mono font-black uppercase tracking-[0.18em] truncate text-white/80">
+                {compactLabel}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPanelCompactState((prev) => ({ ...prev, [compactKey]: !prev[compactKey] }))}
+              className={`rounded-full border px-2 py-1 text-[9px] font-mono font-bold transition-all ${accentClasses.ghost}`}
+            >
+              {isCompact ? 'Show all' : 'Compact'}
+            </button>
+          </div>
+          <div className="px-3 pb-2.5">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-white/5 bg-[#101827]/80 px-2.5 py-1.5">
+              <span className="text-xs font-bold text-white truncate">{title}</span>
+              <span className={`rounded-full border px-2 py-0.5 text-[9px] font-mono font-bold ${accentClasses.chip}`}>
+                {mobileOnly ? 'Mobile' : 'Quick'}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3 pb-24">
+          <div className="grid grid-cols-3 gap-2">
+            {quickMetrics.map((metric) => (
+              <div
+                key={metric.label}
+                className={`rounded-xl border px-2 py-1.5 ${accentClasses.metric}`}
+              >
+                <div className="text-[9px] font-mono uppercase tracking-wider opacity-80">{metric.label}</div>
+                <div className="text-[11px] font-bold mt-0.5">{metric.value}</div>
+              </div>
+            ))}
+          </div>
+
+          {isCompact ? (
+            <div className="rounded-2xl border border-white/8 bg-[#101827]/90 p-3">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-slate-400">Priority view</div>
+              <div className="mt-2 text-sm font-semibold text-white">Critical controls stay visible</div>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                Use the quick toggle to reveal deeper settings only when you need them. This keeps the most-used actions and results in reach.
+              </p>
+            </div>
+          ) : (
+            panel
+          )}
+        </div>
+
+        {actionSlot && (
+          <div className="sticky bottom-0 z-10 border-t border-white/5 bg-[#0E111A]/95 backdrop-blur-md p-2">
+            <div className={`rounded-2xl border bg-linear-to-r ${accentClasses.action} shadow-lg shadow-black/30`}>
+              {actionSlot}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="flex-1 flex overflow-hidden relative w-full h-full">
       {/* ========================================================================= */}
       {/* 1. DESKTOP 3-PANEL VIEW (Visible on md: screens and above)                */}
       {/* ========================================================================= */}
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[300px] lg:w-[320px] shrink-0 h-full z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
-        {leftPanel}
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[18.75rem] lg:w-80 shrink-0 h-full z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
+        {renderPanelShell({
+          panel: leftPanel,
+          title: leftTitle,
+          accent: 'blue',
+          compactLabel: shortLeftTitle,
+          actionSlot: bottomMobileAction,
+          compactKey: 'left'
+        })}
       </aside>
 
       <main className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} flex-1 h-full relative overflow-hidden flex-col bg-[#080A0F]`}>
@@ -156,8 +269,15 @@ export default function LandscapeLabView({
         </div>
       </main>
 
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[380px] lg:w-[420px] shrink-0 h-full z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
-        {rightPanel}
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[23.75rem] lg:w-[26.25rem] shrink-0 h-full z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
+        {renderPanelShell({
+          panel: rightPanel,
+          title: rightTitle,
+          accent: 'purple',
+          compactLabel: shortRightTitle,
+          actionSlot: bottomMobileAction,
+          compactKey: 'right'
+        })}
       </aside>
 
       {/* ========================================================================= */}
@@ -176,7 +296,7 @@ export default function LandscapeLabView({
             <button
               type="button"
               onClick={toggleLeft}
-              className="absolute left-2 top-14 z-30 px-3 py-2 rounded-xl bg-[#0E111A]/90 hover:bg-[#18233C] text-blue-300 border border-blue-500/40 backdrop-blur-md shadow-xl flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-all active:scale-95 min-h-[44px]"
+              className="absolute left-2 top-14 z-30 px-3 py-2 rounded-xl bg-[#0E111A]/90 hover:bg-[#18233C] text-blue-300 border border-blue-500/40 backdrop-blur-md shadow-xl flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-all active:scale-95 min-h-11"
               title="Open Left Controls Drawer"
             >
               <Sliders className="w-3.5 h-3.5 text-blue-400" />
@@ -188,7 +308,7 @@ export default function LandscapeLabView({
             <button
               type="button"
               onClick={toggleRight}
-              className="absolute right-2 top-14 z-30 px-3 py-2 rounded-xl bg-[#0E111A]/90 hover:bg-[#18233C] text-purple-300 border border-purple-500/40 backdrop-blur-md shadow-xl flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-all active:scale-95 min-h-[44px]"
+              className="absolute right-2 top-14 z-30 px-3 py-2 rounded-xl bg-[#0E111A]/90 hover:bg-[#18233C] text-purple-300 border border-purple-500/40 backdrop-blur-md shadow-xl flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-all active:scale-95 min-h-11"
               title="Open Right Results Drawer"
             >
               <ChevronLeft className="w-3.5 h-3.5 text-purple-400" />
@@ -213,7 +333,7 @@ export default function LandscapeLabView({
                   <button
                     type="button"
                     onClick={() => setLeftOpen(false)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2538] cursor-pointer min-w-[36px] min-h-[36px] flex items-center justify-center"
+                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2538] cursor-pointer min-w-9 min-h-9 flex items-center justify-center"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -232,7 +352,7 @@ export default function LandscapeLabView({
                 onClick={() => setRightOpen(false)}
                 className="absolute inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity"
               />
-              <div className="absolute right-0 top-0 bottom-0 w-[380px] max-w-[85vw] bg-[#0D1017] border-l border-[#1E2538] shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out">
+              <div className="absolute right-0 top-0 bottom-0 w-95 max-w-[85vw] bg-[#0D1017] border-l border-[#1E2538] shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out">
                 <div className="p-3 bg-[#12151E] border-b border-[#1E2538] flex items-center justify-between shrink-0">
                   <div className="flex items-center gap-2">
                     <Activity className="w-4 h-4 text-purple-400" />
@@ -241,7 +361,7 @@ export default function LandscapeLabView({
                   <button
                     type="button"
                     onClick={() => setRightOpen(false)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2538] cursor-pointer min-w-[36px] min-h-[36px] flex items-center justify-center"
+                    className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E2538] cursor-pointer min-w-9 min-h-9 flex items-center justify-center"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -295,10 +415,10 @@ export default function LandscapeLabView({
                     setSnapIndex(1);
                   }
                 }}
-                className={`w-full min-h-[48px] px-4 py-2.5 rounded-2xl flex items-center justify-between cursor-pointer transition-all border shadow-xl ${
+                className={`w-full min-h-12 px-4 py-2.5 rounded-2xl flex items-center justify-between cursor-pointer transition-all border shadow-xl ${
                   isFocusActive
-                    ? 'bg-gradient-to-r from-red-700 via-rose-600 to-amber-600 text-white border-amber-400/50 shadow-red-950/80 animate-pulse'
-                    : 'bg-gradient-to-r from-red-600 via-blue-600 to-indigo-600 hover:brightness-110 active:scale-[0.98] text-white border-white/20 shadow-blue-950/40'
+                    ? 'bg-linear-to-r from-red-700 via-rose-600 to-amber-600 text-white border-amber-400/50 shadow-red-950/80 animate-pulse'
+                    : 'bg-linear-to-r from-red-600 via-blue-600 to-indigo-600 hover:brightness-110 active:scale-[0.98] text-white border-white/20 shadow-blue-950/40'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -343,7 +463,7 @@ export default function LandscapeLabView({
                         triggerHaptic();
                         setMobileTab('left');
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer min-h-[36px] ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer min-h-9 ${
                         mobileTab === 'left'
                           ? 'bg-blue-600 text-white shadow-md'
                           : 'text-slate-400 hover:text-slate-200'
@@ -359,7 +479,7 @@ export default function LandscapeLabView({
                         triggerHaptic();
                         setMobileTab('right');
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer min-h-[36px] ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer min-h-9 ${
                         mobileTab === 'right'
                           ? 'bg-purple-600 text-white shadow-md'
                           : 'text-slate-400 hover:text-slate-200'
@@ -378,7 +498,7 @@ export default function LandscapeLabView({
                         triggerHaptic();
                         setSnapIndex((prev) => (prev === 1 ? 2 : 1));
                       }}
-                      className="px-2.5 py-1.5 rounded-xl bg-[#1C2234] hover:bg-[#252E46] text-blue-300 border border-blue-500/30 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer min-h-[36px]"
+                      className="px-2.5 py-1.5 rounded-xl bg-[#1C2234] hover:bg-[#252E46] text-blue-300 border border-blue-500/30 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer min-h-9"
                       title="Toggle Snap Height"
                     >
                       <span>{snapIndex === 1 ? '55%' : '92%'}</span>
@@ -395,7 +515,7 @@ export default function LandscapeLabView({
                         triggerHaptic();
                         setSnapIndex(0);
                       }}
-                      className="p-1.5 rounded-xl bg-[#1C2234] hover:bg-[#252E46] text-slate-400 hover:text-white border border-[#2B354F] cursor-pointer min-w-[36px] min-h-[36px] flex items-center justify-center"
+                      className="p-1.5 rounded-xl bg-[#1C2234] hover:bg-[#252E46] text-slate-400 hover:text-white border border-[#2B354F] cursor-pointer min-w-9 min-h-9 flex items-center justify-center"
                       title="Minimize Sheet to Pill Bar"
                       aria-label="Minimize Sheet"
                     >
@@ -407,7 +527,15 @@ export default function LandscapeLabView({
 
               {/* Scrollable Sheet Content - Shows Left or Right Panel */}
               <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 overscroll-contain pb-20">
-                {mobileTab === 'left' ? leftPanel : rightPanel}
+                {renderPanelShell({
+                  panel: mobileTab === 'left' ? leftPanel : rightPanel,
+                  title: mobileTab === 'left' ? leftTitle : rightTitle,
+                  accent: mobileTab === 'left' ? 'blue' : 'purple',
+                  compactLabel: mobileTab === 'left' ? shortLeftTitle : shortRightTitle,
+                  actionSlot: bottomMobileAction,
+                  mobileOnly: true,
+                  compactKey: mobileTab === 'left' ? 'left' : 'right'
+                })}
               </div>
             </div>
           )}

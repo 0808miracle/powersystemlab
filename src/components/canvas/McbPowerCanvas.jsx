@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+﻿import React, { useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -68,7 +68,7 @@ function McbLoadNode({ data, isConnectable }) {
       <button
         type="button"
         onClick={triggerFault}
-        className="w-full py-1.5 px-2 bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-medium rounded border border-red-800/40 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-[38px]"
+        className="w-full py-1.5 px-2 bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-medium rounded border border-red-800/40 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-9.5"
       >
         <Zap className="w-3.5 h-3.5 text-red-400" /> Apply Feeder Fault
       </button>
@@ -121,7 +121,7 @@ function McbPowerCanvasInner() {
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="text-[11px] font-semibold text-slate-400">MCB:</span>
             <span className="text-xs font-mono font-bold text-blue-400">
-              IEC 60898 ({curve}{ratingA} • {icukA}kA)
+              IEC 60898 ({curve}{ratingA} â€¢ {icukA}kA)
             </span>
           </div>
 
@@ -146,7 +146,7 @@ function McbPowerCanvasInner() {
           <button
             type="button"
             onClick={resetMcb}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-10 bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
             title="Reset MCB Lever to ON"
           >
             <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
@@ -157,10 +157,10 @@ function McbPowerCanvasInner() {
             type="button"
             onClick={triggerFault}
             disabled={isFaultActive || isTripped}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[40px] text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-10 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
               isTripped
                 ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-                : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
+                : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
             }`}
           >
             <Zap className="w-3.5 h-3.5 text-yellow-300" />
@@ -215,3 +215,4 @@ export default function McbPowerCanvas() {
     </ReactFlowProvider>
   );
 }
+

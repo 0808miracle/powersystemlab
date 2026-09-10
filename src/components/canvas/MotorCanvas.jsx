@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -126,7 +126,7 @@ export default function MotorCanvas() {
         
         {/* Left: Motor Identity & Starting Method */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-amber-950/50">
+          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-amber-600 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-amber-950/50">
             <Zap className="w-5 h-5" />
           </div>
           <div>
@@ -135,11 +135,11 @@ export default function MotorCanvas() {
                 3-Phase Motor ({motorKw} kW)
               </span>
               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800">
-                {startMethod === 'dol' ? 'DOL (Direct On Line)' : startMethod === 'star_delta' ? 'Star-Delta (Y-Δ)' : startMethod === 'soft_starter' ? 'Soft Starter (SCR)' : 'VFD / Inverter'}
+                {startMethod === 'dol' ? 'DOL (Direct On Line)' : startMethod === 'star_delta' ? 'Star-Delta (Y-Î”)' : startMethod === 'soft_starter' ? 'Soft Starter (SCR)' : 'VFD / Inverter'}
               </span>
             </div>
             <p className="text-[11px] text-slate-400 font-mono">
-              Un = 400V • In = <strong className="text-amber-300">{motor.fullLoadCurrentA} A</strong> • Ns = 1500 RPM • Stage: <strong className="text-white">{currentStage}</strong>
+              Un = 400V â€¢ In = <strong className="text-amber-300">{motor.fullLoadCurrentA} A</strong> â€¢ Ns = 1500 RPM â€¢ Stage: <strong className="text-white">{currentStage}</strong>
             </p>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function MotorCanvas() {
 
           {/* Grid Voltage Dip */}
           <div className="hidden sm:block px-3 py-1.5 rounded-xl bg-[#121622] border border-[#20293D] font-mono text-center">
-            <div className="text-[9px] uppercase tracking-wider text-slate-400">Line ΔV Dip</div>
+            <div className="text-[9px] uppercase tracking-wider text-slate-400">Line Î”V Dip</div>
             <div className="text-sm font-extrabold text-cyan-300">
               ~{approximateVoltageDipPercent}%
             </div>
@@ -273,7 +273,7 @@ export default function MotorCanvas() {
                     : 'bg-[#101420] text-slate-400 border-[#232C42]'
                 }`}>
                   {isCableOverloaded && <Flame className="w-3 h-3 text-red-400" />}
-                  <span>Feeder Cable: <strong>{result.cable.sizeMm2} mm²</strong> (Iz = {result.cable.izA}A, Loading: <strong className={isCableOverloaded ? 'text-red-400' : 'text-slate-300'}>{cableLoadingPercent}%</strong>)</span>
+                  <span>Feeder Cable: <strong>{result.cable.sizeMm2} mmÂ²</strong> (Iz = {result.cable.izA}A, Loading: <strong className={isCableOverloaded ? 'text-red-400' : 'text-slate-300'}>{cableLoadingPercent}%</strong>)</span>
                 </div>
               </div>
 
@@ -312,9 +312,9 @@ export default function MotorCanvas() {
                       <span className={`px-2 py-1 rounded font-bold border ${currentStage.includes('Star') ? 'bg-cyan-600 text-white border-cyan-400' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
                         KM2 (Star Y)
                       </span>
-                      <span className="text-slate-500">→</span>
+                      <span className="text-slate-500">â†’</span>
                       <span className={`px-2 py-1 rounded font-bold border ${currentStage.includes('Delta') ? 'bg-amber-600 text-white border-amber-400' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
-                        KM3 (Delta Δ)
+                        KM3 (Delta Î”)
                       </span>
                     </div>
                     <p className="text-[10px] text-slate-400">
@@ -324,16 +324,16 @@ export default function MotorCanvas() {
                 ) : startMethod === 'soft_starter' ? (
                   <div className="space-y-1">
                     <div className="p-1.5 rounded-xl bg-emerald-950/70 border border-emerald-700 text-emerald-300 text-[11px] font-bold">
-                      ⚡ 6x SCR Thyristor Ramp (40%→100%)
+                      âš¡ 6x SCR Thyristor Ramp (40%â†’100%)
                     </div>
-                    <p className="text-[10px] text-slate-400">Phase angle firing α control</p>
+                    <p className="text-[10px] text-slate-400">Phase angle firing Î± control</p>
                   </div>
                 ) : (
                   <div className="space-y-1">
                     <div className="p-1.5 rounded-xl bg-purple-950/70 border border-purple-700 text-purple-300 text-[11px] font-bold">
-                      ⚡ IGBT PWM Inverter (V/f Const)
+                      âš¡ IGBT PWM Inverter (V/f Const)
                     </div>
-                    <p className="text-[10px] text-slate-400">Frequency 0Hz → 50Hz linear ramp</p>
+                    <p className="text-[10px] text-slate-400">Frequency 0Hz â†’ 50Hz linear ramp</p>
                   </div>
                 )}
               </div>
@@ -434,7 +434,7 @@ export default function MotorCanvas() {
                   {currentMultiple.toFixed(2)}x In
                 </strong>
                 <span className="text-[10px] text-slate-400 ml-1">
-                  ({startMethod === 'dol' ? '6-8x DOL' : startMethod === 'star_delta' ? '2-3x Y-Δ' : 'Controlled'})
+                  ({startMethod === 'dol' ? '6-8x DOL' : startMethod === 'star_delta' ? '2-3x Y-Î”' : 'Controlled'})
                 </span>
               </div>
 
@@ -469,7 +469,7 @@ export default function MotorCanvas() {
 
                 {/* Spinning Rotor with Squirrel-Cage Bars */}
                 <div 
-                  className="w-16 h-16 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 border-2 border-slate-500 flex items-center justify-center shadow-md transition-transform"
+                  className="w-16 h-16 rounded-full bg-linear-to-tr from-slate-800 to-slate-700 border-2 border-slate-500 flex items-center justify-center shadow-md transition-transform"
                   style={{
                     animation: currentRpm > 50 ? `spin ${spinDuration} linear infinite` : 'none'
                   }}
@@ -526,7 +526,7 @@ export default function MotorCanvas() {
                   startSimulation();
                 }
               }}
-              className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-950/60 cursor-pointer active:scale-95"
+              className="px-4 py-1.5 rounded-xl bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-950/60 cursor-pointer active:scale-95"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>{simTimeSec > 0.2 && simTimeSec < 9.8 ? 'Resume Start' : 'Start Motor'}</span>
@@ -552,7 +552,7 @@ export default function MotorCanvas() {
           <span className="text-[10px] font-mono text-slate-400">0s</span>
           <div className="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden relative">
             <div 
-              className="h-full bg-gradient-to-r from-cyan-500 to-amber-500 transition-all duration-75"
+              className="h-full bg-linear-to-r from-cyan-500 to-amber-500 transition-all duration-75"
               style={{ width: `${(simTimeSec / 10.0) * 100}%` }}
             />
           </div>
@@ -572,7 +572,7 @@ export default function MotorCanvas() {
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              {m === 'dol' ? 'DOL' : m === 'star_delta' ? 'Y-Δ' : m === 'soft_starter' ? 'Soft' : 'VFD'}
+              {m === 'dol' ? 'DOL' : m === 'star_delta' ? 'Y-Î”' : m === 'soft_starter' ? 'Soft' : 'VFD'}
             </button>
           ))}
         </div>
@@ -582,3 +582,4 @@ export default function MotorCanvas() {
     </div>
   );
 }
+

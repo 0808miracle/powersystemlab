@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { FileDown, Share2, Check, Loader2 } from 'lucide-react';
 import { exportProtectionReportPdf } from '../../utils/exportReportPdf.js';
 
@@ -41,12 +41,12 @@ export default function ExportReportButton({
       onClick={handleExport}
       disabled={isExporting}
       title="Export 1-Page Engineering Protection Report (PDF / Share)"
-      className={`flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-mono font-bold text-xs cursor-pointer transition-all duration-200 shadow-md min-h-[44px] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-mono font-bold text-xs cursor-pointer transition-all duration-200 shadow-md min-h-11 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
         exported
           ? 'bg-emerald-600 text-white shadow-emerald-950/60 ring-1 ring-emerald-400'
           : variant === 'secondary'
           ? 'bg-[#182033] hover:bg-[#222c44] text-slate-200 border border-[#2B3857]'
-          : 'bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-purple-950/50 border border-purple-400/30'
+          : 'bg-linear-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-purple-950/50 border border-purple-400/30'
       } ${className}`}
     >
       {isExporting ? (
@@ -71,3 +71,4 @@ export default function ExportReportButton({
     </button>
   );
 }
+

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import { useCableStore } from '../../store/useCableStore.js';
 import { calculateCableSizing } from '../../core/cable/sizing.js';
 import { 
@@ -37,7 +37,7 @@ export default function CablePowerCanvas() {
 
   // Conductor visual width representation
   const conductorThicknessPx = Math.max(4, Math.min(22, Math.sqrt(areaSqmm) * 4.5));
-  const currentDensity = (currentA / areaSqmm).toFixed(2); // A/mm²
+  const currentDensity = (currentA / areaSqmm).toFixed(2); // A/mmÂ²
 
   return (
     <div className="relative w-full h-full bg-[#080b12] overflow-hidden flex flex-col p-4 select-none">
@@ -73,7 +73,7 @@ export default function CablePowerCanvas() {
               </span>
             </div>
             <p className="text-[11px] text-slate-400 font-mono">
-              Route: {lengthM}m Cu/PVC ({areaSqmm} mm²) | Iz = {results.iz}A | Load = {currentA}A
+              Route: {lengthM}m Cu/PVC ({areaSqmm} mmÂ²) | Iz = {results.iz}A | Load = {currentA}A
             </p>
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function CablePowerCanvas() {
                   <ArrowRight className="w-3 h-3" /> {lengthM} Meters Length
                 </span>
                 <span className="text-cyan-300 font-bold">
-                  {areaSqmm} mm² Copper ({results.iz}A Iz)
+                  {areaSqmm} mmÂ² Copper ({results.iz}A Iz)
                 </span>
               </div>
 
@@ -124,8 +124,8 @@ export default function CablePowerCanvas() {
                 <div 
                   className={`w-full rounded-md transition-all duration-300 flex items-center justify-center relative ${
                     results.isOverloaded
-                      ? 'bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 animate-pulse shadow-lg shadow-red-900'
-                      : 'bg-gradient-to-r from-amber-600 via-orange-500 to-amber-400'
+                      ? 'bg-linear-to-r from-red-600 via-rose-500 to-amber-500 animate-pulse shadow-lg shadow-red-900'
+                      : 'bg-linear-to-r from-amber-600 via-orange-500 to-amber-400'
                   }`}
                   style={{ height: `${conductorThicknessPx}px` }}
                 >
@@ -141,8 +141,8 @@ export default function CablePowerCanvas() {
 
               {/* Cable Electrical Parameters below line */}
               <div className="flex items-center justify-between w-full text-[9px] font-mono text-slate-400 mt-2 px-2">
-                <span>R: {(results.R * 1000).toFixed(1)} mΩ</span>
-                <span>X: {(results.X * 1000).toFixed(1)} mΩ</span>
+                <span>R: {(results.R * 1000).toFixed(1)} mÎ©</span>
+                <span>X: {(results.X * 1000).toFixed(1)} mÎ©</span>
                 <span>Losses: {results.lossesWatts.toFixed(0)} W</span>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function CablePowerCanvas() {
                 {/* Copper Conductor Core Circle */}
                 <div 
                   className={`rounded-full transition-all duration-300 ${
-                    results.isOverloaded ? 'bg-red-500 shadow-md shadow-red-500' : 'bg-gradient-to-br from-amber-400 to-orange-600'
+                    results.isOverloaded ? 'bg-red-500 shadow-md shadow-red-500' : 'bg-linear-to-br from-amber-400 to-orange-600'
                   }`}
                   style={{
                     width: `${Math.max(10, Math.min(36, Math.sqrt(areaSqmm) * 8.5))}px`,
@@ -187,8 +187,8 @@ export default function CablePowerCanvas() {
               </div>
               <div className="text-xs font-mono">
                 <span className="text-[10px] text-slate-400 block">Conductor Core</span>
-                <span className="font-bold text-white text-sm">{areaSqmm} mm²</span>
-                <span className="text-[9px] text-slate-500 block">J = {currentDensity} A/mm²</span>
+                <span className="font-bold text-white text-sm">{areaSqmm} mmÂ²</span>
+                <span className="text-[9px] text-slate-500 block">J = {currentDensity} A/mmÂ²</span>
               </div>
             </div>
 
@@ -222,7 +222,7 @@ export default function CablePowerCanvas() {
               <div className="text-xs font-mono">
                 <span className="text-[10px] text-slate-400 block">IEC 60364-5-52</span>
                 <span className={`font-bold text-sm ${results.isVdExceeded3Percent ? 'text-red-400' : 'text-cyan-400'}`}>
-                  {results.isVdExceeded3Percent ? 'EXCEEDED (>3%)' : 'COMPLIANT (≤3%)'}
+                  {results.isVdExceeded3Percent ? 'EXCEEDED (>3%)' : 'COMPLIANT (â‰¤3%)'}
                 </span>
                 <span className="text-[9px] text-slate-500 block">Drop: {results.percentVd.toFixed(2)}%</span>
               </div>
@@ -234,9 +234,10 @@ export default function CablePowerCanvas() {
 
       {/* Footer Info Banner */}
       <div className="z-10 flex items-center justify-between text-[11px] font-mono text-slate-500 border-t border-[#1e2538] pt-2">
-        <span>Method B1 (Conduit in Wall) &bull; Copper ρ = {results.R ? (results.R * areaSqmm / lengthM).toFixed(4) : '0.0175'} Ω·mm²/m</span>
-        <span>X = 0.08 mΩ/m &bull; IEC 60364-5-52 Sec 525</span>
+        <span>Method B1 (Conduit in Wall) &bull; Copper Ï = {results.R ? (results.R * areaSqmm / lengthM).toFixed(4) : '0.0175'} Î©Â·mmÂ²/m</span>
+        <span>X = 0.08 mÎ©/m &bull; IEC 60364-5-52 Sec 525</span>
       </div>
     </div>
   );
 }
+

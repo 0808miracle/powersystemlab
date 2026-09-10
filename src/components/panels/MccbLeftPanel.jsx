@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useMccbStore } from '../../store/useMccbStore.js';
 import TouchSlider from '../ui/TouchSlider.jsx';
 import ActionSheet, { ActionSheetTrigger } from '../ui/ActionSheet.jsx';
@@ -98,7 +98,7 @@ export default function MccbLeftPanel() {
         <button
           type="button"
           onClick={resetMccb}
-          className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] text-slate-400 hover:text-slate-200 hover:border-slate-600 transition-all cursor-pointer min-w-[40px] min-h-[40px] flex items-center justify-center"
+          className="p-2 rounded-xl bg-[#0a0d14] border border-[#1E2538] text-slate-400 hover:text-slate-200 hover:border-slate-600 transition-all cursor-pointer min-w-10 min-h-10 flex items-center justify-center"
           title="Reset MCCB"
         >
           <RotateCcw className="w-4 h-4" />
@@ -115,7 +115,7 @@ export default function MccbLeftPanel() {
           </span>
           <span 
             className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-teal-950/80 text-teal-300 border border-teal-800/50 cursor-help"
-            title="Model reference: methods of IEC 60947-2. Independent educational implementation — not affiliated with or approved by IEC."
+            title="Model reference: methods of IEC 60947-2. Independent educational implementation â€” not affiliated with or approved by IEC."
           >
             IEC 60947-2
           </span>
@@ -203,7 +203,7 @@ export default function MccbLeftPanel() {
             <WhyButton topic="mccbIr" />
           </span>
           <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-800">
-            Ir = {Ir}A • Ii = {Ii}A
+            Ir = {Ir}A â€¢ Ii = {Ii}A
           </span>
         </div>
 
@@ -218,15 +218,15 @@ export default function MccbLeftPanel() {
                 min={0.4}
                 max={1.0}
                 step={0.05}
-                unit="× In"
-                valueFormatter={(v) => `${v.toFixed(2)} × In (${(ratingA * v).toFixed(0)}A)`}
+                unit="Ã— In"
+                valueFormatter={(v) => `${v.toFixed(2)} Ã— In (${(ratingA * v).toFixed(0)}A)`}
                 onChange={setIrMultiplier}
                 color="emerald"
                 presets={[
-                  { label: '0.4×', value: 0.4 },
-                  { label: '0.6×', value: 0.6 },
-                  { label: '0.8×', value: 0.8 },
-                  { label: '1.0×', value: 1.0 }
+                  { label: '0.4Ã—', value: 0.4 },
+                  { label: '0.6Ã—', value: 0.6 },
+                  { label: '0.8Ã—', value: 0.8 },
+                  { label: '1.0Ã—', value: 1.0 }
                 ]}
               />
             </div>
@@ -247,16 +247,16 @@ export default function MccbLeftPanel() {
                     min={2.0}
                     max={10.0}
                     step={0.5}
-                    unit="× Ir"
-                    valueFormatter={(v) => `${v.toFixed(1)} × Ir (${(ratingA * irMultiplier * v).toFixed(0)}A)`}
+                    unit="Ã— Ir"
+                    valueFormatter={(v) => `${v.toFixed(1)} Ã— Ir (${(ratingA * irMultiplier * v).toFixed(0)}A)`}
                     onChange={setIsdMultiplier}
                     color="blue"
                     presets={[
-                      { label: '2×', value: 2.0 },
-                      { label: '4×', value: 4.0 },
-                      { label: '6×', value: 6.0 },
-                      { label: '8×', value: 8.0 },
-                      { label: '10×', value: 10.0 }
+                      { label: '2Ã—', value: 2.0 },
+                      { label: '4Ã—', value: 4.0 },
+                      { label: '6Ã—', value: 6.0 },
+                      { label: '8Ã—', value: 8.0 },
+                      { label: '10Ã—', value: 10.0 }
                     ]}
                   />
                 </div>
@@ -304,16 +304,16 @@ export default function MccbLeftPanel() {
                 min={2.0}
                 max={14.0}
                 step={1.0}
-                unit="× Ir"
-                valueFormatter={(v) => `${v.toFixed(0)} × Ir (${(ratingA * irMultiplier * v).toFixed(0)}A)`}
+                unit="Ã— Ir"
+                valueFormatter={(v) => `${v.toFixed(0)} Ã— Ir (${(ratingA * irMultiplier * v).toFixed(0)}A)`}
                 onChange={setIiMultiplier}
                 color="purple"
                 presets={[
-                  { label: '4×', value: 4.0 },
-                  { label: '6×', value: 6.0 },
-                  { label: '8×', value: 8.0 },
-                  { label: '10× (800A)', value: 10.0 },
-                  { label: '12×', value: 12.0 }
+                  { label: '4Ã—', value: 4.0 },
+                  { label: '6Ã—', value: 6.0 },
+                  { label: '8Ã—', value: 8.0 },
+                  { label: '10Ã— (800A)', value: 10.0 },
+                  { label: '12Ã—', value: 12.0 }
                 ]}
               />
             </div>
@@ -388,12 +388,12 @@ export default function MccbLeftPanel() {
           type="button"
           onClick={injectFault}
           disabled={isSimulating}
-          className={`w-full min-h-[56px] py-3.5 px-4 rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all shadow-xl cursor-pointer active:scale-98 ${
+          className={`w-full min-h-14 py-3.5 px-4 rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all shadow-xl cursor-pointer active:scale-98 ${
             isTripped
-              ? 'bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
+              ? 'bg-linear-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
               : isSimulating
               ? 'bg-amber-600 text-white animate-pulse border border-amber-400'
-              : 'bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/80 border border-red-400/50'
+              : 'bg-linear-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/80 border border-red-400/50'
           }`}
         >
           <Zap className={`w-5 h-5 ${isSimulating ? 'animate-bounce' : 'text-yellow-300'}`} />
@@ -433,3 +433,4 @@ export default function MccbLeftPanel() {
     </div>
   );
 }
+

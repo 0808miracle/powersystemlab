@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Share2, Check, Link } from 'lucide-react';
 import { useToastStore } from '../../store/useToastStore.js';
 import { getShareableScenarioUrl } from '../../utils/deepLink.js';
@@ -68,7 +68,7 @@ export default function ShareScenarioButton({
     <button
       type="button"
       onClick={handleShareScenario}
-      className={`px-3.5 py-2 rounded-xl bg-[#181D2C] hover:bg-[#22293E] text-blue-300 border border-blue-900/60 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-sm min-h-[38px] ${className}`}
+      className={`px-3.5 py-2 rounded-xl bg-[#181D2C] hover:bg-[#22293E] text-blue-300 border border-blue-900/60 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-sm min-h-9.5 ${className}`}
       title="Share link with customized lab settings"
     >
       {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Link className="w-4 h-4 text-blue-400" />}
@@ -76,3 +76,4 @@ export default function ShareScenarioButton({
     </button>
   );
 }
+

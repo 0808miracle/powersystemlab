@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -68,14 +68,14 @@ export default function LoadflowRightPanel() {
       faultCurrentA: (result.I_A || result.currentA || 0),
       systemParams: [
         { label: 'Bus Configuration', value: `${busCount}-Bus System (V_base: 33.0 kV, S_base: 100 MVA)` },
-        { label: 'Receiving Voltage (V2)', value: `${result.V2.toFixed(3)} pu (${result.V2Kv.toFixed(2)} kV, ∠${(result.delta2Deg || result.deltaDeg || 0).toFixed(1)}°)` },
+        { label: 'Receiving Voltage (V2)', value: `${result.V2.toFixed(3)} pu (${result.V2Kv.toFixed(2)} kV, âˆ ${(result.delta2Deg || result.deltaDeg || 0).toFixed(1)}Â°)` },
         { label: 'Active / Reactive Load', value: `${loadActiveMw} MW + ${(result.qLoadMvar || 0).toFixed(1)} Mvar (Q_cap: ${qCapMvar} Mvar)` },
-        { label: 'System Active Losses', value: `${result.PlossMw.toFixed(2)} MW (I²R losses, η = ${(100 - (result.PlossMw / Math.max(0.1, result.pSendMw || 1)) * 100).toFixed(1)}%)` }
+        { label: 'System Active Losses', value: `${result.PlossMw.toFixed(2)} MW (IÂ²R losses, Î· = ${(100 - (result.PlossMw / Math.max(0.1, result.pSendMw || 1)) * 100).toFixed(1)}%)` }
       ],
       devices: [
         {
           device: `Bus 2 Load Terminal`,
-          rating: `V_nom = 33 kV, Limit ±10% (0.90 - 1.10 pu)`,
+          rating: `V_nom = 33 kV, Limit Â±10% (0.90 - 1.10 pu)`,
           faultCurrent: `Load I = ${(result.I_A || result.currentA || 0).toFixed(0)} A`,
           tripTime: `Power Factor: ${(result.powerFactor || 0.90).toFixed(2)}`,
           result: isVoltageCompliant ? 'EN 50160 COMPLIANT (PASS)' : 'VOLTAGE OUT OF LIMITS (FAIL)'
@@ -89,9 +89,9 @@ export default function LoadflowRightPanel() {
         }
       ],
       engineeringNotes: [
-        `• EN 50160 Voltage Quality Audit: Bus 2 voltage is ${result.V2.toFixed(3)} pu (${((result.V2 - 1.0) * 100).toFixed(1)}% deviation). Permissible range is ±10% (0.90 - 1.10 pu).`,
-        `• Newton-Raphson Convergence: Solved in ${result.iterations || 3} iterations with active mismatch < 0.0001 pu.`,
-        `• Reactive Power Compensation: Capacitor bank contribution is ${qCapMvar} Mvar, boosting terminal voltage by +${((qCapMvar * 0.015)).toFixed(2)} pu.`
+        `â€¢ EN 50160 Voltage Quality Audit: Bus 2 voltage is ${result.V2.toFixed(3)} pu (${((result.V2 - 1.0) * 100).toFixed(1)}% deviation). Permissible range is Â±10% (0.90 - 1.10 pu).`,
+        `â€¢ Newton-Raphson Convergence: Solved in ${result.iterations || 3} iterations with active mismatch < 0.0001 pu.`,
+        `â€¢ Reactive Power Compensation: Capacitor bank contribution is ${qCapMvar} Mvar, boosting terminal voltage by +${((qCapMvar * 0.015)).toFixed(2)} pu.`
       ]
     };
   };
@@ -106,7 +106,7 @@ export default function LoadflowRightPanel() {
           onClick={() => setActiveTab('summary')}
           className={`px-3 py-1.5 rounded-xl text-xs font-mono font-black transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
             activeTab === 'summary' 
-              ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-600/30' 
+              ? 'bg-linear-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-600/30' 
               : 'text-slate-400 hover:text-white hover:bg-[#141A28]'
           }`}
         >
@@ -119,12 +119,12 @@ export default function LoadflowRightPanel() {
           onClick={() => setActiveTab('en50160')}
           className={`px-3 py-1.5 rounded-xl text-xs font-mono font-black transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
             activeTab === 'en50160' 
-              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/30' 
+              ? 'bg-linear-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/30' 
               : 'text-slate-400 hover:text-white hover:bg-[#141A28]'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>EN 50160 (±10%)</span>
+          <span>EN 50160 (Â±10%)</span>
         </button>
 
         <button
@@ -132,7 +132,7 @@ export default function LoadflowRightPanel() {
           onClick={() => setActiveTab('iteration')}
           className={`px-3 py-1.5 rounded-xl text-xs font-mono font-black transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
             activeTab === 'iteration' 
-              ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/30' 
+              ? 'bg-linear-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/30' 
               : 'text-slate-400 hover:text-white hover:bg-[#141A28]'
           }`}
         >
@@ -145,7 +145,7 @@ export default function LoadflowRightPanel() {
           onClick={() => setActiveTab('nose_curve')}
           className={`px-3 py-1.5 rounded-xl text-xs font-mono font-black transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
             activeTab === 'nose_curve' 
-              ? 'bg-gradient-to-r from-amber-600 to-rose-600 text-white shadow-md shadow-amber-600/30' 
+              ? 'bg-linear-to-r from-amber-600 to-rose-600 text-white shadow-md shadow-amber-600/30' 
               : 'text-slate-400 hover:text-white hover:bg-[#141A28]'
           }`}
         >
@@ -158,7 +158,7 @@ export default function LoadflowRightPanel() {
           onClick={() => setActiveTab('theory')}
           className={`px-3 py-1.5 rounded-xl text-xs font-mono font-black transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
             activeTab === 'theory' 
-              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30' 
+              ? 'bg-linear-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30' 
               : 'text-slate-400 hover:text-white hover:bg-[#141A28]'
           }`}
         >
@@ -207,7 +207,7 @@ export default function LoadflowRightPanel() {
                 </div>
                 <div className="text-[11px] text-slate-400 flex justify-between">
                   <span>{result.V1Kv.toFixed(1)} kV</span>
-                  <span className="text-slate-500">∠ 0.0°</span>
+                  <span className="text-slate-500">âˆ  0.0Â°</span>
                 </div>
               </div>
 
@@ -228,7 +228,7 @@ export default function LoadflowRightPanel() {
                 </div>
                 <div className="text-[11px] text-slate-400 flex justify-between">
                   <span>{result.V2Kv.toFixed(1)} kV</span>
-                  <span className="text-slate-500">∠ {(result.delta2Deg || result.deltaDeg || 0).toFixed(1)}°</span>
+                  <span className="text-slate-500">âˆ  {(result.delta2Deg || result.deltaDeg || 0).toFixed(1)}Â°</span>
                 </div>
               </div>
 
@@ -240,7 +240,7 @@ export default function LoadflowRightPanel() {
                     <span>P LOSS</span>
                   </span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 font-bold">
-                    I²·R
+                    IÂ²Â·R
                   </span>
                 </div>
                 <div className="text-2xl md:text-3xl font-black text-amber-300 tracking-tight">
@@ -261,7 +261,7 @@ export default function LoadflowRightPanel() {
                     <span>Q LOSS</span>
                   </span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 font-bold">
-                    I²·X
+                    IÂ²Â·X
                   </span>
                 </div>
                 <div className="text-2xl md:text-3xl font-black text-purple-300 tracking-tight">
@@ -332,7 +332,7 @@ export default function LoadflowRightPanel() {
                 </div>
                 <div className="text-xs text-slate-400 flex justify-between">
                   <span>{result.V3Kv?.toFixed(2)} kV</span>
-                  <span className="text-slate-500">∠ {(result.delta3Deg || 0).toFixed(1)}°</span>
+                  <span className="text-slate-500">âˆ  {(result.delta3Deg || 0).toFixed(1)}Â°</span>
                 </div>
               </div>
             )}
@@ -398,7 +398,7 @@ export default function LoadflowRightPanel() {
                     strokeDasharray="4 2" 
                   />
                   <text x={(v1X + v2X) / 2 + 6} y={(v1Y + v2Y) / 2 - 6} fill="#F43F5E" fontSize="8.5" fontWeight="bold" fontFamily="monospace">
-                    I·Z Drop
+                    IÂ·Z Drop
                   </text>
 
                   {/* Current Phasor I_line (Yellow) */}
@@ -420,11 +420,11 @@ export default function LoadflowRightPanel() {
               <div className="grid grid-cols-2 gap-2 text-[10px] font-mono pt-1">
                 <div className="flex items-center gap-1.5 text-cyan-400">
                   <span className="w-2.5 h-0.5 bg-cyan-400" />
-                  <span>V1: {result.V1.toFixed(3)} ∠ 0.0°</span>
+                  <span>V1: {result.V1.toFixed(3)} âˆ  0.0Â°</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-emerald-400">
                   <span className="w-2.5 h-0.5 bg-emerald-400" />
-                  <span>V2: {result.V2.toFixed(3)} ∠ {(result.delta2Deg || result.deltaDeg || 0).toFixed(1)}°</span>
+                  <span>V2: {result.V2.toFixed(3)} âˆ  {(result.delta2Deg || result.deltaDeg || 0).toFixed(1)}Â°</span>
                 </div>
               </div>
             </div>
@@ -437,17 +437,17 @@ export default function LoadflowRightPanel() {
 
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center p-2 rounded-xl bg-[#121622] border border-[#1E2538]">
-                  <span className="text-slate-400">Series Voltage Drop (ΔV)</span>
+                  <span className="text-slate-400">Series Voltage Drop (Î”V)</span>
                   <span className="font-black text-white">{result.VdropPu.toFixed(3)} pu ({result.VdropKv.toFixed(2)} kV)</span>
                 </div>
 
                 <div className="flex justify-between items-center p-2 rounded-xl bg-[#121622] border border-[#1E2538]">
-                  <span className="text-slate-400">Active Power Losses (I²·R)</span>
+                  <span className="text-slate-400">Active Power Losses (IÂ²Â·R)</span>
                   <span className="font-black text-amber-400">{result.PlossMw.toFixed(2)} MW</span>
                 </div>
 
                 <div className="flex justify-between items-center p-2 rounded-xl bg-[#121622] border border-[#1E2538]">
-                  <span className="text-slate-400">Reactive Power Losses (I²·X)</span>
+                  <span className="text-slate-400">Reactive Power Losses (IÂ²Â·X)</span>
                   <span className="font-black text-purple-400">{result.QlossMvar.toFixed(2)} Mvar</span>
                 </div>
 
@@ -467,7 +467,7 @@ export default function LoadflowRightPanel() {
         )}
 
         {/* ========================================================================= */}
-        {/* TAB 2: EN 50160 COMPLIANCE CHECK (±10% Range) */}
+        {/* TAB 2: EN 50160 COMPLIANCE CHECK (Â±10% Range) */}
         {/* ========================================================================= */}
         {activeTab === 'en50160' && (
           <En50160ComplianceCard
@@ -495,60 +495,60 @@ export default function LoadflowRightPanel() {
             <div className="space-y-2">
               {/* Step 1: I = (V1 - V2) / Z */}
               <div className="p-3 rounded-xl bg-[#090C13] border border-[#1E2538] space-y-1">
-                <div className="text-cyan-400 font-bold">1. Line Current Equation: I = (V₁ - V₂) / Z</div>
+                <div className="text-cyan-400 font-bold">1. Line Current Equation: I = (Vâ‚ - Vâ‚‚) / Z</div>
                 <div className="p-2 rounded bg-[#121622] text-slate-300 text-[11px]">
-                  I = {iter1.I_line?.strPolar || `${iter1.step2_currentPu?.mag_pu.toFixed(3)} ∠ ${iter1.step2_currentPu?.angle_deg.toFixed(2)}°`} pu
+                  I = {iter1.I_line?.strPolar || `${iter1.step2_currentPu?.mag_pu.toFixed(3)} âˆ  ${iter1.step2_currentPu?.angle_deg.toFixed(2)}Â°`} pu
                 </div>
               </div>
 
               {/* Step 2: S2 = V2 * conj(I) */}
               <div className="p-3 rounded-xl bg-[#090C13] border border-[#1E2538] space-y-1">
-                <div className="text-emerald-400 font-bold">2. Bus 2 Apparent Power: S₂ = V₂ · conj(I)</div>
+                <div className="text-emerald-400 font-bold">2. Bus 2 Apparent Power: Sâ‚‚ = Vâ‚‚ Â· conj(I)</div>
                 <div className="p-2 rounded bg-[#121622] text-slate-300 text-[11px]">
-                  S₂ = {iter1.S2_calc?.pMw.toFixed(2) || (iter1.pLoad * 100).toFixed(2)} MW + j{iter1.S2_calc?.qMvar.toFixed(2) || (iter1.qLoad * 100).toFixed(2)} Mvar
+                  Sâ‚‚ = {iter1.S2_calc?.pMw.toFixed(2) || (iter1.pLoad * 100).toFixed(2)} MW + j{iter1.S2_calc?.qMvar.toFixed(2) || (iter1.qLoad * 100).toFixed(2)} Mvar
                 </div>
               </div>
 
               {/* Step 3: Vd = I * Z */}
               <div className="p-3 rounded-xl bg-[#090C13] border border-[#1E2538] space-y-1">
-                <div className="text-rose-400 font-bold">3. Line Series Drop: ΔV = I · Z</div>
+                <div className="text-rose-400 font-bold">3. Line Series Drop: Î”V = I Â· Z</div>
                 <div className="p-2 rounded bg-[#121622] text-slate-300 text-[11px]">
-                  ΔV = {iter1.Vd?.strPolar || `${iter1.step3_voltageDrop?.mag_pu.toFixed(3)} ∠ ${iter1.step3_voltageDrop?.angle_deg.toFixed(2)}°`} pu
+                  Î”V = {iter1.Vd?.strPolar || `${iter1.step3_voltageDrop?.mag_pu.toFixed(3)} âˆ  ${iter1.step3_voltageDrop?.angle_deg.toFixed(2)}Â°`} pu
                 </div>
               </div>
 
               {/* Step 4: V2_new = V1 - I_load * Z */}
               <div className="p-3 rounded-xl bg-[#090C13] border border-[#1E2538] space-y-1">
-                <div className="text-purple-400 font-bold">4. Updated Voltage: V₂_new = V₁ - I_load · Z</div>
+                <div className="text-purple-400 font-bold">4. Updated Voltage: Vâ‚‚_new = Vâ‚ - I_load Â· Z</div>
                 <div className="p-2 rounded bg-[#121622] text-slate-300 text-[11px]">
-                  V₂_new = {iter1.V2_new?.strPolar || `${iter1.step4_newVoltage?.mag_pu.toFixed(3)} ∠ ${iter1.step4_newVoltage?.angle_deg.toFixed(2)}°`} pu
+                  Vâ‚‚_new = {iter1.V2_new?.strPolar || `${iter1.step4_newVoltage?.mag_pu.toFixed(3)} âˆ  ${iter1.step4_newVoltage?.angle_deg.toFixed(2)}Â°`} pu
                 </div>
               </div>
 
               {/* Step 5: Iteration 1 Mismatch (Teaching) */}
               <div className="p-3 rounded-xl bg-[#090C13] border border-amber-500/40 space-y-2">
                 <div className="text-amber-300 font-bold flex items-center justify-between">
-                  <span>5. Iteration 1 Mismatches (ΔP, ΔQ, ΔV):</span>
+                  <span>5. Iteration 1 Mismatches (Î”P, Î”Q, Î”V):</span>
                   <span className="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
                     Teaching Mismatch
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
                   <div className="p-2 rounded bg-[#121622] space-y-0.5">
-                    <div className="text-slate-400 text-[10px]">Active Mismatch (ΔP):</div>
+                    <div className="text-slate-400 text-[10px]">Active Mismatch (Î”P):</div>
                     <div className="font-bold text-amber-400">
                       {iter1.mismatch?.deltaP_mw ? `${iter1.mismatch.deltaP_mw.toFixed(2)} MW` : `${((loadActiveMw / 100) - (iter1.S2_calc?.pPu || 0)).toFixed(3)} pu`}
                     </div>
                   </div>
                   <div className="p-2 rounded bg-[#121622] space-y-0.5">
-                    <div className="text-slate-400 text-[10px]">Reactive Mismatch (ΔQ):</div>
+                    <div className="text-slate-400 text-[10px]">Reactive Mismatch (Î”Q):</div>
                     <div className="font-bold text-purple-400">
                       {iter1.mismatch?.deltaQ_mvar ? `${iter1.mismatch.deltaQ_mvar.toFixed(2)} Mvar` : `${((iter1.qNetPu || 0.12) - (iter1.S2_calc?.qPu || 0)).toFixed(3)} pu`}
                     </div>
                   </div>
                 </div>
                 <div className="p-2 rounded bg-[#121622] flex justify-between items-center text-[11px]">
-                  <span className="text-slate-400">Voltage Deviation (|ΔV| = |V₂_new - V₂|):</span>
+                  <span className="text-slate-400">Voltage Deviation (|Î”V| = |Vâ‚‚_new - Vâ‚‚|):</span>
                   <span className="font-bold text-cyan-300">
                     {iter1.mismatch?.deltaV_mag_pu ? `${iter1.mismatch.deltaV_mag_pu.toFixed(4)} pu` : '0.0350 pu'}
                   </span>
@@ -644,11 +644,11 @@ export default function LoadflowRightPanel() {
 
               <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1E2538] text-[11px] font-mono text-slate-300 space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-emerald-400 font-bold">● Upper Curve:</span>
+                  <span className="text-emerald-400 font-bold">â— Upper Curve:</span>
                   <span>Stable State (V2 drops as P increases)</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-yellow-400 font-bold">★ Active Point:</span>
+                  <span className="text-yellow-400 font-bold">â˜… Active Point:</span>
                   <span>{loadActiveMw} MW @ V2 = {result.V2.toFixed(3)} pu</span>
                 </div>
               </div>
@@ -680,3 +680,4 @@ export default function LoadflowRightPanel() {
     </div>
   );
 }
+

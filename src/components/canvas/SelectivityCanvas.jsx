@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+﻿import React, { useMemo, useRef } from 'react';
 import { 
   ReactFlow, 
   Background, 
@@ -101,7 +101,7 @@ function SelectivityFlowInner() {
           <button
             type="button"
             onClick={applyAutoCoordination}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-xl bg-purple-950/70 hover:bg-purple-900/80 text-purple-300 border border-purple-800/60 text-xs font-bold font-sans cursor-pointer transition-all shadow-md active:scale-95"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-9.5 rounded-xl bg-purple-950/70 hover:bg-purple-900/80 text-purple-300 border border-purple-800/60 text-xs font-bold font-sans cursor-pointer transition-all shadow-md active:scale-95"
             title="Auto-adjust upstream MCCB and Main Fuse ratings to guarantee selectivity"
           >
             <Wand2 className="w-3.5 h-3.5 text-purple-400" />
@@ -113,10 +113,10 @@ function SelectivityFlowInner() {
             type="button"
             onClick={triggerSelectivityFault}
             disabled={isSimulating}
-            className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-xl font-bold text-xs cursor-pointer shadow-lg transition-all active:scale-95 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 min-h-9.5 rounded-xl font-bold text-xs cursor-pointer shadow-lg transition-all active:scale-95 ${
               isSimulating
                 ? 'bg-amber-600 text-white cursor-wait animate-pulse'
-                : 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-red-950/60 border border-red-500/50'
+                : 'bg-linear-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-red-950/60 border border-red-500/50'
             }`}
           >
             <Zap className="w-3.5 h-3.5 text-yellow-300" />
@@ -126,7 +126,7 @@ function SelectivityFlowInner() {
           <button
             type="button"
             onClick={resetSelectivityLab}
-            className="flex items-center justify-center w-9 h-9 min-h-[38px] rounded-xl bg-[#080A0F] hover:bg-[#1E2538] text-slate-300 border border-[#1E2538] cursor-pointer transition-all active:scale-95"
+            className="flex items-center justify-center w-9 h-9 min-h-9.5 rounded-xl bg-[#080A0F] hover:bg-[#1E2538] text-slate-300 border border-[#1E2538] cursor-pointer transition-all active:scale-95"
             title="Reset All Series Devices to Closed"
           >
             <RotateCcw className="w-4 h-4 text-slate-400 hover:text-slate-100" />
@@ -205,3 +205,4 @@ export default function SelectivityCanvas() {
     </ReactFlowProvider>
   );
 }
+

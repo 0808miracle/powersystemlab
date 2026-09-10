@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -90,8 +90,8 @@ export default function RcdPowerCanvas() {
               {isTripped
                 ? tripReason || 'RCD contacts opened. Shock current extinguished instantly.'
                 : hasLeakage
-                ? `Core flux imbalance ΔΦ = ${status.fluxImbalance.toFixed(2)} p.u. (Evaluating trip...)`
-                : 'Current in Live equals Neutral (ΣI = 0). Toroid net flux = 0.'}
+                ? `Core flux imbalance Î”Î¦ = ${status.fluxImbalance.toFixed(2)} p.u. (Evaluating trip...)`
+                : 'Current in Live equals Neutral (Î£I = 0). Toroid net flux = 0.'}
             </p>
           </div>
         </div>
@@ -299,7 +299,7 @@ export default function RcdPowerCanvas() {
 
               {/* Flux Balance Equation text */}
               <text x="0" y="-76" fill={hasLeakage ? '#F87171' : '#94A3B8'} fontSize="10" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
-                {hasLeakage ? `ΔΦ = ${status.fluxImbalance.toFixed(1)} p.u.` : 'Net Flux Φ = 0'}
+                {hasLeakage ? `Î”Î¦ = ${status.fluxImbalance.toFixed(1)} p.u.` : 'Net Flux Î¦ = 0'}
               </text>
             </g>
 
@@ -378,8 +378,8 @@ export default function RcdPowerCanvas() {
           {/* Current Flow Direction Arrow Annotations */}
           {!isTripped && (
             <g fill="#FCA5A5" fontSize="10" fontWeight="bold" fontFamily="monospace">
-              <text x="155" y="162">IL → (10A)</text>
-              <text x="155" y="242">← IN</text>
+              <text x="155" y="162">IL â†’ (10A)</text>
+              <text x="155" y="242">â† IN</text>
             </g>
           )}
 
@@ -527,7 +527,7 @@ export default function RcdPowerCanvas() {
               HUMAN BODY
             </text>
             <text x="45" y="165" fill="#38BDF8" fontSize="10" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
-              Rbody ≈ 1000 Ω
+              Rbody â‰ˆ 1000 Î©
             </text>
           </g>
 
@@ -597,7 +597,7 @@ export default function RcdPowerCanvas() {
               <g transform="translate(620, 220)">
                 <rect x="-10" y="-16" width="130" height="24" rx="6" fill="#7F1D1D" stroke="#EF4444" strokeWidth="1.5" />
                 <text x="55" y="1" fill="#FEE2E2" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
-                  ⚡ Id = {leakageCurrentMa} mA
+                  âš¡ Id = {leakageCurrentMa} mA
                 </text>
               </g>
             </g>
@@ -647,7 +647,7 @@ export default function RcdPowerCanvas() {
             type="button"
             onClick={() => injectLeakage(leakageCurrentMa > 0 ? leakageCurrentMa : 45)}
             disabled={isInjecting}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-mono text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-md"
+            className="px-4 py-2 rounded-xl bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-mono text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-md"
           >
             <Zap className="w-4 h-4 text-yellow-300" />
             <span>{isInjecting ? 'Tripping...' : 'Inject Fault'}</span>
@@ -657,3 +657,4 @@ export default function RcdPowerCanvas() {
     </div>
   );
 }
+

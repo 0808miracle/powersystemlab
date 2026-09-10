@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -127,22 +127,22 @@ export default function ShortCircuitRightPanel() {
       systemParams: [
         { label: 'Fault Type & Node', value: `${faultType.toUpperCase()} Fault at ${faultLocation === 'bus_main' ? 'Main Switchboard' : `Feeder End (${lineLengthKm}km)`}` },
         { label: 'System Voltage', value: `${baseVoltageKv} kV (c-factor: 1.05)` },
-        { label: 'Grid Ssc / X/R', value: `${gridMvaSc} MVA (Net X/R: ${result.netXr.toFixed(1)}, κ: ${result.kappa.toFixed(2)})` },
-        { label: 'Thevenin Impedance', value: `Zth = ${result.zTheveninMag.toFixed(3)} Ω (${result.rTotal.toFixed(3)} + j${result.xTotal.toFixed(3)} Ω)` }
+        { label: 'Grid Ssc / X/R', value: `${gridMvaSc} MVA (Net X/R: ${result.netXr.toFixed(1)}, Îº: ${result.kappa.toFixed(2)})` },
+        { label: 'Thevenin Impedance', value: `Zth = ${result.zTheveninMag.toFixed(3)} Î© (${result.rTotal.toFixed(3)} + j${result.xTotal.toFixed(3)} Î©)` }
       ],
       devices: [
         {
           device: `Upstream / Feeder Breaker (Icu = ${breakerIcuKa} kA)`,
           rating: `Icu = ${breakerIcuKa} kA, Icm = ${(breakerIcuKa * 2.1).toFixed(1)} kA`,
           faultCurrent: `Ik'' = ${result.ikInitialRmskA.toFixed(2)} kA (Ip = ${result.ipPeakkA.toFixed(2)} kA)`,
-          tripTime: `${faultDurationSec} s (${result.thermalEnergyI2t.toFixed(1)} MA²·s)`,
+          tripTime: `${faultDurationSec} s (${result.thermalEnergyI2t.toFixed(1)} MAÂ²Â·s)`,
           result: breakerAdequate ? 'PASS (Icu > Ik\'\' & Icm > Ip)' : 'FAIL (BREAKER UNDER-RATED)'
         }
       ],
       engineeringNotes: [
-        `• IEC 60909 Initial Symmetrical Fault Ik'': Calculated as ${result.ikInitialRmskA.toFixed(2)} kA rms with initial short-circuit power Sk'' = ${result.skInitialMva.toFixed(1)} MVA.`,
-        `• Peak Making Current Ip: ${result.ipPeakkA.toFixed(2)} kA peak (kappa factor κ = ${result.kappa.toFixed(2)} for X/R = ${result.netXr.toFixed(1)}).`,
-        `• Thermal Joule Integral I²t: ${result.thermalEnergyI2t.toFixed(2)} MA²·s over fault clearing duration ${faultDurationSec}s. Breaker breaking capacity margin is ${result.breakerCheck.icuMarginPercent.toFixed(1)}%.`
+        `â€¢ IEC 60909 Initial Symmetrical Fault Ik'': Calculated as ${result.ikInitialRmskA.toFixed(2)} kA rms with initial short-circuit power Sk'' = ${result.skInitialMva.toFixed(1)} MVA.`,
+        `â€¢ Peak Making Current Ip: ${result.ipPeakkA.toFixed(2)} kA peak (kappa factor Îº = ${result.kappa.toFixed(2)} for X/R = ${result.netXr.toFixed(1)}).`,
+        `â€¢ Thermal Joule Integral IÂ²t: ${result.thermalEnergyI2t.toFixed(2)} MAÂ²Â·s over fault clearing duration ${faultDurationSec}s. Breaker breaking capacity margin is ${result.breakerCheck.icuMarginPercent.toFixed(1)}%.`
       ]
     };
   };
@@ -170,7 +170,7 @@ export default function ShortCircuitRightPanel() {
             { id: 'results', label: 'Summary', icon: Zap },
             { id: 'breaker', label: 'Breaker', icon: ShieldCheck },
             { id: 'waveform', label: 'Waveform', icon: Activity },
-            { id: 'kappa_chart', label: 'κ vs X/R', icon: TrendingUp },
+            { id: 'kappa_chart', label: 'Îº vs X/R', icon: TrendingUp },
             { id: 'theory', label: 'Learn', icon: Info }
           ].map((tab) => {
             const Icon = tab.icon;
@@ -250,7 +250,7 @@ export default function ShortCircuitRightPanel() {
                     <span>Ip (PEAK)</span>
                   </span>
                   <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-bold">
-                    t ≈ 10ms
+                    t â‰ˆ 10ms
                   </span>
                 </div>
 
@@ -261,8 +261,8 @@ export default function ShortCircuitRightPanel() {
                 </div>
 
                 <div className="text-[10.5px] text-slate-400 flex justify-between">
-                  <span>κ·√2·Ik</span>
-                  <span className="text-rose-400 font-bold">κ = {result.kappa}</span>
+                  <span>ÎºÂ·âˆš2Â·Ik</span>
+                  <span className="text-rose-400 font-bold">Îº = {result.kappa}</span>
                 </div>
               </div>
 
@@ -280,11 +280,11 @@ export default function ShortCircuitRightPanel() {
 
                 <div className="text-2xl md:text-3xl font-black text-cyan-300 tracking-tight">
                   {result.zTh.toFixed(3)}
-                  <span className="text-xs font-normal text-slate-400 ml-1">Ω</span>
+                  <span className="text-xs font-normal text-slate-400 ml-1">Î©</span>
                 </div>
 
                 <div className="text-[10px] text-slate-400 flex justify-between">
-                  <span>R: {result.rTh}Ω • X: {result.xTh}Ω</span>
+                  <span>R: {result.rTh}Î© â€¢ X: {result.xTh}Î©</span>
                   <span className="text-cyan-400 font-bold">X/R: {result.netXr}</span>
                 </div>
               </div>
@@ -307,8 +307,8 @@ export default function ShortCircuitRightPanel() {
                 </div>
 
                 <div className="text-[10.5px] text-slate-400 flex justify-between">
-                  <span>I²t: {result.i2tKA2s} kA²s</span>
-                  <span className="text-purple-400 font-bold">τ = {result.tauMs}ms</span>
+                  <span>IÂ²t: {result.i2tKA2s} kAÂ²s</span>
+                  <span className="text-purple-400 font-bold">Ï„ = {result.tauMs}ms</span>
                 </div>
               </div>
 
@@ -341,7 +341,7 @@ export default function ShortCircuitRightPanel() {
                   onClick={() => setActiveTab('breaker')}
                   className="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-[10.5px] font-bold text-slate-200 hover:text-white cursor-pointer"
                 >
-                  Details →
+                  Details â†’
                 </button>
               </div>
             </div>
@@ -356,22 +356,22 @@ export default function ShortCircuitRightPanel() {
               <div className="space-y-1.5 text-[11px] text-slate-300">
                 <div className="p-2 rounded-xl bg-[#121622] flex justify-between items-center">
                   <span className="text-slate-400">Thevenin Zth:</span>
-                  <span className="font-bold text-cyan-300">Zth = √(Rth² + Xth²) = {result.zTh} Ω</span>
+                  <span className="font-bold text-cyan-300">Zth = âˆš(RthÂ² + XthÂ²) = {result.zTh} Î©</span>
                 </div>
 
                 <div className="p-2 rounded-xl bg-[#121622] flex justify-between items-center">
                   <span className="text-slate-400">Symmetrical Ik:</span>
-                  <span className="font-bold text-amber-300">Ik = c·Un / (√3·Zth) = {result.ikInitialRmskA} kA</span>
+                  <span className="font-bold text-amber-300">Ik = cÂ·Un / (âˆš3Â·Zth) = {result.ikInitialRmskA} kA</span>
                 </div>
 
                 <div className="p-2 rounded-xl bg-[#121622] flex justify-between items-center">
-                  <span className="text-slate-400">Peak Factor κ:</span>
-                  <span className="font-bold text-amber-300">κ = 1.02 + 0.98·e^(-3·R/X) = {result.kappa}</span>
+                  <span className="text-slate-400">Peak Factor Îº:</span>
+                  <span className="font-bold text-amber-300">Îº = 1.02 + 0.98Â·e^(-3Â·R/X) = {result.kappa}</span>
                 </div>
 
                 <div className="p-2 rounded-xl bg-[#121622] flex justify-between items-center">
                   <span className="text-slate-400">Peak Current Ip:</span>
-                  <span className="font-bold text-rose-400">Ip = κ·√2·Ik = {result.ipPeakkA} kA</span>
+                  <span className="font-bold text-rose-400">Ip = ÎºÂ·âˆš2Â·Ik = {result.ipPeakkA} kA</span>
                 </div>
               </div>
             </div>
@@ -380,12 +380,12 @@ export default function ShortCircuitRightPanel() {
             <div className="p-3 rounded-2xl bg-[#0C101A] border border-[#1E2538] space-y-2">
               <WhyLink 
                 question={`Why Ik'' dropped from 8kA to ${result.ikInitialRmskA.toFixed(2)}kA when line went 10km to ${lineLengthKm}km?`}
-                explanation="Because Zline adds linearly (Zline = (r + jx) · L) to the grid Thevenin source impedance. Longer transmission line = more loop impedance = lower prospective short-circuit current."
+                explanation="Because Zline adds linearly (Zline = (r + jx) Â· L) to the grid Thevenin source impedance. Longer transmission line = more loop impedance = lower prospective short-circuit current."
                 iecRef="IEC 60909-0 Clause 3.2 (Line Impedance Addition)"
               />
               <WhyLink 
-                question="Why is Peak Current Ip larger than Ik'' (Ip = κ · √2 · Ik'')?"
-                explanation={`At the moment of fault inception, the DC offset transient shifts the AC sinusoidal waveform. Depending on X/R ratio (${result.netXr}), factor κ (${result.kappa}) amplifies the first peak at t ≈ 10ms.`}
+                question="Why is Peak Current Ip larger than Ik'' (Ip = Îº Â· âˆš2 Â· Ik'')?"
+                explanation={`At the moment of fault inception, the DC offset transient shifts the AC sinusoidal waveform. Depending on X/R ratio (${result.netXr}), factor Îº (${result.kappa}) amplifies the first peak at t â‰ˆ 10ms.`}
                 iecRef="IEC 60909-0 Clause 4.3 (Calculation of Peak Short-Circuit Current)"
               />
             </div>
@@ -409,7 +409,7 @@ export default function ShortCircuitRightPanel() {
                     ? 'bg-emerald-950 text-emerald-300 border-emerald-700' 
                     : 'bg-rose-950 text-rose-300 border-rose-700'
                 }`}>
-                  {breakerAdequate ? 'ADEQUATE ✓' : 'UNDER-RATED ✗'}
+                  {breakerAdequate ? 'ADEQUATE âœ“' : 'UNDER-RATED âœ—'}
                 </span>
               </div>
 
@@ -490,11 +490,11 @@ export default function ShortCircuitRightPanel() {
                 <div className="text-slate-300 font-bold flex justify-between">
                   <span>Peak Making Check (Icm &ge; Ip):</span>
                   <span className={breakerIcuKa * 2.5 >= result.ipPeakkA ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
-                    {breakerIcuKa * 2.5 >= result.ipPeakkA ? 'PASS ✓' : 'FAIL ✗'}
+                    {breakerIcuKa * 2.5 >= result.ipPeakkA ? 'PASS âœ“' : 'FAIL âœ—'}
                   </span>
                 </div>
                 <p className="text-[10px] text-slate-400">
-                  IEC 62271-100 specifies standard making capacity Icm = 2.5 × Icu = {(breakerIcuKa * 2.5).toFixed(1)} kA peak (System required Ip = {result.ipPeakkA} kA).
+                  IEC 62271-100 specifies standard making capacity Icm = 2.5 Ã— Icu = {(breakerIcuKa * 2.5).toFixed(1)} kA peak (System required Ip = {result.ipPeakkA} kA).
                 </p>
               </div>
 
@@ -514,7 +514,7 @@ export default function ShortCircuitRightPanel() {
                   <span>Current vs. Time (Decaying DC Offset)</span>
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 font-bold">
-                  τ = {result.tauMs} ms
+                  Ï„ = {result.tauMs} ms
                 </span>
               </div>
 
@@ -565,10 +565,10 @@ export default function ShortCircuitRightPanel() {
 
               <div className="p-2 rounded-xl bg-[#121622] text-[10.5px] text-slate-300 space-y-1">
                 <p>
-                  <strong>Decay Formula:</strong> <span className="text-amber-400">i_dc(t) = -√2·Ik·sin(α - φ)·e^(-t/τ)</span>
+                  <strong>Decay Formula:</strong> <span className="text-amber-400">i_dc(t) = -âˆš2Â·IkÂ·sin(Î± - Ï†)Â·e^(-t/Ï„)</span>
                 </p>
                 <p className="text-[10px] text-slate-400">
-                  Time constant τ = X/(2πf·R) = {result.tauMs} ms. Higher X/R slows down decay, creating a larger initial asymmetric shock wave.
+                  Time constant Ï„ = X/(2Ï€fÂ·R) = {result.tauMs} ms. Higher X/R slows down decay, creating a larger initial asymmetric shock wave.
                 </p>
               </div>
             </div>
@@ -576,7 +576,7 @@ export default function ShortCircuitRightPanel() {
         )}
 
         {/* ========================================================================= */}
-        {/* TAB 4: KAPPA (κ) FROM X/R CHART */}
+        {/* TAB 4: KAPPA (Îº) FROM X/R CHART */}
         {/* ========================================================================= */}
         {activeTab === 'kappa_chart' && (
           <div className="space-y-3 font-mono">
@@ -584,10 +584,10 @@ export default function ShortCircuitRightPanel() {
               <div className="flex justify-between items-center text-xs">
                 <span className="font-bold text-slate-200 flex items-center gap-1.5">
                   <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
-                  <span>IEC 60909 κ vs. X/R Ratio Curve</span>
+                  <span>IEC 60909 Îº vs. X/R Ratio Curve</span>
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-bold">
-                  κ = {result.kappa}
+                  Îº = {result.kappa}
                 </span>
               </div>
 
@@ -656,14 +656,14 @@ export default function ShortCircuitRightPanel() {
               <div className="p-2.5 rounded-xl bg-[#121622] text-[11px] text-slate-300 space-y-1">
                 <div className="flex justify-between font-bold">
                   <span className="text-amber-400">Formula:</span>
-                  <span className="text-white">κ = 1.02 + 0.98·e^(-3·R/X)</span>
+                  <span className="text-white">Îº = 1.02 + 0.98Â·e^(-3Â·R/X)</span>
                 </div>
                 <div className="flex justify-between font-bold">
-                  <span className="text-rose-400">Current κ:</span>
+                  <span className="text-rose-400">Current Îº:</span>
                   <span className="text-white">{result.kappa} (at X/R = {result.netXr})</span>
                 </div>
                 <p className="text-[10px] text-slate-400 pt-1">
-                  When X/R &gt; 15, κ approaches 1.8 - 2.0, causing Ip to peak up to 2.5x to 2.8x of Ik!
+                  When X/R &gt; 15, Îº approaches 1.8 - 2.0, causing Ip to peak up to 2.5x to 2.8x of Ik!
                 </p>
               </div>
             </div>
@@ -682,25 +682,25 @@ export default function ShortCircuitRightPanel() {
               </h3>
 
               {/* Highlight Box: X/R decides Ip */}
-              <div className="p-3 rounded-xl bg-gradient-to-br from-amber-950/60 to-rose-950/60 border border-amber-500/60 space-y-1.5">
+              <div className="p-3 rounded-xl bg-linear-to-br from-amber-950/60 to-rose-950/60 border border-amber-500/60 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-amber-300 font-black text-xs">
                   <Flame className="w-4 h-4 text-amber-400" />
                   <span>X/R decides Ip. High X/R =&gt; high peak 2.5x Ik</span>
                 </div>
                 <p className="text-[11px] text-slate-200 leading-relaxed">
-                  In highly inductive systems (large generators, HV transformers, high X/R &gt; 15), the inductive reactance slows the DC offset decay. This forces the initial peak current <strong className="text-rose-300">Ip to reach up to 2.5x - 2.8x of the RMS short-circuit current Ik</strong> (Ip = κ · √2 · Ik).
+                  In highly inductive systems (large generators, HV transformers, high X/R &gt; 15), the inductive reactance slows the DC offset decay. This forces the initial peak current <strong className="text-rose-300">Ip to reach up to 2.5x - 2.8x of the RMS short-circuit current Ik</strong> (Ip = Îº Â· âˆš2 Â· Ik).
                 </p>
               </div>
 
               <div className="space-y-2 text-[11px] text-slate-300 leading-relaxed">
                 <div className="p-2.5 rounded-xl bg-[#121622]">
                   <strong className="text-cyan-300 block mb-1">1. Thevenin Impedance at Fault (Zth):</strong>
-                  Zth represents the total equivalent source-plus-line impedance seen from the fault terminal: <code className="text-cyan-200 bg-slate-900 px-1 rounded">Zth = √(Rth² + Xth²)</code>.
+                  Zth represents the total equivalent source-plus-line impedance seen from the fault terminal: <code className="text-cyan-200 bg-slate-900 px-1 rounded">Zth = âˆš(RthÂ² + XthÂ²)</code>.
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-[#121622]">
                   <strong className="text-amber-300 block mb-1">2. Symmetrical Fault Current (Ik):</strong>
-                  Calculated by IEC 60909 as <code className="text-amber-200 bg-slate-900 px-1 rounded">Ik = c · Un / (√3 · Zth)</code>, where <strong className="text-white">c = 1.10 max</strong> for maximum fault design.
+                  Calculated by IEC 60909 as <code className="text-amber-200 bg-slate-900 px-1 rounded">Ik = c Â· Un / (âˆš3 Â· Zth)</code>, where <strong className="text-white">c = 1.10 max</strong> for maximum fault design.
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-[#121622]">
@@ -723,3 +723,4 @@ export default function ShortCircuitRightPanel() {
     </div>
   );
 }
+

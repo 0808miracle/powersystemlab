@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import SelectivityTimelineChart from '../charts/SelectivityTimelineChart.jsx';
 import SelectivityTccChart from '../charts/SelectivityTccChart.jsx';
@@ -58,14 +58,14 @@ export default function SelectivityRightPanel() {
           device: 'Main Service Fuse',
           rating: `${mainFuse.ratingA}A gG (NH00, Icu=120kA)`,
           faultCurrent: `${faultCurrentA} A`,
-          tripTime: evaluation?.devices?.find(d => d.id === 'fuse')?.tripTimeSec === Infinity ? '∞ (Hold)' : `${evaluation?.devices?.find(d => d.id === 'fuse')?.tripTimeSec?.toFixed(3)} s`,
+          tripTime: evaluation?.devices?.find(d => d.id === 'fuse')?.tripTimeSec === Infinity ? 'âˆž (Hold)' : `${evaluation?.devices?.find(d => d.id === 'fuse')?.tripTimeSec?.toFixed(3)} s`,
           result: evaluation?.devices?.find(d => d.id === 'fuse')?.tripTimeSec === Infinity ? 'HOLD (PASS)' : (isSelective ? 'BACKUP HOLD' : 'FAIL (TRIPPED)')
         },
         {
           device: 'Feeder MCCB',
           rating: `${mccb.ratingA}A Cat B (Isd=${mccb.iMult || 6}x, tsd=${mccb.tsd || 0.3}s)`,
           faultCurrent: `${faultCurrentA} A`,
-          tripTime: evaluation?.devices?.find(d => d.id === 'mccb')?.tripTimeSec === Infinity ? '∞ (Hold)' : `${evaluation?.devices?.find(d => d.id === 'mccb')?.tripTimeSec?.toFixed(3)} s`,
+          tripTime: evaluation?.devices?.find(d => d.id === 'mccb')?.tripTimeSec === Infinity ? 'âˆž (Hold)' : `${evaluation?.devices?.find(d => d.id === 'mccb')?.tripTimeSec?.toFixed(3)} s`,
           result: evaluation?.devices?.find(d => d.id === 'mccb')?.tripTimeSec === Infinity ? 'HOLD (PASS)' : (isSelective ? 'DISCRIMINATED' : 'FAIL (TRIPPED)')
         },
         {
@@ -79,27 +79,27 @@ export default function SelectivityRightPanel() {
       ctiTable: [
         {
           pair: 'Feeder MCCB vs Branch MCB',
-          req: 'CTI ≥ 0.250 s',
+          req: 'CTI â‰¥ 0.250 s',
           calc: evaluation?.ctiMccbMcb !== null ? `+${evaluation.ctiMccbMcb.toFixed(3)} s` : 'N/A',
           status: evaluation?.ctiMccbMcb !== null && evaluation.ctiMccbMcb >= 0.25 ? 'PASS' : 'FAIL'
         },
         {
           pair: 'Main Fuse vs Feeder MCCB',
-          req: 'IEC 60269 Ratio ≥ 1.6 : 1',
+          req: 'IEC 60269 Ratio â‰¥ 1.6 : 1',
           calc: `${evaluation?.fuseRatio || (mainFuse.ratingA / mccb.ratingA).toFixed(2)} : 1`,
           status: (evaluation?.fuseRatio || (mainFuse.ratingA / mccb.ratingA)) >= 1.6 ? 'PASS' : 'WARNING'
         },
         {
-          pair: 'Energy Let-Through (I²t)',
-          req: 'I²t (Pre-arc up) > I²t (Total down)',
+          pair: 'Energy Let-Through (IÂ²t)',
+          req: 'IÂ²t (Pre-arc up) > IÂ²t (Total down)',
           calc: isSelective ? 'Pre-arc > Total' : 'Overlap detected',
           status: isSelective ? 'PASS' : 'FAIL'
         }
       ],
       engineeringNotes: [
-        '• IEC 60947-2 Category B: Incorporates intentional short-time delay (tsd = 0.3s) for downstream energy selectivity without nuisance tripping.',
-        '• IEC 60898-1: MCB magnetic trip threshold guarantees sub-cycle (10ms) disconnection under branch prospective short-circuit.',
-        '• IEC 60269-1 / 60269-2: High Rupturing Capacity (HRC) fuse ensures ultimate breaking capacity (Icu = 120kA) backing up the installation.'
+        'â€¢ IEC 60947-2 Category B: Incorporates intentional short-time delay (tsd = 0.3s) for downstream energy selectivity without nuisance tripping.',
+        'â€¢ IEC 60898-1: MCB magnetic trip threshold guarantees sub-cycle (10ms) disconnection under branch prospective short-circuit.',
+        'â€¢ IEC 60269-1 / 60269-2: High Rupturing Capacity (HRC) fuse ensures ultimate breaking capacity (Icu = 120kA) backing up the installation.'
       ]
     };
   };
@@ -122,7 +122,7 @@ export default function SelectivityRightPanel() {
             <button
               key={tab.id}
               onClick={() => setActiveRightTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-[44px] ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-11 ${
                 isActive
                   ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
@@ -231,7 +231,7 @@ export default function SelectivityRightPanel() {
                       </div>
                       <div className="text-right">
                         <span className={`font-bold ${isFiniteTime ? 'text-blue-400' : 'text-slate-500'}`}>
-                          {isFiniteTime ? `${d.tripTimeSec.toFixed(3)}s` : '∞ (Hold)'}
+                          {isFiniteTime ? `${d.tripTimeSec.toFixed(3)}s` : 'âˆž (Hold)'}
                         </span>
                         <span className="text-[9px] text-slate-500 block font-sans">{d.mechanism}</span>
                       </div>
@@ -311,7 +311,7 @@ export default function SelectivityRightPanel() {
               </h4>
 
               <div className="p-2.5 rounded-xl bg-[#12151E] border border-[#1E2538] space-y-1">
-                <div className="font-bold text-emerald-400">1. Coordination Time Interval (CTI &ge; 0.25–0.30s)</div>
+                <div className="font-bold text-emerald-400">1. Coordination Time Interval (CTI &ge; 0.25â€“0.30s)</div>
                 <p className="text-[11px] text-slate-400 font-sans">
                   The upstream circuit breaker must incorporate a delay buffer ($t_{'{sd}'}$) sufficient to cover downstream opening time, arc extinction, and relay overshoot.
                 </p>
@@ -320,7 +320,7 @@ export default function SelectivityRightPanel() {
               <div className="p-2.5 rounded-xl bg-[#12151E] border border-[#1E2538] space-y-1">
                 <div className="font-bold text-amber-400">2. Fuse-to-Fuse 1.6 : 1 Ratio Rule</div>
                 <p className="text-[11px] text-slate-400 font-sans">
-                  Under IEC 60269, full selectivity between two series gG fuses is guaranteed if the upstream rating is at least 1.6× the downstream rating ($I^2t_{'{pre-arc, up}'} &gt; I^2t_{'{total, down}'}$).
+                  Under IEC 60269, full selectivity between two series gG fuses is guaranteed if the upstream rating is at least 1.6Ã— the downstream rating ($I^2t_{'{pre-arc, up}'} &gt; I^2t_{'{total, down}'}$).
                 </p>
               </div>
 
@@ -337,3 +337,4 @@ export default function SelectivityRightPanel() {
     </div>
   );
 }
+

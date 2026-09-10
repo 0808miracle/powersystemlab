@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+﻿import React, { useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -23,7 +23,7 @@ function RelaySourceNode({ data, isConnectable }) {
         </div>
         <div>
           <div className="text-xs font-bold text-slate-200">Substation Grid (11kV)</div>
-          <div className="text-[10px] text-slate-400">11kV / 400V 3Φ MV Incomer</div>
+          <div className="text-[10px] text-slate-400">11kV / 400V 3Î¦ MV Incomer</div>
         </div>
       </div>
       <div className="flex justify-between items-center text-xs font-mono bg-[#0a0d14] p-2 rounded-lg border border-[#1e2538]">
@@ -79,7 +79,7 @@ function RelayLoadNode({ data, isConnectable }) {
         type="button"
         onClick={injectFault}
         disabled={isDeEnergized}
-        className={`w-full py-2 px-2 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-[44px] ${
+        className={`w-full py-2 px-2 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-11 ${
           isDeEnergized
             ? 'bg-slate-900/50 text-slate-600 border-slate-800 cursor-not-allowed'
             : 'bg-red-950/80 hover:bg-red-900 text-red-200 border-red-800/60 shadow-md shadow-red-950/40'
@@ -177,3 +177,4 @@ export default function RelayPowerCanvas() {
     </ReactFlowProvider>
   );
 }
+

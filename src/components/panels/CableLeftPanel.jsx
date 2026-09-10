@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useCableStore } from '../../store/useCableStore.js';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { IEC_CABLE_SIZES, getIz, STANDARD_DEVICE_RATINGS } from '../../core/cable/sizing.js';
@@ -133,7 +133,7 @@ export default function CableLeftPanel() {
       </div>
 
       {/* AUTO-SIZE CABLE HERO ACTION BUTTON */}
-      <div className="p-3.5 rounded-2xl bg-gradient-to-r from-cyan-950/80 via-blue-950/90 to-indigo-950/80 border-2 border-cyan-500/80 shadow-lg space-y-2">
+      <div className="p-3.5 rounded-2xl bg-linear-to-r from-cyan-950/80 via-blue-950/90 to-indigo-950/80 border-2 border-cyan-500/80 shadow-lg space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs font-bold text-cyan-300">
             <Wand2 className="w-4 h-4 text-cyan-400" />
@@ -148,11 +148,11 @@ export default function CableLeftPanel() {
           {autoData.isCurrentSizeValid ? (
             <span className="text-emerald-400 font-medium flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-              Current {areaSqmm} mm² satisfies Iz ({izCurrent}A), Vd (≤3%), and adiabatic k²S².
+              Current {areaSqmm} mmÂ² satisfies Iz ({izCurrent}A), Vd (â‰¤3%), and adiabatic kÂ²SÂ².
             </span>
           ) : (
             <span className="text-amber-300 font-medium">
-              Recommend: <strong className="text-white underline">{autoData.recommendedSize} mm²</strong> to pass Vd &le;3% &amp; Iz &ge; {Math.max(currentA, deviceIn)}A.
+              Recommend: <strong className="text-white underline">{autoData.recommendedSize} mmÂ²</strong> to pass Vd &le;3% &amp; Iz &ge; {Math.max(currentA, deviceIn)}A.
             </span>
           )}
         </p>
@@ -160,16 +160,16 @@ export default function CableLeftPanel() {
         <button
           type="button"
           onClick={handleAutoSizeClick}
-          className={`w-full min-h-[48px] px-4 py-2.5 rounded-xl font-mono text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-md ${
+          className={`w-full min-h-12 px-4 py-2.5 rounded-xl font-mono text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-md ${
             justAutoSized
               ? 'bg-emerald-600 text-white shadow-emerald-900/50'
               : autoData.isCurrentSizeValid
               ? 'bg-[#1b253b] hover:bg-[#253350] border border-cyan-500/50 text-cyan-300'
-              : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black shadow-cyan-900/50 ring-2 ring-cyan-300'
+              : 'bg-linear-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black shadow-cyan-900/50 ring-2 ring-cyan-300'
           }`}
         >
           <Sparkles className="w-4 h-4" />
-          <span>{justAutoSized ? 'Applied Optimal Size!' : `Auto Size Cable (${autoData.recommendedSize} mm²)`}</span>
+          <span>{justAutoSized ? 'Applied Optimal Size!' : `Auto Size Cable (${autoData.recommendedSize} mmÂ²)`}</span>
         </button>
       </div>
 
@@ -201,7 +201,7 @@ export default function CableLeftPanel() {
               key={dev.id}
               type="button"
               onClick={() => setDeviceType(dev.id)}
-              className={`min-h-[44px] p-1.5 rounded-xl text-[11px] font-mono font-bold transition-all border cursor-pointer flex flex-col items-center justify-center ${
+              className={`min-h-11 p-1.5 rounded-xl text-[11px] font-mono font-bold transition-all border cursor-pointer flex flex-col items-center justify-center ${
                 deviceType === dev.id
                   ? 'bg-purple-600 border-purple-400 text-white shadow-md'
                   : 'bg-[#121622] border-[#1e2538] text-slate-400 hover:text-slate-200'
@@ -216,7 +216,7 @@ export default function CableLeftPanel() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-300 font-medium">Device Rating (In):</span>
-            <span className="font-mono text-purple-300 font-bold">{deviceIn} A (Let-through I²t: {protection.i2tDevice.toLocaleString()} A²s)</span>
+            <span className="font-mono text-purple-300 font-bold">{deviceIn} A (Let-through IÂ²t: {protection.i2tDevice.toLocaleString()} AÂ²s)</span>
           </div>
 
           <div className="grid grid-cols-5 sm:grid-cols-9 gap-1">
@@ -228,7 +228,7 @@ export default function CableLeftPanel() {
                   key={amp}
                   type="button"
                   onClick={() => setDeviceIn(amp)}
-                  className={`min-h-[42px] rounded-xl text-xs font-mono font-bold transition-all border cursor-pointer ${
+                  className={`min-h-10.5 rounded-xl text-xs font-mono font-bold transition-all border cursor-pointer ${
                     isSelected
                       ? 'bg-purple-600 border-purple-400 text-white shadow-md font-black'
                       : failsInIz
@@ -274,7 +274,7 @@ export default function CableLeftPanel() {
         </div>
       </div>
 
-      {/* 2. Conductor Cross-Section (A in mm²) */}
+      {/* 2. Conductor Cross-Section (A in mmÂ²) */}
       <div className="space-y-2 p-3.5 rounded-2xl bg-[#0a0d14] border border-[#1E2538]">
         <div className="flex items-center justify-between">
           <label className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
@@ -282,7 +282,7 @@ export default function CableLeftPanel() {
             Cable Cross-Section (A)
           </label>
           <span className="text-xs font-mono font-bold text-cyan-400">
-            {areaSqmm} mm² (Iz = {izCurrent}A)
+            {areaSqmm} mmÂ² (Iz = {izCurrent}A)
           </span>
         </div>
 
@@ -298,7 +298,7 @@ export default function CableLeftPanel() {
                 key={item.size}
                 type="button"
                 onClick={() => setAreaSqmm(item.size)}
-                className={`min-h-[48px] p-2 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer border active:scale-95 ${
+                className={`min-h-12 p-2 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer border active:scale-95 ${
                   isSelected
                     ? 'bg-blue-600 border-blue-400 text-white shadow-lg shadow-blue-900/50 ring-2 ring-blue-400/50 font-bold'
                     : wouldFailProtection || wouldOverload
@@ -366,7 +366,7 @@ export default function CableLeftPanel() {
           <button
             type="button"
             onClick={() => setLengthM(lengthM - 5)}
-            className="min-h-[44px] px-3 rounded-xl bg-[#121622] hover:bg-[#1e2538] border border-[#1e2538] text-slate-300 flex items-center justify-center cursor-pointer active:scale-95"
+            className="min-h-11 px-3 rounded-xl bg-[#121622] hover:bg-[#1e2538] border border-[#1e2538] text-slate-300 flex items-center justify-center cursor-pointer active:scale-95"
           >
             <Minus className="w-4 h-4" />
             <span className="text-xs font-mono ml-1">-5m</span>
@@ -378,7 +378,7 @@ export default function CableLeftPanel() {
                 key={preset}
                 type="button"
                 onClick={() => setLengthM(preset)}
-                className={`min-h-[44px] rounded-xl text-xs font-mono font-bold transition-all border cursor-pointer ${
+                className={`min-h-11 rounded-xl text-xs font-mono font-bold transition-all border cursor-pointer ${
                   lengthM === preset
                     ? 'bg-emerald-600 border-emerald-400 text-white shadow-md'
                     : 'bg-[#121622] border-[#1e2538] text-slate-400 hover:text-slate-200'
@@ -392,7 +392,7 @@ export default function CableLeftPanel() {
           <button
             type="button"
             onClick={() => setLengthM(lengthM + 5)}
-            className="min-h-[44px] px-3 rounded-xl bg-[#121622] hover:bg-[#1e2538] border border-[#1e2538] text-slate-300 flex items-center justify-center cursor-pointer active:scale-95"
+            className="min-h-11 px-3 rounded-xl bg-[#121622] hover:bg-[#1e2538] border border-[#1e2538] text-slate-300 flex items-center justify-center cursor-pointer active:scale-95"
           >
             <Plus className="w-4 h-4" />
             <span className="text-xs font-mono ml-1">+5m</span>
@@ -428,7 +428,7 @@ export default function CableLeftPanel() {
               key={amp}
               type="button"
               onClick={() => setCurrentA(amp)}
-              className={`min-h-[44px] rounded-xl text-xs font-mono font-bold transition-all border cursor-pointer ${
+              className={`min-h-11 rounded-xl text-xs font-mono font-bold transition-all border cursor-pointer ${
                 currentA === amp
                   ? 'bg-amber-600 border-amber-400 text-white shadow-md'
                   : 'bg-[#121622] border-[#1e2538] text-slate-400 hover:text-slate-200'
@@ -452,34 +452,34 @@ export default function CableLeftPanel() {
           <button
             type="button"
             onClick={() => setSystemType('1ph')}
-            className={`min-h-[48px] p-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center ${
+            className={`min-h-12 p-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center ${
               systemType === '1ph'
                 ? 'bg-purple-600 border-purple-400 text-white shadow-md'
                 : 'bg-[#121622] border-[#1e2538] text-slate-400 hover:text-slate-200'
             }`}
           >
-            <span>Single Phase (1Φ)</span>
+            <span>Single Phase (1Î¦)</span>
             <span className="text-[10px] opacity-80">230V Line-Neutral</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSystemType('3ph')}
-            className={`min-h-[48px] p-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center ${
+            className={`min-h-12 p-2 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex flex-col items-center justify-center ${
               systemType === '3ph'
                 ? 'bg-purple-600 border-purple-400 text-white shadow-md'
                 : 'bg-[#121622] border-[#1e2538] text-slate-400 hover:text-slate-200'
             }`}
           >
-            <span>Three Phase (3Φ)</span>
+            <span>Three Phase (3Î¦)</span>
             <span className="text-[10px] opacity-80">400V Line-Line</span>
           </button>
         </div>
 
-        {/* Power Factor cosφ */}
+        {/* Power Factor cosÏ† */}
         <div className="space-y-1.5 pt-2 border-t border-[#1e2538]">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-300 font-bold">Power Factor (cosφ):</span>
+            <span className="text-slate-300 font-bold">Power Factor (cosÏ†):</span>
             <span className="font-mono text-cyan-400 font-bold">{powerFactor.toFixed(2)}</span>
           </div>
           <input
@@ -510,7 +510,7 @@ export default function CableLeftPanel() {
           </label>
         </div>
 
-        {/* Temperature selection 20°C vs 70°C */}
+        {/* Temperature selection 20Â°C vs 70Â°C */}
         <div className="flex items-center justify-between pt-1 text-xs">
           <span className="text-slate-300 font-bold">Conductor Temp:</span>
           <div className="flex gap-1">
@@ -521,7 +521,7 @@ export default function CableLeftPanel() {
                 tempC === 20 ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#121622] text-slate-400 border-[#1e2538]'
               }`}
             >
-              20°C (ρ=0.0175)
+              20Â°C (Ï=0.0175)
             </button>
             <button
               type="button"
@@ -530,7 +530,7 @@ export default function CableLeftPanel() {
                 tempC === 70 ? 'bg-amber-600 text-white border-amber-400' : 'bg-[#121622] text-slate-400 border-[#1e2538]'
               }`}
             >
-              70°C (ρ=0.0225)
+              70Â°C (Ï=0.0225)
             </button>
           </div>
         </div>
@@ -539,3 +539,4 @@ export default function CableLeftPanel() {
     </div>
   );
 }
+

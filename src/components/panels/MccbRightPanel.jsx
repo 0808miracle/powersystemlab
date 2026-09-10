@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useMccbStore } from '../../store/useMccbStore.js';
 import { useLabStore } from '../../store/useLabStore.js';
 import MccbWaveformCharts from '../charts/MccbWaveformCharts.jsx';
@@ -98,9 +98,9 @@ export default function MccbRightPanel() {
         }
       ],
       engineeringNotes: [
-        `• IEC 60947-2 Category B Selectivity: Equipped with intentional short-time withstand delay (tsd = ${tsdSec}s) up to Icw = ${(IcwA/1000).toFixed(1)}kA for full downstream discrimination.`,
-        `• Breaking Capacity Audit: Rated Icu = ${icukA}kA (Service Ics = ${icsPercent}%). Fault current of ${faultCurrentA}A is ${isIcuExceeded ? 'NON-COMPLIANT - EXCEEDS ICU' : 'FULLY WITHIN BREAKING RATING (SAFE)'}.`,
-        `• Active Release Zone: ${tripZone || 'Continuous Duty Zone'} with total clearing energy I²t = ${totalI2t.toLocaleString()} A²s.`
+        `â€¢ IEC 60947-2 Category B Selectivity: Equipped with intentional short-time withstand delay (tsd = ${tsdSec}s) up to Icw = ${(IcwA/1000).toFixed(1)}kA for full downstream discrimination.`,
+        `â€¢ Breaking Capacity Audit: Rated Icu = ${icukA}kA (Service Ics = ${icsPercent}%). Fault current of ${faultCurrentA}A is ${isIcuExceeded ? 'NON-COMPLIANT - EXCEEDS ICU' : 'FULLY WITHIN BREAKING RATING (SAFE)'}.`,
+        `â€¢ Active Release Zone: ${tripZone || 'Continuous Duty Zone'} with total clearing energy IÂ²t = ${totalI2t.toLocaleString()} AÂ²s.`
       ]
     };
   };
@@ -123,7 +123,7 @@ export default function MccbRightPanel() {
             <button
               key={tab.id}
               onClick={() => setActiveRightTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-[48px] active:scale-95 ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-12 active:scale-95 ${
                 isActive
                   ? 'bg-[#1E2538] text-white shadow-lg border border-[#384566] ring-1 ring-emerald-500/40'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
@@ -138,7 +138,7 @@ export default function MccbRightPanel() {
 
       {/* Global Breaking Check Warning Banner if fault > Icu */}
       {isIcuExceeded && (
-        <div className="bg-gradient-to-r from-red-600 via-rose-700 to-red-600 text-white p-3 border-b-2 border-red-400 shadow-xl flex items-center gap-2.5 shrink-0 animate-pulse">
+        <div className="bg-linear-to-r from-red-600 via-rose-700 to-red-600 text-white p-3 border-b-2 border-red-400 shadow-xl flex items-center gap-2.5 shrink-0 animate-pulse">
           <AlertTriangle className="w-5 h-5 text-yellow-300 shrink-0" />
           <div className="flex-1 min-w-0">
             <span className="font-black text-xs sm:text-sm uppercase tracking-wide block">
@@ -153,7 +153,7 @@ export default function MccbRightPanel() {
 
       {/* Global Thermal Damage Warning Banner if fault > Icw for 1s */}
       {!isIcuExceeded && isIcwExceeded && (
-        <div className="bg-gradient-to-r from-amber-950 via-orange-950 to-amber-950 text-amber-200 p-2.5 border-b border-amber-600/60 shadow-lg flex items-center gap-2 shrink-0">
+        <div className="bg-linear-to-r from-amber-950 via-orange-950 to-amber-950 text-amber-200 p-2.5 border-b border-amber-600/60 shadow-lg flex items-center gap-2 shrink-0">
           <Flame className="w-4 h-4 text-amber-400 shrink-0" />
           <div className="flex-1 min-w-0 text-[11px]">
             <strong>Icw Warning:</strong> Fault ({(faultCurrentA/1000).toFixed(2)} kA) &gt; Icw 1s rating ({(IcwA/1000).toFixed(2)} kA). Thermal damage if duration &ge; 1s.
@@ -205,17 +205,17 @@ export default function MccbRightPanel() {
                 <div>
                   <span className="text-[11px] font-semibold text-slate-400 block">MCCB Operating State</span>
                   <span className="text-xs text-slate-200 font-mono font-bold">
-                    Frame {ratingA}A • {icukA}kA @ {systemVoltageV}V (Cat B)
+                    Frame {ratingA}A â€¢ {icukA}kA @ {systemVoltageV}V (Cat B)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   {isTripped ? (
-                    <span className="px-3 py-1.5 rounded-xl bg-red-950/80 text-red-400 border border-red-800/60 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-red-950/40 animate-pulse min-h-[36px]">
+                    <span className="px-3 py-1.5 rounded-xl bg-red-950/80 text-red-400 border border-red-800/60 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-red-950/40 animate-pulse min-h-9">
                       <ShieldAlert className="w-4 h-4" />
                       TRIPPED ({tripZone || tripMechanism})
                     </span>
                   ) : (
-                    <span className="px-3 py-1.5 rounded-xl bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 font-bold text-xs flex items-center gap-1.5 min-h-[36px]">
+                    <span className="px-3 py-1.5 rounded-xl bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 font-bold text-xs flex items-center gap-1.5 min-h-9">
                       <CheckCircle2 className="w-4 h-4" />
                       CLOSED & LATCHED
                     </span>
@@ -265,7 +265,7 @@ export default function MccbRightPanel() {
                 <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] flex flex-col justify-between min-h-[58px]">
                   <span className="text-[10px] text-slate-400 block font-medium">L Trip Time</span>
                   <span className="text-xs font-mono font-bold text-amber-400">
-                    {tLOnlySec !== null ? `${tLOnlySec.toFixed(2)} s` : '— (I &le; Ir)'}
+                    {tLOnlySec !== null ? `${tLOnlySec.toFixed(2)} s` : 'â€” (I &le; Ir)'}
                   </span>
                   <span className="text-[9px] font-mono text-slate-500">Ir = {Ir}A</span>
                 </div>
@@ -290,9 +290,9 @@ export default function MccbRightPanel() {
 
                 {/* 4. Let-through I2t */}
                 <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] flex flex-col justify-between min-h-[58px]">
-                  <span className="text-[10px] text-slate-400 block font-medium">Let-through I²t</span>
+                  <span className="text-[10px] text-slate-400 block font-medium">Let-through IÂ²t</span>
                   <span className="text-xs font-mono font-bold text-rose-400">
-                    {totalI2t > 0 ? `${(totalI2t / 1000).toFixed(1)} kA²s` : `${((Math.pow(faultCurrentA, 2) * (tripTimeSec || 0.02))/1000).toFixed(1)} kA²s`}
+                    {totalI2t > 0 ? `${(totalI2t / 1000).toFixed(1)} kAÂ²s` : `${((Math.pow(faultCurrentA, 2) * (tripTimeSec || 0.02))/1000).toFixed(1)} kAÂ²s`}
                   </span>
                   <span className="text-[9px] font-mono text-slate-500">Thermal energy</span>
                 </div>
@@ -334,10 +334,10 @@ export default function MccbRightPanel() {
                     : faultCurrentA < Ir
                     ? `The current (${faultCurrentA}A) is strictly below the Long-Time overload pickup Ir (${Ir}A). The breaker maintains continuous closed conduction indefinitely.`
                     : faultCurrentA < Isd
-                    ? `The current is between Ir (${Ir}A) and Isd (${Isd}A). The MCCB operates on an inverse-time thermal curve (t ∝ 1/I²), giving cables time to carry temporary overloads.`
+                    ? `The current is between Ir (${Ir}A) and Isd (${Isd}A). The MCCB operates on an inverse-time thermal curve (t âˆ 1/IÂ²), giving cables time to carry temporary overloads.`
                     : faultCurrentA < Ii
                     ? `The current exceeds Short-Time pickup Isd (${Isd}A) but is below Instantaneous Ii (${Ii}A). The breaker delays tripping by exactly tsd (${tsdSec}s) so downstream MCBs clear first.`
-                    : `The current exceeds Instantaneous pickup Ii (${Ii}A = ${iiMultiplier}×Ir). The un-delayed magnetic latch triggers in <10ms to protect the busbar from electrodynamic stress.`
+                    : `The current exceeds Instantaneous pickup Ii (${Ii}A = ${iiMultiplier}Ã—Ir). The un-delayed magnetic latch triggers in <10ms to protect the busbar from electrodynamic stress.`
                 }
               />
             </div>
@@ -353,22 +353,22 @@ export default function MccbRightPanel() {
               </div>
 
               <div className="space-y-2 text-xs font-mono">
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-[44px]">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-11">
                   <span className="text-slate-400">Prospective Fault (Ik):</span>
                   <span className="font-bold text-white text-xs">{faultCurrentA >= 1000 ? `${(faultCurrentA/1000).toFixed(2)} kA` : `${faultCurrentA} A`}</span>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-[44px]">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-11">
                   <span className="text-slate-400">Ultimate Capacity (Icu):</span>
                   <span className="font-bold text-emerald-400 text-xs">{icukA} kA RMS</span>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-[44px]">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-11">
                   <span className="text-slate-400">1s Withstand (Icw):</span>
                   <span className="font-bold text-blue-400 text-xs">{(IcwA/1000).toFixed(2)} kA RMS (1s)</span>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-[44px]">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#121622] border border-[#1e2538] min-h-11">
                   <span className="text-slate-400">Service Capacity (Ics):</span>
                   <span className="font-bold text-purple-400 text-xs">{icsPercent}% Icu ({(IcsA/1000).toFixed(1)} kA)</span>
                 </div>
@@ -381,7 +381,7 @@ export default function MccbRightPanel() {
         {activeRightTab === 'learn' && (
           <div className="space-y-4 text-xs text-slate-300 leading-relaxed pb-6">
             {/* 1. Dynamic Region Header Banner */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/40 via-[#0a0d14] to-[#12151E] border border-indigo-800/40 space-y-3">
+            <div className="p-4 rounded-2xl bg-linear-to-br from-indigo-950/40 via-[#0a0d14] to-[#12151E] border border-indigo-800/40 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-1 rounded-lg bg-indigo-900/80 text-indigo-300 font-mono text-[10px] font-bold border border-indigo-700/60">
                   Current Operating Region
@@ -401,7 +401,7 @@ export default function MccbRightPanel() {
                     </h4>
                   </div>
                   <p className="text-[11px] text-amber-100/90 leading-relaxed">
-                    Fault current is in the Long-Time (L) inverse-time thermal zone ({Ir}A &le; I &lt; {Isd}A). Continuous excess current causes conductor heating proportional to I²R. The trip unit integrates thermal energy (I²t = constant) to isolate the circuit before cable insulation reaches its thermal degradation temperature (70°C PVC / 90°C XLPE).
+                    Fault current is in the Long-Time (L) inverse-time thermal zone ({Ir}A &le; I &lt; {Isd}A). Continuous excess current causes conductor heating proportional to IÂ²R. The trip unit integrates thermal energy (IÂ²t = constant) to isolate the circuit before cable insulation reaches its thermal degradation temperature (70Â°C PVC / 90Â°C XLPE).
                   </p>
                 </div>
               )}
@@ -429,7 +429,7 @@ export default function MccbRightPanel() {
                     </h4>
                   </div>
                   <p className="text-[11px] text-purple-100/90 leading-relaxed">
-                    Fault current exceeds instantaneous pickup Ii ({Ii}A). Massive electrodynamic repulsion forces and explosive arc flash hazards exist. The trip unit commands ultra-fast unlatching in &le; 10ms with zero intentional delay to minimize let-through energy (I²t) and prevent breaker self-destruction.
+                    Fault current exceeds instantaneous pickup Ii ({Ii}A). Massive electrodynamic repulsion forces and explosive arc flash hazards exist. The trip unit commands ultra-fast unlatching in &le; 10ms with zero intentional delay to minimize let-through energy (IÂ²t) and prevent breaker self-destruction.
                   </p>
                 </div>
               )}
@@ -450,7 +450,7 @@ export default function MccbRightPanel() {
             </div>
 
             {/* 2. Critical Coordination Tip: Why Isd delay 0.2s? */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/50 via-[#151922] to-amber-950/50 border border-amber-500/40 shadow-lg space-y-2.5">
+            <div className="p-4 rounded-2xl bg-linear-to-r from-amber-950/50 via-[#151922] to-amber-950/50 border border-amber-500/40 shadow-lg space-y-2.5">
               <div className="flex items-center gap-2 text-amber-300">
                 <Lightbulb className="w-5 h-5 text-amber-400 shrink-0" />
                 <h4 className="text-xs font-bold uppercase tracking-wider">
@@ -463,7 +463,7 @@ export default function MccbRightPanel() {
                   Why Isd delay 0.2s? To let downstream MCB clear first - CTI 0.3s
                 </strong>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
-                  A standard downstream MCB takes <strong>10–20 ms</strong> to extinguish a branch short-circuit arc. By setting the upstream MCCB's short-time delay to <strong>tsd = 0.2s (200 ms)</strong>, we establish a safe <strong>Coordination Time Interval (CTI &asymp; 0.2s–0.3s)</strong>.
+                  A standard downstream MCB takes <strong>10â€“20 ms</strong> to extinguish a branch short-circuit arc. By setting the upstream MCCB's short-time delay to <strong>tsd = 0.2s (200 ms)</strong>, we establish a safe <strong>Coordination Time Interval (CTI &asymp; 0.2sâ€“0.3s)</strong>.
                 </p>
                 <p className="text-[11px] text-slate-400">
                   This margin accounts for MCB total clearing time + MCCB unlatching inertia + safety buffer, ensuring <em>only the faulted branch trips</em> while critical loads on healthy feeders stay powered.
@@ -480,15 +480,15 @@ export default function MccbRightPanel() {
               <ul className="space-y-2 text-[11px] text-slate-400">
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-amber-400 block font-mono">L - Long-Time Overload (Ir, tr):</strong>
-                  Inverse-time (I²t = const) overload protection. Adjustable pickup from 0.4–1.0 &times; In. Protects feeder cables from thermal degradation.
+                  Inverse-time (IÂ²t = const) overload protection. Adjustable pickup from 0.4â€“1.0 &times; In. Protects feeder cables from thermal degradation.
                 </li>
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-blue-400 block font-mono">S - Short-Time Delay (Isd, tsd):</strong>
-                  Definite-time delay (2–10 &times; Ir, delay 0.1–0.5s). Allows downstream breakers to clear faults first without tripping the main upstream supply.
+                  Definite-time delay (2â€“10 &times; Ir, delay 0.1â€“0.5s). Allows downstream breakers to clear faults first without tripping the main upstream supply.
                 </li>
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-purple-400 block font-mono">I - Instantaneous Protection (Ii):</strong>
-                  Un-delayed ultra-fast trip (2–12 &times; In, clearing in &le; 10ms). Operates on massive short-circuits to minimize arc flash energy.
+                  Un-delayed ultra-fast trip (2â€“12 &times; In, clearing in &le; 10ms). Operates on massive short-circuits to minimize arc flash energy.
                 </li>
               </ul>
             </div>
@@ -501,7 +501,7 @@ export default function MccbRightPanel() {
                   setMobileNavTab('selectivity_lab');
                   window.history.pushState(null, '', '/lab/selectivity');
                 }}
-                className="w-full min-h-[48px] p-3 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-purple-950/60 cursor-pointer active:scale-98 transition-all"
+                className="w-full min-h-12 p-3 rounded-xl bg-linear-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-purple-950/60 cursor-pointer active:scale-98 transition-all"
               >
                 <Layers className="w-4 h-4 text-purple-200" />
                 <span>Next: Learn Series Selectivity &amp; Cascading</span>
@@ -514,4 +514,5 @@ export default function MccbRightPanel() {
     </div>
   );
 }
+
 

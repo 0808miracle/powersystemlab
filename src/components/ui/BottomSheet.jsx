@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Sliders, ChevronUp, ChevronDown } from 'lucide-react';
 
@@ -105,7 +105,7 @@ export default function BottomSheet({
                   <button
                     type="button"
                     onClick={cycleSnap}
-                    className="px-2.5 py-1 rounded-xl text-slate-300 hover:text-white bg-[#1C2234] border border-[#2B354F] cursor-pointer text-xs font-mono flex items-center gap-1 min-h-[36px]"
+                    className="px-2.5 py-1 rounded-xl text-slate-300 hover:text-white bg-[#1C2234] border border-[#2B354F] cursor-pointer text-xs font-mono flex items-center gap-1 min-h-9"
                   >
                     {snapIndex === 2 ? (
                       <>
@@ -123,7 +123,7 @@ export default function BottomSheet({
                   <button 
                     type="button"
                     onClick={onClose}
-                    className="p-1.5 rounded-xl text-slate-400 hover:text-white bg-[#1C2234] border border-[#2B354F] cursor-pointer min-w-[36px] min-h-[36px] flex items-center justify-center"
+                    className="p-1.5 rounded-xl text-slate-400 hover:text-white bg-[#1C2234] border border-[#2B354F] cursor-pointer min-w-9 min-h-9 flex items-center justify-center"
                     aria-label="Close panel"
                   >
                     <X className="w-4 h-4" />
@@ -142,3 +142,4 @@ export default function BottomSheet({
     </AnimatePresence>
   );
 }
+

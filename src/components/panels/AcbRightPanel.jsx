@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useAcbStore } from '../../store/useAcbStore.js';
 import AcbTccChart from '../charts/AcbTccChart.jsx';
 import AcbWaveformCharts from '../charts/AcbWaveformCharts.jsx';
@@ -85,9 +85,9 @@ export default function AcbRightPanel() {
         }
       ],
       engineeringNotes: [
-        `• IEC 60947-2 Category B Master Incomer: True short-time withstand Icw = ${icwkA}kA for ${icwDurationSec}s guarantees upstream busbar discrimination.`,
-        `• Microprocessor Trip Unit: Configured with L-S-I-G protection curves (tsd = ${tsdSec}s delay for downstream substation fault isolation).`,
-        `• Drawout Safety Interlock: Currently positioned in ${drawoutPosition} mode with control supply healthy (${controlVoltagePercent}% Un).`
+        `â€¢ IEC 60947-2 Category B Master Incomer: True short-time withstand Icw = ${icwkA}kA for ${icwDurationSec}s guarantees upstream busbar discrimination.`,
+        `â€¢ Microprocessor Trip Unit: Configured with L-S-I-G protection curves (tsd = ${tsdSec}s delay for downstream substation fault isolation).`,
+        `â€¢ Drawout Safety Interlock: Currently positioned in ${drawoutPosition} mode with control supply healthy (${controlVoltagePercent}% Un).`
       ]
     };
   };
@@ -99,7 +99,7 @@ export default function AcbRightPanel() {
         <button
           type="button"
           onClick={() => setActiveTab('tcc')}
-          className={`flex-1 min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'tcc'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
@@ -112,7 +112,7 @@ export default function AcbRightPanel() {
         <button
           type="button"
           onClick={() => setActiveTab('waveform')}
-          className={`flex-1 min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'waveform'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
@@ -125,7 +125,7 @@ export default function AcbRightPanel() {
         <button
           type="button"
           onClick={() => setActiveTab('results')}
-          className={`flex-1 min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'results'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
@@ -138,7 +138,7 @@ export default function AcbRightPanel() {
         <button
           type="button"
           onClick={() => setActiveTab('learn')}
-          className={`flex-1 min-h-[48px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'learn'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
@@ -252,7 +252,7 @@ export default function AcbRightPanel() {
                 <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <span className="text-[10px] text-slate-400 block">Icu Breaking Capacity</span>
                   <span className="text-sm font-bold text-slate-100">{icukA} kA</span>
-                  <span className="text-[9px] text-slate-500 block">Tested at 400V 3Φ</span>
+                  <span className="text-[9px] text-slate-500 block">Tested at 400V 3Î¦</span>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
@@ -282,7 +282,7 @@ export default function AcbRightPanel() {
                 <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <span className="text-[10px] text-slate-400 block">L Trip Time (tL)</span>
                   <span className="text-sm font-bold text-emerald-400">
-                    {tLOnlySec !== null ? `${tLOnlySec} s` : '∞ (Under Ir)'}
+                    {tLOnlySec !== null ? `${tLOnlySec} s` : 'âˆž (Under Ir)'}
                   </span>
                   <span className="text-[9px] text-slate-500 block">Ir = {Ir} A (Overload)</span>
                 </div>
@@ -301,11 +301,11 @@ export default function AcbRightPanel() {
                   <span className="text-[9px] text-slate-500 block">Ii = {Ii} A (Sub-cycle)</span>
                 </div>
 
-                {/* Let-Through I²t */}
+                {/* Let-Through IÂ²t */}
                 <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
-                  <span className="text-[10px] text-slate-400 block">Let-Through I²t</span>
+                  <span className="text-[10px] text-slate-400 block">Let-Through IÂ²t</span>
                   <span className="text-sm font-bold text-amber-400">
-                    {totalI2t > 0 ? `${(totalI2t / 1e6).toFixed(2)} MA²s` : '0 A²s'}
+                    {totalI2t > 0 ? `${(totalI2t / 1e6).toFixed(2)} MAÂ²s` : '0 AÂ²s'}
                   </span>
                   <span className="text-[9px] text-slate-500 block">Thermal Stress Energy</span>
                 </div>
@@ -339,7 +339,7 @@ export default function AcbRightPanel() {
         {activeTab === 'learn' && (
           <div className="space-y-4">
             {/* Core Incomer Golden Principle - Prominently Displayed */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 border-2 border-blue-500 shadow-xl space-y-2.5">
+            <div className="p-4 rounded-2xl bg-linear-to-br from-blue-950 via-slate-900 to-indigo-950 border-2 border-blue-500 shadow-xl space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-extrabold text-blue-300 uppercase tracking-wide">
                 <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
                 <span>Fundamental Protection Rule</span>
@@ -382,7 +382,7 @@ export default function AcbRightPanel() {
                       Overload (L) - cable heating & transformer thermal protection
                     </span>
                     <p className="text-[11px] text-slate-300 leading-relaxed">
-                      Fault current lies between <strong>Ir ({Ir}A)</strong> and <strong>Isd ({Isd}A)</strong>. Follows an inverse-time curve (I²t = constant) to prevent cable insulation degradation and transformer winding overheat while allowing motor starting inrushes.
+                      Fault current lies between <strong>Ir ({Ir}A)</strong> and <strong>Isd ({Isd}A)</strong>. Follows an inverse-time curve (IÂ²t = constant) to prevent cable insulation degradation and transformer winding overheat while allowing motor starting inrushes.
                     </p>
                   </div>
                 )}
@@ -468,3 +468,4 @@ export default function AcbRightPanel() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -89,7 +89,7 @@ export default function MotorRightPanel() {
       isSelectivityLab: false,
       faultCurrentA: peakInrushA,
       systemParams: [
-        { label: 'Motor Power & Rating', value: `${motorKw} kW (${motor.fla.toFixed(1)}A FLA, 415V 3Ø)` },
+        { label: 'Motor Power & Rating', value: `${motorKw} kW (${motor.fla.toFixed(1)}A FLA, 415V 3Ã˜)` },
         { label: 'Starter Method', value: `${startMethod.toUpperCase()} (${approximateVoltageDipPercent.toFixed(1)}% V-Drop)` },
         { label: 'Start Current / Multiple', value: `${peakInrushA.toFixed(1)} A (${peakInrushMultiple.toFixed(1)}x FLA)` },
         { label: 'Start Time / Breaker', value: `${totalStartingDurationSec.toFixed(2)} s (${BREAKER_CURVES[mcbCurve]?.name || mcbCurve} ${breakerA}A)` }
@@ -103,17 +103,17 @@ export default function MotorRightPanel() {
           result: willMcbTripOnStart ? 'TRIP ON START (FAIL - Inrush Overload)' : 'HOLDS DURING START (PASS)'
         },
         {
-          device: `Motor Feeder Cable (${cableSizeMm2} mm² Cu/XLPE)`,
+          device: `Motor Feeder Cable (${cableSizeMm2} mmÂ² Cu/XLPE)`,
           rating: `Iz = ${cable.izA} A, VD = ${cable.vdPercent.toFixed(2)}%`,
           faultCurrent: `${peakInrushA.toFixed(1)} A`,
           tripTime: `Start Duration ${totalStartingDurationSec.toFixed(2)} s`,
-          result: cable.vdPercent <= 5 ? 'COMPLIANT (PASS ≤ 5% V-Drop)' : 'WARNING (V-Drop > 5%)'
+          result: cable.vdPercent <= 5 ? 'COMPLIANT (PASS â‰¤ 5% V-Drop)' : 'WARNING (V-Drop > 5%)'
         }
       ],
       engineeringNotes: [
-        `• Starting Current vs Breaker Curve: Peak inrush ${peakInrushA.toFixed(1)}A is ${peakInrushMultipleOnBreaker.toFixed(1)}x breaker rating. ${willMcbTripOnStart ? 'EXCEEDS instantaneous magnetic trip — recommend upgrading to D-curve or MCCB.' : 'Safely below magnetic trip threshold.'}`,
-        `• Thermal Overload & Acceleration: Total acceleration duration is ${totalStartingDurationSec.toFixed(2)}s with ${(100 - approximateVoltageDipPercent).toFixed(1)}% terminal voltage during transition.`,
-        `• Cable Feeder Sizing: Cable continuous ampacity ${cable.izA}A complies with FLA ${motor.fla.toFixed(1)}A with ${cable.vdPercent.toFixed(2)}% running voltage drop.`
+        `â€¢ Starting Current vs Breaker Curve: Peak inrush ${peakInrushA.toFixed(1)}A is ${peakInrushMultipleOnBreaker.toFixed(1)}x breaker rating. ${willMcbTripOnStart ? 'EXCEEDS instantaneous magnetic trip â€” recommend upgrading to D-curve or MCCB.' : 'Safely below magnetic trip threshold.'}`,
+        `â€¢ Thermal Overload & Acceleration: Total acceleration duration is ${totalStartingDurationSec.toFixed(2)}s with ${(100 - approximateVoltageDipPercent).toFixed(1)}% terminal voltage during transition.`,
+        `â€¢ Cable Feeder Sizing: Cable continuous ampacity ${cable.izA}A complies with FLA ${motor.fla.toFixed(1)}A with ${cable.vdPercent.toFixed(2)}% running voltage drop.`
       ]
     };
   };
@@ -125,7 +125,7 @@ export default function MotorRightPanel() {
       <div className="p-3 border-b border-[#1E2538] bg-[#0A0D15] space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+            <div className="w-6 h-6 rounded-lg bg-linear-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
               <Activity className="w-3.5 h-3.5" />
             </div>
             <h2 className="text-sm font-black text-white tracking-tight uppercase font-mono">
@@ -200,8 +200,8 @@ export default function MotorRightPanel() {
         {/* ========================================================================= */}
         <div className={`p-3 rounded-2xl border font-mono transition-all shadow-lg ${
           willMcbTripOnStart
-            ? 'bg-gradient-to-br from-[#200A10] to-[#12050A] border-rose-600 shadow-rose-950/40'
-            : 'bg-gradient-to-br from-[#061C14] to-[#040F0B] border-emerald-600 shadow-emerald-950/40'
+            ? 'bg-linear-to-br from-[#200A10] to-[#12050A] border-rose-600 shadow-rose-950/40'
+            : 'bg-linear-to-br from-[#061C14] to-[#040F0B] border-emerald-600 shadow-emerald-950/40'
         }`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function MotorRightPanel() {
                 <span className={`text-base font-black tracking-tight ${
                   willMcbTripOnStart ? 'text-rose-400' : 'text-emerald-400'
                 }`}>
-                  {willMcbTripOnStart ? 'YES — NUISANCE TRIP' : 'NO — BREAKER HOLDS'}
+                  {willMcbTripOnStart ? 'YES â€” NUISANCE TRIP' : 'NO â€” BREAKER HOLDS'}
                 </span>
               </div>
             </div>
@@ -344,7 +344,7 @@ export default function MotorRightPanel() {
                       : 'bg-[#141A28] text-slate-400 border-[#222C44] hover:text-slate-200'
                   }`}
                 >
-                  {showComparisonOverlay ? '✓ 4-Method Overlay' : '+ Compare All 4'}
+                  {showComparisonOverlay ? 'âœ“ 4-Method Overlay' : '+ Compare All 4'}
                 </button>
               </div>
 
@@ -530,7 +530,7 @@ export default function MotorRightPanel() {
                 </div>
                 <div className="flex justify-between">
                   <span>Magnetic Trip Pickup Band:</span>
-                  <strong className="text-amber-300">{BREAKER_CURVES[mcbCurve]?.magTripMin}x to {BREAKER_CURVES[mcbCurve]?.magTripMax}x In ({breakerA * BREAKER_CURVES[mcbCurve]?.magTripMin}A – {breakerA * BREAKER_CURVES[mcbCurve]?.magTripMax}A)</strong>
+                  <strong className="text-amber-300">{BREAKER_CURVES[mcbCurve]?.magTripMin}x to {BREAKER_CURVES[mcbCurve]?.magTripMax}x In ({breakerA * BREAKER_CURVES[mcbCurve]?.magTripMin}A â€“ {breakerA * BREAKER_CURVES[mcbCurve]?.magTripMax}A)</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Peak Motor Starting Inrush:</span>
@@ -578,7 +578,7 @@ export default function MotorRightPanel() {
               <div className="space-y-1 text-[11px] text-slate-300">
                 <div className="flex justify-between">
                   <span>Selected Cable:</span>
-                  <strong className="text-white">{cable.sizeMm2} mm² Cu (Iz = {cable.izA} A)</strong>
+                  <strong className="text-white">{cable.sizeMm2} mmÂ² Cu (Iz = {cable.izA} A)</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Instantaneous Current:</span>
@@ -586,7 +586,7 @@ export default function MotorRightPanel() {
                 </div>
                 <div className="flex justify-between">
                   <span>Recommended Minimum:</span>
-                  <strong className="text-amber-300">{result.motor.recommendedCable.sizeMm2} mm² (1.25x In = {(motor.fullLoadCurrentA * 1.25).toFixed(1)} A)</strong>
+                  <strong className="text-amber-300">{result.motor.recommendedCable.sizeMm2} mmÂ² (1.25x In = {(motor.fullLoadCurrentA * 1.25).toFixed(1)} A)</strong>
                 </div>
               </div>
             </div>
@@ -601,7 +601,7 @@ export default function MotorRightPanel() {
           <div className="space-y-3 font-mono text-xs text-slate-300">
             
             {/* Primary Question Callout: Why motor needs D-curve? */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/90 to-rose-950/70 border-2 border-amber-600 space-y-2 shadow-lg shadow-amber-950/40">
+            <div className="p-3.5 rounded-2xl bg-linear-to-r from-amber-950/90 to-rose-950/70 border-2 border-amber-600 space-y-2 shadow-lg shadow-amber-950/40">
               <div className="flex items-center gap-2 text-amber-300 font-extrabold text-sm">
                 <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>Why does a motor need a D-curve MCB?</span>
@@ -610,7 +610,7 @@ export default function MotorRightPanel() {
                 "Why motor needs D-curve? To ride through 6x inrush without nuisance tripping."
               </p>
               <p className="text-[10.5px] text-slate-300 leading-relaxed">
-                When an induction motor is energized Direct-On-Line (DOL), the stationary rotor has zero back-EMF (Eb = 0). The stator draws a massive locked-rotor current (I_start ≈ 6 * In) for 1.5 to 3.0 seconds until the rotor accelerates to rated speed.
+                When an induction motor is energized Direct-On-Line (DOL), the stationary rotor has zero back-EMF (Eb = 0). The stator draws a massive locked-rotor current (I_start â‰ˆ 6 * In) for 1.5 to 3.0 seconds until the rotor accelerates to rated speed.
               </p>
             </div>
 
@@ -624,31 +624,31 @@ export default function MotorRightPanel() {
               <div className="space-y-2 text-[10.5px]">
                 <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D] flex flex-col gap-0.5">
                   <div className="flex justify-between font-bold">
-                    <span className="text-rose-400">B-Curve (3–5x In):</span>
+                    <span className="text-rose-400">B-Curve (3â€“5x In):</span>
                     <span className="text-rose-400 bg-rose-950/80 px-1.5 py-0.2 rounded border border-rose-800">TRIPS ON MOTOR START</span>
                   </div>
                   <p className="text-slate-400">
-                    Designed for resistive loads (heaters, incandescent lamps). A 6x motor inrush instantly activates the magnetic trip coil (3-5x threshold), tripping the breaker within 10–20 ms.
+                    Designed for resistive loads (heaters, incandescent lamps). A 6x motor inrush instantly activates the magnetic trip coil (3-5x threshold), tripping the breaker within 10â€“20 ms.
                   </p>
                 </div>
 
                 <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D] flex flex-col gap-0.5">
                   <div className="flex justify-between font-bold">
-                    <span className="text-amber-400">C-Curve (5–10x In):</span>
+                    <span className="text-amber-400">C-Curve (5â€“10x In):</span>
                     <span className="text-amber-400 bg-amber-950/80 px-1.5 py-0.2 rounded border border-amber-800">HIGH NUISANCE TRIP RISK</span>
                   </div>
                   <p className="text-slate-400">
-                    Standard commercial curve for general lighting &amp; small loads. Since 6x inrush falls directly in the 5–10x instantaneous band, DOL starting frequently causes nuisance trips during startup.
+                    Standard commercial curve for general lighting &amp; small loads. Since 6x inrush falls directly in the 5â€“10x instantaneous band, DOL starting frequently causes nuisance trips during startup.
                   </p>
                 </div>
 
                 <div className="p-2 rounded-xl bg-[#121622] border border-emerald-800/80 flex flex-col gap-0.5 bg-emerald-950/20">
                   <div className="flex justify-between font-bold">
-                    <span className="text-emerald-300">D-Curve (10–20x In):</span>
+                    <span className="text-emerald-300">D-Curve (10â€“20x In):</span>
                     <span className="text-emerald-300 bg-emerald-950 px-1.5 py-0.2 rounded border border-emerald-600">RECOMMENDED FOR MOTORS</span>
                   </div>
                   <p className="text-slate-300">
-                    Engineered with a heavy magnetic coil requiring 10–20x In for instantaneous trip. <strong>It easily rides through the 6x inrush</strong> while thermal bimetallic strip continues to protect against true sustained overload.
+                    Engineered with a heavy magnetic coil requiring 10â€“20x In for instantaneous trip. <strong>It easily rides through the 6x inrush</strong> while thermal bimetallic strip continues to protect against true sustained overload.
                   </p>
                 </div>
 
@@ -703,10 +703,11 @@ export default function MotorRightPanel() {
       <div className="p-3 bg-[#0A0D15] border-t border-[#1E2538] text-[10.5px] font-mono text-slate-400 flex justify-between items-center">
         <span>Instantaneous State:</span>
         <span className="text-cyan-300 font-bold">
-          {currentInstantA} A • {result.currentRpm} RPM • {currentMultiple.toFixed(2)}x In
+          {currentInstantA} A â€¢ {result.currentRpm} RPM â€¢ {currentMultiple.toFixed(2)}x In
         </span>
       </div>
 
     </div>
   );
 }
+

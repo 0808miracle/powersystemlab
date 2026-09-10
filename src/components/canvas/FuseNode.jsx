@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Zap, ShieldAlert, CheckCircle2, RotateCcw, Flame, AlertOctagon, Skull, Shield, Eye, EyeOff } from 'lucide-react';
 import { useLabStore } from '../../store/useLabStore.js';
 import { NH_SIZES, getPreArcingTime } from '../../core/fuse/fusePhysics.js';
 
-// Blackbody temperature glow mapper for notches (25°C -> 1084°C silver melting point)
+// Blackbody temperature glow mapper for notches (25Â°C -> 1084Â°C silver melting point)
 function getNotchBlackbodyColor(tempC, fuseType) {
   if (tempC < 150) {
     switch (fuseType) {
@@ -51,8 +51,8 @@ export default function FuseNode({ data, isConnectable }) {
   const preArcSec = getPreArcingTime(faultCurrentA, fuseRatingA, fuseType);
   const isSubCycleLimiting = isFinite(preArcSec) && preArcSec < 0.005; // < 5ms
   const regimeLabel = isSubCycleLimiting 
-    ? 'CURRENT LIMITING — sub-cycle, let-through limited' 
-    : 'THERMAL MELTING — M-effect diffusion';
+    ? 'CURRENT LIMITING â€” sub-cycle, let-through limited' 
+    : 'THERMAL MELTING â€” M-effect diffusion';
 
   // REGRESSION GUARD / ASSERT: 5.3x In & 6.3x In cases MUST show THERMAL
   const multipleOfIn = fuseRatingA > 0 ? (faultCurrentA / fuseRatingA) : 1;
@@ -104,7 +104,7 @@ export default function FuseNode({ data, isConnectable }) {
               : 'bg-emerald-400'
           }`} />
           <span className="text-xs font-bold tracking-wider text-slate-200 uppercase font-mono">
-            NH{nhSize} • {fuseType}
+            NH{nhSize} â€¢ {fuseType}
           </span>
         </div>
 
@@ -138,7 +138,7 @@ export default function FuseNode({ data, isConnectable }) {
               ? 'text-amber-300 bg-amber-950/80 border-amber-700'
               : 'text-slate-300 bg-[#080A0F] border-[#1E2538]'
           }`}>
-            ≈{elementTempC}°C
+            â‰ˆ{elementTempC}Â°C
           </span>
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function FuseNode({ data, isConnectable }) {
           : 'bg-amber-950/80 text-amber-300 border-amber-700/70'
       }`}>
         <span className="truncate">{regimeLabel}</span>
-        <span className="shrink-0 ml-1 opacity-80">{isSubCycleLimiting ? '⚡ <5ms' : '🔥 ≥5ms'}</span>
+        <span className="shrink-0 ml-1 opacity-80">{isSubCycleLimiting ? 'âš¡ <5ms' : 'ðŸ”¥ â‰¥5ms'}</span>
       </div>
 
       {/* CARTRIDGE CUTAWAY & ELEMENT GRAPHIC */}
@@ -164,7 +164,7 @@ export default function FuseNode({ data, isConnectable }) {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: [0.9, 1, 0.85], scale: [1, 1.1, 1] }}
             transition={{ repeat: Infinity, duration: 0.3 }}
-            className="absolute inset-0 bg-gradient-to-r from-red-600/60 via-orange-600/70 to-red-700/60 flex items-center justify-center z-30 pointer-events-none"
+            className="absolute inset-0 bg-linear-to-r from-red-600/60 via-orange-600/70 to-red-700/60 flex items-center justify-center z-30 pointer-events-none"
           >
             <div className="flex items-center gap-1 text-white font-black text-xs uppercase tracking-widest drop-shadow-[0_0_8px_rgba(0,0,0,1)]">
               <Flame className="w-5 h-5 text-yellow-300 animate-bounce" />
@@ -184,7 +184,7 @@ export default function FuseNode({ data, isConnectable }) {
                 filter: ['brightness(1)', 'brightness(1.9)', 'brightness(1.3)']
               }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-gradient-to-r from-amber-500/40 via-yellow-400/60 to-orange-500/40 flex items-center justify-center z-20 pointer-events-none"
+              className="absolute inset-0 bg-linear-to-r from-amber-500/40 via-yellow-400/60 to-orange-500/40 flex items-center justify-center z-20 pointer-events-none"
             >
               <Zap className="w-8 h-8 text-yellow-200 drop-shadow-[0_0_12px_rgba(251,191,36,0.9)] animate-pulse" />
             </motion.div>
@@ -260,7 +260,7 @@ export default function FuseNode({ data, isConnectable }) {
               <circle cx="102" cy="20" r="3.5" fill="#3B82F6" opacity="0.8" />
 
               <text x="80" y="34" textAnchor="middle" fill="#EF4444" fontSize="8" fontFamily="JetBrains Mono" fontWeight="bold">
-                0A RMS — CLEARED
+                0A RMS â€” CLEARED
               </text>
             </g>
           ) : isArcing ? (
@@ -320,7 +320,7 @@ export default function FuseNode({ data, isConnectable }) {
             </span>
           ) : isBlown ? (
             <span className="text-emerald-400 font-bold flex items-center gap-1 text-[11px]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> LINK OPEN — CLEARED
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> LINK OPEN â€” CLEARED
             </span>
           ) : isArcing ? (
             <span className="text-amber-400 font-bold flex items-center gap-1 text-[11px] animate-pulse">
@@ -333,7 +333,7 @@ export default function FuseNode({ data, isConnectable }) {
             </span>
           ) : (
             <span className="text-emerald-400 font-semibold flex items-center gap-1 text-[11px]">
-              <CheckCircle2 className="w-3.5 h-3.5" /> ARMED — ribbon cold @25°C
+              <CheckCircle2 className="w-3.5 h-3.5" /> ARMED â€” ribbon cold @25Â°C
             </span>
           )}
         </div>
@@ -370,3 +370,4 @@ export default function FuseNode({ data, isConnectable }) {
     </div>
   );
 }
+

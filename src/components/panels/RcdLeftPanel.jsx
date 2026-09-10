@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -54,7 +54,7 @@ export default function RcdLeftPanel() {
   const presets = [
     {
       title: 'Accidental Contact (30mA)',
-      desc: '230V human body touch (1000Ω). 30mA RCD trips in ~24ms.',
+      desc: '230V human body touch (1000Î©). 30mA RCD trips in ~24ms.',
       preset: { rcdType: 'A', ratingIn: 40, sensitivityMa: 30, leakageCurrentMa: 230, leakageWaveform: 'ac' }
     },
     {
@@ -81,7 +81,7 @@ export default function RcdLeftPanel() {
       <div className="space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-[#1E2538]">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-950/60">
+            <div className="w-8 h-8 rounded-xl bg-linear-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-950/60">
               <Zap className="w-4 h-4 text-white" />
             </div>
             <div>
@@ -124,9 +124,9 @@ export default function RcdLeftPanel() {
                   key={typeKey}
                   type="button"
                   onClick={() => setRcdType(typeKey)}
-                  className={`min-h-[48px] p-2 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${
+                  className={`min-h-12 p-2 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-gradient-to-b from-[#1C2538] to-[#141C2C] border-emerald-400 text-emerald-300 font-bold shadow-lg ring-1 ring-emerald-500/50'
+                      ? 'bg-linear-to-b from-[#1C2538] to-[#141C2C] border-emerald-400 text-emerald-300 font-bold shadow-lg ring-1 ring-emerald-500/50'
                       : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-300'
                   }`}
                 >
@@ -140,13 +140,13 @@ export default function RcdLeftPanel() {
           {/* Active Type Description Pill */}
           <div className="p-2.5 rounded-xl bg-[#090C13] border border-[#1E2538] text-[11px] text-slate-300 leading-snug space-y-1">
             <div className="flex items-center justify-between font-bold text-emerald-400">
-              <span>{activeTypeInfo.name} — {activeTypeInfo.label}</span>
+              <span>{activeTypeInfo.name} â€” {activeTypeInfo.label}</span>
             </div>
             <p className="text-slate-400 text-[10px]">{activeTypeInfo.description}</p>
           </div>
         </div>
 
-        {/* 3. RATED CURRENT (In) & SENSITIVITY (IΔn) */}
+        {/* 3. RATED CURRENT (In) & SENSITIVITY (IÎ”n) */}
         <div className="space-y-3 pt-1">
           {/* Rating (25A / 40A / 63A) */}
           <div className="space-y-1.5">
@@ -162,7 +162,7 @@ export default function RcdLeftPanel() {
                     key={rating}
                     type="button"
                     onClick={() => setRatingIn(rating)}
-                    className={`min-h-[44px] rounded-xl font-mono text-xs font-bold transition-all cursor-pointer border ${
+                    className={`min-h-11 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer border ${
                       isSelected
                         ? 'bg-blue-600/30 border-blue-400 text-blue-200 ring-1 ring-blue-500/40'
                         : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
@@ -175,12 +175,12 @@ export default function RcdLeftPanel() {
             </div>
           </div>
 
-          {/* Sensitivity IΔn (30mA / 100mA / 300mA) */}
+          {/* Sensitivity IÎ”n (30mA / 100mA / 300mA) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-                <span>Sensitivity (IΔn Rated Residual)</span>
+                <span>Sensitivity (IÎ”n Rated Residual)</span>
                 <WhyButton topic="rcdSensitivity" />
               </label>
               <span className="text-[10px] font-mono text-emerald-400 font-bold">
@@ -196,14 +196,14 @@ export default function RcdLeftPanel() {
                     key={s.valueMa}
                     type="button"
                     onClick={() => setSensitivityMa(s.valueMa)}
-                    className={`min-h-[50px] p-1.5 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${
+                    className={`min-h-12.5 p-1.5 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-gradient-to-b from-emerald-950/90 to-teal-950/80 border-emerald-400 text-emerald-300 font-bold shadow-md ring-1 ring-emerald-400/40'
+                        ? 'bg-linear-to-b from-emerald-950/90 to-teal-950/80 border-emerald-400 text-emerald-300 font-bold shadow-md ring-1 ring-emerald-400/40'
                         : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
                     }`}
                   >
                     <span className="text-xs font-black">{s.label}</span>
-                    <span className="text-[9px] opacity-75">{s.valueMa === 30 ? 'Shock ≤40ms' : s.valueMa === 100 ? 'Feeder' : 'Fire'}</span>
+                    <span className="text-[9px] opacity-75">{s.valueMa === 30 ? 'Shock â‰¤40ms' : s.valueMa === 100 ? 'Feeder' : 'Fire'}</span>
                   </button>
                 );
               })}
@@ -244,7 +244,7 @@ export default function RcdLeftPanel() {
               step="5"
               value={leakageCurrentMa}
               onChange={(e) => setLeakageCurrentMa(e.target.value)}
-              className="w-full h-3 bg-[#181D2C] rounded-lg appearance-none cursor-pointer accent-red-500 hover:accent-red-400 min-h-[44px]"
+              className="w-full h-3 bg-[#181D2C] rounded-lg appearance-none cursor-pointer accent-red-500 hover:accent-red-400 min-h-11"
             />
             <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mt-1">
               <span>0 mA</span>
@@ -272,7 +272,7 @@ export default function RcdLeftPanel() {
                     key={wfKey}
                     type="button"
                     onClick={() => setLeakageWaveform(wfKey)}
-                    className={`min-h-[44px] p-2 rounded-xl text-left flex flex-col justify-between transition-all cursor-pointer border ${
+                    className={`min-h-11 p-2 rounded-xl text-left flex flex-col justify-between transition-all cursor-pointer border ${
                       isSelected
                         ? isCompatible
                           ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500/50 font-bold'
@@ -303,7 +303,7 @@ export default function RcdLeftPanel() {
             className={`w-full min-h-[54px] rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xl transition-all active:scale-95 ${
               isInjecting
                 ? 'bg-amber-600 text-white animate-pulse'
-                : 'bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
+                : 'bg-linear-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
             }`}
           >
             <Zap className="w-5 h-5 text-yellow-300 fill-yellow-300 animate-bounce" />
@@ -315,7 +315,7 @@ export default function RcdLeftPanel() {
             <button
               type="button"
               onClick={pressTestButton}
-              className="min-h-[44px] px-3 py-2 rounded-xl bg-[#1a2133] hover:bg-[#242e47] border border-[#2B354F] text-slate-200 font-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+              className="min-h-11 px-3 py-2 rounded-xl bg-[#1a2133] hover:bg-[#242e47] border border-[#2B354F] text-slate-200 font-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
               title="Simulates pressing the physical 'T' test resistor button"
             >
               <Radio className="w-4 h-4 text-cyan-400" />
@@ -325,7 +325,7 @@ export default function RcdLeftPanel() {
             <button
               type="button"
               onClick={resetRcd}
-              className={`min-h-[44px] px-3 py-2 rounded-xl border font-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all ${
+              className={`min-h-11 px-3 py-2 rounded-xl border font-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all ${
                 isTripped
                   ? 'bg-emerald-600 hover:bg-emerald-500 border-emerald-400 text-white shadow-lg animate-pulse'
                   : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
@@ -380,3 +380,4 @@ export default function RcdLeftPanel() {
     </div>
   );
 }
+

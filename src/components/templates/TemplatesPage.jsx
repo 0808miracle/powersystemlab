@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Layers, 
@@ -68,23 +68,23 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
     const templateLink = `${baseUrl}/lab/selectivity?template=${template.id}`;
     
     const message = 
-`⚡ *${template.title}*
-📐 *Standard:* ${template.standard}
-🏢 *Application:* ${template.subtitle}
+`âš¡ *${template.title}*
+ðŸ“ *Standard:* ${template.standard}
+ðŸ¢ *Application:* ${template.subtitle}
 
-🔌 *Main Incomer:* ${template.specs.mainIncomer}
-🛡️ *Protection:* ${template.specs.rcdProtection || template.specs.subFeeders || template.specs.acdbPanel || template.specs.upsDistribution || 'Coordinated series grading'}
-🎯 *Selectivity:* ${template.specs.discrimination || template.specs.selectivityGuarantee || 'IEC 60947-2 Verified'}
+ðŸ”Œ *Main Incomer:* ${template.specs.mainIncomer}
+ðŸ›¡ï¸ *Protection:* ${template.specs.rcdProtection || template.specs.subFeeders || template.specs.acdbPanel || template.specs.upsDistribution || 'Coordinated series grading'}
+ðŸŽ¯ *Selectivity:* ${template.specs.discrimination || template.specs.selectivityGuarantee || 'IEC 60947-2 Verified'}
 
-📊 *Test & Simulate Fault Injection Live on Power Sim Web:*
-👉 ${templateLink}`;
+ðŸ“Š *Test & Simulate Fault Injection Live on Power Sim Web:*
+ðŸ‘‰ ${templateLink}`;
 
     return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
   };
 
   const handleCopySpec = (template) => {
     const baseUrl = window.location.origin;
-    const text = `⚡ ${template.title}\nStandard: ${template.standard}\nIncomer: ${template.specs.mainIncomer}\nLive Simulation: ${baseUrl}/lab/selectivity?template=${template.id}`;
+    const text = `âš¡ ${template.title}\nStandard: ${template.standard}\nIncomer: ${template.specs.mainIncomer}\nLive Simulation: ${baseUrl}/lab/selectivity?template=${template.id}`;
     navigator.clipboard.writeText(text);
     setCopiedId(template.id);
     setTimeout(() => setCopiedId(null), 2500);
@@ -122,7 +122,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-purple-950/60 shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-purple-950/60 shrink-0">
               <Layers className="w-5 h-5" />
             </div>
             <div>
@@ -159,7 +159,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer min-h-[40px] flex items-center gap-1.5 ${
+                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer min-h-10 flex items-center gap-1.5 ${
                   isSelected
                     ? 'bg-[#5B8DEF] text-white shadow-lg shadow-blue-900/40'
                     : 'bg-[#12151E] text-slate-400 hover:text-white border border-[#1E2538] hover:border-slate-600'
@@ -207,7 +207,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
               }`}
             >
               {/* Card Header */}
-              <div className="p-4 sm:p-5 border-b border-[#1E2538] bg-gradient-to-r from-[#111420] to-[#0d1017] space-y-3">
+              <div className="p-4 sm:p-5 border-b border-[#1E2538] bg-linear-to-r from-[#111420] to-[#0d1017] space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -227,7 +227,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                     </p>
                   </div>
 
-                  <div className={`w-10 h-10 rounded-2xl bg-gradient-to-tr ${template.color} flex items-center justify-center text-white shrink-0 shadow-md`}>
+                  <div className={`w-10 h-10 rounded-2xl bg-linear-to-tr ${template.color} flex items-center justify-center text-white shrink-0 shadow-md`}>
                     <Zap className="w-5 h-5" />
                   </div>
                 </div>
@@ -264,7 +264,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                 <div className="p-3 rounded-xl bg-[#101420] border border-[#1E2538] flex items-center justify-between overflow-x-auto gap-2 scrollbar-none">
                   {template.protectionHierarchy.map((step, idx) => (
                     <React.Fragment key={idx}>
-                      <div className="flex flex-col items-center text-center shrink-0 min-w-[70px] sm:min-w-[85px]">
+                      <div className="flex flex-col items-center text-center shrink-0 min-w-17.5 sm:min-w-[85px]">
                         <div className="w-6 h-6 rounded-lg bg-[#192135] border border-[#2B354F] flex items-center justify-center text-[10px] font-mono font-bold text-slate-300 mb-1">
                           L{idx + 1}
                         </div>
@@ -327,7 +327,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                               {c.name}
                             </span>
                             <span className="text-[10px] text-slate-400 block truncate">
-                              {c.device} • {c.wireSize}
+                              {c.device} â€¢ {c.wireSize}
                             </span>
                           </div>
                         </div>
@@ -367,7 +367,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                     href={getWhatsAppShareUrl(template)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer transition-all shadow-md shadow-emerald-950/60 min-h-[44px]"
+                    className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer transition-all shadow-md shadow-emerald-950/60 min-h-11"
                     title="Share this SLD design directly on WhatsApp"
                   >
                     <Share2 className="w-3.5 h-3.5" />
@@ -377,7 +377,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                   <button
                     type="button"
                     onClick={() => handleCopySpec(template)}
-                    className="px-3 py-2 rounded-xl bg-[#171B28] hover:bg-[#202638] text-slate-300 hover:text-white border border-[#252E44] text-xs font-mono flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-[44px]"
+                    className="px-3 py-2 rounded-xl bg-[#171B28] hover:bg-[#202638] text-slate-300 hover:text-white border border-[#252E44] text-xs font-mono flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-11"
                     title="Copy specification text summary"
                   >
                     {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -387,7 +387,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                   <button
                     type="button"
                     onClick={() => handleCopyJson(template)}
-                    className="px-3 py-2 rounded-xl bg-[#171B28] hover:bg-[#202638] text-slate-300 hover:text-white border border-[#252E44] text-xs font-mono flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-[44px]"
+                    className="px-3 py-2 rounded-xl bg-[#171B28] hover:bg-[#202638] text-slate-300 hover:text-white border border-[#252E44] text-xs font-mono flex items-center justify-center gap-1.5 transition-all cursor-pointer min-h-11"
                     title="Copy complete JSON for CAD / Lab import"
                   >
                     {isJsonCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <FileCode className="w-3.5 h-3.5" />}
@@ -399,7 +399,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                 <button
                   type="button"
                   onClick={() => handleLoadInLab(template)}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 active:scale-95 text-white font-bold text-xs cursor-pointer transition-all shadow-lg shadow-purple-950/70 ring-1 ring-purple-400/40 min-h-[44px]"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-linear-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 active:scale-95 text-white font-bold text-xs cursor-pointer transition-all shadow-lg shadow-purple-950/70 ring-1 ring-purple-400/40 min-h-11"
                 >
                   <Zap className="w-4 h-4 text-yellow-300 fill-yellow-300" />
                   <span>Load in Selectivity Lab</span>
@@ -412,7 +412,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
       </div>
 
       {/* Contractor Engineering Guidelines Banner */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-[#101422] to-[#12151E] border border-[#232B40] space-y-3">
+      <div className="p-4 sm:p-6 rounded-2xl bg-linear-to-r from-[#101422] to-[#12151E] border border-[#232B40] space-y-3">
         <div className="flex items-center gap-2.5 text-slate-200">
           <Shield className="w-5 h-5 text-[#5B8DEF]" />
           <h4 className="text-sm font-bold uppercase tracking-wider font-mono">
@@ -440,3 +440,4 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
     </div>
   );
 }
+

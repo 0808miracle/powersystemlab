@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -25,8 +25,8 @@ import {
 
 const TEACHING_TIPS = [
   "Why slow? aM fuses must ride through heavy motor starting inrush (M-effect) without melting.",
-  "Joule Heating (P = I²R) slowly accumulates thermal energy faster than quartz sand dissipation.",
-  "High Rupturing Capacity (HRC) quartz sand (SiO₂) quenches the plasma arc in sub-cycle time once notch melts.",
+  "Joule Heating (P = IÂ²R) slowly accumulates thermal energy faster than quartz sand dissipation.",
+  "High Rupturing Capacity (HRC) quartz sand (SiOâ‚‚) quenches the plasma arc in sub-cycle time once notch melts.",
   "gG fuses provide full-range protection for both low overloads and high short-circuit faults."
 ];
 
@@ -106,8 +106,8 @@ export default function FocusModeOverlay({ onExpandResults }) {
     setTimeLapseSpeed(speed);
     if (typeof addToast === 'function') {
       addToast({
-        title: `Time-lapse ${speed}×`,
-        message: 'Physics results remain bit-identical ✓',
+        title: `Time-lapse ${speed}Ã—`,
+        message: 'Physics results remain bit-identical âœ“',
         type: 'info'
       });
     }
@@ -146,7 +146,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
         >
           {phase === 'injecting' ? (
             /* ========================================================================= */
-            /* 1. INJECTING PHASE — LIVE TRIP PREDICTOR & HERO PROGRESS BAR               */
+            /* 1. INJECTING PHASE â€” LIVE TRIP PREDICTOR & HERO PROGRESS BAR               */
             /* ========================================================================= */
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -162,7 +162,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                       transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
                       className="absolute w-7 h-7 rounded-full bg-red-600/30"
                     />
-                    <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center text-white shadow-md z-10">
+                    <div className="w-6 h-6 rounded-lg bg-linear-to-tr from-red-600 to-amber-500 flex items-center justify-center text-white shadow-md z-10">
                       <Zap className="w-3.5 h-3.5 animate-bounce text-yellow-200 fill-yellow-200" />
                     </div>
                   </div>
@@ -172,7 +172,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                       {isEquilibrium ? 'Thermal Balance' : 'Live Trip Predictor'}
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-100 block truncate">
-                      {isEquilibrium ? '∞ No Trip (Holding)' : `Predicted ≈ ${predictedTripSec < 1 ? (predictedTripSec * 1000).toFixed(0) + 'ms' : predictedTripSec.toFixed(1) + 's'}`}
+                      {isEquilibrium ? 'âˆž No Trip (Holding)' : `Predicted â‰ˆ ${predictedTripSec < 1 ? (predictedTripSec * 1000).toFixed(0) + 'ms' : predictedTripSec.toFixed(1) + 's'}`}
                     </span>
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                       ? 'bg-amber-950 text-amber-300 border-amber-800'
                       : 'bg-red-950 text-red-300 border-red-800 animate-pulse'
                   }`}>
-                    {isEquilibrium ? '∞ no trip' : `T-${remainingSec}s`}
+                    {isEquilibrium ? 'âˆž no trip' : `T-${remainingSec}s`}
                   </span>
 
                   <button
@@ -202,10 +202,10 @@ export default function FocusModeOverlay({ onExpandResults }) {
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className="text-slate-400">
-                    Accumulated Melt I²t
+                    Accumulated Melt IÂ²t
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-amber-300 font-bold">Element ≈ {elementTempC}°C</span>
+                    <span className="text-amber-300 font-bold">Element â‰ˆ {elementTempC}Â°C</span>
                     <span className="text-slate-200 font-extrabold">{simProgressPercent}%</span>
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                     className={`h-full rounded-full transition-all duration-300 ${
                       isEquilibrium 
                         ? 'bg-amber-500/80 shadow-md shadow-amber-950' 
-                        : 'bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500'
+                        : 'bg-linear-to-r from-emerald-500 via-amber-400 to-red-500'
                     }`}
                     style={{ width: `${Math.max(2, simProgressPercent)}%` }}
                   />
@@ -235,17 +235,17 @@ export default function FocusModeOverlay({ onExpandResults }) {
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 1 ? 'bg-amber-400 animate-ping' : currentStepperPhase > 1 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Heating
                 </span>
-                <span className="text-slate-600">→</span>
+                <span className="text-slate-600">â†’</span>
                 <span className={`flex items-center gap-1 ${currentStepperPhase >= 2 ? 'text-amber-300 font-bold' : 'text-slate-500'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 2 ? 'bg-amber-400 animate-ping' : currentStepperPhase > 2 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Melting
                 </span>
-                <span className="text-slate-600">→</span>
+                <span className="text-slate-600">â†’</span>
                 <span className={`flex items-center gap-1 ${currentStepperPhase >= 3 ? 'text-yellow-300 font-bold' : 'text-slate-500'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 3 ? 'bg-yellow-300 animate-pulse' : currentStepperPhase > 3 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Arcing
                 </span>
-                <span className="text-slate-600">→</span>
+                <span className="text-slate-600">â†’</span>
                 <span className={`flex items-center gap-1 ${currentStepperPhase === 4 ? 'text-emerald-400 font-bold' : 'text-slate-500'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 4 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Cleared
@@ -257,7 +257,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                 <div className="p-2 rounded-xl bg-amber-950/40 border border-amber-500/40 text-[10px] font-sans text-amber-200 leading-relaxed flex items-start gap-1.5">
                   <Info className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="font-mono uppercase text-amber-300">HOLDING:</strong> Element will NOT melt at {(faultCurrentA / fuseRatingA).toFixed(1)}×In (thermal equilibrium). Heat generation = dissipation.
+                    <strong className="font-mono uppercase text-amber-300">HOLDING:</strong> Element will NOT melt at {(faultCurrentA / fuseRatingA).toFixed(1)}Ã—In (thermal equilibrium). Heat generation = dissipation.
                   </span>
                 </div>
               ) : (predictedTripSec > 10) ? (
@@ -279,7 +279,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                             : 'bg-[#141824] text-slate-400 border-[#232B40] hover:text-slate-200'
                         }`}
                       >
-                        {s}×
+                        {s}Ã—
                       </button>
                     ))}
                   </div>
@@ -300,12 +300,12 @@ export default function FocusModeOverlay({ onExpandResults }) {
               initial={{ scale: 0.9, opacity: 0, y: 10 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               transition={{ type: 'spring', damping: 22, stiffness: 320 }}
-              className="w-full p-3.5 rounded-2xl bg-gradient-to-b from-[#13192B]/95 via-[#0F1424]/95 to-[#0B0E1A]/95 border border-amber-500/60 shadow-2xl shadow-black/90 flex flex-col items-stretch text-left space-y-2.5 backdrop-blur-xl"
+              className="w-full p-3.5 rounded-2xl bg-linear-to-b from-[#13192B]/95 via-[#0F1424]/95 to-[#0B0E1A]/95 border border-amber-500/60 shadow-2xl shadow-black/90 flex flex-col items-stretch text-left space-y-2.5 backdrop-blur-xl"
             >
               {/* Header Badge */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 flex items-center justify-center text-white shadow-md shrink-0">
+                  <div className="w-6 h-6 rounded-lg bg-linear-to-tr from-red-600 via-amber-500 to-yellow-400 flex items-center justify-center text-white shadow-md shrink-0">
                     {isShortCircuit ? (
                       <Flame className="w-3.5 h-3.5 text-white animate-pulse" />
                     ) : (
@@ -323,7 +323,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
 
               {/* Main Headline */}
               <div className="p-2 rounded-xl bg-black/60 border border-amber-500/30 w-full shadow-inner">
-                <h2 className="text-xs font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-300 to-rose-300 font-mono tracking-tight leading-snug">
+                <h2 className="text-xs font-black text-transparent bg-clip-text bg-linear-to-r from-yellow-200 via-amber-300 to-rose-300 font-mono tracking-tight leading-snug">
                   {tripTitle}
                 </h2>
                 {tripSubtitle && (
@@ -347,7 +347,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                 <button
                   type="button"
                   onClick={handleSeeResults}
-                  className="py-1.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 text-white border border-blue-400/50 text-[11px] font-bold font-mono flex items-center justify-center gap-1 cursor-pointer transition-all shadow-md shadow-blue-950/60"
+                  className="py-1.5 px-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 text-white border border-blue-400/50 text-[11px] font-bold font-mono flex items-center justify-center gap-1 cursor-pointer transition-all shadow-md shadow-blue-950/60"
                 >
                   <span>Results</span>
                   <ArrowDown className="w-3 h-3 text-yellow-300 animate-bounce" />
@@ -360,3 +360,4 @@ export default function FocusModeOverlay({ onExpandResults }) {
     </AnimatePresence>
   );
 }
+

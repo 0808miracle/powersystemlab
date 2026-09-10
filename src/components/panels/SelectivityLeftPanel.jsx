@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import { useLabStore } from '../../store/useLabStore.js';
 import TEMPLATES_DATA from '../../data/templates.json';
@@ -75,14 +75,14 @@ export default function SelectivityLeftPanel() {
   };
 
   const mcbCurves = [
-    { id: 'B', name: 'Type B (3–5×)', desc: 'Resistive' },
-    { id: 'C', name: 'Type C (5–10×)', desc: 'General' },
-    { id: 'D', name: 'Type D (10–20×)', desc: 'Motor Inrush' }
+    { id: 'B', name: 'Type B (3â€“5Ã—)', desc: 'Resistive' },
+    { id: 'C', name: 'Type C (5â€“10Ã—)', desc: 'General' },
+    { id: 'D', name: 'Type D (10â€“20Ã—)', desc: 'Motor Inrush' }
   ];
 
   const mccbCurves = [
-    { id: 'C', name: 'Curve C (8×)', desc: 'Standard Distribution' },
-    { id: 'D', name: 'Curve D (12×)', desc: 'Heavy Motor Start' }
+    { id: 'C', name: 'Curve C (8Ã—)', desc: 'Standard Distribution' },
+    { id: 'D', name: 'Curve D (12Ã—)', desc: 'Heavy Motor Start' }
   ];
 
   const fuseRatings = [63, 80, 100, 125, 160, 200];
@@ -102,14 +102,14 @@ export default function SelectivityLeftPanel() {
             <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider font-mono">
               Series Coordination
             </h3>
-            <span className="text-[10px] text-slate-400">Fuse → MCCB → MCB Series SLD</span>
+            <span className="text-[10px] text-slate-400">Fuse â†’ MCCB â†’ MCB Series SLD</span>
           </div>
         </div>
 
         <button
           type="button"
           onClick={applyAutoCoordination}
-          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-purple-900/60 hover:bg-purple-800/70 text-purple-300 border border-purple-700/60 text-xs font-bold cursor-pointer transition-all active:scale-95 shadow-sm min-h-[38px]"
+          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-purple-900/60 hover:bg-purple-800/70 text-purple-300 border border-purple-700/60 text-xs font-bold cursor-pointer transition-all active:scale-95 shadow-sm min-h-9.5"
           title="Auto Fix Selectivity"
         >
           <Wand2 className="w-3.5 h-3.5 text-purple-400" />
@@ -121,7 +121,7 @@ export default function SelectivityLeftPanel() {
       <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3.5">
         
         {/* CONTRACTOR PRE-BUILT SLD SELECTOR / BANNER */}
-        <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#131627] to-[#0d0f1a] border border-purple-500/40 shadow-lg space-y-3">
+        <div className="p-3.5 rounded-2xl bg-linear-to-br from-[#131627] to-[#0d0f1a] border border-purple-500/40 shadow-lg space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-purple-400" />
@@ -152,7 +152,7 @@ export default function SelectivityLeftPanel() {
                   key={t.id}
                   type="button"
                   onClick={() => loadTemplate(t)}
-                  className={`p-2 rounded-xl border text-left transition-all cursor-pointer min-h-[42px] flex flex-col justify-between ${
+                  className={`p-2 rounded-xl border text-left transition-all cursor-pointer min-h-10.5 flex flex-col justify-between ${
                     isSelected
                       ? 'bg-purple-900/80 border-purple-400 text-white shadow-md ring-1 ring-purple-400/50'
                       : 'bg-[#0a0d15] border-[#1E2538] text-slate-300 hover:border-[#2F3A56]'
@@ -181,7 +181,7 @@ export default function SelectivityLeftPanel() {
               </div>
 
               <a
-                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`⚡ *${activeTemplate.title}*\n📐 Standard: ${activeTemplate.standard}\n🔌 Main: ${activeTemplate.specs.mainIncomer}\n📊 Test in Selectivity Lab: ${window.location.origin}/lab/selectivity?template=${activeTemplate.id}`)}`}
+                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`âš¡ *${activeTemplate.title}*\nðŸ“ Standard: ${activeTemplate.standard}\nðŸ”Œ Main: ${activeTemplate.specs.mainIncomer}\nðŸ“Š Test in Selectivity Lab: ${window.location.origin}/lab/selectivity?template=${activeTemplate.id}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-mono font-bold cursor-pointer transition-all shrink-0 shadow-sm"
@@ -208,7 +208,7 @@ export default function SelectivityLeftPanel() {
                 <span className="text-xs font-bold text-slate-200 uppercase tracking-wider font-mono block">
                   Section 1: Main Fuse ({mainFuse.ratingA}A {mainFuse.type})
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono">I₁ = 120 kA • IEC 60269-2</span>
+                <span className="text-[10px] text-slate-400 font-mono">Iâ‚ = 120 kA â€¢ IEC 60269-2</span>
               </div>
             </div>
             {openSection.fuse ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -229,7 +229,7 @@ export default function SelectivityLeftPanel() {
                         key={r}
                         type="button"
                         onClick={() => updateMainFuse({ ratingA: r })}
-                        className={`py-2 px-1 text-center rounded-lg border text-xs font-mono cursor-pointer transition-all min-h-[44px] ${
+                        className={`py-2 px-1 text-center rounded-lg border text-xs font-mono cursor-pointer transition-all min-h-11 ${
                           isSelected
                             ? 'bg-emerald-600 text-white font-bold border-emerald-400 shadow-md ring-1 ring-white/30'
                             : 'bg-[#12151E] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -255,7 +255,7 @@ export default function SelectivityLeftPanel() {
                         key={t}
                         type="button"
                         onClick={() => updateMainFuse({ type: t })}
-                        className={`py-2 px-2 rounded-xl border text-center font-mono text-xs cursor-pointer transition-all min-h-[44px] ${
+                        className={`py-2 px-2 rounded-xl border text-center font-mono text-xs cursor-pointer transition-all min-h-11 ${
                           isSelected
                             ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200 font-bold ring-1 ring-emerald-500/50 shadow-md'
                             : 'bg-[#12151E] border-[#1E2538] text-slate-400 hover:text-slate-200'
@@ -285,7 +285,7 @@ export default function SelectivityLeftPanel() {
                 <span className="text-xs font-bold text-slate-200 uppercase tracking-wider font-mono block">
                   Section 2: Feeder MCCB ({mccb.ratingA}A)
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono">Icu = 36 kA • IEC 60947-2</span>
+                <span className="text-[10px] text-slate-400 font-mono">Icu = 36 kA â€¢ IEC 60947-2</span>
               </div>
             </div>
             {openSection.mccb ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -306,7 +306,7 @@ export default function SelectivityLeftPanel() {
                         key={r}
                         type="button"
                         onClick={() => updateMccb({ ratingA: r })}
-                        className={`py-2 px-1 text-center rounded-lg border text-xs font-mono cursor-pointer transition-all min-h-[44px] ${
+                        className={`py-2 px-1 text-center rounded-lg border text-xs font-mono cursor-pointer transition-all min-h-11 ${
                           isSelected
                             ? 'bg-amber-600 text-white font-bold border-amber-400 shadow-md ring-1 ring-white/30'
                             : 'bg-[#12151E] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -332,7 +332,7 @@ export default function SelectivityLeftPanel() {
                         key={c.id}
                         type="button"
                         onClick={() => updateMccb({ curve: c.id, iMult: c.id === 'D' ? 12 : 8 })}
-                        className={`py-2 px-2 rounded-xl border text-center font-mono text-xs cursor-pointer transition-all min-h-[44px] ${
+                        className={`py-2 px-2 rounded-xl border text-center font-mono text-xs cursor-pointer transition-all min-h-11 ${
                           isSelected
                             ? 'bg-amber-950/80 border-amber-500 text-amber-200 font-bold ring-1 ring-amber-500/50 shadow-md'
                             : 'bg-[#12151E] border-[#1E2538] text-slate-400 hover:text-slate-200'
@@ -382,7 +382,7 @@ export default function SelectivityLeftPanel() {
                 <span className="text-xs font-bold text-slate-200 uppercase tracking-wider font-mono block">
                   Section 3: Branch MCB ({branchMcb.curve}{branchMcb.ratingA})
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono">Icn = 10 kA • IEC 60898-1</span>
+                <span className="text-[10px] text-slate-400 font-mono">Icn = 10 kA â€¢ IEC 60898-1</span>
               </div>
             </div>
             {openSection.mcb ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -403,7 +403,7 @@ export default function SelectivityLeftPanel() {
                         key={c.id}
                         type="button"
                         onClick={() => updateBranchMcb({ curve: c.id })}
-                        className={`py-2 px-2 rounded-xl border text-center font-mono text-xs cursor-pointer transition-all min-h-[44px] ${
+                        className={`py-2 px-2 rounded-xl border text-center font-mono text-xs cursor-pointer transition-all min-h-11 ${
                           isSelected
                             ? 'bg-blue-950/80 border-blue-500 text-blue-200 font-bold ring-1 ring-blue-500/50 shadow-md'
                             : 'bg-[#12151E] border-[#1E2538] text-slate-400 hover:text-slate-200'
@@ -429,7 +429,7 @@ export default function SelectivityLeftPanel() {
                         key={r}
                         type="button"
                         onClick={() => updateBranchMcb({ ratingA: r })}
-                        className={`py-2 px-0.5 text-center rounded-lg border text-xs font-mono cursor-pointer transition-all min-h-[44px] ${
+                        className={`py-2 px-0.5 text-center rounded-lg border text-xs font-mono cursor-pointer transition-all min-h-11 ${
                           isSelected
                             ? 'bg-blue-600 text-white font-bold border-blue-400 shadow-md ring-1 ring-white/30'
                             : 'bg-[#12151E] text-slate-400 border-[#1E2538] hover:text-slate-200'
@@ -478,7 +478,7 @@ export default function SelectivityLeftPanel() {
                         key={loc.id}
                         type="button"
                         onClick={() => setFaultLocation(loc.id)}
-                        className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer min-h-[50px] ${
+                        className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer min-h-12.5 ${
                           isSelected
                             ? 'bg-red-950/70 border-red-600/80 ring-1 ring-red-500/40 text-white'
                             : 'bg-[#12151E] border-[#1E2538] text-slate-400 hover:text-slate-200 hover:bg-[#161a26]'
@@ -530,10 +530,10 @@ export default function SelectivityLeftPanel() {
           type="button"
           onClick={triggerSelectivityFault}
           disabled={isSimulating}
-          className={`w-full min-h-[56px] rounded-2xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-xl transition-all active:scale-95 ${
+          className={`w-full min-h-14 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-xl transition-all active:scale-95 ${
             isSimulating
               ? 'bg-amber-600 text-white animate-pulse cursor-wait'
-              : 'bg-gradient-to-r from-red-600 via-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-red-950/70 border border-red-500/50'
+              : 'bg-linear-to-r from-red-600 via-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white shadow-red-950/70 border border-red-500/50'
           }`}
         >
           <Zap className="w-5 h-5 text-yellow-300 fill-yellow-300" />
@@ -544,7 +544,7 @@ export default function SelectivityLeftPanel() {
           <button
             type="button"
             onClick={applyAutoCoordination}
-            className="flex-1 py-2.5 px-3 min-h-[44px] rounded-xl bg-[#181d2a] hover:bg-[#202738] text-purple-300 border border-purple-800/40 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95"
+            className="flex-1 py-2.5 px-3 min-h-11 rounded-xl bg-[#181d2a] hover:bg-[#202738] text-purple-300 border border-purple-800/40 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-95"
           >
             <Wand2 className="w-4 h-4 text-purple-400" />
             <span>Auto Fix Selectivity</span>
@@ -553,7 +553,7 @@ export default function SelectivityLeftPanel() {
           <button
             type="button"
             onClick={resetSelectivityLab}
-            className="py-2.5 px-4 min-h-[44px] rounded-xl bg-[#12151E] hover:bg-[#1E2538] text-slate-400 hover:text-slate-200 border border-[#1E2538] text-xs font-mono cursor-pointer transition-all active:scale-95"
+            className="py-2.5 px-4 min-h-11 rounded-xl bg-[#12151E] hover:bg-[#1E2538] text-slate-400 hover:text-slate-200 border border-[#1E2538] text-xs font-mono cursor-pointer transition-all active:scale-95"
           >
             Reset
           </button>
@@ -563,4 +563,5 @@ export default function SelectivityLeftPanel() {
     </div>
   );
 }
+
 

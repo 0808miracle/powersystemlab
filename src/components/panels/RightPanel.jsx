@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { useLabStore } from '../../store/useLabStore.js';
 import StackedWaveformCharts from '../charts/StackedWaveformCharts.jsx';
 import TccChart from '../charts/TccChart.jsx';
@@ -84,7 +84,7 @@ export default function RightPanel() {
         { label: 'System Voltage', value: `${systemVoltageV} V (50 Hz)` },
         { label: 'Fuse Voltage Rating', value: `${fuseVoltageRatingV} V` },
         { label: 'Prospective Fault', value: `${faultCurrentA} A (${multipleOfIn}x In)` },
-        { label: 'Total I²t Let-Through', value: `${totalI2t.toLocaleString()} A²s` }
+        { label: 'Total IÂ²t Let-Through', value: `${totalI2t.toLocaleString()} AÂ²s` }
       ],
       devices: [
         {
@@ -96,9 +96,9 @@ export default function RightPanel() {
         }
       ],
       engineeringNotes: [
-        `• IEC 60269-1 Breaking Capacity: Fuse rated at ${breakingCapacitykA}kA successfully withstands prospective short-circuit stress without mechanical rupture.`,
-        `• Total Clearing Time: Pre-arcing (${preArcingTimeMs}ms) + Arc Quenching (${arcingTimeMs}ms) = Total ${totalClearingTimeMs}ms.`,
-        `• Energy Limitation: Total I²t let-through is strictly constrained to ${totalI2t.toLocaleString()} A²s, minimizing downstream thermal stress.`
+        `â€¢ IEC 60269-1 Breaking Capacity: Fuse rated at ${breakingCapacitykA}kA successfully withstands prospective short-circuit stress without mechanical rupture.`,
+        `â€¢ Total Clearing Time: Pre-arcing (${preArcingTimeMs}ms) + Arc Quenching (${arcingTimeMs}ms) = Total ${totalClearingTimeMs}ms.`,
+        `â€¢ Energy Limitation: Total IÂ²t let-through is strictly constrained to ${totalI2t.toLocaleString()} AÂ²s, minimizing downstream thermal stress.`
       ]
     };
   };
@@ -121,7 +121,7 @@ export default function RightPanel() {
             <button
               key={tab.id}
               onClick={() => setActiveRightTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-[44px] ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-11 ${
                 isActive
                   ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
@@ -154,7 +154,7 @@ export default function RightPanel() {
         {activeRightTab === 'results' && (
           <div className="space-y-3.5">
             {/* Live Expected Trip Time Preview Banner */}
-            <div className="p-3 rounded-2xl bg-gradient-to-r from-[#141C2E] to-[#12151E] border border-blue-500/30 flex items-center justify-between gap-2 shadow-md">
+            <div className="p-3 rounded-2xl bg-linear-to-r from-[#141C2E] to-[#12151E] border border-blue-500/30 flex items-center justify-between gap-2 shadow-md">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-400 shrink-0" />
                 <div>
@@ -173,7 +173,7 @@ export default function RightPanel() {
                   ? 'bg-red-950/80 text-red-300 border-red-800/60'
                   : 'bg-amber-950/80 text-amber-300 border-amber-800/60'
               }`}>
-                {multipleOfIn}× In
+                {multipleOfIn}Ã— In
               </span>
             </div>
 
@@ -183,7 +183,7 @@ export default function RightPanel() {
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
-                    Predicted {typeof predictedTripSec === 'number' && isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(1)}s` : preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} → Measured {preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} ✓
+                    Predicted {typeof predictedTripSec === 'number' && isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(1)}s` : preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} â†’ Measured {preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} âœ“
                   </span>
                 </div>
                 <span className="text-[10px] text-emerald-400/80 font-normal">
@@ -216,23 +216,23 @@ export default function RightPanel() {
 
                   <div className="grid grid-cols-4 gap-1.5 text-[10px] text-center border-b border-[#1E2538]/60 pb-2">
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400 block text-[9px]">🚩 F (Fault)</span>
+                      <span className="text-slate-400 block text-[9px]">ðŸš© F (Fault)</span>
                       <span className="font-bold text-red-400">0.0 ms</span>
                     </div>
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400 block text-[9px]">⚡ M (Melt)</span>
+                      <span className="text-slate-400 block text-[9px]">âš¡ M (Melt)</span>
                       <span className="font-bold text-amber-300">
-                        {isFinite(rec.preArcingTimeMs) ? `${rec.preArcingTimeMs} ms` : '∞'}
+                        {isFinite(rec.preArcingTimeMs) ? `${rec.preArcingTimeMs} ms` : 'âˆž'}
                       </span>
                     </div>
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400 block text-[9px]">🔥 A (Arc)</span>
+                      <span className="text-slate-400 block text-[9px]">ðŸ”¥ A (Arc)</span>
                       <span className="font-bold text-yellow-300">{rec.arcingTimeMs} ms</span>
                     </div>
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400 block text-[9px]">✅ C (Clear)</span>
+                      <span className="text-slate-400 block text-[9px]">âœ… C (Clear)</span>
                       <span className="font-bold text-emerald-400">
-                        {isFinite(rec.totalClearingTimeMs) ? `${rec.totalClearingTimeMs} ms` : '∞'}
+                        {isFinite(rec.totalClearingTimeMs) ? `${rec.totalClearingTimeMs} ms` : 'âˆž'}
                       </span>
                     </div>
                   </div>
@@ -241,13 +241,13 @@ export default function RightPanel() {
                   <div className="p-2 rounded-xl bg-[#12151E] border border-blue-500/30 text-center text-xs font-mono font-bold text-slate-200">
                     {isFinite(rec.t_melt) 
                       ? `pre-arc ${(rec.t_melt).toFixed(2)}s + arc ${(rec.t_arc).toFixed(2)}s = total ${(rec.t_clear).toFixed(2)}s`
-                      : '∞ no trip (holding at thermal equilibrium)'}
+                      : 'âˆž no trip (holding at thermal equilibrium)'}
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-[10px]">
                     <div className="flex justify-between bg-[#12151E] px-2.5 py-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400">Let-Through I²t:</span>
-                      <span className="font-bold text-slate-200">{rec.I2t_total.toLocaleString()} A²s</span>
+                      <span className="text-slate-400">Let-Through IÂ²t:</span>
+                      <span className="font-bold text-slate-200">{rec.I2t_total.toLocaleString()} AÂ²s</span>
                     </div>
                     <div className="flex justify-between bg-[#12151E] px-2.5 py-1.5 rounded-lg border border-[#1E2538]">
                       <span className="text-slate-400">Peak Let-Through:</span>
@@ -258,8 +258,8 @@ export default function RightPanel() {
                       <span className="font-bold text-amber-400">{rec.arcVpk} V</span>
                     </div>
                     <div className="flex justify-between bg-[#12151E] px-2.5 py-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400">POW Phase (θ):</span>
-                      <span className="font-bold text-blue-400">90° (Max DC)</span>
+                      <span className="text-slate-400">POW Phase (Î¸):</span>
+                      <span className="font-bold text-blue-400">90Â° (Max DC)</span>
                     </div>
                   </div>
                 </div>
@@ -273,7 +273,7 @@ export default function RightPanel() {
                   1-Page IEC 60269 Report
                 </span>
                 <span className="text-[9.5px] text-slate-400 font-sans">
-                  Export breaking capacity &amp; I²t let-through audit
+                  Export breaking capacity &amp; IÂ²t let-through audit
                 </span>
               </div>
               <ExportReportButton onGetReportData={getFuseReportData} className="w-auto shrink-0" />
@@ -288,7 +288,7 @@ export default function RightPanel() {
               <div>
                 <span className="text-[11px] font-semibold text-slate-400 block">Fuse State & Class</span>
                 <span className="text-xs text-slate-200 font-mono font-bold">
-                  NH{nhSize} • {fuseType} ({fuseRatingA}A @ {fuseVoltageRatingV}V)
+                  NH{nhSize} â€¢ {fuseType} ({fuseRatingA}A @ {fuseVoltageRatingV}V)
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -338,12 +338,12 @@ export default function RightPanel() {
                 </div>
 
                 <div className="bg-[#12151E] p-2.5 rounded-xl border border-[#1E2538]">
-                  <span className="text-[10px] text-slate-400 block font-sans">Arc Voltage (1.5 × Vs)</span>
+                  <span className="text-[10px] text-slate-400 block font-sans">Arc Voltage (1.5 Ã— Vs)</span>
                   <span className="text-sm font-bold text-amber-400">{arcVoltageV} V</span>
                 </div>
 
                 <div className="bg-[#12151E] p-2.5 rounded-xl border border-[#1E2538]">
-                  <span className="text-[10px] text-slate-400 block font-sans">Arcing Time (5ms × Vs/400)</span>
+                  <span className="text-[10px] text-slate-400 block font-sans">Arcing Time (5ms Ã— Vs/400)</span>
                   <span className="text-sm font-bold text-purple-400">{arcingTimeMs} ms</span>
                 </div>
               </div>
@@ -354,20 +354,20 @@ export default function RightPanel() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  Breaking Capacity (I₁) Check
+                  Breaking Capacity (Iâ‚) Check
                 </span>
                 <span className={`text-xs font-bold px-2.5 py-1 rounded-lg border font-mono ${
                   canBreak 
                     ? 'bg-emerald-950/80 text-emerald-400 border-emerald-800/60' 
                     : 'bg-red-950/80 text-red-400 border-red-800/60'
                 }`}>
-                  {canBreak ? '✓ PASS' : '⚠ FAIL'}
+                  {canBreak ? 'âœ“ PASS' : 'âš  FAIL'}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
-                  <span className="text-[10px] text-slate-400 block">Rated I₁ (NH{nhSize})</span>
+                  <span className="text-[10px] text-slate-400 block">Rated Iâ‚ (NH{nhSize})</span>
                   <span className="text-amber-300 font-bold">{breakingCapacitykA} kA</span>
                 </div>
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
@@ -390,10 +390,10 @@ export default function RightPanel() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  Joule Integral (I²t Let-Through)
+                  Joule Integral (IÂ²t Let-Through)
                 </span>
                 <span className="text-xs font-mono font-bold text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/40">
-                  {hasInjectedFault ? `${totalI2t.toLocaleString()} A²s` : '—'}
+                  {hasInjectedFault ? `${totalI2t.toLocaleString()} AÂ²s` : 'â€”'}
                 </span>
               </div>
 
@@ -401,13 +401,13 @@ export default function RightPanel() {
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
                   <span className="text-[10px] text-slate-400 block">Pre-arcing Time</span>
                   <span className="text-blue-400 font-bold">
-                    {hasInjectedFault ? `${preArcingTimeMs} ms` : (!isFinite(liveExpectedPreArcSec) ? '∞ (Safe)' : `~${(liveExpectedPreArcSec * 1000).toFixed(0)} ms`)}
+                    {hasInjectedFault ? `${preArcingTimeMs} ms` : (!isFinite(liveExpectedPreArcSec) ? 'âˆž (Safe)' : `~${(liveExpectedPreArcSec * 1000).toFixed(0)} ms`)}
                   </span>
                 </div>
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
                   <span className="text-[10px] text-slate-400 block">Total Clearing Time</span>
                   <span className="text-emerald-400 font-bold">
-                    {hasInjectedFault ? (isExploded ? '∞ (Failed)' : `${totalClearingTimeMs} ms`) : (!isFinite(liveExpectedClearingSec) ? '∞ (Safe)' : `~${(liveExpectedClearingSec * 1000).toFixed(0)} ms`)}
+                    {hasInjectedFault ? (isExploded ? 'âˆž (Failed)' : `${totalClearingTimeMs} ms`) : (!isFinite(liveExpectedClearingSec) ? 'âˆž (Safe)' : `~${(liveExpectedClearingSec * 1000).toFixed(0)} ms`)}
                   </span>
                 </div>
               </div>
@@ -421,8 +421,8 @@ export default function RightPanel() {
                 iecRef="IEC 60269-1 Clause 2.2.8"
               />
               <WhyLink 
-                question={`Why does ${fuseType} fuse have a total I²t let-through of ${totalI2t.toLocaleString()} A²s?`}
-                explanation="The fuse restricts the short-circuit peak current before it reaches its natural crest, drastically limiting the thermal energy (∫ i² dt) delivered into downstream cables and switchgear."
+                question={`Why does ${fuseType} fuse have a total IÂ²t let-through of ${totalI2t.toLocaleString()} AÂ²s?`}
+                explanation="The fuse restricts the short-circuit peak current before it reaches its natural crest, drastically limiting the thermal energy (âˆ« iÂ² dt) delivered into downstream cables and switchgear."
                 iecRef="IEC 60269-1 Clause 8.7"
               />
             </div>
@@ -445,7 +445,7 @@ export default function RightPanel() {
                       Live Dynamic Fault Analysis
                     </h4>
                     <span className="text-[10px] text-slate-400 font-sans">
-                      Calculated dynamically for current setting: <strong className="text-amber-300 font-mono">{faultCurrentA} A</strong> ({multipleOfIn}× <GlossaryTerm term="In">In</GlossaryTerm>)
+                      Calculated dynamically for current setting: <strong className="text-amber-300 font-mono">{faultCurrentA} A</strong> ({multipleOfIn}Ã— <GlossaryTerm term="In">In</GlossaryTerm>)
                     </span>
                   </div>
                 </div>
@@ -476,9 +476,9 @@ export default function RightPanel() {
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-[#12151E] border border-[#1E2538] space-y-1">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Let-Through Energy (<GlossaryTerm term="I2t">I²t</GlossaryTerm>)</span>
+                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Let-Through Energy (<GlossaryTerm term="I2t">IÂ²t</GlossaryTerm>)</span>
                   <span className="font-bold text-xs text-amber-300">
-                    {meltingTimeSec ? `${Math.round(Math.pow(faultCurrentA, 2) * meltingTimeSec).toLocaleString()} A²s` : '0 A²s'}
+                    {meltingTimeSec ? `${Math.round(Math.pow(faultCurrentA, 2) * meltingTimeSec).toLocaleString()} AÂ²s` : '0 AÂ²s'}
                   </span>
                 </div>
               </div>
@@ -491,11 +491,11 @@ export default function RightPanel() {
                 </div>
                 <p className="text-[11px] leading-relaxed text-slate-300">
                   {multipleOfIn <= 1.0 ? (
-                    <>At {faultCurrentA}A (≤ 1.0× <GlossaryTerm term="In">In</GlossaryTerm>), natural convection through the ceramic body dissipates all Joule heat (P = I²R). Element temperature stabilizes at ~65°C, well below the silver eutectic point (962°C).</>
+                    <>At {faultCurrentA}A (â‰¤ 1.0Ã— <GlossaryTerm term="In">In</GlossaryTerm>), natural convection through the ceramic body dissipates all Joule heat (P = IÂ²R). Element temperature stabilizes at ~65Â°C, well below the silver eutectic point (962Â°C).</>
                   ) : multipleOfIn < 4.0 ? (
-                    <>At {faultCurrentA}A ({multipleOfIn}× <GlossaryTerm term="In">In</GlossaryTerm>), thermal accumulation exceeds heat dissipation. For <GlossaryTerm term="gG">gG</GlossaryTerm>, the central tin M-effect solder diffusion bridge gradually dissolves the silver strip over {meltingTimeSec ? `${meltingTimeSec.toFixed(1)}s` : 'several seconds'}. For <GlossaryTerm term="aM">aM</GlossaryTerm>, the thick strip will never melt.</>
+                    <>At {faultCurrentA}A ({multipleOfIn}Ã— <GlossaryTerm term="In">In</GlossaryTerm>), thermal accumulation exceeds heat dissipation. For <GlossaryTerm term="gG">gG</GlossaryTerm>, the central tin M-effect solder diffusion bridge gradually dissolves the silver strip over {meltingTimeSec ? `${meltingTimeSec.toFixed(1)}s` : 'several seconds'}. For <GlossaryTerm term="aM">aM</GlossaryTerm>, the thick strip will never melt.</>
                   ) : (
-                    <>At {faultCurrentA}A ({multipleOfIn}× <GlossaryTerm term="In">In</GlossaryTerm>), adiabatic energy heats the narrow neck restrictions instantly. The silver vaporizes in ~{(meltingTimeSec * 1000).toFixed(0)} ms, creating multiple series electric arcs. The surrounded <GlossaryTerm term="HRC">HRC</GlossaryTerm> quartz sand melts into insulating fulgurite glass.</>
+                    <>At {faultCurrentA}A ({multipleOfIn}Ã— <GlossaryTerm term="In">In</GlossaryTerm>), adiabatic energy heats the narrow neck restrictions instantly. The silver vaporizes in ~{(meltingTimeSec * 1000).toFixed(0)} ms, creating multiple series electric arcs. The surrounded <GlossaryTerm term="HRC">HRC</GlossaryTerm> quartz sand melts into insulating fulgurite glass.</>
                   )}
                 </p>
               </div>
@@ -539,21 +539,21 @@ export default function RightPanel() {
                   </h4>
                 </div>
                 <span className="text-[10px] font-mono text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/40">
-                  Current: {faultCurrentA}A ({multipleOfIn}×<GlossaryTerm term="In">In</GlossaryTerm>)
+                  Current: {faultCurrentA}A ({multipleOfIn}Ã—<GlossaryTerm term="In">In</GlossaryTerm>)
                 </span>
               </div>
 
               {/* Quick 1.5x In Overload Shortcut Test Button */}
               <div className="flex items-center justify-between bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
                 <span className="text-[11px] text-slate-300">
-                  Test benchmark: <strong>1.5×<GlossaryTerm term="In">In</GlossaryTerm> ({Math.round(1.5 * fuseRatingA)}A into {fuseRatingA}A fuse)</strong>
+                  Test benchmark: <strong>1.5Ã—<GlossaryTerm term="In">In</GlossaryTerm> ({Math.round(1.5 * fuseRatingA)}A into {fuseRatingA}A fuse)</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => updateFaultCurrent(Math.round(1.5 * fuseRatingA))}
                   className="px-2.5 py-1 text-[10px] font-bold font-mono bg-blue-950 hover:bg-blue-900 text-blue-200 rounded-lg border border-blue-700/60 cursor-pointer transition-all active:scale-95"
                 >
-                  Set to 1.5×In
+                  Set to 1.5Ã—In
                 </button>
               </div>
 
@@ -599,13 +599,13 @@ export default function RightPanel() {
               <div className="p-3 rounded-xl bg-amber-950/40 border border-amber-800/60 space-y-1 text-[11px]">
                 <div className="font-bold text-amber-300 flex items-center gap-1.5">
                   <Info className="w-4 h-4 text-amber-400" />
-                  Key Rule: <GlossaryTerm term="gG">gG</GlossaryTerm> vs <GlossaryTerm term="aM">aM</GlossaryTerm> Behavior at 1.5×<GlossaryTerm term="In">In</GlossaryTerm>
+                  Key Rule: <GlossaryTerm term="gG">gG</GlossaryTerm> vs <GlossaryTerm term="aM">aM</GlossaryTerm> Behavior at 1.5Ã—<GlossaryTerm term="In">In</GlossaryTerm>
                 </div>
                 <div className="text-slate-300">
-                  • <strong><GlossaryTerm term="gG">gG</GlossaryTerm>:</strong> Will melt in ~100s (Full-range cable protection).
+                  â€¢ <strong><GlossaryTerm term="gG">gG</GlossaryTerm>:</strong> Will melt in ~100s (Full-range cable protection).
                 </div>
                 <div className="text-slate-300">
-                  • <strong><GlossaryTerm term="aM">aM</GlossaryTerm>:</strong> Will <strong>NOT melt</strong> (∞). Motor overload relay must act!
+                  â€¢ <strong><GlossaryTerm term="aM">aM</GlossaryTerm>:</strong> Will <strong>NOT melt</strong> (âˆž). Motor overload relay must act!
                 </div>
               </div>
             </div>
@@ -624,8 +624,8 @@ export default function RightPanel() {
                 Many engineers mistakenly believe fuses only care about current. In reality:
               </p>
               <div className="bg-[#12151E] p-3 rounded-xl border border-[#1E2538] space-y-1.5 font-mono text-[11px]">
-                <div className="text-amber-400 font-semibold">• Current (I) decides WHEN the element melts (<GlossaryTerm term="I2t">I²t</GlossaryTerm>).</div>
-                <div className="text-blue-400 font-semibold">• Voltage (V) decides IF the arc can be extinguished (<GlossaryTerm term="HRC">HRC</GlossaryTerm>).</div>
+                <div className="text-amber-400 font-semibold">â€¢ Current (I) decides WHEN the element melts (<GlossaryTerm term="I2t">IÂ²t</GlossaryTerm>).</div>
+                <div className="text-blue-400 font-semibold">â€¢ Voltage (V) decides IF the arc can be extinguished (<GlossaryTerm term="HRC">HRC</GlossaryTerm>).</div>
               </div>
             </div>
 
@@ -637,11 +637,11 @@ export default function RightPanel() {
                   setMobileNavTab('mcb_lab');
                   window.history.pushState(null, '', '/lab/mcb');
                 }}
-                className="w-full min-h-[48px] p-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-between shadow-xl shadow-blue-950/60 border border-blue-400/40 cursor-pointer active:scale-95 transition-all"
+                className="w-full min-h-12 p-3.5 rounded-2xl bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-between shadow-xl shadow-blue-950/60 border border-blue-400/40 cursor-pointer active:scale-95 transition-all"
               >
                 <div className="flex items-center gap-2">
                   <Cpu className="w-4 h-4 text-blue-200" />
-                  <span>Next: See how MCB is faster than Fuse →</span>
+                  <span>Next: See how MCB is faster than Fuse â†’</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-white" />
               </button>
@@ -653,3 +653,4 @@ export default function RightPanel() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+﻿import React, { useRef, useState, useEffect } from 'react';
 import { 
   Share2, 
   Download, 
@@ -93,7 +93,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
     // Header Title & Logo
     ctx.fillStyle = '#5B8DEF';
     ctx.font = 'bold 32px Inter, sans-serif';
-    ctx.fillText('⚡ POWER SYSTEMS PROTECTION LAB', 50, 70);
+    ctx.fillText('âš¡ POWER SYSTEMS PROTECTION LAB', 50, 70);
 
     ctx.fillStyle = '#94A3B8';
     ctx.font = '500 16px Inter, sans-serif';
@@ -104,7 +104,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
     ctx.fillRect(width - 290, 45, 240, 40);
     ctx.fillStyle = '#38BDF8';
     ctx.font = 'bold 14px "JetBrains Mono", monospace';
-    ctx.fillText(new Date().toISOString().split('T')[0] + ' • IEC 60269', width - 275, 70);
+    ctx.fillText(new Date().toISOString().split('T')[0] + ' â€¢ IEC 60269', width - 275, 70);
 
     // Divider line
     ctx.strokeStyle = '#1E2538';
@@ -135,7 +135,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
         ['Operating Voltage (Un):', `${systemVoltageV} V AC (50 Hz)`],
         ['Breaking Capacity (Icu):', `${breakingCapacitykA} kA`],
         ['Prospective Fault (Ik):', `${faultCurrentA} A`],
-        ['Current Multiple:', `${(faultCurrentA / fuseRatingA).toFixed(1)}× In`]
+        ['Current Multiple:', `${(faultCurrentA / fuseRatingA).toFixed(1)}Ã— In`]
       ];
 
       rows.forEach(([label, val]) => {
@@ -148,10 +148,10 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
     } else if (currentLab === 'mcb') {
       const rows = [
         ['Device Standard:', `IEC 60898-1 Miniature Breaker`],
-        ['Tripping Curve:', `Type ${mcbCurve} (${mcbCurve === 'B' ? '3-5' : mcbCurve === 'C' ? '5-10' : '10-20'}× In)`],
+        ['Tripping Curve:', `Type ${mcbCurve} (${mcbCurve === 'B' ? '3-5' : mcbCurve === 'C' ? '5-10' : '10-20'}Ã— In)`],
         ['Rated Current (In):', `${mcbRatingA} A`],
         ['Fault Current:', `${mcbFaultA} A`],
-        ['Current Multiple:', `${(mcbFaultA / mcbRatingA).toFixed(1)}× In`],
+        ['Current Multiple:', `${(mcbFaultA / mcbRatingA).toFixed(1)}Ã— In`],
         ['Trip Mechanism:', mcbTripMech || 'THERMAL_MAGNETIC']
       ];
 
@@ -202,7 +202,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
         ['Pre-Arcing Time:', preArcingTimeMs > 0 ? `${preArcingTimeMs} ms` : 'N/A'],
         ['Arcing Duration:', arcingTimeMs > 0 ? `${arcingTimeMs} ms` : '5 ms'],
         ['Total Clearing Time:', totalClearingTimeMs > 0 ? `${totalClearingTimeMs} ms` : 'N/A'],
-        ['Total Let-Through I²t:', totalI2t > 0 ? `${totalI2t.toLocaleString()} A²s` : '0 A²s']
+        ['Total Let-Through IÂ²t:', totalI2t > 0 ? `${totalI2t.toLocaleString()} AÂ²s` : '0 AÂ²s']
       ];
 
       results.forEach(([label, val]) => {
@@ -221,7 +221,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
 
       ctx.fillStyle = isFailed ? '#FCA5A5' : '#6EE7B7';
       ctx.font = 'bold 20px Inter, sans-serif';
-      ctx.fillText(isFailed ? '⚠️ TEST FAILED: Over-voltage Restrike' : '✓ VERIFIED: Safe Arc Interruption per IEC 60269', 655, 528);
+      ctx.fillText(isFailed ? 'âš ï¸ TEST FAILED: Over-voltage Restrike' : 'âœ“ VERIFIED: Safe Arc Interruption per IEC 60269', 655, 528);
 
     } else if (currentLab === 'mcb') {
       const isTripped = mcbState === 'TRIPPED';
@@ -247,7 +247,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
 
       ctx.fillStyle = '#93C5FD';
       ctx.font = 'bold 20px Inter, sans-serif';
-      ctx.fillText('✓ VERIFIED: MCB Calibrated Response', 655, 528);
+      ctx.fillText('âœ“ VERIFIED: MCB Calibrated Response', 655, 528);
 
     } else {
       const isSelective = selectivityEval?.isSelective;
@@ -273,7 +273,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
 
       ctx.fillStyle = isSelective ? '#6EE7B7' : '#FCA5A5';
       ctx.font = 'bold 20px Inter, sans-serif';
-      ctx.fillText(isSelective ? '✓ CO-ORDINATION PASS: 100% Selective' : '⚠️ CO-ORDINATION FAIL: Blackout Hazard', 655, 528);
+      ctx.fillText(isSelective ? 'âœ“ CO-ORDINATION PASS: 100% Selective' : 'âš ï¸ CO-ORDINATION FAIL: Blackout Hazard', 655, 528);
     }
 
     // Convert canvas to Data URL
@@ -392,7 +392,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
           <button
             type="button"
             onClick={handleDownload}
-            className="py-3 px-4 rounded-xl bg-[#5B8DEF] hover:bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-blue-950/50 active:scale-95 transition-all min-h-[46px]"
+            className="py-3 px-4 rounded-xl bg-[#5B8DEF] hover:bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-blue-950/50 active:scale-95 transition-all min-h-11.5"
           >
             <Download className="w-4 h-4" />
             <span>Download PNG</span>
@@ -402,7 +402,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
           <button
             type="button"
             onClick={handleCopy}
-            className="py-3 px-4 rounded-xl bg-[#1E2538] hover:bg-[#2B354F] text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer border border-[#2B354F] active:scale-95 transition-all min-h-[46px]"
+            className="py-3 px-4 rounded-xl bg-[#1E2538] hover:bg-[#2B354F] text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer border border-[#2B354F] active:scale-95 transition-all min-h-11.5"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'Copied to Clipboard!' : 'Copy Image'}</span>
@@ -412,7 +412,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
           <button
             type="button"
             onClick={handleWebShare}
-            className="py-3 px-4 rounded-xl bg-[#181D2C] hover:bg-[#22293E] text-blue-300 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer border border-blue-900/40 active:scale-95 transition-all min-h-[46px]"
+            className="py-3 px-4 rounded-xl bg-[#181D2C] hover:bg-[#22293E] text-blue-300 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer border border-blue-900/40 active:scale-95 transition-all min-h-11.5"
           >
             <Share2 className="w-4 h-4 text-blue-400" />
             <span>Share Report</span>
@@ -422,3 +422,4 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
     </div>
   );
 }
+

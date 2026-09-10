@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Zap, ChevronDown, ShieldCheck, Sparkles, Wifi } from 'lucide-react';
 
 export default function Footer() {
@@ -27,7 +27,7 @@ export default function Footer() {
           {/* COLUMN 1: BRAND */}
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#5B8DEF] to-purple-700 flex items-center justify-center text-white shadow-md shadow-purple-500/20 shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-linear-to-br from-[#5B8DEF] to-purple-700 flex items-center justify-center text-white shadow-md shadow-purple-500/20 shrink-0">
                 <Zap className="w-4 h-4 text-white" />
               </div>
               <span className="font-extrabold text-base tracking-tight text-white font-sans">
@@ -70,7 +70,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => toggleAccordion('labs')}
-              className="md:hidden flex items-center justify-between w-full min-h-[48px] py-2 text-left font-bold text-sm text-white cursor-pointer"
+              className="md:hidden flex items-center justify-between w-full min-h-12 py-2 text-left font-bold text-sm text-white cursor-pointer"
               aria-expanded={openAccordions.labs}
             >
               <span>Learning Ladder (13 Protection Labs)</span>
@@ -132,7 +132,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => toggleAccordion('learn')}
-              className="md:hidden flex items-center justify-between w-full min-h-[48px] py-2 text-left font-bold text-sm text-white cursor-pointer"
+              className="md:hidden flex items-center justify-between w-full min-h-12 py-2 text-left font-bold text-sm text-white cursor-pointer"
               aria-expanded={openAccordions.learn}
             >
               <span>Learn &amp; Reference</span>
@@ -190,7 +190,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => toggleAccordion('legal')}
-              className="md:hidden flex items-center justify-between w-full min-h-[48px] py-2 text-left font-bold text-sm text-white cursor-pointer"
+              className="md:hidden flex items-center justify-between w-full min-h-12 py-2 text-left font-bold text-sm text-white cursor-pointer"
               aria-expanded={openAccordions.legal}
             >
               <span>Legal &amp; Support</span>
@@ -242,24 +242,25 @@ export default function Footer() {
               Engineering Simulation Accuracy &amp; Real-World Physics Disclaimer
             </span>
             <span className="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800 font-bold hidden sm:inline-block">
-              Exact Formulas ±1% to ±3% Nominal Math Accuracy
+              Exact Formulas Â±1% to Â±3% Nominal Math Accuracy
             </span>
           </div>
           <p className="text-slate-300 text-[11px] font-sans leading-relaxed">
             Power Systems Lab simulation engines (including R-L-C transient solvers, adiabatic melting integrals, heat dissipation bimetal deflection, 2nd harmonic FFT restraint filters, and IEEE 1584 arc flash empirical models) are engineered to strictly mirror real-world electrical physics and international standards (IEC 60269, IEC 60898-1, IEC 60947-2, IEC 60909, IEEE 1584-2018, IEEE C57.109). 
           </p>
           <p className="text-slate-400 text-[11px] font-sans leading-relaxed">
-            <strong className="text-slate-200">Real-World Variance Notice:</strong> While numerical algorithms execute ideal standard formulas to exact mathematical precision, actual field performance may display minor percentage deviations (typically ±3% to ±5%) caused by physical variables—such as ambient thermal drift, manufacturing component tolerances, supply source impedance fluctuations, and non-ideal system harmonics. All simulation outputs, curves, and let-through calculations are intended for educational instruction and preliminary engineering analysis. For final site commissioning, high-voltage switchgear installation, or critical life-safety designs, always verify results against certified manufacturer datasheets and official site-specific software (ETAP, SKM, EasyPower) executed by a licensed Professional Engineer (PE).
+            <strong className="text-slate-200">Real-World Variance Notice:</strong> While numerical algorithms execute ideal standard formulas to exact mathematical precision, actual field performance may display minor percentage deviations (typically Â±3% to Â±5%) caused by physical variablesâ€”such as ambient thermal drift, manufacturing component tolerances, supply source impedance fluctuations, and non-ideal system harmonics. All simulation outputs, curves, and let-through calculations are intended for educational instruction and preliminary engineering analysis. For final site commissioning, high-voltage switchgear installation, or critical life-safety designs, always verify results against certified manufacturer datasheets and official site-specific software (ETAP, SKM, EasyPower) executed by a licensed Professional Engineer (PE).
           </p>
         </div>
 
         {/* LEGAL STRIP (BOTTOM BAR) */}
         <div className="mt-8 pt-6 border-t border-[#1C2333]">
           <p className="text-[12px] text-slate-400 leading-relaxed text-left font-sans">
-            © {currentYear} PowerSystemLab • Engineered &amp; Created by <strong className="text-slate-200">Anil Sharma</strong> (Contact: <a href="mailto:0808miracle@gmail.com" className="text-cyan-400 hover:underline font-mono">0808miracle@gmail.com</a>). Independent educational project — NOT affiliated with, endorsed by, or approved by IEC or IEEE. IEC® and IEEE® are registered trademarks of their respective owners. Models reference published standard methods only; purchase official standards for authoritative requirements. EDUCATIONAL USE ONLY — outputs are approximations, not for real design. Verify with a licensed professional engineer. v1.4
+            Â© {currentYear} PowerSystemLab â€¢ Engineered &amp; Created by <strong className="text-slate-200">Anil Sharma</strong> (Contact: <a href="mailto:0808miracle@gmail.com" className="text-cyan-400 hover:underline font-mono">0808miracle@gmail.com</a>). Independent educational project â€” NOT affiliated with, endorsed by, or approved by IEC or IEEE. IECÂ® and IEEEÂ® are registered trademarks of their respective owners. Models reference published standard methods only; purchase official standards for authoritative requirements. EDUCATIONAL USE ONLY â€” outputs are approximations, not for real design. Verify with a licensed professional engineer. v1.4
           </p>
         </div>
       </nav>
     </footer>
   );
 }
+

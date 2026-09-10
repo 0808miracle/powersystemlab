@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -228,10 +228,10 @@ export default function CanvasOscilloscope({
       // 4. Oscilloscope HUD Overlays
       ctx.fillStyle = '#94A3B8';
       ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillText(`CH1 i(t): ${faultCurrentA}A RMS • ${Math.round(IfaultPk)}A pk`, 10, 16);
-      ctx.fillText(`CH2 v(fuse): ${systemVoltageV}V RMS • ${Math.round(Vpk)}V pk`, 10, 30);
+      ctx.fillText(`CH1 i(t): ${faultCurrentA}A RMS â€¢ ${Math.round(IfaultPk)}A pk`, 10, 16);
+      ctx.fillText(`CH2 v(fuse): ${systemVoltageV}V RMS â€¢ ${Math.round(Vpk)}V pk`, 10, 30);
       ctx.fillText(isArcZoom ? 'ARC WINDOW: 50ms [t_clear-30ms, t_clear+20ms]' : 'WINDOW: 200ms (10 cycles)', width - 210, 16);
-      ctx.fillText(`POW θ: ${powDeg}° • X/R: ${xrVal}`, width - 210, 30);
+      ctx.fillText(`POW Î¸: ${powDeg}Â° â€¢ X/R: ${xrVal}`, width - 210, 30);
 
       // Status Badge
       ctx.fillStyle = freezeScope ? '#0284C7' : isFaulted ? (fuseState === 'CLEARED' ? '#EF4444' : '#F59E0B') : '#10B981';
@@ -240,14 +240,14 @@ export default function CanvasOscilloscope({
       ctx.font = 'bold 11px "JetBrains Mono", monospace';
       
       const statusMsg = isArcZoom
-        ? `ARC WINDOW — COLLAPSE & RECOVERY (Captured @ ${totalClearingTimeMs}ms)`
+        ? `ARC WINDOW â€” COLLAPSE & RECOVERY (Captured @ ${totalClearingTimeMs}ms)`
         : freezeScope
-        ? `❄ FROZEN ON CLEAR — ARC WINDOW CAPTURED (${totalClearingTimeMs}ms)`
+        ? `â„ FROZEN ON CLEAR â€” ARC WINDOW CAPTURED (${totalClearingTimeMs}ms)`
         : isFaulted 
         ? (fuseState === 'CLEARED' 
-            ? 'POST-CLEAR — RECOVERY VOLTAGE ACROSS FUSE (400V RMS SINE)' 
+            ? 'POST-CLEAR â€” RECOVERY VOLTAGE ACROSS FUSE (400V RMS SINE)' 
             : `SIMULATING FAULT SURGE (${faultCurrentA}A RMS)...`)
-        : `HEALTHY LOAD (${loadCurrentA}A RMS • ${Math.round(IloadPk)}A pk @ 50Hz)`;
+        : `HEALTHY LOAD (${loadCurrentA}A RMS â€¢ ${Math.round(IloadPk)}A pk @ 50Hz)`;
         
       ctx.fillText(statusMsg, 24, height - 14);
 
@@ -331,7 +331,7 @@ export default function CanvasOscilloscope({
               }`}
               title="Auto-pause scope on C-flag clearing event window"
             >
-              <span>{freezeScope ? '❄ Frozen' : '❄ Freeze'}</span>
+              <span>{freezeScope ? 'â„ Frozen' : 'â„ Freeze'}</span>
             </button>
 
             {freezeScope && (
@@ -341,7 +341,7 @@ export default function CanvasOscilloscope({
                 className="px-2 py-1 rounded-lg bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-700 text-indigo-300 text-[10px] font-mono font-bold cursor-pointer transition-all flex items-center gap-1"
                 title="Zoom back out to 200ms window"
               >
-                <span>🔍 200ms</span>
+                <span>ðŸ” 200ms</span>
               </button>
             )}
           </div>
@@ -349,7 +349,7 @@ export default function CanvasOscilloscope({
       </div>
 
       {/* Main HTML5 Canvas Element with Accessibility aria-label */}
-      <div className="flex-1 relative overflow-hidden min-h-[220px]">
+      <div className="flex-1 relative overflow-hidden min-h-55">
         <canvas 
           ref={canvasRef} 
           className="w-full h-full block cursor-crosshair"
@@ -361,7 +361,7 @@ export default function CanvasOscilloscope({
       <div className="p-2 bg-[#0C101A] border-t border-[#1E2538] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono shrink-0">
         <div className="flex items-center gap-2 flex-1 min-w-[200px]">
           <Sliders className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-          <span className="text-slate-400 shrink-0">POW θ:</span>
+          <span className="text-slate-400 shrink-0">POW Î¸:</span>
           <input
             type="range"
             min="0"
@@ -372,7 +372,7 @@ export default function CanvasOscilloscope({
             className="flex-1 accent-blue-500 h-1.5 bg-[#1B2234] rounded-lg cursor-pointer min-w-[60px]"
           />
           <span className="font-bold text-blue-300 shrink-0 min-w-[32px] text-right">
-            {powDeg}°
+            {powDeg}Â°
           </span>
         </div>
 
@@ -397,7 +397,7 @@ export default function CanvasOscilloscope({
           type="button"
           onClick={() => { setPowDeg(90); setXrVal(7.0); }}
           className="px-2 py-1 rounded bg-[#141824] hover:bg-[#1E2538] text-slate-400 hover:text-slate-200 border border-[#232B40] text-[10px] font-bold cursor-pointer shrink-0"
-          title="Reset to default 90° (Max DC) & X/R=7.0"
+          title="Reset to default 90Â° (Max DC) & X/R=7.0"
         >
           Reset
         </button>
@@ -405,3 +405,4 @@ export default function CanvasOscilloscope({
     </div>
   );
 }
+

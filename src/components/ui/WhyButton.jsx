@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   HelpCircle, 
@@ -139,7 +139,7 @@ export function WhyButton({ topicKey, className = '', label }) {
                     e.stopPropagation();
                     setIsOpen(false);
                   }}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white text-xs font-bold rounded-xl transition-all shadow-md cursor-pointer active:scale-95"
+                  className="w-full sm:w-auto px-5 py-2.5 bg-linear-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white text-xs font-bold rounded-xl transition-all shadow-md cursor-pointer active:scale-95"
                 >
                   Got It
                 </button>
@@ -203,4 +203,5 @@ export function WhyLink({
 }
 
 export default WhyButton;
+
 

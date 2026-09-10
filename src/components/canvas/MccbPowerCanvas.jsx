@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+﻿import React, { useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -24,7 +24,7 @@ function MccbSourceNode({ data, isConnectable }) {
           <Server className="w-4 h-4" />
         </div>
         <div>
-          <div className="text-xs font-bold text-slate-200">Main Bus 3Φ</div>
+          <div className="text-xs font-bold text-slate-200">Main Bus 3Î¦</div>
           <div className="text-[10px] text-slate-400">LV Switchboard Substation</div>
         </div>
       </div>
@@ -68,7 +68,7 @@ function MccbLoadNode({ data, isConnectable }) {
       <button
         type="button"
         onClick={injectFault}
-        className="w-full py-1.5 px-2 bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-medium rounded border border-red-800/40 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-[38px]"
+        className="w-full py-1.5 px-2 bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-medium rounded border border-red-800/40 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-9.5"
       >
         <Zap className="w-3.5 h-3.5 text-red-400" /> Apply Feeder Short-Circuit
       </button>
@@ -123,7 +123,7 @@ function MccbPowerCanvasInner() {
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="text-[11px] font-semibold text-slate-400">MCCB:</span>
             <span className="text-xs font-mono font-bold text-emerald-400">
-              IEC 60947-2 (NSX{ratingA} • {icukA}kA)
+              IEC 60947-2 (NSX{ratingA} â€¢ {icukA}kA)
             </span>
           </div>
 
@@ -148,7 +148,7 @@ function MccbPowerCanvasInner() {
           <button
             type="button"
             onClick={resetMccb}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-11 bg-[#12151E]/90 hover:bg-[#1E2538] text-slate-200 text-xs font-semibold rounded-xl border border-[#1E2538] shadow-lg cursor-pointer transition-all active:scale-95"
             title="Reset MCCB to ON"
           >
             <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
@@ -159,10 +159,10 @@ function MccbPowerCanvasInner() {
             type="button"
             onClick={injectFault}
             disabled={isFaultActive || isTripped}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[44px] text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-11 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
               isTripped
                 ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-                : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
+                : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
             }`}
           >
             <Zap className="w-3.5 h-3.5 text-yellow-300" />
@@ -227,3 +227,4 @@ export default function MccbPowerCanvas() {
     </ReactFlowProvider>
   );
 }
+

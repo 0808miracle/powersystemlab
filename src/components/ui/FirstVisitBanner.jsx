@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { ShieldAlert, X } from 'lucide-react';
 
 export default function FirstVisitBanner({ onViewTerms }) {
@@ -32,7 +32,7 @@ export default function FirstVisitBanner({ onViewTerms }) {
         <div className="flex items-center gap-2.5 text-slate-300">
           <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
           <span>
-            Educational simulator — results are approximations, not for real design. By continuing you accept the Terms.
+            Educational simulator â€” results are approximations, not for real design. By continuing you accept the Terms.
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
@@ -48,7 +48,7 @@ export default function FirstVisitBanner({ onViewTerms }) {
           <button
             type="button"
             onClick={handleAccept}
-            className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-md cursor-pointer transition-all active:scale-95"
+            className="px-4 py-1.5 rounded-lg bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-md cursor-pointer transition-all active:scale-95"
           >
             Accept
           </button>
@@ -57,3 +57,4 @@ export default function FirstVisitBanner({ onViewTerms }) {
     </div>
   );
 }
+

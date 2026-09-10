@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -61,23 +61,23 @@ export default function RcdRightPanel() {
       faultCurrentA: (leakageCurrentMa / 1000),
       systemParams: [
         { label: 'RCD Model / Type', value: `${status.rcdTypeData.name} (${status.rcdTypeData.label})` },
-        { label: 'Sensitivity (IΔn)', value: `${sensitivityMa} mA (${ratingIn}A In)` },
+        { label: 'Sensitivity (IÎ”n)', value: `${sensitivityMa} mA (${ratingIn}A In)` },
         { label: 'Leakage Current', value: `${leakageCurrentMa} mA (${leakageWaveform})` },
         { label: 'IEC 60479 Zone', value: `Zone ${status.bodyHazard.zone} (${status.bodyHazard.name})` }
       ],
       devices: [
         {
           device: `RCD Type ${rcdType} (${sensitivityMa}mA)`,
-          rating: `In=${ratingIn}A, IΔn=${sensitivityMa}mA (${status.rcdTypeData.label})`,
+          rating: `In=${ratingIn}A, IÎ”n=${sensitivityMa}mA (${status.rcdTypeData.label})`,
           faultCurrent: `${leakageCurrentMa} mA`,
           tripTime: isTripped ? `${tripTimeMs} ms (0.030s)` : 'Hold (No Trip)',
           result: isTripped ? 'TRIPPED (PASS - Safe Shock Limit)' : status.blindnessWarning ? 'BLINDED (DANGEROUS FAIL)' : 'CLOSED (NORMAL)'
         }
       ],
       engineeringNotes: [
-        `• Detection Suitability: RCD Type ${rcdType} ${status.canDetect ? 'can detect' : 'CANNOT DETECT (BLINDED TO)'} ${leakageWaveform} leakage waveform.`,
-        `• Physiological Protection: Human shock current ${status.bodyCurrentMa}mA falls in IEC 60479-1 Zone ${status.bodyHazard.zone} (${status.bodyHazard.description}).`,
-        `• Tripping Performance: Required disconnect time ≤ 300ms per IEC 61008-1; actual speed is ${tripTimeMs || 30}ms.`
+        `â€¢ Detection Suitability: RCD Type ${rcdType} ${status.canDetect ? 'can detect' : 'CANNOT DETECT (BLINDED TO)'} ${leakageWaveform} leakage waveform.`,
+        `â€¢ Physiological Protection: Human shock current ${status.bodyCurrentMa}mA falls in IEC 60479-1 Zone ${status.bodyHazard.zone} (${status.bodyHazard.description}).`,
+        `â€¢ Tripping Performance: Required disconnect time â‰¤ 300ms per IEC 61008-1; actual speed is ${tripTimeMs || 30}ms.`
       ]
     };
   };
@@ -162,7 +162,7 @@ export default function RcdRightPanel() {
               </span>
             </div>
             <span className="text-[9px] text-slate-500 truncate">
-              {sensitivityMa === 30 ? '0.03s for 30mA' : 'Limit ≤ 300ms'}
+              {sensitivityMa === 30 ? '0.03s for 30mA' : 'Limit â‰¤ 300ms'}
             </span>
           </div>
 
@@ -193,7 +193,7 @@ export default function RcdRightPanel() {
               </span>
             </div>
             <span className="text-[9px] text-slate-400 truncate">
-              {status.directContact.protected ? '≤ 30mA Life Safe' : '100/300mA Fire Only'}
+              {status.directContact.protected ? 'â‰¤ 30mA Life Safe' : '100/300mA Fire Only'}
             </span>
           </div>
 
@@ -272,7 +272,7 @@ export default function RcdRightPanel() {
                       : 'CIRCUIT BALANCED: IL = IN'}
                   </div>
                   <div className="text-[10px] opacity-80">
-                    Threshold IΔn = {sensitivityMa} mA • {status.rcdTypeData.name} ({status.rcdTypeData.label})
+                    Threshold IÎ”n = {sensitivityMa} mA â€¢ {status.rcdTypeData.name} ({status.rcdTypeData.label})
                   </div>
                 </div>
               </div>
@@ -305,7 +305,7 @@ export default function RcdRightPanel() {
                   <line x1={padding.left + (2 * plotWidth) / 3} y1={padding.top} x2={padding.left + (2 * plotWidth) / 3} y2={padding.top + plotHeight} stroke="#1E2538" strokeWidth="1" strokeDasharray="3 3" />
                   <line x1={padding.left + plotWidth} y1={padding.top} x2={padding.left + plotWidth} y2={padding.top + plotHeight} stroke="#1E2538" strokeWidth="1" strokeDasharray="3 3" />
 
-                  {/* +IΔn and -IΔn Trip Threshold Dashed Limit Lines */}
+                  {/* +IÎ”n and -IÎ”n Trip Threshold Dashed Limit Lines */}
                   <line 
                     x1={padding.left} 
                     y1={thresholdYPos} 
@@ -325,10 +325,10 @@ export default function RcdRightPanel() {
                     strokeDasharray="4 3" 
                   />
                   <text x={padding.left + 5} y={thresholdYPos - 4} fill="#EF4444" fontSize="9" fontWeight="bold" fontFamily="monospace">
-                    +IΔn ({sensitivityMa} mA)
+                    +IÎ”n ({sensitivityMa} mA)
                   </text>
                   <text x={padding.left + 5} y={thresholdYNeg + 10} fill="#EF4444" fontSize="9" fontWeight="bold" fontFamily="monospace">
-                    -IΔn (-{sensitivityMa} mA)
+                    -IÎ”n (-{sensitivityMa} mA)
                   </text>
 
                   {/* Residual Current Id Curve */}
@@ -370,7 +370,7 @@ export default function RcdRightPanel() {
                   Id Waveform
                 </span>
                 <span className="text-red-400 font-bold">
-                  Trips when Id &ge; IΔn ({sensitivityMa}mA)
+                  Trips when Id &ge; IÎ”n ({sensitivityMa}mA)
                 </span>
               </div>
             </div>
@@ -430,7 +430,7 @@ export default function RcdRightPanel() {
             {/* Numerical Instantaneous Metrics Grid */}
             <div className="grid grid-cols-2 gap-2 text-xs font-mono">
               <div className="p-2.5 rounded-xl bg-[#090C13] border border-[#1E2538]">
-                <span className="text-[10px] text-slate-400 block">Toroid Net Flux ΔΦ</span>
+                <span className="text-[10px] text-slate-400 block">Toroid Net Flux Î”Î¦</span>
                 <span className={`text-sm font-black ${hasLeakage ? 'text-amber-400' : 'text-emerald-400'}`}>
                   {isTripped ? '0.00 p.u.' : `${status.fluxImbalance.toFixed(2)} p.u.`}
                 </span>
@@ -444,7 +444,7 @@ export default function RcdRightPanel() {
                 <span className="text-sm font-black text-cyan-300">
                   {tripTimeMs ? (tripTimeMs === 30 ? '0.03s (30ms)' : `${tripTimeMs} ms`) : 'Standby (0.03s)'}
                 </span>
-                <span className="text-[9px] text-slate-500 block">IEC 61008-1 Limit ≤ 300ms</span>
+                <span className="text-[9px] text-slate-500 block">IEC 61008-1 Limit â‰¤ 300ms</span>
               </div>
             </div>
 
@@ -455,8 +455,8 @@ export default function RcdRightPanel() {
                 status.blindnessWarning
                   ? `Type ${rcdType} RCD magnetic core is blinded by ${leakageWaveform} DC/rectified residual currents. The core saturates statically, preventing transformer secondary induction to the trip actuator.`
                   : leakageCurrentMa < sensitivityMa
-                  ? `The residual leakage current (${leakageCurrentMa}mA) is below the trip rating IΔn (${sensitivityMa}mA). The vectorial difference between live and neutral is insufficient to induce release flux.`
-                  : `The residual current (${leakageCurrentMa}mA) exceeds rated sensitivity IΔn (${sensitivityMa}mA). Toroidal magnetic flux imbalance ΔΦ induces a secondary voltage spike into the polarized relay, tripping the mechanical latch in <40ms.`
+                  ? `The residual leakage current (${leakageCurrentMa}mA) is below the trip rating IÎ”n (${sensitivityMa}mA). The vectorial difference between live and neutral is insufficient to induce release flux.`
+                  : `The residual current (${leakageCurrentMa}mA) exceeds rated sensitivity IÎ”n (${sensitivityMa}mA). Toroidal magnetic flux imbalance Î”Î¦ induces a secondary voltage spike into the polarized relay, tripping the mechanical latch in <40ms.`
               }
             />
 
@@ -512,8 +512,8 @@ export default function RcdRightPanel() {
               <div className="space-y-2 text-xs font-mono">
                 {[
                   { zone: 'AC-1', range: '< 0.5 mA', desc: 'Imperceptible. No physiological reflex.', color: 'border-emerald-500 bg-emerald-950/40 text-emerald-300', active: status.bodyCurrentMa < 0.5 },
-                  { zone: 'AC-2', range: '0.5 – 10 mA', desc: 'Perception threshold. Involuntary tingling, can let go freely.', color: 'border-blue-500 bg-blue-950/40 text-blue-300', active: status.bodyCurrentMa >= 0.5 && status.bodyCurrentMa <= 10 },
-                  { zone: 'AC-3', range: '10 – 30 mA', desc: 'Muscular contraction ("Can\'t let go" limit). Reversible.', color: 'border-amber-500 bg-amber-950/40 text-amber-300', active: status.bodyCurrentMa > 10 && status.bodyCurrentMa <= 30 },
+                  { zone: 'AC-2', range: '0.5 â€“ 10 mA', desc: 'Perception threshold. Involuntary tingling, can let go freely.', color: 'border-blue-500 bg-blue-950/40 text-blue-300', active: status.bodyCurrentMa >= 0.5 && status.bodyCurrentMa <= 10 },
+                  { zone: 'AC-3', range: '10 â€“ 30 mA', desc: 'Muscular contraction ("Can\'t let go" limit). Reversible.', color: 'border-amber-500 bg-amber-950/40 text-amber-300', active: status.bodyCurrentMa > 10 && status.bodyCurrentMa <= 30 },
                   { zone: 'AC-4', range: '> 30 mA (Fatal)', desc: 'Ventricular fibrillation danger! Lethal without 30mA RCD.', color: 'border-red-500 bg-red-950/50 text-red-300 font-bold', active: status.bodyCurrentMa > 30 }
                 ].map((item, idx) => (
                   <div
@@ -542,13 +542,13 @@ export default function RcdRightPanel() {
             </div>
 
             {/* Why 30mA is Standard Key Callout */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-950 via-slate-900 to-indigo-950 border border-emerald-500/60 shadow-lg space-y-1.5">
+            <div className="p-3.5 rounded-2xl bg-linear-to-br from-emerald-950 via-slate-900 to-indigo-950 border border-emerald-500/60 shadow-lg space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-black text-emerald-300">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Why 30 mA is Mandated for Direct Contact Protection</span>
               </div>
               <p className="text-xs text-slate-200 leading-relaxed font-sans">
-                The ventricular fibrillation threshold for 95% of the human population begins around <strong>30–50 mA</strong> for shock durations &gt; 500 ms. A <strong>30 mA RCD</strong> disconnects the fault in <strong>0.03s (30 ms)</strong>, cutting off the current long before ventricular fibrillation can trigger!
+                The ventricular fibrillation threshold for 95% of the human population begins around <strong>30â€“50 mA</strong> for shock durations &gt; 500 ms. A <strong>30 mA RCD</strong> disconnects the fault in <strong>0.03s (30 ms)</strong>, cutting off the current long before ventricular fibrillation can trigger!
               </p>
             </div>
 
@@ -562,7 +562,7 @@ export default function RcdRightPanel() {
           <div className="space-y-3.5">
             
             {/* HERO CORE TAKEAWAY BANNER */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-950 via-slate-900 to-purple-950 border-2 border-emerald-400/80 shadow-2xl space-y-2">
+            <div className="p-4 rounded-2xl bg-linear-to-r from-emerald-950 via-slate-900 to-purple-950 border-2 border-emerald-400/80 shadow-2xl space-y-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-yellow-400 shrink-0" />
                 <span className="text-[11px] font-black text-yellow-300 uppercase tracking-wider font-mono">
@@ -631,7 +631,7 @@ export default function RcdRightPanel() {
                 <span>Core Balance Transformer Principle</span>
               </div>
               <div className="p-3 rounded-xl bg-[#121622] border border-[#1E2538] font-mono text-xs text-slate-200 space-y-1.5 leading-relaxed">
-                <div><strong>1. Kirchhoff Current Law:</strong> In a healthy circuit, I_live = I_neutral. Net magnetic flux in the toroid is zero (Φ_L - Φ_N = 0).</div>
+                <div><strong>1. Kirchhoff Current Law:</strong> In a healthy circuit, I_live = I_neutral. Net magnetic flux in the toroid is zero (Î¦_L - Î¦_N = 0).</div>
                 <div><strong>2. Fault Imbalance:</strong> When current leaks to earth (Id), I_live &ne; I_neutral. Net flux &Delta;&Phi; &ne; 0 induces voltage in the secondary coil.</div>
                 <div><strong>3. Trip Actuator:</strong> If Id &ge; I&Delta;n, the induced secondary current fires the polarized trip relay, snapping contacts open in 0.03s!</div>
               </div>
@@ -650,3 +650,4 @@ export default function RcdRightPanel() {
     </div>
   );
 }
+

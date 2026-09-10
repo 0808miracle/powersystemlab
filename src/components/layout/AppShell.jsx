@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLabStore } from '../../store/useLabStore.js';
 import { useMcbStore } from '../../store/useMcbStore.js';
@@ -241,7 +241,7 @@ export default function AppShell() {
       }
       setDeferredPrompt(null);
     } else {
-      alert("To install Power Systems Lab:\n\n• On iOS (Safari): Tap the Share icon ⎋ and choose 'Add to Home Screen'\n• On Android (Chrome): Tap the menu ⋮ and select 'Install app' or 'Add to Home screen'");
+      alert("To install Power Systems Lab:\n\nâ€¢ On iOS (Safari): Tap the Share icon âŽ‹ and choose 'Add to Home Screen'\nâ€¢ On Android (Chrome): Tap the menu â‹® and select 'Install app' or 'Add to Home screen'");
       setShowInstallBanner(false);
       try { localStorage.setItem('psl_install_dismissed', 'ios_prompted'); } catch (e) {}
     }
@@ -485,7 +485,7 @@ export default function AppShell() {
     {
       id: 'shortcircuit_lab',
       name: 'Short-Circuit Lab (IEC 60909)',
-      desc: 'Grid Ssc 100-1000MVA, X/R 5-20, Bus1/Bus2/Line 50%, 3ph/LG/LL/LLG, Ik\'\', Ip, κ chart & Ith',
+      desc: 'Grid Ssc 100-1000MVA, X/R 5-20, Bus1/Bus2/Line 50%, 3ph/LG/LL/LLG, Ik\'\', Ip, Îº chart & Ith',
       standard: 'IEC 60909',
       icon: Zap,
       color: 'from-amber-600 to-rose-700',
@@ -505,7 +505,7 @@ export default function AppShell() {
     {
       id: 'fuse_lab',
       name: 'Fuse Lab (IEC 60269)',
-      desc: 'Sub-cycle melting, gG/aM curves, arc quench & I²t let-through',
+      desc: 'Sub-cycle melting, gG/aM curves, arc quench & IÂ²t let-through',
       standard: 'IEC 60269',
       icon: ShieldCheck,
       color: 'from-emerald-600 to-teal-800',
@@ -545,7 +545,7 @@ export default function AppShell() {
     {
       id: 'relay_lab',
       name: 'Relay Lab (IEC 60255 & IEEE)',
-      desc: 'CT Ratios 100/5–800/5, Pickup Is, TMS dial, SI/VI/EI/LTI curves & ANSI 51',
+      desc: 'CT Ratios 100/5â€“800/5, Pickup Is, TMS dial, SI/VI/EI/LTI curves & ANSI 51',
       standard: 'IEC 60255',
       icon: Cpu,
       color: 'from-indigo-600 to-purple-800',
@@ -555,7 +555,7 @@ export default function AppShell() {
     {
       id: 'cable_lab',
       name: 'Cable Sizing Lab (IEC 60364-5-52)',
-      desc: 'Iz current capacity, R=ρL/A, X=0.08mΩ/m, %Vd drop vs length & 3% IEC limit',
+      desc: 'Iz current capacity, R=ÏL/A, X=0.08mÎ©/m, %Vd drop vs length & 3% IEC limit',
       standard: 'IEC 60364',
       icon: Zap,
       color: 'from-blue-600 to-emerald-700',
@@ -565,7 +565,7 @@ export default function AppShell() {
     {
       id: 'rcd_lab',
       name: 'RCD / RCCB Lab (IEC 61008 / 62423)',
-      desc: 'Type AC/A/F/B, Core Balance CT flux ΔΦ, 30-300mA IΔn, human body shock & waveforms',
+      desc: 'Type AC/A/F/B, Core Balance CT flux Î”Î¦, 30-300mA IÎ”n, human body shock & waveforms',
       standard: 'IEC 61008',
       icon: Zap,
       color: 'from-emerald-600 to-teal-700',
@@ -575,7 +575,7 @@ export default function AppShell() {
     {
       id: 'selectivity_lab',
       name: 'Selectivity & Coordination Lab',
-      desc: 'Main Fuse (100A) → MCCB (63A) → MCB (16A) series SLD grading & CTI',
+      desc: 'Main Fuse (100A) â†’ MCCB (63A) â†’ MCB (16A) series SLD grading & CTI',
       standard: 'IEC 60947-2',
       icon: Layers,
       color: 'from-purple-600 to-pink-800',
@@ -597,7 +597,7 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
-            className="md:hidden p-2 rounded-xl bg-[#181D2C] text-slate-300 hover:text-white border border-[#2B354F] cursor-pointer min-w-[42px] min-h-[42px] flex items-center justify-center active:scale-95 transition-transform"
+            className="md:hidden p-2 rounded-xl bg-[#181D2C] text-slate-300 hover:text-white border border-[#2B354F] cursor-pointer min-w-10.5 min-h-10.5 flex items-center justify-center active:scale-95 transition-transform"
             aria-label="Open Labs Menu"
           >
             <Menu className="w-5 h-5 text-[#5B8DEF]" />
@@ -608,7 +608,7 @@ export default function AppShell() {
             onClick={() => handleNavChange('home')}
             className="flex items-center gap-2 cursor-pointer group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#5B8DEF] to-purple-700 flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-linear-to-br from-[#5B8DEF] to-purple-700 flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform shrink-0">
               <Zap className="w-4 h-4 text-white" />
             </div>
             <div>
@@ -622,7 +622,7 @@ export default function AppShell() {
               </div>
               <p className="text-[10px] text-slate-400 hidden sm:block">
                 {isSelectivityLab 
-                  ? 'Main Fuse (100A) → MCCB (63A) → MCB (16A) Coordination SLD' 
+                  ? 'Main Fuse (100A) â†’ MCCB (63A) â†’ MCB (16A) Coordination SLD' 
                   : isMccbLab
                   ? 'MCCB Electronic LSI 4-Dial Tuning & TMD Trip Physics'
                   : isMcbLab 
@@ -650,7 +650,7 @@ export default function AppShell() {
             <span>Home</span>
           </button>
 
-          {/* Mega Dropdown: Labs ▾ */}
+          {/* Mega Dropdown: Labs â–¾ */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -662,12 +662,12 @@ export default function AppShell() {
               }`}
             >
               <Grid className="w-3.5 h-3.5 text-[#5B8DEF]" />
-              <span>Labs ▾</span>
+              <span>Labs â–¾</span>
             </button>
 
             {/* Mega Dropdown Popup (3 Tiers in Ladder Order) */}
             {desktopDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-[380px] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-3 z-50 flex flex-col gap-3 backdrop-blur-xl max-h-[85vh] overflow-y-auto">
+              <div className="absolute top-full left-0 mt-2 w-95 bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-3 z-50 flex flex-col gap-3 backdrop-blur-xl max-h-[85vh] overflow-y-auto">
                 <div className="flex items-center justify-between pb-1.5 border-b border-[#1E2538]">
                   <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">
                     Learning Ladder ({LABS_CONFIG.length} Labs)
@@ -774,7 +774,7 @@ export default function AppShell() {
           title="Click to view Certification Track"
         >
           {/* Progress Bar & Counter */}
-          <div className="flex flex-col gap-0.5 min-w-[70px] sm:min-w-[110px]">
+          <div className="flex flex-col gap-0.5 min-w-17.5 sm:min-w-27.5">
             <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono leading-none">
               <span className="text-slate-300 font-bold">
                 <span className="text-emerald-400 font-black">{completedCount}</span>
@@ -787,7 +787,7 @@ export default function AppShell() {
             </div>
             <div className="w-full h-1.5 bg-[#181D2C] rounded-full overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-[#5B8DEF] via-emerald-400 to-teal-300 rounded-full transition-all duration-500"
+                className="h-full bg-linear-to-r from-[#5B8DEF] via-emerald-400 to-teal-300 rounded-full transition-all duration-500"
                 style={{ width: `${Math.max(4, (completedCount / TOTAL_LABS) * 100)}%` }}
               />
             </div>
@@ -887,7 +887,7 @@ export default function AppShell() {
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#080A0F] border border-[#1E2538] text-xs font-mono">
               <span className={`w-2 h-2 rounded-full ${selectivityEval?.isSelective ? 'bg-emerald-400' : 'bg-red-500 animate-pulse'}`} />
               <span className="text-slate-300">
-                {selectivityEval?.isSelective ? 'Selective (✓)' : 'Miscoordinated (⚠)'}
+                {selectivityEval?.isSelective ? 'Selective (âœ“)' : 'Miscoordinated (âš )'}
               </span>
             </div>
           )}
@@ -915,7 +915,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setShareModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600/30 to-purple-600/30 hover:from-blue-600/50 hover:to-purple-600/50 text-blue-200 border border-blue-500/40 text-xs font-bold cursor-pointer transition-all active:scale-95 shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-linear-to-r from-blue-600/30 to-purple-600/30 hover:from-blue-600/50 hover:to-purple-600/50 text-blue-200 border border-blue-500/40 text-xs font-bold cursor-pointer transition-all active:scale-95 shadow-sm"
               title="Share / Export TCC & Results Card"
             >
               <Share2 className="w-3.5 h-3.5 text-[#5B8DEF]" />
@@ -930,7 +930,7 @@ export default function AppShell() {
               triggerHaptic();
               toggleAudioMute();
             }}
-            className={`p-2 rounded-xl bg-[#080A0F] border border-[#1E2538] hover:border-slate-600 text-xs cursor-pointer transition-all active:scale-95 min-w-[36px] min-h-[36px] flex items-center justify-center ${
+            className={`p-2 rounded-xl bg-[#080A0F] border border-[#1E2538] hover:border-slate-600 text-xs cursor-pointer transition-all active:scale-95 min-w-9 min-h-9 flex items-center justify-center ${
               isAudioMuted ? 'text-slate-500' : 'text-cyan-400'
             }`}
             title={isAudioMuted ? "Unmute Physics Audio Sound Effects" : "Mute Physics Audio Sound Effects"}
@@ -947,7 +947,7 @@ export default function AppShell() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-[#080A0F] text-slate-300 hover:text-white border border-[#1E2538] hover:border-slate-600 text-xs cursor-pointer transition-all active:scale-95 min-w-[36px] min-h-[36px] flex items-center justify-center"
+            className="p-2 rounded-xl bg-[#080A0F] text-slate-300 hover:text-white border border-[#1E2538] hover:border-slate-600 text-xs cursor-pointer transition-all active:scale-95 min-w-9 min-h-9 flex items-center justify-center"
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
             aria-label="Toggle Theme"
           >
@@ -968,7 +968,7 @@ export default function AppShell() {
               triggerHaptic();
               toggleAudioMute();
             }}
-            className={`p-2 rounded-xl border cursor-pointer min-w-[38px] min-h-[38px] flex items-center justify-center active:scale-95 transition-all ${
+            className={`p-2 rounded-xl border cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95 transition-all ${
               isAudioMuted
                 ? 'bg-[#181D2C] text-slate-500 border-[#2B354F]'
                 : 'bg-cyan-950/80 text-cyan-300 border-cyan-700/60'
@@ -997,7 +997,7 @@ export default function AppShell() {
               triggerHaptic();
               toggleLowDataMode();
             }}
-            className={`p-2 rounded-xl border cursor-pointer min-w-[38px] min-h-[38px] flex items-center justify-center active:scale-95 transition-all ${
+            className={`p-2 rounded-xl border cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95 transition-all ${
               lowDataMode 
                 ? 'bg-emerald-950 text-emerald-300 border-emerald-500/60 ring-1 ring-emerald-400/30' 
                 : 'bg-[#181D2C] text-slate-300 border-[#2B354F]'
@@ -1012,7 +1012,7 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => setMobileLabsSheetOpen(true)}
-            className="flex items-center gap-1 px-2.5 py-1.5 min-h-[38px] bg-[#181D2C] text-[#5B8DEF] rounded-xl text-xs font-bold border border-[#2B354F] cursor-pointer active:scale-95 shadow-sm"
+            className="flex items-center gap-1 px-2.5 py-1.5 min-h-9.5 bg-[#181D2C] text-[#5B8DEF] rounded-xl text-xs font-bold border border-[#2B354F] cursor-pointer active:scale-95 shadow-sm"
             aria-label="View Active Labs"
           >
             <Grid className="w-3.5 h-3.5" />
@@ -1023,7 +1023,7 @@ export default function AppShell() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-[#181D2C] text-slate-300 border border-[#2B354F] cursor-pointer min-w-[38px] min-h-[38px] flex items-center justify-center active:scale-95"
+            className="p-2 rounded-xl bg-[#181D2C] text-slate-300 border border-[#2B354F] cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95"
             aria-label="Toggle Theme"
           >
             {theme === 'dark' ? (
@@ -1038,7 +1038,7 @@ export default function AppShell() {
               <button
                 type="button"
                 onClick={() => setShareModalOpen(true)}
-                className="p-2 rounded-xl bg-[#1a2133] text-blue-300 border border-blue-800/40 cursor-pointer min-w-[38px] min-h-[38px] flex items-center justify-center active:scale-95"
+                className="p-2 rounded-xl bg-[#1a2133] text-blue-300 border border-blue-800/40 cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95"
                 aria-label="Share Results"
                 title="Share Results"
               >
@@ -1048,7 +1048,7 @@ export default function AppShell() {
               <button
                 type="button"
                 onClick={() => setMobileSheetOpen(true)}
-                className="flex items-center gap-1 px-2.5 py-1.5 min-h-[38px] bg-[#1a2133] text-blue-300 rounded-xl text-xs font-semibold border border-blue-800/40 cursor-pointer active:scale-95 shadow-sm"
+                className="flex items-center gap-1 px-2.5 py-1.5 min-h-9.5 bg-[#1a2133] text-blue-300 rounded-xl text-xs font-semibold border border-blue-800/40 cursor-pointer active:scale-95 shadow-sm"
               >
                 <Sliders className="w-3.5 h-3.5 text-[#5B8DEF]" />
                 <span>Controls</span>
@@ -1057,7 +1057,7 @@ export default function AppShell() {
               <button
                 type="button"
                 onClick={() => setMobileRightSheetOpen(true)}
-                className="flex items-center gap-1 px-2.5 py-1.5 min-h-[38px] bg-[#1e2538] text-slate-200 rounded-xl text-xs font-semibold border border-[#2B354F] cursor-pointer active:scale-95 shadow-sm"
+                className="flex items-center gap-1 px-2.5 py-1.5 min-h-9.5 bg-[#1e2538] text-slate-200 rounded-xl text-xs font-semibold border border-[#2B354F] cursor-pointer active:scale-95 shadow-sm"
               >
                 <Activity className="w-3.5 h-3.5 text-purple-400" />
                 <span>Charts</span>
@@ -1088,7 +1088,7 @@ export default function AppShell() {
 
       {/* PWA 2nd-Visit / beforeinstallprompt Banner */}
       {showInstallBanner && (
-        <div className="w-full bg-gradient-to-r from-blue-950 via-[#111827] to-indigo-950 border-b border-blue-500/40 px-3 sm:px-4 py-2 sm:py-2.5 shadow-xl flex items-center justify-between gap-3 z-30 shrink-0">
+        <div className="w-full bg-linear-to-r from-blue-950 via-[#111827] to-indigo-950 border-b border-blue-500/40 px-3 sm:px-4 py-2 sm:py-2.5 shadow-xl flex items-center justify-between gap-3 z-30 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center shrink-0 shadow-sm">
               <Download className="w-4 h-4 text-blue-400" />
@@ -1187,7 +1187,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-red-600 via-amber-600 to-red-700 active:from-red-700 active:to-amber-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-red-600 via-amber-600 to-red-700 active:from-red-700 active:to-amber-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
             >
               <Flame className="w-4 h-4 text-amber-300" />
               <span>Arc Flash Parameters &amp; Config</span>
@@ -1208,7 +1208,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-amber-600 via-indigo-600 to-amber-700 active:from-amber-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-indigo-600 to-amber-700 active:from-amber-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-amber-300" />
               <span>Transformer Setup &amp; Controls</span>
@@ -1229,7 +1229,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-amber-300" />
               <span>Motor Setup &amp; Start Controls</span>
@@ -1250,7 +1250,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-yellow-300" />
               <span>Fuse Setup &amp; Inject Fault</span>
@@ -1271,7 +1271,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-yellow-300" />
               <span>MCB Setup &amp; Inject Fault</span>
@@ -1292,7 +1292,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-yellow-300" />
               <span>MCCB Setup &amp; Inject Fault</span>
@@ -1313,7 +1313,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-red-600 to-rose-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-rose-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-yellow-300" />
               <span>ACB Setup &amp; Inject Fault</span>
@@ -1334,7 +1334,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-indigo-600 to-purple-700 active:from-indigo-700 active:to-purple-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-indigo-600 to-purple-700 active:from-indigo-700 active:to-purple-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-yellow-300" />
               <span>Relay Setup &amp; Inject Fault</span>
@@ -1355,7 +1355,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-blue-600 to-emerald-700 active:from-blue-700 active:to-emerald-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-blue-600 to-emerald-700 active:from-blue-700 active:to-emerald-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-cyan-300" />
               <span>Cable Sizing &amp; Parameters</span>
@@ -1376,7 +1376,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-red-600 via-rose-600 to-red-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-red-600 via-rose-600 to-red-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-yellow-300" />
               <span>RCD Setup &amp; Inject Fault</span>
@@ -1397,7 +1397,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-amber-300" />
               <span>Short-Circuit Setup &amp; Fault</span>
@@ -1418,7 +1418,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-cyan-600 via-indigo-600 to-cyan-700 active:from-cyan-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-cyan-600 via-indigo-600 to-cyan-700 active:from-cyan-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-950/60 cursor-pointer"
             >
               <Activity className="w-4 h-4 text-cyan-300" />
               <span>Load Flow Grid &amp; Line Setup</span>
@@ -1439,7 +1439,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-[48px] bg-gradient-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-yellow-300" />
               <span>Selectivity Setup &amp; Inject</span>
@@ -1483,14 +1483,14 @@ export default function AppShell() {
                 key={lab.id}
                 type="button"
                 onClick={() => handleNavChange(lab.id)}
-                className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer min-h-[72px] ${
+                className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer min-h-18 ${
                   isSelected
-                    ? 'bg-gradient-to-r from-[#18233C] to-[#141C30] border-[#5B8DEF] ring-1 ring-[#5B8DEF]/60 shadow-lg'
+                    ? 'bg-linear-to-r from-[#18233C] to-[#141C30] border-[#5B8DEF] ring-1 ring-[#5B8DEF]/60 shadow-lg'
                     : 'bg-[#131622] border-[#1E2538] hover:border-slate-600 text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-tr ${lab.color} flex items-center justify-center text-white shrink-0 shadow-md`}>
+                  <div className={`w-11 h-11 rounded-xl bg-linear-to-tr ${lab.color} flex items-center justify-center text-white shrink-0 shadow-md`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -1523,7 +1523,7 @@ export default function AppShell() {
       {nextLabConfig && (
         <div 
           onClick={() => handleNavChange(nextLabConfig.id)}
-          className="md:hidden w-full px-3 py-2 bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] border-t border-[#334155] shadow-lg flex items-center justify-between text-xs cursor-pointer active:brightness-125 transition-all z-20 shrink-0"
+          className="md:hidden w-full px-3 py-2 bg-linear-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] border-t border-[#334155] shadow-lg flex items-center justify-between text-xs cursor-pointer active:brightness-125 transition-all z-20 shrink-0"
         >
           <div className="flex items-center gap-2 overflow-hidden">
             <span className="flex h-2 w-2 relative shrink-0">
@@ -1545,12 +1545,12 @@ export default function AppShell() {
       )}
 
       {/* Fixed Bottom Navigation Bar on Mobile (5 Icons: Home / Labs / Fuse / Selectivity / More) - 64px height, haptics, pb-safe */}
-      <nav className="md:hidden h-16 min-h-[64px] bg-[#10131C]/95 backdrop-blur-xl border-t border-[#1E2538] flex items-center justify-around px-2 shrink-0 z-30 pb-safe shadow-2xl">
+      <nav className="md:hidden h-16 min-h-16 bg-[#10131C]/95 backdrop-blur-xl border-t border-[#1E2538] flex items-center justify-around px-2 shrink-0 z-30 pb-safe shadow-2xl">
         {/* 1. Home */}
         <button
           type="button"
           onClick={() => handleNavChange('home')}
-          className={`flex flex-col items-center justify-center min-w-[48px] flex-1 h-[56px] min-h-[48px] cursor-pointer transition-all active:scale-90 ${
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
             isHomeView ? 'text-[#5B8DEF] font-bold' : 'text-slate-400 hover:text-slate-200'
           }`}
           aria-label="Home"
@@ -1566,7 +1566,7 @@ export default function AppShell() {
             triggerHaptic();
             setMobileLabsSheetOpen(true);
           }}
-          className={`flex flex-col items-center justify-center min-w-[48px] flex-1 h-[56px] min-h-[48px] cursor-pointer transition-all active:scale-90 ${
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
             mobileLabsSheetOpen || (!isHomeView && !isFuseLab && !isSelectivityLab && !isCertificatesView && !isStandardsView && !isTemplatesView)
               ? 'text-[#5B8DEF] font-bold'
               : 'text-slate-400 hover:text-slate-200'
@@ -1585,7 +1585,7 @@ export default function AppShell() {
         <button
           type="button"
           onClick={() => handleNavChange('fuse_lab')}
-          className={`flex flex-col items-center justify-center min-w-[48px] flex-1 h-[56px] min-h-[48px] cursor-pointer transition-all active:scale-90 ${
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
             isFuseLab ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
           }`}
           aria-label="Fuse"
@@ -1598,7 +1598,7 @@ export default function AppShell() {
         <button
           type="button"
           onClick={() => handleNavChange('selectivity_lab')}
-          className={`flex flex-col items-center justify-center min-w-[48px] flex-1 h-[56px] min-h-[48px] cursor-pointer transition-all active:scale-90 ${
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
             isSelectivityLab ? 'text-purple-400 font-bold' : 'text-slate-400 hover:text-slate-200'
           }`}
           aria-label="Selectivity"
@@ -1614,7 +1614,7 @@ export default function AppShell() {
             triggerHaptic();
             setMobileDrawerOpen(true);
           }}
-          className={`flex flex-col items-center justify-center min-w-[48px] flex-1 h-[56px] min-h-[48px] cursor-pointer transition-all active:scale-90 ${
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
             mobileDrawerOpen || isCertificatesView || isStandardsView || isTemplatesView
               ? 'text-amber-400 font-bold'
               : 'text-slate-400 hover:text-slate-200'
@@ -1639,7 +1639,7 @@ export default function AppShell() {
               triggerHaptic();
               setTccShareModalOpen(true);
             }}
-            className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-blue-600 to-indigo-600 hover:from-emerald-500 hover:to-blue-500 text-white font-bold text-xs sm:text-sm font-mono shadow-2xl shadow-emerald-950/80 border border-emerald-300/50 flex items-center gap-2.5 cursor-pointer active:scale-95 transition-all"
+            className="px-4 py-2.5 rounded-2xl bg-linear-to-r from-emerald-600 via-blue-600 to-indigo-600 hover:from-emerald-500 hover:to-blue-500 text-white font-bold text-xs sm:text-sm font-mono shadow-2xl shadow-emerald-950/80 border border-emerald-300/50 flex items-center gap-2.5 cursor-pointer active:scale-95 transition-all"
           >
             <Sparkles className="w-4 h-4 text-amber-300 animate-spin" />
             <span>Share this TCC (PNG)</span>
@@ -1659,7 +1659,7 @@ export default function AppShell() {
             transition={{ type: 'spring', damping: 24, stiffness: 350 }}
             className="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none px-4"
           >
-            <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 text-slate-950 font-mono font-black text-xs sm:text-sm shadow-2xl shadow-amber-500/50 border border-amber-200">
+            <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-linear-to-r from-amber-500 via-amber-400 to-yellow-300 text-slate-950 font-mono font-black text-xs sm:text-sm shadow-2xl shadow-amber-500/50 border border-amber-200">
               <Sparkles className="w-4 h-4 fill-slate-950 text-slate-950 shrink-0" />
               <span>{activeToast.label}</span>
             </div>
@@ -1700,3 +1700,4 @@ export default function AppShell() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useLabStore } from '../../store/useLabStore.js';
 import { NH_SIZES, FUSE_TYPES, generateFuseEventRecord } from '../../core/fuse/fusePhysics.js';
 import TouchSlider from '../ui/TouchSlider.jsx';
@@ -139,8 +139,8 @@ export default function LeftPanel() {
   // Option definitions for sheets/popovers
   const fuseTypeOptions = [
     { id: 'gG', label: 'gG - General Cable', badge: 'Full Range', subtext: 'Protects cables & lines against all overloads and short circuits.' },
-    { id: 'aM', label: 'aM - Motor Inrush', badge: 'Partial (≥4×In)', subtext: 'Designed for motor starting inrush; requires external overload relay.' },
-    { id: 'aR', label: 'aR / gR - Ultra-Fast', badge: '10× Speed', subtext: 'Sub-cycle semiconductor protection for IGBTs & thyristors.' },
+    { id: 'aM', label: 'aM - Motor Inrush', badge: 'Partial (â‰¥4Ã—In)', subtext: 'Designed for motor starting inrush; requires external overload relay.' },
+    { id: 'aR', label: 'aR / gR - Ultra-Fast', badge: '10Ã— Speed', subtext: 'Sub-cycle semiconductor protection for IGBTs & thyristors.' },
     { id: 'gS', label: 'gS - Semiconductor', badge: 'Balanced', subtext: 'Combines full-range cable protection with semiconductor speed.' }
   ];
 
@@ -158,7 +158,7 @@ export default function LeftPanel() {
     value: nh.id,
     label: `NH${nh.id} (${nh.name})`,
     subtext: `Rated for up to ${nh.maxRatingA}A continuous load`,
-    badge: `≤${nh.maxRatingA}A`
+    badge: `â‰¤${nh.maxRatingA}A`
   }));
 
   const systemVoltageOptions = [
@@ -272,7 +272,7 @@ export default function LeftPanel() {
           fuseVoltageRatingV
         });
 
-        const cableK2S2 = 82656; // 2.5mm² Cu PVC cable withstand
+        const cableK2S2 = 82656; // 2.5mmÂ² Cu PVC cable withstand
         const isCableProtected = rec.I2t_total <= cableK2S2;
 
         return (
@@ -295,20 +295,20 @@ export default function LeftPanel() {
               <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
                 <span className="text-[9px] text-slate-400 block font-sans">Predicted Trip (t_pred)</span>
                 <span className="font-bold text-slate-100">
-                  {rec.isEquilibrium ? '∞ (No Trip)' : `${rec.preArcingTimeMs} ms (${rec.t_melt}s)`}
+                  {rec.isEquilibrium ? 'âˆž (No Trip)' : `${rec.preArcingTimeMs} ms (${rec.t_melt}s)`}
                 </span>
               </div>
 
               <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
-                <span className="text-[9px] text-slate-400 block font-sans">Cable Withstand (k²S²)</span>
+                <span className="text-[9px] text-slate-400 block font-sans">Cable Withstand (kÂ²SÂ²)</span>
                 <span className={`font-bold ${isCableProtected ? 'text-emerald-400' : 'text-red-400'}`}>
-                  {isCableProtected ? 'PASS ✓' : 'FAIL ⚠️'} ({rec.I2t_total.toLocaleString()} A²s)
+                  {isCableProtected ? 'PASS âœ“' : 'FAIL âš ï¸'} ({rec.I2t_total.toLocaleString()} AÂ²s)
                 </span>
               </div>
             </div>
 
             {!quizDismissed && (
-              <div className="p-2 rounded-xl bg-gradient-to-r from-indigo-950/80 to-blue-950/80 border border-indigo-500/40 flex items-center justify-between gap-2 text-[10px]">
+              <div className="p-2 rounded-xl bg-linear-to-r from-indigo-950/80 to-blue-950/80 border border-indigo-500/40 flex items-center justify-between gap-2 text-[10px]">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <Award className="w-3.5 h-3.5 text-yellow-300 shrink-0" />
                   <span className="text-slate-200 truncate">Pass Quiz: Earn Certificate</span>
@@ -358,7 +358,7 @@ export default function LeftPanel() {
                       key={p.id}
                       type="button"
                       onClick={() => applyScenarioPreset(p.id)}
-                      className={`min-h-[44px] px-2 py-1.5 rounded-xl border text-center font-mono text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
+                      className={`min-h-11 px-2 py-1.5 rounded-xl border text-center font-mono text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
                         isActive
                           ? 'bg-blue-600/25 border-blue-500 text-blue-200 ring-1 ring-blue-500/60 shadow-md'
                           : 'bg-[#0d1017] border-[#1E2538] hover:border-slate-600 text-slate-300 hover:bg-[#161B28]'
@@ -386,7 +386,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('type')}
-                  className="min-h-[42px] px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   {isTypeModified && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400" />}
                   <span className="text-[9px] font-mono text-slate-400">Class</span>
@@ -400,7 +400,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('rating')}
-                  className="min-h-[42px] px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   {isRatingModified && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400" />}
                   <span className="text-[9px] font-mono text-slate-400">In (Rating)</span>
@@ -414,7 +414,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('nh')}
-                  className="min-h-[42px] px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   <div className="flex items-center justify-between w-full">
                     <span className="text-[9px] font-mono text-slate-400">NH Size</span>
@@ -434,7 +434,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('voltage')}
-                  className="min-h-[42px] px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   {isVoltageModified && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400" />}
                   <span className="text-[9px] font-mono text-slate-400">System Un</span>
@@ -448,10 +448,10 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('breakingCap')}
-                  className="min-h-[42px] px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   <div className="flex items-center justify-between w-full">
-                    <span className="text-[9px] font-mono text-slate-400">Cap I₁</span>
+                    <span className="text-[9px] font-mono text-slate-400">Cap Iâ‚</span>
                     {isAutoI1 && (
                       <span className="text-[8px] font-mono font-extrabold px-1 rounded bg-blue-950 text-blue-300 border border-blue-800">
                         AUTO
@@ -468,7 +468,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('fuseVoltage')}
-                  className="min-h-[42px] px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   <div className="flex items-center justify-between w-full">
                     <span className="text-[9px] font-mono text-slate-400">Un_fuse</span>
@@ -499,7 +499,7 @@ export default function LeftPanel() {
                 ) : (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 )}
-                <span>{systemVoltageV > fuseVoltageRatingV ? 'V_sys > V_fuse (RESTRIKE)' : 'V_sys ≤ V_fuse'}</span>
+                <span>{systemVoltageV > fuseVoltageRatingV ? 'V_sys > V_fuse (RESTRIKE)' : 'V_sys â‰¤ V_fuse'}</span>
               </div>
 
               {/* Fault Breaking Capacity Badge */}
@@ -513,7 +513,7 @@ export default function LeftPanel() {
                 ) : (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 )}
-                <span>{(faultCurrentA / 1000) > breakingCapacitykA ? 'Exceeds I₁ Cap' : 'I_fault ≤ I₁'}</span>
+                <span>{(faultCurrentA / 1000) > breakingCapacitykA ? 'Exceeds Iâ‚ Cap' : 'I_fault â‰¤ Iâ‚'}</span>
               </div>
 
               {/* aM Overload Relay Popover Note Chip */}
@@ -524,7 +524,7 @@ export default function LeftPanel() {
                   className="px-2.5 py-1 rounded-xl bg-amber-950/90 hover:bg-amber-900 border border-amber-700/80 text-amber-300 font-bold flex items-center gap-1 cursor-pointer transition-all"
                 >
                   <Info className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span>aM overload relay required ℹ</span>
+                  <span>aM overload relay required â„¹</span>
                 </button>
               )}
             </div>
@@ -548,11 +548,11 @@ export default function LeftPanel() {
                       ? 'bg-amber-950 text-amber-300 border-amber-800/80'
                       : 'bg-emerald-950 text-emerald-300 border-emerald-800/80'
                   }`}>
-                    {faultMultiple}× In ({faultCurrentA}A)
+                    {faultMultiple}Ã— In ({faultCurrentA}A)
                   </span>
 
                   <span className="text-[9.5px] font-mono text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800/40">
-                    🔥 {elementTempC}°C
+                    ðŸ”¥ {elementTempC}Â°C
                   </span>
                 </div>
               </div>
@@ -581,7 +581,7 @@ export default function LeftPanel() {
               {/* Fault Current Slider */}
               <TouchSlider
                 label="Prospective Fault Current"
-                subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}× In`}
+                subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}Ã— In`}
                 value={faultCurrentA}
                 min={0}
                 max={1000}
@@ -595,8 +595,8 @@ export default function LeftPanel() {
                 onInput={(val) => updateFaultCurrent(val)}
                 onChange={(val) => updateFaultCurrent(val)}
                 presets={[
-                  { label: '1.5×In', value: Math.round(1.5 * fuseRatingA) },
-                  { label: '4.0×In', value: Math.round(4.0 * fuseRatingA) },
+                  { label: '1.5Ã—In', value: Math.round(1.5 * fuseRatingA) },
+                  { label: '4.0Ã—In', value: Math.round(4.0 * fuseRatingA) },
                   { label: '600 A', value: 600 },
                   { label: '1000 A', value: 1000 }
                 ]}
@@ -605,17 +605,17 @@ export default function LeftPanel() {
           </div>
 
           {/* 5. STICKY INJECT FAULT BUTTON (Bottom Anchor with Zero Scrolling) */}
-          <div className="sticky bottom-0 z-20 bg-gradient-to-t from-[#12151E] via-[#12151E]/95 to-transparent pt-3 pb-1 -mx-3 px-3">
+          <div className="sticky bottom-0 z-20 bg-linear-to-t from-[#12151E] via-[#12151E]/95 to-transparent pt-3 pb-1 -mx-3 px-3">
             <button
               type="button"
               onClick={triggerFault}
               disabled={isTerminated || isSimulating}
-              className={`w-full min-h-[52px] sm:min-h-[56px] rounded-2xl font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xl ${
+              className={`w-full min-h-13 sm:min-h-14 rounded-2xl font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xl ${
                 isTerminated
                   ? 'bg-[#1e1518] text-slate-500 border border-slate-800 cursor-not-allowed'
                   : isSimulating
                   ? 'bg-amber-600 text-white animate-pulse'
-                  : 'bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/60 border border-red-400/50 active:scale-[0.98]'
+                  : 'bg-linear-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/60 border border-red-400/50 active:scale-[0.98]'
               }`}
             >
               <Zap className={`w-5 h-5 ${isSimulating ? 'animate-spin' : ''}`} />
@@ -627,7 +627,7 @@ export default function LeftPanel() {
               <button
                 type="button"
                 onClick={resetCircuit}
-                className={`w-full mt-2 min-h-[44px] font-semibold text-xs rounded-xl border flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-md ${
+                className={`w-full mt-2 min-h-11 font-semibold text-xs rounded-xl border flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-md ${
                   isExploded 
                     ? 'bg-red-950 hover:bg-red-900 text-red-200 border-red-700' 
                     : 'bg-[#12151E] hover:bg-[#1E2538] text-emerald-300 border-emerald-800/60'
@@ -670,7 +670,7 @@ export default function LeftPanel() {
                     key={opt.id}
                     type="button"
                     onClick={() => setFuseType(opt.id)}
-                    className={`min-h-[52px] p-2.5 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
+                    className={`min-h-13 p-2.5 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-emerald-950/40 border-emerald-500/60 text-emerald-300 ring-2 ring-[#5B8DEF]/80 shadow-lg scale-[1.02]'
                         : 'bg-[#12151E] border-[#1E2538] hover:border-slate-600 text-slate-300'
@@ -705,7 +705,7 @@ export default function LeftPanel() {
 
             <TouchSlider
               label="Prospective Fault Current"
-              subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}× In`}
+              subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}Ã— In`}
               value={faultCurrentA}
               min={0}
               max={1000}
@@ -722,7 +722,7 @@ export default function LeftPanel() {
               type="button"
               onClick={triggerFault}
               disabled={isTerminated || isSimulating}
-              className="w-full min-h-[56px] rounded-2xl font-bold text-sm bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white shadow-xl flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-14 rounded-2xl font-bold text-sm bg-linear-to-r from-red-600 via-rose-600 to-red-700 text-white shadow-xl flex items-center justify-center gap-2 cursor-pointer"
             >
               <Zap className="w-5 h-5" />
               <span>INJECT FAULT</span>
@@ -791,7 +791,7 @@ export default function LeftPanel() {
       <ActionSheet
         isOpen={activeSheet === 'breakingCap'}
         onClose={() => setActiveSheet(null)}
-        title="Select Rated Breaking Capacity (I₁)"
+        title="Select Rated Breaking Capacity (Iâ‚)"
         subtitle="Typical OEM datasheet maximum short-circuit interrupting capacity"
         options={breakingCapOptions}
         selectedValue={breakingCapacitykA}
@@ -808,7 +808,7 @@ export default function LeftPanel() {
           {
             value: 'understood',
             label: 'Understood - Overload Relay Active',
-            subtext: 'aM fuses only trip for I ≥ 4×In. In real switchboards, a thermal overload relay handles I < 4×In.',
+            subtext: 'aM fuses only trip for I â‰¥ 4Ã—In. In real switchboards, a thermal overload relay handles I < 4Ã—In.',
             badge: 'IEC 60269-2'
           }
         ]}
@@ -819,3 +819,4 @@ export default function LeftPanel() {
     </div>
   );
 }
+

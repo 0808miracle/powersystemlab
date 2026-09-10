@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useCableStore } from '../../store/useCableStore.js';
 import { calculateCableSizing } from '../../core/cable/sizing.js';
 import { BarChart3, AlertTriangle, CheckCircle2, TrendingUp, Sparkles } from 'lucide-react';
@@ -71,7 +71,7 @@ export default function CableVdBarChart() {
             <h3 className="text-xs sm:text-sm font-bold text-slate-100 flex items-center gap-1.5">
               Voltage Drop vs Cable Length
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-950 text-blue-300 border border-blue-800">
-                {areaSqmm} mm² @ {currentA}A
+                {areaSqmm} mmÂ² @ {currentA}A
               </span>
             </h3>
             <p className="text-[11px] text-slate-400">
@@ -129,12 +129,12 @@ export default function CableVdBarChart() {
         <span className={`px-2 py-0.5 rounded-md font-bold text-[10px] ${
           currentResult.isVdExceeded3Percent ? 'bg-red-600 text-white' : 'bg-emerald-600 text-white'
         }`}>
-          {currentResult.isVdExceeded3Percent ? 'FAIL (> 3%)' : 'PASS (≤ 3%)'}
+          {currentResult.isVdExceeded3Percent ? 'FAIL (> 3%)' : 'PASS (â‰¤ 3%)'}
         </span>
       </div>
 
       {/* Interactive Bar Chart Canvas Area */}
-      <div className="relative flex-1 min-h-[220px] sm:min-h-[260px] bg-[#0c101a] rounded-xl border border-[#1e2538] p-3 flex flex-col justify-end pt-8">
+      <div className="relative flex-1 min-h-55 sm:min-h-[260px] bg-[#0c101a] rounded-xl border border-[#1e2538] p-3 flex flex-col justify-end pt-8">
         {/* IEC 3% Limit Reference Line */}
         <div 
           className="absolute left-8 right-3 border-b-2 border-dashed border-red-500 z-10 pointer-events-none transition-all duration-300 flex items-center justify-end"
@@ -183,11 +183,11 @@ export default function CableVdBarChart() {
                   className={`w-full max-w-[28px] rounded-t-lg transition-all duration-300 relative ${
                     isCurrentLength
                       ? isRed 
-                        ? 'bg-gradient-to-t from-red-600 via-rose-500 to-amber-400 ring-2 ring-yellow-400 shadow-lg shadow-red-900/50'
-                        : 'bg-gradient-to-t from-blue-600 via-cyan-500 to-emerald-400 ring-2 ring-yellow-400 shadow-lg shadow-cyan-900/50'
+                        ? 'bg-linear-to-t from-red-600 via-rose-500 to-amber-400 ring-2 ring-yellow-400 shadow-lg shadow-red-900/50'
+                        : 'bg-linear-to-t from-blue-600 via-cyan-500 to-emerald-400 ring-2 ring-yellow-400 shadow-lg shadow-cyan-900/50'
                       : isRed
-                      ? 'bg-gradient-to-t from-red-950 to-red-600/80 hover:brightness-125'
-                      : 'bg-gradient-to-t from-slate-800 to-blue-600/80 hover:brightness-125'
+                      ? 'bg-linear-to-t from-red-950 to-red-600/80 hover:brightness-125'
+                      : 'bg-linear-to-t from-slate-800 to-blue-600/80 hover:brightness-125'
                   }`}
                   style={{ height: `${barHeightPercent}%` }}
                 >
@@ -227,3 +227,4 @@ export default function CableVdBarChart() {
     </div>
   );
 }
+

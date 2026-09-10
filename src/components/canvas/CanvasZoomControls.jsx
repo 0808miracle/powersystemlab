@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useReactFlow } from '@xyflow/react';
 import { Plus, Minus, Maximize, HelpCircle, X } from 'lucide-react';
 
@@ -10,7 +10,7 @@ export default function CanvasZoomControls({ className = '' }) {
     <div className={`absolute bottom-3 right-3 z-20 flex flex-col items-end gap-1.5 pointer-events-auto ${className}`}>
       {/* Interactive Gestures Tooltip (replacing raw static text) */}
       {showInfo && (
-        <div className="mb-1 p-2.5 max-w-[220px] bg-[#121622]/95 border border-[#2B354F] rounded-xl shadow-2xl backdrop-blur-md text-[11px] text-slate-200 animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div className="mb-1 p-2.5 max-w-55 bg-[#121622]/95 border border-[#2B354F] rounded-xl shadow-2xl backdrop-blur-md text-[11px] text-slate-200 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex items-center justify-between gap-1 mb-1 font-bold text-blue-400">
             <span>SLD Touch Gestures</span>
             <button 
@@ -22,9 +22,9 @@ export default function CanvasZoomControls({ className = '' }) {
             </button>
           </div>
           <ul className="space-y-1 text-[10px] text-slate-300">
-            <li>• <b>Pinch:</b> Zoom in / out</li>
-            <li>• <b>Double-tap:</b> Auto-fit diagram</li>
-            <li>• <b>Drag:</b> Pan one-line diagram</li>
+            <li>â€¢ <b>Pinch:</b> Zoom in / out</li>
+            <li>â€¢ <b>Double-tap:</b> Auto-fit diagram</li>
+            <li>â€¢ <b>Drag:</b> Pan one-line diagram</li>
           </ul>
         </div>
       )}
@@ -34,7 +34,7 @@ export default function CanvasZoomControls({ className = '' }) {
         <button
           type="button"
           onClick={() => zoomIn({ duration: 250 })}
-          className="w-11 h-11 rounded-xl bg-[#161B28] hover:bg-[#20293D] active:scale-95 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-[44px]"
+          className="w-11 h-11 rounded-xl bg-[#161B28] hover:bg-[#20293D] active:scale-95 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-11"
           title="Zoom In"
           aria-label="Zoom In"
         >
@@ -45,7 +45,7 @@ export default function CanvasZoomControls({ className = '' }) {
         <button
           type="button"
           onClick={() => zoomOut({ duration: 250 })}
-          className="w-11 h-11 rounded-xl bg-[#161B28] hover:bg-[#20293D] active:scale-95 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-[44px]"
+          className="w-11 h-11 rounded-xl bg-[#161B28] hover:bg-[#20293D] active:scale-95 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-11"
           title="Zoom Out"
           aria-label="Zoom Out"
         >
@@ -56,7 +56,7 @@ export default function CanvasZoomControls({ className = '' }) {
         <button
           type="button"
           onClick={() => fitView({ duration: 350, padding: 0.25 })}
-          className="w-11 h-11 rounded-xl bg-[#161B28] hover:bg-[#20293D] active:scale-95 text-blue-400 hover:text-blue-300 flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-[44px]"
+          className="w-11 h-11 rounded-xl bg-[#161B28] hover:bg-[#20293D] active:scale-95 text-blue-400 hover:text-blue-300 flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-11"
           title="Fit SLD View"
           aria-label="Fit SLD View"
         >
@@ -67,7 +67,7 @@ export default function CanvasZoomControls({ className = '' }) {
         <button
           type="button"
           onClick={() => setShowInfo((prev) => !prev)}
-          className={`w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-[44px] ${
+          className={`w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-11 ${
             showInfo 
               ? 'bg-blue-600 text-white shadow-md' 
               : 'bg-[#161B28] hover:bg-[#20293D] text-slate-400 hover:text-slate-200'
@@ -81,4 +81,5 @@ export default function CanvasZoomControls({ className = '' }) {
     </div>
   );
 }
+
 

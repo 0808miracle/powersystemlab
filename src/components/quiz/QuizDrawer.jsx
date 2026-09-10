@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   HelpCircle, 
@@ -61,10 +61,10 @@ export default function QuizDrawer({ labId }) {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => openQuiz(effectiveLabId)}
-            className="w-full min-h-[52px] bg-gradient-to-r from-[#18233C] via-[#1E2E4E] to-[#18233C] border border-[#3E5280] hover:border-emerald-400/80 rounded-2xl shadow-2xl p-3 flex items-center justify-between text-white transition-all cursor-pointer backdrop-blur-md group"
+            className="w-full min-h-13 bg-linear-to-r from-[#18233C] via-[#1E2E4E] to-[#18233C] border border-[#3E5280] hover:border-emerald-400/80 rounded-2xl shadow-2xl p-3 flex items-center justify-between text-white transition-all cursor-pointer backdrop-blur-md group"
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-linear-to-br from-emerald-500/20 to-blue-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
                 <Award className="w-4 h-4 text-emerald-400" />
               </div>
               <div className="text-left">
@@ -102,7 +102,7 @@ export default function QuizDrawer({ labId }) {
               {/* Drawer Drag Bar & Header */}
               <div className="px-4 sm:px-6 py-3.5 bg-[#141B2D] border-b border-[#212C46] flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500/20 to-emerald-500/20 border border-blue-500/40 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-linear-to-br from-blue-500/20 to-emerald-500/20 border border-blue-500/40 flex items-center justify-center">
                     <Award className="w-5 h-5 text-emerald-400" />
                   </div>
                   <div>
@@ -184,9 +184,9 @@ export default function QuizDrawer({ labId }) {
                               <button
                                 key={optIdx}
                                 onClick={() => selectAnswer(currentQ.id, optIdx)}
-                                className={`w-full min-h-[56px] p-3.5 sm:p-4 rounded-2xl border text-left flex items-center gap-3.5 transition-all cursor-pointer select-none active:scale-[0.99] ${
+                                className={`w-full min-h-14 p-3.5 sm:p-4 rounded-2xl border text-left flex items-center gap-3.5 transition-all cursor-pointer select-none active:scale-[0.99] ${
                                   isSelected
-                                    ? 'bg-gradient-to-r from-blue-950/80 to-[#18233C] border-blue-400 ring-2 ring-blue-500/40 shadow-lg'
+                                    ? 'bg-linear-to-r from-blue-950/80 to-[#18233C] border-blue-400 ring-2 ring-blue-500/40 shadow-lg'
                                     : 'bg-[#121828] border-[#222D46] hover:bg-[#182136] hover:border-slate-500 text-slate-200'
                                 }`}
                               >
@@ -214,7 +214,7 @@ export default function QuizDrawer({ labId }) {
                       <button
                         onClick={prevQuestion}
                         disabled={currentIndex === 0}
-                        className="min-h-[46px] px-4 rounded-xl bg-[#161F33] hover:bg-[#202C48] disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="min-h-11.5 px-4 rounded-xl bg-[#161F33] hover:bg-[#202C48] disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Previous</span>
@@ -227,7 +227,7 @@ export default function QuizDrawer({ labId }) {
                       {currentIndex < totalQuestions - 1 ? (
                         <button
                           onClick={nextQuestion}
-                          className="min-h-[46px] px-5 rounded-xl bg-gradient-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+                          className="min-h-11.5 px-5 rounded-xl bg-linear-to-r from-blue-600 to-[#5B8DEF] hover:from-blue-500 hover:to-blue-600 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
                         >
                           <span>Next</span>
                           <ArrowRight className="w-4 h-4" />
@@ -236,7 +236,7 @@ export default function QuizDrawer({ labId }) {
                         <button
                           onClick={submitQuiz}
                           disabled={!isAllAnswered}
-                          className="min-h-[46px] px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm flex items-center gap-2 transition-all shadow-xl shadow-emerald-950/60 cursor-pointer"
+                          className="min-h-11.5 px-6 rounded-xl bg-linear-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm flex items-center gap-2 transition-all shadow-xl shadow-emerald-950/60 cursor-pointer"
                         >
                           <Sparkles className="w-4 h-4" />
                           <span>Submit Exam</span>
@@ -250,8 +250,8 @@ export default function QuizDrawer({ labId }) {
                     {/* Score Hero Banner */}
                     <div className={`p-6 rounded-3xl border text-center relative overflow-hidden ${
                       passed
-                        ? 'bg-gradient-to-b from-emerald-950/40 via-[#101E25] to-[#0D1520] border-emerald-500/60 shadow-2xl'
-                        : 'bg-gradient-to-b from-rose-950/30 via-[#1C131F] to-[#0D1520] border-rose-500/50 shadow-xl'
+                        ? 'bg-linear-to-b from-emerald-950/40 via-[#101E25] to-[#0D1520] border-emerald-500/60 shadow-2xl'
+                        : 'bg-linear-to-b from-rose-950/30 via-[#1C131F] to-[#0D1520] border-rose-500/50 shadow-xl'
                     }`}>
                       <div className="w-16 h-16 rounded-2xl mx-auto mb-3 flex items-center justify-center bg-black/40 border border-white/10 shadow-inner">
                         {passed ? (
@@ -262,7 +262,7 @@ export default function QuizDrawer({ labId }) {
                       </div>
 
                       <h3 className="text-xl sm:text-2xl font-black text-white mb-1">
-                        {passed ? '🎉 Congratulations! You Passed!' : 'Exam Needs Improvement'}
+                        {passed ? 'ðŸŽ‰ Congratulations! You Passed!' : 'Exam Needs Improvement'}
                       </h3>
                       
                       <div className="flex items-center justify-center gap-2 mt-2 font-mono">
@@ -285,7 +285,7 @@ export default function QuizDrawer({ labId }) {
                         {passed && (
                           <button
                             onClick={openCertModal}
-                            className="min-h-[48px] px-6 bg-gradient-to-r from-[#D4AF37] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm rounded-xl shadow-lg shadow-amber-950/50 flex items-center gap-2 cursor-pointer transition-all active:scale-95"
+                            className="min-h-12 px-6 bg-linear-to-r from-[#D4AF37] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm rounded-xl shadow-lg shadow-amber-950/50 flex items-center gap-2 cursor-pointer transition-all active:scale-95"
                           >
                             <Award className="w-4 h-4" />
                             <span>View & Download Certificate</span>
@@ -293,7 +293,7 @@ export default function QuizDrawer({ labId }) {
                         )}
                         <button
                           onClick={restartQuiz}
-                          className="min-h-[48px] px-5 bg-[#1C253B] hover:bg-[#26334F] text-slate-200 hover:text-white font-bold text-sm rounded-xl border border-[#32436B] flex items-center gap-2 cursor-pointer transition-all active:scale-95"
+                          className="min-h-12 px-5 bg-[#1C253B] hover:bg-[#26334F] text-slate-200 hover:text-white font-bold text-sm rounded-xl border border-[#32436B] flex items-center gap-2 cursor-pointer transition-all active:scale-95"
                         >
                           <RotateCcw className="w-4 h-4" />
                           <span>Retake Quiz (New Questions)</span>
@@ -390,3 +390,4 @@ export default function QuizDrawer({ labId }) {
     </>
   );
 }
+

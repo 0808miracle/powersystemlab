@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import WhyButton from './WhyButton.jsx';
 
 export default function TouchSlider({
@@ -236,7 +236,7 @@ export default function TouchSlider({
                   handleValueUpdate(preset.value);
                   onChangeRef.current?.(preset.value);
                 }}
-                className={`flex-1 py-2 px-3 rounded-xl text-xs font-mono font-semibold border transition-all cursor-pointer whitespace-nowrap min-h-[48px] flex items-center justify-center text-center active:scale-95 ${
+                className={`flex-1 py-2 px-3 rounded-xl text-xs font-mono font-semibold border transition-all cursor-pointer whitespace-nowrap min-h-12 flex items-center justify-center text-center active:scale-95 ${
                   isSelected
                     ? `${colorStyles.badge} font-bold shadow-md ring-2 ring-white/20`
                     : 'bg-[#12151E] text-slate-400 border-[#1E2538] hover:text-slate-200 hover:bg-[#181d2a]'
@@ -251,3 +251,4 @@ export default function TouchSlider({
     </div>
   );
 }
+
