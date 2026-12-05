@@ -91,29 +91,6 @@ export default function StackedWaveformCharts() {
         </div>
       </div>
 
-      {/* DOCKED SHARE ROW: [Share Event (DFR PNG)] + [Share TCC (PNG)] in ONE row right under view tabs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 shrink-0">
-        <button
-          type="button"
-          onClick={handleShareDfr}
-          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-emerald-300 border border-emerald-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-11"
-          title="Share DFR event waveform PNG"
-        >
-          <Share2 className="w-4 h-4 text-emerald-400" />
-          <span className="truncate">Share Event (DFR PNG)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={handleShareTcc}
-          className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1C263C] text-blue-300 border border-blue-600/50 text-xs font-mono font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all active:scale-95 min-h-11"
-          title="View & Share TCC Curve PNG"
-        >
-          <Download className="w-4 h-4 text-blue-400" />
-          <span className="truncate">Share TCC (PNG)</span>
-        </button>
-      </div>
-
       {/* Main Waveform Body */}
       <div className="flex-1 min-h-0 overflow-y-auto space-y-3">
         {(viewMode === 'scope' || viewMode === 'both') && (

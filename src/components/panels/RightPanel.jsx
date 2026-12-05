@@ -4,6 +4,7 @@ import StackedWaveformCharts from '../charts/StackedWaveformCharts.jsx';
 import TccChart from '../charts/TccChart.jsx';
 import GlossaryTerm from '../ui/GlossaryTerm.jsx';
 import ExportReportButton from '../ui/ExportReportButton.jsx';
+import ShareScenarioButton from '../ui/ShareScenarioButton.jsx';
 import { WhyLink } from '../ui/WhyButton.jsx';
 import { 
   Activity, 
@@ -277,6 +278,15 @@ export default function RightPanel() {
                 </span>
               </div>
               <ExportReportButton onGetReportData={getFuseReportData} className="w-auto shrink-0" />
+            </div>
+
+            <div className="pt-1">
+              <div className="rounded-2xl border border-[#1E2538] bg-[#0a0d14] p-2.5 shadow-md">
+                <div className="mb-2 text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  Share final result
+                </div>
+                <ShareScenarioButton className="w-full" />
+              </div>
             </div>
 
             {/* 1. Status Badge Card */}

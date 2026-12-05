@@ -905,24 +905,6 @@ export default function AppShell() {
             </button>
           )}
 
-          {/* Share Scenario Button (Deep-Linked URL with Copy Toast) */}
-          {!isHomeView && (
-            <ShareScenarioButton variant="header" />
-          )}
-
-          {/* Share TCC & Results Card Button */}
-          {!isHomeView && (
-            <button
-              type="button"
-              onClick={() => setShareModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-linear-to-r from-blue-600/30 to-purple-600/30 hover:from-blue-600/50 hover:to-purple-600/50 text-blue-200 border border-blue-500/40 text-xs font-bold cursor-pointer transition-all active:scale-95 shadow-sm"
-              title="Share / Export TCC & Results Card"
-            >
-              <Share2 className="w-3.5 h-3.5 text-[#5B8DEF]" />
-              <span>Card</span>
-            </button>
-          )}
-
           {/* Physics Sound Mute / Unmute Toggle */}
           <button
             type="button"

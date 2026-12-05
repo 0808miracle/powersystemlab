@@ -4,7 +4,6 @@ import { NH_SIZES, FUSE_TYPES, generateFuseEventRecord } from '../../core/fuse/f
 import TouchSlider from '../ui/TouchSlider.jsx';
 import ActionSheet from '../ui/ActionSheet.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
-import ShareScenarioButton from '../ui/ShareScenarioButton.jsx';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   Sliders, 
