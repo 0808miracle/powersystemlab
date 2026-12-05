@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLabStore } from '../../store/useLabStore.js';
 import { useMcbStore } from '../../store/useMcbStore.js';
@@ -10,58 +10,59 @@ import { useRcdStore } from '../../store/useRcdStore.js';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import { useLoadflowStore } from '../../store/useLoadflowStore.js';
 import HomePage from '../home/HomePage.jsx';
-import LeftPanel from '../panels/LeftPanel.jsx';
-import RightPanel from '../panels/RightPanel.jsx';
-import PowerCanvas from '../canvas/PowerCanvas.jsx';
-import McbLeftPanel from '../panels/McbLeftPanel.jsx';
-import McbRightPanel from '../panels/McbRightPanel.jsx';
-import McbPowerCanvas from '../canvas/McbPowerCanvas.jsx';
-import MccbLeftPanel from '../panels/MccbLeftPanel.jsx';
-import MccbRightPanel from '../panels/MccbRightPanel.jsx';
-import MccbPowerCanvas from '../canvas/MccbPowerCanvas.jsx';
-import AcbLeftPanel from '../panels/AcbLeftPanel.jsx';
-import AcbRightPanel from '../panels/AcbRightPanel.jsx';
-import AcbPowerCanvas from '../canvas/AcbPowerCanvas.jsx';
-import RelayLeftPanel from '../panels/RelayLeftPanel.jsx';
-import RelayRightPanel from '../panels/RelayRightPanel.jsx';
-import RelayPowerCanvas from '../canvas/RelayPowerCanvas.jsx';
-import CableLeftPanel from '../panels/CableLeftPanel.jsx';
-import CableRightPanel from '../panels/CableRightPanel.jsx';
-import CablePowerCanvas from '../canvas/CablePowerCanvas.jsx';
-import RcdLeftPanel from '../panels/RcdLeftPanel.jsx';
-import RcdRightPanel from '../panels/RcdRightPanel.jsx';
-import RcdPowerCanvas from '../canvas/RcdPowerCanvas.jsx';
-import SelectivityLeftPanel from '../panels/SelectivityLeftPanel.jsx';
-import SelectivityRightPanel from '../panels/SelectivityRightPanel.jsx';
-import SelectivityCanvas from '../canvas/SelectivityCanvas.jsx';
-import LoadflowLeftPanel from '../panels/LoadflowLeftPanel.jsx';
-import LoadflowRightPanel from '../panels/LoadflowRightPanel.jsx';
-import LoadflowCanvas from '../canvas/LoadflowCanvas.jsx';
-import ShortCircuitLeftPanel from '../panels/ShortCircuitLeftPanel.jsx';
-import ShortCircuitRightPanel from '../panels/ShortCircuitRightPanel.jsx';
-import ShortCircuitCanvas from '../canvas/ShortCircuitCanvas.jsx';
-import MotorLeftPanel from '../panels/MotorLeftPanel.jsx';
-import MotorRightPanel from '../panels/MotorRightPanel.jsx';
-import MotorCanvas from '../canvas/MotorCanvas.jsx';
 import { useMotorStore } from '../../store/useMotorStore.js';
-import TransformerLeftPanel from '../panels/TransformerLeftPanel.jsx';
-import TransformerRightPanel from '../panels/TransformerRightPanel.jsx';
-import TransformerCanvas from '../canvas/TransformerCanvas.jsx';
 import { useTransformerStore } from '../../store/useTransformerStore.js';
-import ArcFlashLeftPanel from '../panels/ArcFlashLeftPanel.jsx';
-import ArcFlashRightPanel from '../panels/ArcFlashRightPanel.jsx';
-import ArcFlashCanvas from '../canvas/ArcFlashCanvas.jsx';
 import { useArcFlashStore } from '../../store/useArcFlashStore.js';
+
+const LeftPanel = lazy(() => import('../panels/LeftPanel.jsx'));
+const RightPanel = lazy(() => import('../panels/RightPanel.jsx'));
+const PowerCanvas = lazy(() => import('../canvas/PowerCanvas.jsx'));
+const McbLeftPanel = lazy(() => import('../panels/McbLeftPanel.jsx'));
+const McbRightPanel = lazy(() => import('../panels/McbRightPanel.jsx'));
+const McbPowerCanvas = lazy(() => import('../canvas/McbPowerCanvas.jsx'));
+const MccbLeftPanel = lazy(() => import('../panels/MccbLeftPanel.jsx'));
+const MccbRightPanel = lazy(() => import('../panels/MccbRightPanel.jsx'));
+const MccbPowerCanvas = lazy(() => import('../canvas/MccbPowerCanvas.jsx'));
+const AcbLeftPanel = lazy(() => import('../panels/AcbLeftPanel.jsx'));
+const AcbRightPanel = lazy(() => import('../panels/AcbRightPanel.jsx'));
+const AcbPowerCanvas = lazy(() => import('../canvas/AcbPowerCanvas.jsx'));
+const RelayLeftPanel = lazy(() => import('../panels/RelayLeftPanel.jsx'));
+const RelayRightPanel = lazy(() => import('../panels/RelayRightPanel.jsx'));
+const RelayPowerCanvas = lazy(() => import('../canvas/RelayPowerCanvas.jsx'));
+const CableLeftPanel = lazy(() => import('../panels/CableLeftPanel.jsx'));
+const CableRightPanel = lazy(() => import('../panels/CableRightPanel.jsx'));
+const CablePowerCanvas = lazy(() => import('../canvas/CablePowerCanvas.jsx'));
+const RcdLeftPanel = lazy(() => import('../panels/RcdLeftPanel.jsx'));
+const RcdRightPanel = lazy(() => import('../panels/RcdRightPanel.jsx'));
+const RcdPowerCanvas = lazy(() => import('../canvas/RcdPowerCanvas.jsx'));
+const SelectivityLeftPanel = lazy(() => import('../panels/SelectivityLeftPanel.jsx'));
+const SelectivityRightPanel = lazy(() => import('../panels/SelectivityRightPanel.jsx'));
+const SelectivityCanvas = lazy(() => import('../canvas/SelectivityCanvas.jsx'));
+const LoadflowLeftPanel = lazy(() => import('../panels/LoadflowLeftPanel.jsx'));
+const LoadflowRightPanel = lazy(() => import('../panels/LoadflowRightPanel.jsx'));
+const LoadflowCanvas = lazy(() => import('../canvas/LoadflowCanvas.jsx'));
+const ShortCircuitLeftPanel = lazy(() => import('../panels/ShortCircuitLeftPanel.jsx'));
+const ShortCircuitRightPanel = lazy(() => import('../panels/ShortCircuitRightPanel.jsx'));
+const ShortCircuitCanvas = lazy(() => import('../canvas/ShortCircuitCanvas.jsx'));
+const MotorLeftPanel = lazy(() => import('../panels/MotorLeftPanel.jsx'));
+const MotorRightPanel = lazy(() => import('../panels/MotorRightPanel.jsx'));
+const MotorCanvas = lazy(() => import('../canvas/MotorCanvas.jsx'));
+const TransformerLeftPanel = lazy(() => import('../panels/TransformerLeftPanel.jsx'));
+const TransformerRightPanel = lazy(() => import('../panels/TransformerRightPanel.jsx'));
+const TransformerCanvas = lazy(() => import('../canvas/TransformerCanvas.jsx'));
+const ArcFlashLeftPanel = lazy(() => import('../panels/ArcFlashLeftPanel.jsx'));
+const ArcFlashRightPanel = lazy(() => import('../panels/ArcFlashRightPanel.jsx'));
+const ArcFlashCanvas = lazy(() => import('../canvas/ArcFlashCanvas.jsx'));
+const CertificatesPage = lazy(() => import('../certificates/CertificatesPage.jsx'));
+const TemplatesPage = lazy(() => import('../templates/TemplatesPage.jsx'));
+const StandardsPage = lazy(() => import('../standards/StandardsPage.jsx'));
+const BlogPage = lazy(() => import('../blog/BlogPage.jsx'));
+const LegalPage = lazy(() => import('./LegalPage.jsx'));
 import BottomSheet from '../ui/BottomSheet.jsx';
 import MobileDrawer from './MobileDrawer.jsx';
 import TourGuide from '../ui/TourGuide.jsx';
 import ShareModal from '../ui/ShareModal.jsx';
 import QuizDrawer from '../quiz/QuizDrawer.jsx';
-import CertificatesPage from '../certificates/CertificatesPage.jsx';
-import TemplatesPage from '../templates/TemplatesPage.jsx';
-import StandardsPage from '../standards/StandardsPage.jsx';
-import BlogPage from '../blog/BlogPage.jsx';
-import LegalPage from './LegalPage.jsx';
 import SeoHead from '../ui/SeoHead.jsx';
 import TccShareModal from '../ui/TccShareModal.jsx';
 import LandscapeLabView from './LandscapeLabView.jsx';
@@ -107,8 +108,73 @@ import {
   MoreHorizontal,
   BookOpen,
   Volume2,
-  VolumeX
+  VolumeX,
+  ExternalLink,
+  ArrowLeft,
+  Search,
+  ShieldAlert,
+  Cable,
+  Radio,
+  Network,
+  Building2,
+  Atom
 } from 'lucide-react';
+
+const LAB_ICON_MAP = {
+  fuse: ShieldCheck,
+  mcb: Cpu,
+  rcd: ShieldAlert,
+  cable: Cable,
+  mccb: Sliders,
+  motor: Gauge,
+  selectivity: Layers,
+  acb: Zap,
+  'short-circuit': Zap,
+  'load-flow': Activity,
+  relay: Radio,
+  transformer: Network,
+  'arc-flash': Flame,
+};
+
+const LIVESIMULATORS_SUITES = [
+  {
+    name: 'Power Electronics Lab',
+    tag: '8 Modules • IEEE 1547',
+    url: 'https://livesimulators.com/lab/power-electronics-lab/',
+    color: '#06b6d4',
+    icon: Cpu,
+  },
+  {
+    name: 'SafeOps UPS Lab',
+    tag: 'Double-Conversion • IEEE 1100',
+    url: 'https://livesimulators.com/lab/safeops-ups/',
+    color: '#10b981',
+    icon: ShieldCheck,
+  },
+  {
+    name: 'ElectroLive Safety Lab',
+    tag: '9 Modules • NFPA 70E',
+    url: 'https://livesimulators.com/lab/electrolive-electrical-safety/',
+    color: '#ef4444',
+    icon: Flame,
+  },
+  {
+    name: 'Mechanical Digital Twins',
+    tag: '12 Modules • API / ASME',
+    url: 'https://mech.livesimulators.com/',
+    color: '#f59e0b',
+    icon: Gauge,
+  },
+];
+
+const LIVESIMULATORS_DEPARTMENTS = [
+  { name: 'Electrical (EE-200)', url: 'https://livesimulators.com/department/electrical/', icon: Zap, color: '#06b6d4' },
+  { name: 'Mechanical (ME-400)', url: 'https://livesimulators.com/department/mechanical/', icon: Cpu, color: '#f59e0b' },
+  { name: 'Instrumentation (CS-300)', url: 'https://livesimulators.com/department/control/', icon: Sliders, color: '#10b981' },
+  { name: 'Civil & Structural (CE-320)', url: 'https://livesimulators.com/department/civil/', icon: Building2, color: '#ec4899' },
+  { name: 'Chemical Process (CH-250)', url: 'https://livesimulators.com/department/chemical/', icon: FlaskConical, color: '#8b5cf6' },
+  { name: 'Semiconductor (PH-500)', url: 'https://livesimulators.com/department/physics/', icon: Atom, color: '#38bdf8' },
+];
 
 export default function AppShell() {
   const mobileNavTab = useLabStore((s) => s.mobileNavTab);
@@ -143,11 +209,14 @@ export default function AppShell() {
   const [mobileRightSheetOpen, setMobileRightSheetOpen] = useState(false);
   const [mobileLabsSheetOpen, setMobileLabsSheetOpen] = useState(false);
   const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
+  const [suitesDropdownOpen, setSuitesDropdownOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [tccShareModalOpen, setTccShareModalOpen] = useState(false);
   const [selectedBlogSlug, setSelectedBlogSlug] = useState(null);
   const [showTripSharePrompt, setShowTripSharePrompt] = useState(false);
   const [tourForceOpen, setTourForceOpen] = useState(false);
+  const [quickSearchOpen, setQuickSearchOpen] = useState(false);
+  const [quickSearchQuery, setQuickSearchQuery] = useState('');
 
   // Performance & Mobile Store
   const lowDataMode = usePerformanceStore((s) => s.lowDataMode);
@@ -159,11 +228,62 @@ export default function AppShell() {
   const [isOffline, setIsOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false);
   const [isLandscape, setIsLandscape] = useState(false);
 
+  // Detect if running inside livesimulators.com iframe (or ?embed=1) vs standalone
+  const [isEmbedded] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('embed') === '1') return true;
+      if (params.get('standalone') === '1') return false;
+      return window.self !== window.top;
+    } catch {
+      return true;
+    }
+  });
+
   const dropdownRef = useRef(null);
+  const suitesDropdownRef = useRef(null);
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
+  const setTheme = useThemeStore((s) => s.setTheme);
   const isAudioMuted = useAudioStore((s) => s.isMuted);
   const toggleAudioMute = useAudioStore((s) => s.toggleMute);
+  const setAudioMuted = useAudioStore((s) => s.setMuted);
+
+  // Ctrl+K / Cmd+K Quick Lab Switcher & Parent LiveSimulators postMessage sync
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setQuickSearchOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
+        setQuickSearchOpen(false);
+      }
+    };
+
+    const onMessage = (e) => {
+      if (!e.data || typeof e.data !== 'object') return;
+      const allowedOrigin =
+        e.origin === window.location.origin ||
+        e.origin === 'https://livesimulators.com' ||
+        e.origin === 'https://www.livesimulators.com' ||
+        e.origin.startsWith('http://localhost');
+      if (!allowedOrigin) return;
+
+      if (e.data.type === 'livesimulators:theme' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+        setTheme(e.data.theme);
+      } else if (e.data.type === 'livesimulators:audio' && typeof e.data.isMuted === 'boolean') {
+        setAudioMuted(e.data.isMuted);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('message', onMessage);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('message', onMessage);
+    };
+  }, [setTheme, setAudioMuted]);
 
   // Free Haptics on tap using navigator.vibrate(10)
   const triggerHaptic = () => {
@@ -174,11 +294,14 @@ export default function AppShell() {
     } catch (e) {}
   };
 
-  // Close desktop dropdown on click outside
+  // Close desktop dropdowns on click outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setDesktopDropdownOpen(false);
+      }
+      if (suitesDropdownRef.current && !suitesDropdownRef.current.contains(e.target)) {
+        setSuitesDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -241,7 +364,7 @@ export default function AppShell() {
       }
       setDeferredPrompt(null);
     } else {
-      alert("To install Power Systems Lab:\n\nâ€¢ On iOS (Safari): Tap the Share icon âŽ‹ and choose 'Add to Home Screen'\nâ€¢ On Android (Chrome): Tap the menu â‹® and select 'Install app' or 'Add to Home screen'");
+      alert("To install Power Systems Lab:\n\n• On iOS (Safari): Tap the Share icon and choose 'Add to Home Screen'\n• On Android (Chrome): Tap the menu (⋮) and select 'Install app' or 'Add to Home screen'");
       setShowInstallBanner(false);
       try { localStorage.setItem('psl_install_dismissed', 'ios_prompted'); } catch (e) {}
     }
@@ -357,7 +480,7 @@ export default function AppShell() {
 
   const handleNavChange = (tab, slug = null) => {
     let cleanTab = tab;
-    if (tab === 'arcflash') cleanTab = 'arcflash_lab';
+    if (tab === 'arcflash' || tab === 'arc-flash') cleanTab = 'arcflash_lab';
     if (tab === 'transformer') cleanTab = 'transformer_lab';
     if (tab === 'motor') cleanTab = 'motor_lab';
     if (tab === 'fuse') cleanTab = 'fuse_lab';
@@ -368,8 +491,8 @@ export default function AppShell() {
     if (tab === 'cable') cleanTab = 'cable_lab';
     if (tab === 'rcd') cleanTab = 'rcd_lab';
     if (tab === 'selectivity') cleanTab = 'selectivity_lab';
-    if (tab === 'loadflow') cleanTab = 'loadflow_lab';
-    if (tab === 'shortcircuit') cleanTab = 'shortcircuit_lab';
+    if (tab === 'loadflow' || tab === 'load-flow') cleanTab = 'loadflow_lab';
+    if (tab === 'shortcircuit' || tab === 'short-circuit') cleanTab = 'shortcircuit_lab';
 
     setMobileNavTab(cleanTab);
     if (cleanTab === 'blog') {
@@ -485,7 +608,7 @@ export default function AppShell() {
     {
       id: 'shortcircuit_lab',
       name: 'Short-Circuit Lab (IEC 60909)',
-      desc: 'Grid Ssc 100-1000MVA, X/R 5-20, Bus1/Bus2/Line 50%, 3ph/LG/LL/LLG, Ik\'\', Ip, Îº chart & Ith',
+      desc: 'Grid Ssc 100-1000MVA, X/R 5-20, Bus1/Bus2/Line 50%, 3ph/LG/LL/LLG, Ik\'\', Ip, κ chart & Ith',
       standard: 'IEC 60909',
       icon: Zap,
       color: 'from-amber-600 to-rose-700',
@@ -505,7 +628,7 @@ export default function AppShell() {
     {
       id: 'fuse_lab',
       name: 'Fuse Lab (IEC 60269)',
-      desc: 'Sub-cycle melting, gG/aM curves, arc quench & IÂ²t let-through',
+      desc: 'Sub-cycle melting, gG/aM curves, arc quench & I²t let-through',
       standard: 'IEC 60269',
       icon: ShieldCheck,
       color: 'from-emerald-600 to-teal-800',
@@ -545,7 +668,7 @@ export default function AppShell() {
     {
       id: 'relay_lab',
       name: 'Relay Lab (IEC 60255 & IEEE)',
-      desc: 'CT Ratios 100/5â€“800/5, Pickup Is, TMS dial, SI/VI/EI/LTI curves & ANSI 51',
+      desc: 'CT Ratios 100/5–800/5, Pickup Is, TMS dial, SI/VI/EI/LTI curves & ANSI 51',
       standard: 'IEC 60255',
       icon: Cpu,
       color: 'from-indigo-600 to-purple-800',
@@ -555,7 +678,7 @@ export default function AppShell() {
     {
       id: 'cable_lab',
       name: 'Cable Sizing Lab (IEC 60364-5-52)',
-      desc: 'Iz current capacity, R=ÏL/A, X=0.08mÎ©/m, %Vd drop vs length & 3% IEC limit',
+      desc: 'Iz current capacity, R=ρL/A, X=0.08mΩ/m, %Vd drop vs length & 3% IEC limit',
       standard: 'IEC 60364',
       icon: Zap,
       color: 'from-blue-600 to-emerald-700',
@@ -565,7 +688,7 @@ export default function AppShell() {
     {
       id: 'rcd_lab',
       name: 'RCD / RCCB Lab (IEC 61008 / 62423)',
-      desc: 'Type AC/A/F/B, Core Balance CT flux Î”Î¦, 30-300mA IÎ”n, human body shock & waveforms',
+      desc: 'Type AC/A/F/B, Core Balance CT flux ΔΦ, 30-300mA IΔn, human body shock & waveforms',
       standard: 'IEC 61008',
       icon: Zap,
       color: 'from-emerald-600 to-teal-700',
@@ -575,7 +698,7 @@ export default function AppShell() {
     {
       id: 'selectivity_lab',
       name: 'Selectivity & Coordination Lab',
-      desc: 'Main Fuse (100A) â†’ MCCB (63A) â†’ MCB (16A) series SLD grading & CTI',
+      desc: 'Main Fuse (100A) → MCCB (63A) → MCB (16A) series SLD grading & CTI',
       standard: 'IEC 60947-2',
       icon: Layers,
       color: 'from-purple-600 to-pink-800',
@@ -585,147 +708,312 @@ export default function AppShell() {
   ];
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-[#080A0F] text-slate-100 overflow-hidden select-none overscroll-none">
+    <div className="flex flex-col h-screen h-dvh w-full bg-[#080d16] text-slate-100 overflow-hidden overscroll-none">
       {/* Dynamic SEO Head and FAQ / Article Schema */}
       <SeoHead currentTab={mobileNavTab} articleSlug={selectedBlogSlug} />
 
-      {/* Top Application Header */}
-      <header className="h-14 bg-[#12151E] border-b border-[#1E2538] flex items-center justify-between px-3 sm:px-4 z-30 shrink-0 pt-safe">
-        {/* Left: Mobile Hamburger / Desktop Brand */}
-        <div className="flex items-center gap-2 sm:gap-3">
+      {/* Top Application Header — Standalone (LiveSimulators aligned) vs Embedded (Compact Workbench Bar) */}
+      <header
+        className={`${
+          isEmbedded
+            ? 'h-11 bg-[#060a13]/95 backdrop-blur-xl border-b border-white/[0.08]'
+            : 'h-14 bg-[#04070e]/90 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_1px_0_rgba(255,255,255,0.04),0_10px_30px_-12px_rgba(0,0,0,0.85)]'
+        } flex items-center justify-between px-3 sm:px-5 z-30 shrink-0 pt-safe`}
+      >
+        {/* Left: Mobile Hamburger / Brand */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Mobile Hamburger Menu Button */}
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
-            className="md:hidden p-2 rounded-xl bg-[#181D2C] text-slate-300 hover:text-white border border-[#2B354F] cursor-pointer min-w-10.5 min-h-10.5 flex items-center justify-center active:scale-95 transition-transform"
+            className="md:hidden p-1.5 rounded-xl bg-white/[0.04] text-slate-300 hover:text-white border border-white/[0.1] cursor-pointer min-w-9 min-h-9 flex items-center justify-center active:scale-95 transition-transform"
             aria-label="Open Labs Menu"
           >
-            <Menu className="w-5 h-5 text-[#5B8DEF]" />
+            <Menu className="w-5 h-5 text-cyan-400" />
           </button>
 
-          {/* Brand Logo & Title */}
-          <div 
-            onClick={() => handleNavChange('home')}
-            className="flex items-center gap-2 cursor-pointer group"
-          >
-            <div className="w-8 h-8 rounded-lg bg-linear-to-br from-[#5B8DEF] to-purple-700 flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform shrink-0">
-              <Zap className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-sm sm:text-base tracking-tight text-white font-sans">
+          {isEmbedded ? (
+            /* Compact Suite Pill when embedded inside livesimulators.com */
+            <button
+              type="button"
+              onClick={() => handleNavChange('home')}
+              className="flex items-center gap-2 cursor-pointer group focus:outline-none min-w-0"
+              title="Power Systems Lab Home"
+            >
+              <div className="w-7 h-7 rounded-lg bg-[#0a1220] border border-cyan-500/35 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400 transition-colors shrink-0">
+                <Zap className="w-3.5 h-3.5 text-cyan-400" />
+              </div>
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="font-display font-bold text-xs sm:text-sm tracking-tight text-white truncate">
                   Power Systems Lab
                 </span>
-                <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-purple-950 text-purple-400 border border-purple-800/50 hidden xs:inline-block">
-                  {isSelectivityLab ? 'Selectivity' : isMccbLab ? 'MCCB' : isMcbLab ? 'MCB' : isFuseLab ? 'Fuse' : '4 Labs Active'}
+                <span className="text-[9px] font-mono uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 hidden xs:inline-block shrink-0">
+                  {isHomeView ? `${TOTAL_LABS} Labs` : currentLabLabel}
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 hidden sm:block">
-                {isSelectivityLab 
-                  ? 'Main Fuse (100A) â†’ MCCB (63A) â†’ MCB (16A) Coordination SLD' 
-                  : isMccbLab
-                  ? 'MCCB Electronic LSI 4-Dial Tuning & TMD Trip Physics'
-                  : isMcbLab 
-                  ? 'MCB Dual-Zone Physics & SLD Simulator' 
-                  : isFuseLab
-                  ? 'High Voltage & Low Voltage Protection Lab'
-                  : 'Interactive IEC Protection & SLD Simulator'}
-              </p>
+            </button>
+          ) : (
+            /* Full LiveSimulators Brand Wordmark when opened standalone */
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div
+                onClick={() => handleNavChange('home')}
+                className="flex items-center gap-2.5 cursor-pointer group shrink-0"
+              >
+                <div className="w-8 h-8 rounded-lg bg-[#0a1220] border border-cyan-500/35 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all shrink-0">
+                  <Activity className="w-4 h-4 text-cyan-400" />
+                </div>
+                <div className="flex flex-col leading-none">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-display text-sm sm:text-base font-extrabold tracking-tight text-white">
+                      LIVE<span className="text-cyan-400">SIMULATORS</span>
+                    </span>
+                    <span className="text-[9px] font-mono uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 hidden sm:inline-block">
+                      {isHomeView ? `Power Systems • ${TOTAL_LABS} Labs` : currentLabLabel}
+                    </span>
+                  </div>
+                  <p className="text-[10px] font-mono tracking-[0.12em] uppercase text-slate-400 hidden sm:block mt-0.5">
+                    {isSelectivityLab
+                      ? 'Main Fuse (100A) → MCCB (63A) → MCB (16A) Coordination SLD'
+                      : isMccbLab
+                      ? 'MCCB Electronic LSI 4-Dial Tuning & TMD Trip Physics'
+                      : isMcbLab
+                      ? 'MCB Dual-Zone Physics & SLD Simulator'
+                      : isFuseLab
+                      ? 'High Voltage & Low Voltage Protection Lab'
+                      : 'Power Systems & Protection Lab'}
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="https://livesimulators.com/"
+                target="_top"
+                rel="noopener noreferrer"
+                className="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-cyan-300 hover:bg-white/[0.05] border border-white/[0.08] transition-colors shrink-0"
+                title="Back to LiveSimulators.com"
+              >
+                <ArrowLeft className="w-3 h-3" />
+                <span>Main Site</span>
+              </a>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Desktop Navigation Tabs with Labs Mega Dropdown */}
-        <div className="hidden md:flex items-center gap-1.5 bg-[#080A0F] p-1 rounded-xl border border-[#1E2538]">
+        <nav className="hidden md:flex items-center gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/[0.08]" aria-label="Power Systems Lab Navigation">
           <button
             type="button"
             onClick={() => handleNavChange('home')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isHomeView 
-                ? 'bg-[#1E2538] text-white shadow-sm' 
-                : 'text-slate-400 hover:text-slate-200'
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+              isHomeView
+                ? 'bg-white/[0.09] text-white font-semibold shadow-sm'
+                : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
             }`}
           >
-            <Home className="w-3.5 h-3.5" />
+            <Home className="w-3.5 h-3.5 text-cyan-400" />
             <span>Home</span>
           </button>
 
-          {/* Mega Dropdown: Labs â–¾ */}
+          {/* Mega Dropdown: Labs ▾ (3-Column Tiered Grid with Per-Lab Icons) */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
-              onClick={() => setDesktopDropdownOpen(!desktopDropdownOpen)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-                !isHomeView 
-                  ? 'bg-[#1E2538] text-[#5B8DEF] font-bold border border-[#2B354F]' 
-                  : 'text-slate-300 hover:text-white hover:bg-[#151924]'
+              onClick={() => {
+                setDesktopDropdownOpen(!desktopDropdownOpen);
+                setSuitesDropdownOpen(false);
+              }}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+                !isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView
+                  ? 'bg-white/[0.09] text-cyan-300 font-semibold border border-cyan-500/30'
+                  : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
               }`}
             >
-              <Grid className="w-3.5 h-3.5 text-[#5B8DEF]" />
-              <span>Labs â–¾</span>
+              <Grid className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Labs</span>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/[0.07] text-slate-300 leading-none">
+                {LABS_CONFIG.length}
+              </span>
+              <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-150 ${desktopDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
-            {/* Mega Dropdown Popup (3 Tiers in Ladder Order) */}
+            {/* 3-Column Mega Dropdown Popup */}
             {desktopDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-95 bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-3 z-50 flex flex-col gap-3 backdrop-blur-xl max-h-[85vh] overflow-y-auto">
-                <div className="flex items-center justify-between pb-1.5 border-b border-[#1E2538]">
-                  <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">
-                    Learning Ladder ({LABS_CONFIG.length} Labs)
-                  </span>
-                  <span className="text-[9.5px] font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800 font-bold">
+              <div className="absolute top-full left-0 mt-2 w-[min(92vw,840px)] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-4 z-50 backdrop-blur-xl max-h-[82vh] overflow-y-auto">
+                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#1E2538]">
+                  <div className="flex items-center gap-2">
+                    <Zap className="w-4 h-4 text-cyan-400" />
+                    <span className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">
+                      Power Systems Learning Ladder ({LABS_CONFIG.length} Interactive Labs)
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-800 font-bold">
                     {completedLabs.length}/{LABS_CONFIG.length} Completed
                   </span>
                 </div>
 
-                {Object.entries(getGroupedLabs()).map(([tierKey, labs]) => {
-                  const tier = LAB_TIERS[tierKey];
-                  return (
-                    <div key={tierKey} className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-1 mb-1">
-                        <span>{tier.title}</span>
-                      </div>
-                      <div className="grid grid-cols-1 gap-1">
-                        {labs.map((lab) => {
-                          const isCurrent = mobileNavTab === lab.id || mobileNavTab === `${lab.id}_lab`;
-                          const isDone = completedLabs.includes(lab.id);
-                          return (
-                            <button
-                              key={lab.id}
-                              type="button"
-                              onClick={() => {
-                                handleNavChange(lab.id);
-                                setDesktopDropdownOpen(false);
-                              }}
-                              className={`w-full text-left px-2.5 py-1.5 rounded-xl flex items-center justify-between transition-all cursor-pointer ${
-                                isCurrent
-                                  ? 'bg-[#1C2336] border border-[#5B8DEF]/60 ring-1 ring-[#5B8DEF]/40'
-                                  : 'hover:bg-[#151924] border border-transparent'
-                              }`}
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <span className={`w-2 h-2 rounded-full shrink-0 ${lab.dotColor}`} />
-                                <span className="text-xs font-mono font-bold text-slate-200 truncate">
-                                  {lab.num} {lab.name}
-                                </span>
-                              </div>
-
-                              <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
-                                {isDone && (
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                                )}
-                                {isCurrent && (
-                                  <span className="text-[9px] px-1.5 py-0.2 rounded bg-blue-950 text-blue-300 border border-blue-800 font-bold">
-                                    Active
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  {Object.entries(getGroupedLabs()).map(([tierKey, labs]) => {
+                    const tier = LAB_TIERS[tierKey];
+                    return (
+                      <div key={tierKey} className="space-y-2">
+                        <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-1.5 pb-1 border-b border-white/[0.06]">
+                          <span>{tier.title}</span>
+                          <span className="text-[9px] text-slate-500">{labs.length} Labs</span>
+                        </div>
+                        <div className="space-y-1">
+                          {labs.map((lab) => {
+                            const normalizedTab = mobileNavTab.replace('_lab', '').replace('shortcircuit', 'short-circuit').replace('loadflow', 'load-flow').replace('arcflash', 'arc-flash');
+                            const isCurrent = normalizedTab === lab.id;
+                            const isDone = completedLabs.includes(lab.id);
+                            const LabIcon = LAB_ICON_MAP[lab.id] || Zap;
+                            return (
+                              <button
+                                key={lab.id}
+                                type="button"
+                                onClick={() => {
+                                  handleNavChange(lab.id);
+                                  setDesktopDropdownOpen(false);
+                                }}
+                                className={`w-full text-left px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                                  isCurrent
+                                    ? 'bg-[#1C2336] border border-cyan-500/60 ring-1 ring-cyan-500/30'
+                                    : 'hover:bg-[#151924] border border-transparent'
+                                }`}
+                              >
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <span
+                                    className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-white/[0.08]"
+                                    style={{ backgroundColor: `${lab.color}18`, color: lab.color }}
+                                  >
+                                    <LabIcon className="w-3.5 h-3.5" />
                                   </span>
-                                )}
-                              </div>
-                            </button>
-                          );
-                        })}
+                                  <div className="min-w-0">
+                                    <div className="text-xs font-mono font-bold text-slate-200 truncate">
+                                      {lab.num} {lab.name}
+                                    </div>
+                                    <div className="text-[10px] font-mono text-slate-400 truncate">
+                                      {lab.standard}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-1 shrink-0 font-mono text-[10px]">
+                                  {isDone && (
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                                  )}
+                                  {isCurrent && (
+                                    <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-bold">
+                                      Active
+                                    </span>
+                                  )}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* All Simulators / LiveSimulators Ecosystem Dropdown */}
+          <div className="relative" ref={suitesDropdownRef}>
+            <button
+              type="button"
+              onClick={() => {
+                setSuitesDropdownOpen(!suitesDropdownOpen);
+                setDesktopDropdownOpen(false);
+              }}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+                suitesDropdownOpen
+                  ? 'bg-white/[0.09] text-white font-semibold'
+                  : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+              }`}
+            >
+              <FlaskConical className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Simulators</span>
+              <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-150 ${suitesDropdownOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {suitesDropdownOpen && (
+              <div className="absolute top-full left-0 mt-2 w-[min(92vw,580px)] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-4 z-50 backdrop-blur-xl max-h-[80vh] overflow-y-auto">
+                <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#1E2538]">
+                  <span className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">
+                    LiveSimulators Platform Suites
+                  </span>
+                  <a
+                    href="https://livesimulators.com/"
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-mono text-cyan-400 hover:underline flex items-center gap-1"
+                  >
+                    <span>All 52+ Simulators</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Industrial Pro Suites */}
+                  <div className="space-y-1.5">
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-1">
+                      Industrial Labs
                     </div>
-                  );
-                })}
+                    {LIVESIMULATORS_SUITES.map((suite) => {
+                      const SuiteIcon = suite.icon;
+                      return (
+                        <a
+                          key={suite.name}
+                          href={suite.url}
+                          target="_top"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-2 rounded-xl hover:bg-[#151924] border border-transparent hover:border-white/[0.08] flex items-center justify-between gap-2 transition-all"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-white/[0.08]"
+                              style={{ backgroundColor: `${suite.color}18`, color: suite.color }}
+                            >
+                              <SuiteIcon className="w-3.5 h-3.5" />
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-xs font-semibold text-slate-200 truncate">{suite.name}</div>
+                              <div className="text-[10px] font-mono text-slate-400 truncate">{suite.tag}</div>
+                            </div>
+                          </div>
+                          <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
+                        </a>
+                      );
+                    })}
+                  </div>
+
+                  {/* 6 Engineering Departments */}
+                  <div className="space-y-1.5">
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-1">
+                      Engineering Departments
+                    </div>
+                    {LIVESIMULATORS_DEPARTMENTS.map((dept) => {
+                      const DeptIcon = dept.icon;
+                      return (
+                        <a
+                          key={dept.name}
+                          href={dept.url}
+                          target="_top"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1.5 rounded-xl hover:bg-[#151924] border border-transparent hover:border-white/[0.08] flex items-center justify-between gap-2 transition-all"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <DeptIcon className="w-3.5 h-3.5 shrink-0" style={{ color: dept.color }} />
+                            <span className="text-xs font-medium text-slate-300 truncate">{dept.name}</span>
+                          </div>
+                          <ExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -734,8 +1022,8 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => handleNavChange('standards')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isStandardsView ? 'bg-[#1E2538] text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+              isStandardsView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
@@ -746,8 +1034,8 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => handleNavChange('blog')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isBlogView ? 'bg-[#1E2538] text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+              isBlogView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
@@ -758,19 +1046,19 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => handleNavChange('templates')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-              isTemplatesView ? 'bg-[#1E2538] text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+              isTemplatesView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
             }`}
           >
             <Layers className="w-3.5 h-3.5 text-purple-400" />
             <span>Guides</span>
           </button>
-        </div>
+        </nav>
 
         {/* Learning Progress Widget in Header */}
         <div 
           onClick={() => handleNavChange('certificates')}
-          className="flex items-center gap-2 sm:gap-3 bg-[#080A0F]/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-[#1E2538] hover:border-amber-500/40 shrink-0 cursor-pointer transition-all"
+          className="hidden lg:flex items-center gap-2 sm:gap-2.5 bg-white/[0.03] px-2.5 py-1 rounded-xl border border-white/[0.08] hover:border-amber-500/40 shrink-0 cursor-pointer transition-all"
           title="Click to view Certification Track"
         >
           {/* Progress Bar & Counter */}
@@ -811,6 +1099,23 @@ export default function AppShell() {
 
         {/* Desktop Header Badges & Actions */}
         <div className="hidden md:flex items-center gap-2">
+          {/* Quick Lab Switcher (Ctrl+K) */}
+          <button
+            type="button"
+            onClick={() => {
+              setQuickSearchQuery('');
+              setQuickSearchOpen(true);
+            }}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.04] text-slate-300 hover:text-white border border-white/[0.08] hover:border-cyan-500/40 text-xs font-mono cursor-pointer transition-all"
+            title="Quick Jump to Lab (Ctrl+K)"
+            aria-label="Quick Jump to Lab"
+          >
+            <Search className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="hidden xl:inline text-[11px] text-slate-400">Jump</span>
+            <kbd className="hidden lg:inline-block px-1 py-0.2 text-[10px] rounded bg-white/[0.06] border border-white/[0.1] text-slate-400">
+              ⌘K
+            </kbd>
+          </button>
           {/* Low Data Mode Toggle (Header Button) */}
           <button
             type="button"
@@ -887,7 +1192,7 @@ export default function AppShell() {
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#080A0F] border border-[#1E2538] text-xs font-mono">
               <span className={`w-2 h-2 rounded-full ${selectivityEval?.isSelective ? 'bg-emerald-400' : 'bg-red-500 animate-pulse'}`} />
               <span className="text-slate-300">
-                {selectivityEval?.isSelective ? 'Selective (âœ“)' : 'Miscoordinated (âš )'}
+                {selectivityEval?.isSelective ? 'Selective (✓)' : 'Miscoordinated (⚠)'}
               </span>
             </div>
           )}
@@ -929,7 +1234,7 @@ export default function AppShell() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-[#080A0F] text-slate-300 hover:text-white border border-[#1E2538] hover:border-slate-600 text-xs cursor-pointer transition-all active:scale-95 min-w-9 min-h-9 flex items-center justify-center"
+            className="p-1.5 rounded-xl bg-white/[0.04] text-slate-300 hover:text-white border border-white/[0.08] hover:border-white/[0.2] text-xs cursor-pointer transition-all active:scale-95 min-w-8.5 min-h-8.5 flex items-center justify-center"
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
             aria-label="Toggle Theme"
           >
@@ -939,6 +1244,20 @@ export default function AppShell() {
               <Moon className="w-4 h-4 text-blue-400" />
             )}
           </button>
+
+          {/* Pop-out to Standalone Fullscreen when inside livesimulators.com iframe */}
+          {isEmbedded && (
+            <a
+              href={typeof window !== 'undefined' ? window.location.pathname + window.location.search.replace(/[?&]embed=1/, '') : '/'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 border border-cyan-500/30 text-[11px] font-mono font-semibold transition-colors"
+              title="Open in Standalone Fullscreen Tab"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">Fullscreen</span>
+            </a>
+          )}
         </div>
 
         {/* Mobile Header Quick Actions */}
@@ -1117,6 +1436,14 @@ export default function AppShell() {
       )}
 
       {/* Main Responsive Body Area */}
+      <Suspense
+        fallback={
+          <div className="flex-1 h-full flex flex-col items-center justify-center gap-3 bg-[#080d16] text-slate-300">
+            <div className="w-8 h-8 rounded-full border-2 border-cyan-500/30 border-t-cyan-400 animate-spin" />
+            <span className="text-xs font-mono text-slate-400">Loading simulation workbench...</span>
+          </div>
+        }
+      >
       {isHomeView ? (
         <div className="flex-1 h-full overflow-y-auto">
           <HomePage onSelectLab={(tab) => handleNavChange(tab)} />
@@ -1430,6 +1757,7 @@ export default function AppShell() {
           }
         />
       )}
+      </Suspense>
 
       {/* Quiz Drawer on all active laboratories */}
       {!isHomeView && !isCertificatesView && (
@@ -1677,8 +2005,82 @@ export default function AppShell() {
       {/* Deep Link Share Toast Notification */}
       <ToastNotification />
 
-      {/* First Visit Educational Disclaimer Banner */}
-      <FirstVisitBanner onViewTerms={() => handleNavChange('standards')} />
+      {/* Quick Lab Switcher Modal (Ctrl+K / Cmd+K) */}
+      {quickSearchOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4"
+          onClick={() => setQuickSearchOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl bg-[#0d1017] border border-white/[0.12] shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-white/[0.08]">
+              <Search className="w-4 h-4 text-cyan-400 shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={quickSearchQuery}
+                onChange={(e) => setQuickSearchQuery(e.target.value)}
+                placeholder="Jump to a Power Systems lab, standard, or guide..."
+                className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setQuickSearchOpen(false)}
+                className="px-1.5 py-0.5 rounded text-[10px] font-mono text-slate-400 bg-white/[0.06] border border-white/[0.1] cursor-pointer"
+              >
+                ESC
+              </button>
+            </div>
+            <div className="max-h-80 overflow-y-auto p-2 space-y-1">
+              {LABS_CONFIG.filter((lab) => {
+                const q = quickSearchQuery.trim().toLowerCase();
+                if (!q) return true;
+                return (
+                  lab.name.toLowerCase().includes(q) ||
+                  lab.shortName.toLowerCase().includes(q) ||
+                  lab.description.toLowerCase().includes(q)
+                );
+              }).map((lab) => {
+                const LabIcon = LAB_ICON_MAP[lab.id] || Zap;
+                return (
+                <button
+                  key={lab.id}
+                  type="button"
+                  onClick={() => {
+                    handleNavChange(lab.id);
+                    setQuickSearchOpen(false);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/[0.06] flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-white/[0.08]"
+                      style={{ backgroundColor: `${lab.color}18`, color: lab.color }}
+                    >
+                      <LabIcon className="w-3.5 h-3.5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono font-bold text-white truncate">
+                        {lab.num} {lab.name}
+                      </div>
+                      <div className="text-[11px] text-slate-400 truncate">
+                        {lab.standard ? `${lab.standard} • ` : ''}{lab.description}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* First Visit Educational Disclaimer Banner (suppressed when embedded inside livesimulators.com) */}
+      {!isEmbedded && <FirstVisitBanner onViewTerms={() => handleNavChange('standards')} />}
     </div>
   );
 }

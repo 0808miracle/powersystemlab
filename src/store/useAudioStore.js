@@ -20,5 +20,12 @@ export const useAudioStore = create((set) => ({
       localStorage.setItem(AUDIO_MUTE_STORAGE_KEY, String(next));
     } catch (e) {}
     return { isMuted: next };
+  }),
+  setMuted: (muted) => set(() => {
+    const next = Boolean(muted);
+    try {
+      localStorage.setItem(AUDIO_MUTE_STORAGE_KEY, String(next));
+    } catch (e) {}
+    return { isMuted: next };
   })
 }));

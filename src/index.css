@@ -4,26 +4,34 @@
 
 @layer base {
   :root {
-    --bg-main: #080A0F;
-    --panel-bg: #12151E;
-    --panel-border: #1E2538;
-    --primary: #5B8DEF;
-    --success: #22C55E;
-    --danger: #EF4444;
-    --warning: #F59E0B;
+    --bg-main: #080d16;
+    --panel-bg: #0f172a;
+    --panel-border: #1e293b;
+    --primary: #06b6d4;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
   }
 
   html {
+    color-scheme: dark;
     font-size: 15px; /* Minimum body readability ≥14px */
     -webkit-text-size-adjust: 100%;
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
   }
 
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg-main: #f8fafc;
+    --panel-bg: #ffffff;
+    --panel-border: #e2e8f0;
+  }
+
   body {
-    background-color: #080A0F;
-    color: #F1F5F9;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #080d16;
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 14px;
     line-height: 1.5;
     overscroll-behavior: none;
@@ -36,7 +44,11 @@
   }
 
   .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  }
+
+  .font-display {
+    font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
   }
 
   /* Visually Hidden Screen Reader & LLM Crawler Utility */
@@ -168,4 +180,324 @@ input[type="range"]::-moz-range-thumb {
 
 .react-flow__attribution {
   display: none !important;
+}
+
+/* ==========================================================================
+   DAYLIGHT / LIGHT MODE OVERRIDES (Universal coverage across all labs & cards)
+   ========================================================================== */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] header {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="light"] footer {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Universal Dark Hex Surfaces -> Daylight Hierarchy */
+/* Base/page dark backgrounds (#04..#0b) -> slate-50 */
+html[data-theme="light"] [class*="bg-[#04"],
+html[data-theme="light"] [class*="bg-[#05"],
+html[data-theme="light"] [class*="bg-[#06"],
+html[data-theme="light"] [class*="bg-[#07"],
+html[data-theme="light"] [class*="bg-[#08"],
+html[data-theme="light"] [class*="bg-[#09"],
+html[data-theme="light"] [class*="bg-[#0a"],
+html[data-theme="light"] [class*="bg-[#0A"]:not([class*="bg-[#0A66C2"]),
+html[data-theme="light"] [class*="bg-[#0b"],
+html[data-theme="light"] [class*="bg-[#0B"] {
+  background-color: #f8fafc !important;
+}
+
+/* Card, panel, modal, drawer dark backgrounds (#0c..#17, slate-9xx) -> crisp white */
+html[data-theme="light"] [class*="bg-[#0c"],
+html[data-theme="light"] [class*="bg-[#0C"],
+html[data-theme="light"] [class*="bg-[#0d"],
+html[data-theme="light"] [class*="bg-[#0D"],
+html[data-theme="light"] [class*="bg-[#0e"],
+html[data-theme="light"] [class*="bg-[#0E"],
+html[data-theme="light"] [class*="bg-[#0f"],
+html[data-theme="light"] [class*="bg-[#0F"],
+html[data-theme="light"] [class*="bg-[#10"]:not([class*="bg-[#10B981"]),
+html[data-theme="light"] [class*="bg-[#11"],
+html[data-theme="light"] [class*="bg-[#12"],
+html[data-theme="light"] [class*="bg-[#13"],
+html[data-theme="light"] [class*="bg-[#14"],
+html[data-theme="light"] [class*="bg-[#15"],
+html[data-theme="light"] [class*="bg-[#16"],
+html[data-theme="light"] [class*="bg-[#17"],
+html[data-theme="light"] [class*="bg-slate-950"],
+html[data-theme="light"] [class*="bg-slate-900"] {
+  background-color: #ffffff !important;
+}
+
+/* Secondary nested chips, pills, controls (#18..#2B, bg-white/[0.*]) -> slate-100 */
+html[data-theme="light"] [class*="bg-[#18"],
+html[data-theme="light"] [class*="bg-[#19"],
+html[data-theme="light"] [class*="bg-[#1a"],
+html[data-theme="light"] [class*="bg-[#1A"],
+html[data-theme="light"] [class*="bg-[#1b"],
+html[data-theme="light"] [class*="bg-[#1B"],
+html[data-theme="light"] [class*="bg-[#1c"],
+html[data-theme="light"] [class*="bg-[#1C"],
+html[data-theme="light"] [class*="bg-[#1d"],
+html[data-theme="light"] [class*="bg-[#1D"]:not([class*="bg-[#1DA1F2"]),
+html[data-theme="light"] [class*="bg-[#1e"],
+html[data-theme="light"] [class*="bg-[#1E"],
+html[data-theme="light"] [class*="bg-[#1f"],
+html[data-theme="light"] [class*="bg-[#20"],
+html[data-theme="light"] [class*="bg-[#22"],
+html[data-theme="light"] [class*="bg-[#23"],
+html[data-theme="light"] [class*="bg-[#24"],
+html[data-theme="light"] [class*="bg-[#25"],
+html[data-theme="light"] [class*="bg-[#26"],
+html[data-theme="light"] [class*="bg-[#28"],
+html[data-theme="light"] [class*="bg-[#29"],
+html[data-theme="light"] [class*="bg-[#2A"],
+html[data-theme="light"] [class*="bg-[#2B"],
+html[data-theme="light"] [class*="bg-white/[0."] {
+  background-color: #f1f5f9 !important;
+}
+
+/* Override dark Tailwind gradients & radial-gradients on sections/cards in Day Mode */
+html[data-theme="light"] section[class*="bg-linear-to-"],
+html[data-theme="light"] section[class*="from-[#"],
+html[data-theme="light"] section[class*="bg-[radial-gradient"] {
+  background-image: none !important;
+  background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] div[class*="via-[#"],
+html[data-theme="light"] div[class*="to-[#"],
+html[data-theme="light"] div[class*="from-[#"],
+html[data-theme="light"] div[class*="bg-[radial-gradient"] {
+  background-image: none !important;
+  background-color: #ffffff !important;
+}
+
+/* Rich Daylight Gradient for Hero Headline ("Breaking Circuits.") */
+html[data-theme="light"] .bg-clip-text.text-transparent {
+  --tw-gradient-from: #1d4ed8 !important;
+  --tw-gradient-via: #0284c7 !important;
+  --tw-gradient-to: #047857 !important;
+}
+
+/* Semantic Dark Tinted 950 Badges -> Soft Daylight Tints */
+html[data-theme="light"] [class*="bg-emerald-950"],
+html[data-theme="light"] [class*="bg-teal-950"] {
+  background-color: #ecfdf5 !important;
+}
+
+html[data-theme="light"] [class*="bg-blue-950"],
+html[data-theme="light"] [class*="bg-cyan-950"] {
+  background-color: #eff6ff !important;
+}
+
+html[data-theme="light"] [class*="bg-amber-950"] {
+  background-color: #fffbeb !important;
+}
+
+html[data-theme="light"] [class*="bg-purple-950"],
+html[data-theme="light"] [class*="bg-indigo-950"] {
+  background-color: #f5f3ff !important;
+}
+
+html[data-theme="light"] [class*="bg-red-950"],
+html[data-theme="light"] [class*="bg-rose-950"] {
+  background-color: #fff1f2 !important;
+}
+
+/* Dark Borders -> Crisp Daylight Borders */
+html[data-theme="light"] [class*="border-[#0"],
+html[data-theme="light"] [class*="border-[#1"],
+html[data-theme="light"] [class*="border-[#2"],
+html[data-theme="light"] [class*="border-white/"],
+html[data-theme="light"] .border-slate-800,
+html[data-theme="light"] .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] [class*="border-emerald-800"],
+html[data-theme="light"] [class*="border-emerald-700"] {
+  border-color: #a7f3d0 !important;
+}
+
+html[data-theme="light"] [class*="border-blue-800"],
+html[data-theme="light"] [class*="border-cyan-800"],
+html[data-theme="light"] [class*="border-cyan-700"] {
+  border-color: #bae6fd !important;
+}
+
+html[data-theme="light"] [class*="border-amber-800"],
+html[data-theme="light"] [class*="border-amber-700"] {
+  border-color: #fde68a !important;
+}
+
+html[data-theme="light"] [class*="border-purple-800"],
+html[data-theme="light"] [class*="border-purple-700"],
+html[data-theme="light"] [class*="border-indigo-800"] {
+  border-color: #ddd6fe !important;
+}
+
+html[data-theme="light"] [class*="border-red-800"],
+html[data-theme="light"] [class*="border-rose-800"] {
+  border-color: #fecdd3 !important;
+}
+
+/* Text Contrast in Daylight Mode (kept in clean standalone rules so no CSS parser drops them) */
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-white:not(button):not(a) {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] button.text-white:not([class*="bg-linear-to-"]):not([class*="bg-gradient-to-"]):not([class*="from-"]):not([class*="bg-cyan-600"]):not([class*="bg-emerald-600"]):not([class*="bg-blue-600"]):not([class*="bg-purple-600"]):not([class*="bg-red-600"]) {
+  color: #0f172a !important;
+}
+
+/* Preserve white text ONLY on actual solid/gradient CTA buttons & badges */
+html[data-theme="light"] button[class*="bg-linear-to-"],
+html[data-theme="light"] button[class*="bg-linear-to-"] *,
+html[data-theme="light"] a[class*="bg-linear-to-"],
+html[data-theme="light"] a[class*="bg-linear-to-"] *,
+html[data-theme="light"] div[class*="bg-linear-to-r"][class*="from-emerald-500"],
+html[data-theme="light"] div[class*="bg-linear-to-r"][class*="from-emerald-500"] *,
+html[data-theme="light"] div[class*="bg-linear-to-r"][class*="from-blue-600"],
+html[data-theme="light"] div[class*="bg-linear-to-r"][class*="from-blue-600"] *,
+html[data-theme="light"] [class*="bg-cyan-600"],
+html[data-theme="light"] [class*="bg-cyan-600"] *,
+html[data-theme="light"] [class*="bg-blue-600"],
+html[data-theme="light"] [class*="bg-blue-600"] *,
+html[data-theme="light"] [class*="bg-emerald-600"],
+html[data-theme="light"] [class*="bg-emerald-600"] *,
+html[data-theme="light"] [class*="bg-red-600"],
+html[data-theme="light"] [class*="bg-red-600"] *,
+html[data-theme="light"] [class*="bg-purple-600"],
+html[data-theme="light"] [class*="bg-purple-600"] * {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .text-\[\#5B8DEF\] {
+  color: #1d4ed8 !important;
+}
+
+html[data-theme="light"] .text-\[\#FDE047\] {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-slate-400,
+html[data-theme="light"] .text-slate-500 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-cyan-200,
+html[data-theme="light"] .text-cyan-300,
+html[data-theme="light"] .text-cyan-400 {
+  color: #0369a1 !important;
+}
+
+html[data-theme="light"] .text-blue-100,
+html[data-theme="light"] .text-blue-200,
+html[data-theme="light"] .text-blue-300,
+html[data-theme="light"] .text-blue-400 {
+  color: #1d4ed8 !important;
+}
+
+html[data-theme="light"] .text-emerald-100,
+html[data-theme="light"] .text-emerald-200,
+html[data-theme="light"] .text-emerald-300,
+html[data-theme="light"] .text-emerald-400,
+html[data-theme="light"] .text-teal-300,
+html[data-theme="light"] .text-teal-400 {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .text-amber-100,
+html[data-theme="light"] .text-amber-200,
+html[data-theme="light"] .text-amber-300,
+html[data-theme="light"] .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] .text-purple-100,
+html[data-theme="light"] .text-purple-200,
+html[data-theme="light"] .text-purple-300,
+html[data-theme="light"] .text-purple-400,
+html[data-theme="light"] .text-indigo-200,
+html[data-theme="light"] .text-indigo-300,
+html[data-theme="light"] .text-indigo-400 {
+  color: #6d28d9 !important;
+}
+
+html[data-theme="light"] .text-red-100,
+html[data-theme="light"] .text-red-200,
+html[data-theme="light"] .text-red-300,
+html[data-theme="light"] .text-red-400,
+html[data-theme="light"] .text-rose-200,
+html[data-theme="light"] .text-rose-300,
+html[data-theme="light"] .text-rose-400 {
+  color: #be123c !important;
+}
+
+/* Interactive Hover States in Daylight Mode */
+html[data-theme="light"] [class*="hover:bg-"]:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] [class*="hover:text-white"]:hover:not([class*="bg-linear-to-"]):not([class*="from-"]) {
+  color: #0f172a !important;
+}
+
+/* Inputs & Controls in Daylight Mode */
+html[data-theme="light"] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] input[type="range"] {
+  background: #cbd5e1 !important;
+}
+
+/* React Flow Daylight Canvas */
+html[data-theme="light"] .react-flow__background {
+  background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .react-flow__controls,
+html[data-theme="light"] .react-flow__controls-button,
+html[data-theme="light"] .react-flow__minimap {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  fill: #334155 !important;
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .react-flow__controls-button:hover {
+  background-color: #f1f5f9 !important;
+  fill: #0f172a !important;
+}
+
+/* Keep oscilloscope screens high-contrast dark in both themes */
+html[data-theme="light"] .bg-scope-screen,
+html[data-theme="light"] .bg-scope-screen * {
+  background-color: #030712 !important;
+  color: #e2e8f0 !important;
 }

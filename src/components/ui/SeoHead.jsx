@@ -31,7 +31,8 @@ export default function SeoHead({ currentTab, selectedArticleSlug = null }) {
             datePublished: '2026-08-24T00:00:00Z',
             publisher: {
               '@type': 'Organization',
-              name: 'Power Systems Lab',
+              name: 'LiveSimulators — Power Systems Lab',
+              url: 'https://livesimulators.com/lab/power-systems-lab/',
               logo: {
                 '@type': 'ImageObject',
                 url: `${window.location.origin}/icon.svg`

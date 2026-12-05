@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -14,10 +14,37 @@ import {
   BookOpen,
   Award,
   Layers,
-  ChevronRight
+  ChevronRight,
+  ShieldCheck,
+  Cpu,
+  ShieldAlert,
+  Cable,
+  Sliders,
+  Gauge,
+  Activity,
+  Radio,
+  Network,
+  Flame,
+  ExternalLink
 } from 'lucide-react';
 import { LABS_CONFIG, LAB_TIERS, getGroupedLabs } from '../../config/labs.config.js';
 import { useLabStore } from '../../store/useLabStore.js';
+
+const LAB_ICON_MAP = {
+  fuse: ShieldCheck,
+  mcb: Cpu,
+  rcd: ShieldAlert,
+  cable: Cable,
+  mccb: Sliders,
+  motor: Gauge,
+  selectivity: Layers,
+  acb: Zap,
+  'short-circuit': Zap,
+  'load-flow': Activity,
+  relay: Radio,
+  transformer: Network,
+  'arc-flash': Flame,
+};
 
 export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab }) {
   const completedLabs = useLabStore((s) => s.completedLabs) || [];
@@ -78,7 +105,7 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
               onClick={() => { onSelectLab('home'); onClose(); }}
               className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-11 cursor-pointer"
             >
-              <Home className="w-4 h-4 text-blue-400" />
+              <Home className="w-4 h-4 text-cyan-400" />
               <span>Home</span>
             </button>
             <button
@@ -86,8 +113,24 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
               onClick={() => { onSelectLab('standards'); onClose(); }}
               className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-11 cursor-pointer"
             >
-              <BookOpen className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>Standards</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { onSelectLab('templates'); onClose(); }}
+              className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-11 cursor-pointer"
+            >
+              <Layers className="w-4 h-4 text-purple-400" />
+              <span>SLD Guides</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { onSelectLab('certificates'); onClose(); }}
+              className="p-2.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-slate-200 flex items-center gap-2 font-bold min-h-11 cursor-pointer"
+            >
+              <Award className="w-4 h-4 text-amber-400" />
+              <span>Certificates</span>
             </button>
           </div>
 
@@ -103,8 +146,10 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
 
                   <div className="space-y-1">
                     {labs.map((lab) => {
-                      const isCurrent = currentLab === lab.id || currentLab === `${lab.id}_lab`;
+                      const normalizedCurrent = currentLab?.replace('_lab', '').replace('shortcircuit', 'short-circuit').replace('loadflow', 'load-flow').replace('arcflash', 'arc-flash');
+                      const isCurrent = normalizedCurrent === lab.id;
                       const isDone = completedLabs.includes(lab.id);
+                      const LabIcon = LAB_ICON_MAP[lab.id] || Zap;
                       return (
                         <button
                           key={lab.id}
@@ -115,32 +160,36 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
                           }}
                           className={`w-full min-h-12 px-3 py-2.5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                             isCurrent
-                              ? 'bg-[#1C2336] border-blue-500/80 text-white ring-1 ring-blue-500/40 shadow-lg'
+                              ? 'bg-[#1C2336] border-cyan-500/80 text-white ring-1 ring-cyan-500/40 shadow-lg'
                               : 'bg-[#12151E] border-[#1E2538] hover:bg-[#181D2C] text-slate-300'
                           }`}
                         >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${lab.dotColor}`} />
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-white/[0.08]"
+                              style={{ backgroundColor: `${lab.color}18`, color: lab.color }}
+                            >
+                              <LabIcon className="w-3.5 h-3.5" />
+                            </span>
                             <div className="min-w-0">
-                              <span className="text-xs font-mono font-bold text-slate-100 block truncate">
+                              <div className="text-xs font-mono font-bold truncate">
                                 {lab.num} {lab.name}
-                              </span>
-                              <span className="text-[9.5px] font-sans text-slate-400 block truncate">
-                                {lab.description}
-                              </span>
+                              </div>
+                              <div className="text-[10px] font-mono text-slate-400 truncate">
+                                {lab.standard || lab.description}
+                              </div>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
+                          <div className="flex items-center gap-1.5 shrink-0">
                             {isDone && (
                               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                             )}
                             {isCurrent && (
-                              <span className="px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800 font-bold text-[9px]">
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-bold">
                                 Active
                               </span>
                             )}
-                            <ChevronRight className="w-4 h-4 text-slate-500" />
                           </div>
                         </button>
                       );
@@ -149,6 +198,36 @@ export default function MobileDrawer({ isOpen, onClose, currentLab, onSelectLab 
                 </div>
               );
             })}
+
+            {/* LiveSimulators Ecosystem Links */}
+            <div className="pt-2 border-t border-[#1E2538] space-y-1.5">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 px-1">
+                All LiveSimulators Suites
+              </div>
+              <div className="grid grid-cols-1 gap-1.5">
+                {[
+                  { name: 'LiveSimulators Platform', url: 'https://livesimulators.com/', tag: '52+ Simulators' },
+                  { name: 'Power Electronics Lab', url: 'https://livesimulators.com/lab/power-electronics-lab/', tag: '8 Modules' },
+                  { name: 'SafeOps UPS Lab', url: 'https://livesimulators.com/lab/safeops-ups/', tag: 'IEEE 1100' },
+                  { name: 'ElectroLive Safety Lab', url: 'https://livesimulators.com/lab/electrolive-electrical-safety/', tag: 'NFPA 70E' },
+                  { name: 'Mechanical Digital Twins', url: 'https://mech.livesimulators.com/', tag: '12 Modules' },
+                ].map((suite) => (
+                  <a
+                    key={suite.name}
+                    href={suite.url}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 rounded-xl bg-[#12151E] hover:bg-[#181D2C] border border-[#1E2538] flex items-center justify-between text-xs transition-colors"
+                  >
+                    <span className="font-semibold text-slate-200">{suite.name}</span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono text-cyan-400">
+                      {suite.tag}
+                      <ExternalLink className="w-3 h-3" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Footer */}

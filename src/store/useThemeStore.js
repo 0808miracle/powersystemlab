@@ -1,19 +1,32 @@
 import { create } from 'zustand';
 
-export const useThemeStore = create((set) => {
-  const savedTheme = typeof window !== 'undefined' ? localStorage.getItem('psl_theme') : null;
-  const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
-
-  // Apply to document immediately
-  if (typeof document !== 'undefined') {
-    if (initialTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-    }
+const applyThemeToDocument = (theme) => {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.setAttribute('data-theme', theme);
+  if (theme === 'dark') {
+    root.classList.add('dark');
+    root.classList.remove('light');
+  } else {
+    root.classList.remove('dark');
+    root.classList.add('light');
   }
+};
+
+export const useThemeStore = create((set) => {
+  const urlTheme =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('theme')
+      : null;
+  const savedTheme = typeof window !== 'undefined' ? localStorage.getItem('psl_theme') : null;
+  const initialTheme =
+    urlTheme === 'light' || urlTheme === 'dark'
+      ? urlTheme
+      : savedTheme === 'light'
+      ? 'light'
+      : 'dark';
+
+  applyThemeToDocument(initialTheme);
 
   return {
     theme: initialTheme,
@@ -21,34 +34,23 @@ export const useThemeStore = create((set) => {
       set((state) => {
         const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
         if (typeof window !== 'undefined') {
-          localStorage.setItem('psl_theme', nextTheme);
+          try {
+            localStorage.setItem('psl_theme', nextTheme);
+          } catch {}
         }
-        if (typeof document !== 'undefined') {
-          if (nextTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-          } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-          }
-        }
+        applyThemeToDocument(nextTheme);
         return { theme: nextTheme };
       });
     },
     setTheme: (theme) => {
+      const normalized = theme === 'light' ? 'light' : 'dark';
       if (typeof window !== 'undefined') {
-        localStorage.setItem('psl_theme', theme);
+        try {
+          localStorage.setItem('psl_theme', normalized);
+        } catch {}
       }
-      if (typeof document !== 'undefined') {
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-          document.documentElement.classList.remove('light');
-        } else {
-          document.documentElement.classList.remove('dark');
-          document.documentElement.classList.add('light');
-        }
-      }
-      set({ theme });
+      applyThemeToDocument(normalized);
+      set({ theme: normalized });
     }
   };
 });

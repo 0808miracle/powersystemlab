@@ -242,11 +242,11 @@ export default function LandscapeLabView({
   };
 
   return (
-    <div className="flex-1 flex overflow-hidden relative w-full h-full">
+    <div className="flex-1 min-h-0 flex overflow-hidden relative w-full h-full">
       {/* ========================================================================= */}
-      {/* 1. DESKTOP 3-PANEL VIEW (Visible on md: screens and above)                */}
+      {/* 1. DESKTOP / TABLET 3-PANEL VIEW (Visible on md: screens and above)       */}
       {/* ========================================================================= */}
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[18.75rem] lg:w-80 shrink-0 h-full z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-64 lg:w-76 xl:w-84 2xl:w-96 shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
         {renderPanelShell({
           panel: leftPanel,
           title: leftTitle,
@@ -257,7 +257,7 @@ export default function LandscapeLabView({
         })}
       </aside>
 
-      <main className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} flex-1 h-full relative overflow-hidden flex-col bg-[#080A0F]`}>
+      <main className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} flex-1 min-w-0 min-h-0 h-full relative overflow-hidden flex-col bg-[#080d16]`}>
         <div className="flex-1 relative overflow-hidden overscroll-contain">
           {canvas}
           {/* Floating Live Teaching Badge */}
@@ -269,7 +269,7 @@ export default function LandscapeLabView({
         </div>
       </main>
 
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-[23.75rem] lg:w-[26.25rem] shrink-0 h-full z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-72 lg:w-[22rem] xl:w-[26rem] 2xl:w-[30rem] shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
         {renderPanelShell({
           panel: rightPanel,
           title: rightTitle,

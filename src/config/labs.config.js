@@ -38,6 +38,7 @@ export const LABS_CONFIG = [
     tierNum: 1,
     color: '#10B981',
     dotColor: 'bg-emerald-400',
+    standard: 'IEC 60269',
     xp: 250,
     description: 'IEC 60269 M-effect diffusion, sub-cycle limiting & let-through energy.'
   },
@@ -51,6 +52,7 @@ export const LABS_CONFIG = [
     tierNum: 1,
     color: '#10B981',
     dotColor: 'bg-emerald-400',
+    standard: 'IEC 60898-1',
     xp: 250,
     description: 'B/C/D curve bimetal thermal & magnetic instantaneous trip.'
   },
@@ -64,6 +66,7 @@ export const LABS_CONFIG = [
     tierNum: 1,
     color: '#10B981',
     dotColor: 'bg-emerald-400',
+    standard: 'IEC 61008',
     xp: 250,
     description: 'Core-balance transformer vector residual current & touch voltage.'
   },
@@ -77,6 +80,7 @@ export const LABS_CONFIG = [
     tierNum: 1,
     color: '#10B981',
     dotColor: 'bg-emerald-400',
+    standard: 'IEC 60364-5-52',
     xp: 300,
     description: 'IEC 60364 k²S² thermal withstand & voltage drop calculation.'
   },
@@ -92,6 +96,7 @@ export const LABS_CONFIG = [
     tierNum: 2,
     color: '#F59E0B',
     dotColor: 'bg-amber-400',
+    standard: 'IEC 60947-2',
     xp: 350,
     description: 'Microprocessor LSI trip unit curves & electronic dial settings.'
   },
@@ -105,6 +110,7 @@ export const LABS_CONFIG = [
     tierNum: 2,
     color: '#F59E0B',
     dotColor: 'bg-amber-400',
+    standard: 'IEC 60034',
     xp: 350,
     description: 'DOL starting inrush, thermal overload class & locked rotor.'
   },
@@ -118,6 +124,7 @@ export const LABS_CONFIG = [
     tierNum: 2,
     color: '#F59E0B',
     dotColor: 'bg-amber-400',
+    standard: 'IEC 60947-2',
     xp: 400,
     description: 'Upstream vs downstream TCC curve overlay & total selectivity limit.'
   },
@@ -131,6 +138,7 @@ export const LABS_CONFIG = [
     tierNum: 2,
     color: '#F59E0B',
     dotColor: 'bg-amber-400',
+    standard: 'IEC 60947-2 Cat B',
     xp: 400,
     description: 'LSIG electronic trip unit, short-time delay & ground fault.'
   },
@@ -146,6 +154,7 @@ export const LABS_CONFIG = [
     tierNum: 3,
     color: '#EF4444',
     dotColor: 'bg-red-400',
+    standard: 'IEC 60909',
     xp: 500,
     description: 'IEC 60909 symmetrical peak ip & breaking current Ik".'
   },
@@ -159,6 +168,7 @@ export const LABS_CONFIG = [
     tierNum: 3,
     color: '#EF4444',
     dotColor: 'bg-red-400',
+    standard: 'IEEE 1547',
     xp: 500,
     description: 'Busbar voltage profile & feeder power flow distribution.'
   },
@@ -172,6 +182,7 @@ export const LABS_CONFIG = [
     tierNum: 3,
     color: '#8B5CF6',
     dotColor: 'bg-purple-400',
+    standard: 'IEC 60255',
     xp: 500,
     description: 'IEC 60255 IDMT standard inverse, extremely inverse & TMS.'
   },
@@ -185,8 +196,9 @@ export const LABS_CONFIG = [
     tierNum: 3,
     color: '#8B5CF6',
     dotColor: 'bg-purple-400',
+    standard: 'IEC 60076',
     xp: 500,
-    description: 'Inrush current restraint, Buchholz Buchholz & thermal withstand.'
+    description: 'Inrush current restraint, Buchholz relay & thermal withstand.'
   },
   {
     num: '13',
@@ -198,6 +210,7 @@ export const LABS_CONFIG = [
     tierNum: 3,
     color: '#EC4899',
     dotColor: 'bg-pink-400',
+    standard: 'IEEE 1584',
     xp: 600,
     description: 'IEEE 1584 incident energy, boundary distance & PPE category.'
   }

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { 
   Zap, 
@@ -23,8 +23,28 @@ import {
   ChevronUp,
   Compass,
   Play,
-  FlaskConical
+  FlaskConical,
+  ShieldAlert,
+  Cable,
+  Radio,
+  Gauge
 } from 'lucide-react';
+
+const LAB_TAB_ICON_MAP = {
+  fuse_lab: ShieldCheck,
+  mcb_lab: Cpu,
+  rcd_lab: ShieldAlert,
+  cable_lab: Cable,
+  mccb_lab: Sliders,
+  motor_lab: Gauge,
+  selectivity_lab: Layers,
+  acb_lab: Zap,
+  shortcircuit_lab: Zap,
+  loadflow_lab: Activity,
+  relay_lab: Radio,
+  transformer_lab: Network,
+  arcflash_lab: Flame,
+};
 import Footer from '../layout/Footer.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
@@ -60,7 +80,7 @@ export default function HomePage({ onSelectLab }) {
   const getWhatsAppShareUrl = (template) => {
     const baseUrl = window.location.origin;
     const templateLink = `${baseUrl}/lab/selectivity?template=${template.id}`;
-    const message = `âš¡ *${template.title}*\nðŸ“ *Standard:* ${template.standard}\nðŸ¢ *Incomer:* ${template.specs.mainIncomer}\nðŸ“Š *Test & Simulate Live:* ${templateLink}`;
+    const message = `⚡ *${template.title}*\nðŸ“ *Standard:* ${template.standard}\nðŸ¢ *Incomer:* ${template.specs.mainIncomer}\nðŸ“Š *Test & Simulate Live:* ${templateLink}`;
     return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
   };
 
@@ -102,7 +122,7 @@ export default function HomePage({ onSelectLab }) {
   const pathLevels = [
     {
       level: 1,
-      name: 'LEVEL 1 â€” FOUNDATION',
+      name: 'LEVEL 1 — FOUNDATION',
       outcome: 'Protect one circuit',
       badgeColor: 'text-emerald-400 bg-emerald-950/90 border-emerald-700/60',
       borderColor: 'border-emerald-500/40',
@@ -110,7 +130,7 @@ export default function HomePage({ onSelectLab }) {
       difficultyLabel: 'FOUNDATION',
       diffBg: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60',
       labs: [
-        { id: 'fuse_lab', num: '01', title: 'Fuse Lab', standard: 'IEC 60269', estTime: '5 min', xp: 100, desc: 'Sub-cycle adiabatic melting, gG/aM curves, and IÂ²t let-through energy.' },
+        { id: 'fuse_lab', num: '01', title: 'Fuse Lab', standard: 'IEC 60269', estTime: '5 min', xp: 100, desc: 'Sub-cycle adiabatic melting, gG/aM curves, and I²t let-through energy.' },
         { id: 'mcb_lab', num: '02', title: 'MCB Lab', standard: 'IEC 60898-1', estTime: '5 min', xp: 100, desc: 'Thermal bimetal & magnetic solenoid instantaneous trip curves (B/C/D).' },
         { id: 'rcd_lab', num: '03', title: 'RCD / RCCB Lab', standard: 'IEC 61008', estTime: '5 min', xp: 100, desc: 'Residual current flux balance CT, 30mA human shock protection.' },
         { id: 'cable_lab', num: '04', title: 'Cable Sizing Lab', standard: 'IEC 60364-5-52', estTime: '5 min', xp: 100, desc: 'Iz thermal capacity, R/X impedance & 3% voltage drop limits.' }
@@ -118,7 +138,7 @@ export default function HomePage({ onSelectLab }) {
     },
     {
       level: 2,
-      name: 'LEVEL 2 â€” INTERMEDIATE',
+      name: 'LEVEL 2 — INTERMEDIATE',
       outcome: 'Coordinate a panel',
       badgeColor: 'text-amber-400 bg-amber-950/90 border-amber-700/60',
       borderColor: 'border-amber-500/40',
@@ -128,13 +148,13 @@ export default function HomePage({ onSelectLab }) {
       labs: [
         { id: 'mccb_lab', num: '05', title: 'MCCB Lab', standard: 'IEC 60947-2', estTime: '10 min', xp: 150, desc: 'Electronic LSI 4-dial tuning (Ir, Isd, tsd, Ii) & TMD trip units.' },
         { id: 'motor_lab', num: '06', title: 'Motor Starting Lab', standard: 'IEC 60034', estTime: '10 min', xp: 150, desc: 'DOL 6-8x inrush, Star-Delta 2-step switching, Soft-Starter & VFD.' },
-        { id: 'selectivity_lab', num: '07', title: 'Selectivity & Grading', standard: 'IEC 60947-2', estTime: '10 min', xp: 150, desc: 'Series Fuse â†’ MCCB â†’ MCB coordination & CTI â‰¥ 0.3s grading.' },
+        { id: 'selectivity_lab', num: '07', title: 'Selectivity & Grading', standard: 'IEC 60947-2', estTime: '10 min', xp: 150, desc: 'Series Fuse → MCCB → MCB coordination & CTI ≥ 0.3s grading.' },
         { id: 'acb_lab', num: '08', title: 'Air Circuit Breaker (ACB)', standard: 'IEC 60947-2 Cat B', estTime: '10 min', xp: 150, desc: 'Category B 50kA Icw short-time withstand, drawout rails & UV coil.' }
       ]
     },
     {
       level: 3,
-      name: 'LEVEL 3 â€” ADVANCED',
+      name: 'LEVEL 3 — ADVANCED',
       outcome: 'Study the whole system',
       badgeColor: 'text-purple-400 bg-purple-950/90 border-purple-700/60',
       borderColor: 'border-purple-500/40',
@@ -142,11 +162,11 @@ export default function HomePage({ onSelectLab }) {
       difficultyLabel: 'ADVANCED',
       diffBg: 'bg-purple-950/80 text-purple-300 border-purple-700/60',
       labs: [
-        { id: 'shortcircuit_lab', num: '09', title: 'Short-Circuit Lab', standard: 'IEC 60909', estTime: '15 min', xp: 200, desc: 'Grid Ssc 100-1000MVA, X/R ratios, Ik\'\', Ip peak & Îº factor charts.' },
+        { id: 'shortcircuit_lab', num: '09', title: 'Short-Circuit Lab', standard: 'IEC 60909', estTime: '15 min', xp: 200, desc: 'Grid Ssc 100-1000MVA, X/R ratios, Ik\'\', Ip peak & κ factor charts.' },
         { id: 'loadflow_lab', num: '10', title: 'Load Flow Lab', standard: 'IEEE 1547', estTime: '15 min', xp: 200, desc: '2-Bus AC power flow, voltage collapse nose curves & line loading.' },
         { id: 'relay_lab', num: '11', title: 'Numerical Relay Lab', standard: 'IEC 60255', estTime: '15 min', xp: 200, desc: 'ANSI 50/51 SI/VI/EI/LTI curves, CT ratios & TMS dial settings.' },
         { id: 'transformer_lab', num: '12', title: 'Transformer Lab', standard: 'IEC 60076', estTime: '15 min', xp: 200, desc: 'Dyn11 0.1-2.5MVA, 2nd harmonic inrush FFT restraint & 87T zone.' },
-        { id: 'arcflash_lab', num: '13', title: 'Arc Flash Lab', standard: 'IEEE 1584', estTime: '15 min', xp: 200, desc: 'Incident energy E (cal/cmÂ²), boundary distances & PPE Cat 1-4.' }
+        { id: 'arcflash_lab', num: '13', title: 'Arc Flash Lab', standard: 'IEEE 1584', estTime: '15 min', xp: 200, desc: 'Incident energy E (cal/cm²), boundary distances & PPE Cat 1-4.' }
       ]
     }
   ];
@@ -158,9 +178,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'cable-lab',
       tab: 'cable_lab',
       title: 'Cable Sizing Lab (IEC 60364-5-52)',
-      badge: 'Level 1 â€¢ Foundation',
+      badge: 'Level 1 • Foundation',
       difficulty: 'FOUNDATION',
-      learning: 'Iz thermal capacity, R=ÏL/A, X=0.08mÎ©/m, live Vd bar chart growth with length, & 3% IEC compliance limit.',
+      learning: 'Iz thermal capacity, R=ρL/A, X=0.08mΩ/m, live Vd bar chart growth with length, & 3% IEC compliance limit.',
       color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
       tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
       accent: '#22C55E'
@@ -169,9 +189,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'fuse-lab',
       tab: 'fuse_lab',
       title: 'Fuse Lab (IEC 60269)',
-      badge: 'Level 1 â€¢ Foundation',
+      badge: 'Level 1 • Foundation',
       difficulty: 'FOUNDATION',
-      learning: 'Sub-cycle adiabatic melting, gG / aM / aR / gS curves, voltage rating & IÂ²t let-through energy.',
+      learning: 'Sub-cycle adiabatic melting, gG / aM / aR / gS curves, voltage rating & I²t let-through energy.',
       color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
       tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
       accent: '#22C55E'
@@ -180,9 +200,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'mcb-lab',
       tab: 'mcb_lab',
       title: 'MCB Lab (IEC 60898-1)',
-      badge: 'Level 1 â€¢ Foundation',
+      badge: 'Level 1 • Foundation',
       difficulty: 'FOUNDATION',
-      learning: 'Compare instantaneous magnetic thresholds: Type B (3â€“5Ã—), Type C (5â€“10Ã—), and Type D (10â€“20Ã— In).',
+      learning: 'Compare instantaneous magnetic thresholds: Type B (3–5×), Type C (5–10×), and Type D (10–20× In).',
       color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
       tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
       accent: '#22C55E'
@@ -191,9 +211,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'rcd-lab',
       tab: 'rcd_lab',
       title: 'RCD / RCCB Lab (IEC 61008 / 62423)',
-      badge: 'Level 1 â€¢ Foundation',
+      badge: 'Level 1 • Foundation',
       difficulty: 'FOUNDATION',
-      learning: 'Type AC / A / F / B residual current detection, 30mAâ€“300mA sensitivity, human body contact shock & Id waveform oscilloscope.',
+      learning: 'Type AC / A / F / B residual current detection, 30mA–300mA sensitivity, human body contact shock & Id waveform oscilloscope.',
       color: 'border-emerald-500/50 hover:border-emerald-400 shadow-emerald-950/30',
       tagColor: 'bg-emerald-950/90 text-emerald-300 border-emerald-700/60 font-bold',
       accent: '#22C55E'
@@ -203,9 +223,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'acb-lab',
       tab: 'acb_lab',
       title: 'ACB Lab (IEC 60947-2 Cat B)',
-      badge: 'Level 2 â€¢ Intermediate',
+      badge: 'Level 2 • Intermediate',
       difficulty: 'INTERMEDIATE',
-      learning: 'In 400Aâ€“2500A, Icw 50kA (1s/3s) withstand, 230V UV coil release, and 3-position Drawout rails.',
+      learning: 'In 400A–2500A, Icw 50kA (1s/3s) withstand, 230V UV coil release, and 3-position Drawout rails.',
       color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
       tagColor: 'bg-amber-950/90 text-amber-300 border-amber-700/60 font-bold',
       accent: '#F59E0B'
@@ -214,7 +234,7 @@ export default function HomePage({ onSelectLab }) {
       id: 'mccb-lab',
       tab: 'mccb_lab',
       title: 'MCCB Lab (IEC 60947-2)',
-      badge: 'Level 2 â€¢ Intermediate',
+      badge: 'Level 2 • Intermediate',
       difficulty: 'INTERMEDIATE',
       learning: 'Electronic LSI dials (Ir, Isd, tsd, Ii), breaking capacities (25-70kA), and Category A/B selectivity.',
       color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
@@ -225,7 +245,7 @@ export default function HomePage({ onSelectLab }) {
       id: 'motor-lab',
       tab: 'motor_lab',
       title: 'Motor Starting Lab (IEC 60034)',
-      badge: 'Level 2 â€¢ Intermediate',
+      badge: 'Level 2 • Intermediate',
       difficulty: 'INTERMEDIATE',
       learning: 'Motor 5-200kW, DOL 6-8x inrush, Star-Delta 2-step profile, SCR Soft-Starter & VFD 1.1x In, upstream cable & breaker glow.',
       color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
@@ -236,9 +256,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'selectivity-lab',
       tab: 'selectivity_lab',
       title: 'Selectivity & Coordination Lab',
-      badge: 'Level 2 â€¢ Intermediate',
+      badge: 'Level 2 • Intermediate',
       difficulty: 'INTERMEDIATE',
-      learning: 'Main Fuse (100A) â†’ Feeder MCCB (63A) â†’ Branch MCB (16A). CTI â‰¥ 0.3s check & auto-coordination.',
+      learning: 'Main Fuse (100A) → Feeder MCCB (63A) → Branch MCB (16A). CTI ≥ 0.3s check & auto-coordination.',
       color: 'border-amber-500/60 hover:border-amber-400 shadow-amber-950/40',
       tagColor: 'bg-amber-950/90 text-amber-300 border-amber-700/60 font-bold',
       accent: '#F59E0B'
@@ -248,9 +268,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'arcflash-lab',
       tab: 'arcflash_lab',
       title: 'Arc Flash Lab (IEEE 1584 / NFPA 70E)',
-      badge: 'Level 3 â€¢ Advanced',
+      badge: 'Level 3 • Advanced',
       difficulty: 'ADVANCED',
-      learning: '208-600V, 1-50kA, clearing time 0.1-1s, working distance 450mm, Box/Open Air, Incident Energy E (cal/cmÂ²), PPE Category 1-4.',
+      learning: '208-600V, 1-50kA, clearing time 0.1-1s, working distance 450mm, Box/Open Air, Incident Energy E (cal/cm²), PPE Category 1-4.',
       color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
       tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
       accent: '#A855F7'
@@ -259,7 +279,7 @@ export default function HomePage({ onSelectLab }) {
       id: 'loadflow-lab',
       tab: 'loadflow_lab',
       title: 'Load Flow Lab (2-Bus AC)',
-      badge: 'Level 3 â€¢ Advanced',
+      badge: 'Level 3 • Advanced',
       difficulty: 'ADVANCED',
       learning: '2-Bus analytical power flow, line R/X impedance, P-V nose curve, reactive compensation & voltage collapse limits.',
       color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
@@ -270,9 +290,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'relay-lab',
       tab: 'relay_lab',
       title: 'Relay Lab (IEC 60255 & IEEE)',
-      badge: 'Level 3 â€¢ Advanced',
+      badge: 'Level 3 • Advanced',
       difficulty: 'ADVANCED',
-      learning: 'CT Ratio 100/5â€“800/5, Pickup Is (0.5â€“2.0x), TMS/TDS (0.05â€“1.0), SI/VI/EI/LTI curves & fault injection.',
+      learning: 'CT Ratio 100/5–800/5, Pickup Is (0.5–2.0x), TMS/TDS (0.05–1.0), SI/VI/EI/LTI curves & fault injection.',
       color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
       tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
       accent: '#A855F7'
@@ -281,9 +301,9 @@ export default function HomePage({ onSelectLab }) {
       id: 'shortcircuit-lab',
       tab: 'shortcircuit_lab',
       title: 'Short-Circuit Lab (IEC 60909)',
-      badge: 'Level 3 â€¢ Advanced',
+      badge: 'Level 3 • Advanced',
       difficulty: 'ADVANCED',
-      learning: 'Grid Ssc (100-1000MVA), X/R ratio (5-20), Bus1/Bus2/Line 50% fault locations, 3ph/LG/LL/LLG types, Ik\'\', Ip peak & Îº chart.',
+      learning: 'Grid Ssc (100-1000MVA), X/R ratio (5-20), Bus1/Bus2/Line 50% fault locations, 3ph/LG/LL/LLG types, Ik\'\', Ip peak & κ chart.',
       color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
       tagColor: 'bg-purple-950/90 text-purple-300 border-purple-700/60 font-bold',
       accent: '#A855F7'
@@ -292,7 +312,7 @@ export default function HomePage({ onSelectLab }) {
       id: 'transformer-lab',
       tab: 'transformer_lab',
       title: 'Transformer Lab (IEC 60076)',
-      badge: 'Level 3 â€¢ Advanced',
+      badge: 'Level 3 • Advanced',
       difficulty: 'ADVANCED',
       learning: '0.1-2.5MVA, %Z 4-6%, Dyn11 vector group, 8-12x inrush current waveform with 2nd harmonic FFT restraint & 87T zone.',
       color: 'border-purple-500/60 hover:border-purple-400 shadow-purple-950/40',
@@ -325,9 +345,14 @@ export default function HomePage({ onSelectLab }) {
     <div className="w-full min-h-full bg-[#080A0F] text-slate-100 selection:bg-[#5B8DEF]/30">
       
       {/* 1. HERO SECTION */}
-      <section className="relative w-full px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16 pb-12 sm:pb-16 border-b border-[#1E2538] overflow-hidden">
-        {/* Ambient background glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-87.5 bg-linear-to-b from-[#5B8DEF]/15 via-blue-950/10 to-transparent blur-3xl pointer-events-none" />
+      <section className="relative w-full px-4 sm:px-6 lg:px-12 pt-6 sm:pt-10 pb-8 sm:pb-10 border-b border-[#1E2538] overflow-hidden">
+        {/* Subtle Engineering Grid + Animated Ambient Glow */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(6,182,212,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(6,182,212,0.04)_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none" />
+        <motion.div
+          animate={{ opacity: [0.35, 0.6, 0.35], scale: [1, 1.06, 1] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-12 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-linear-to-b from-cyan-500/18 via-blue-600/10 to-transparent blur-3xl pointer-events-none"
+        />
 
         <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center">
           {/* Top Badge */}
@@ -337,7 +362,7 @@ export default function HomePage({ onSelectLab }) {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12151E] border border-[#1E2538] text-xs font-mono text-blue-400 mb-6 shadow-lg shadow-black/50"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#5B8DEF]" />
-            <span>Interactive Power System Physics Engine â€¢ 100% Client-Side</span>
+            <span>Interactive Power System Physics Engine • 100% Client-Side</span>
           </motion.div>
 
           {/* Headline */}
@@ -444,7 +469,7 @@ export default function HomePage({ onSelectLab }) {
                     </span>
                   </div>
                   <div className="text-sm sm:text-base font-bold text-white mt-0.5">
-                    {completedLabs.length === TOTAL_LABS ? 'ðŸŽ‰ All Labs Mastered!' : `${completedLabs.length} of ${TOTAL_LABS} Labs Completed`}
+                    {completedLabs.length === TOTAL_LABS ? '🎉 All Labs Mastered!' : `${completedLabs.length} of ${TOTAL_LABS} Labs Completed`}
                   </div>
                 </div>
               </div>
@@ -477,12 +502,17 @@ export default function HomePage({ onSelectLab }) {
       </section>
 
       {/* 2. FEATURE BLOCKS / HIGHLIGHTS */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+      <section className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-4 sm:py-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {featureBlocks.map(({ label, value, tone, icon: Icon }) => (
-            <div
+          {featureBlocks.map(({ label, value, tone, icon: Icon }, idx) => (
+            <motion.div
               key={label}
-              className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-lg ${
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: idx * 0.08, duration: 0.35 }}
+              whileHover={{ y: -3 }}
+              className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-lg transition-shadow hover:shadow-xl ${
                 tone === 'blue'
                   ? 'border-blue-500/30 bg-linear-to-br from-blue-500/10 via-[#111827] to-[#0D121C]'
                   : tone === 'emerald'
@@ -506,13 +536,13 @@ export default function HomePage({ onSelectLab }) {
                   <Icon className="w-5 h-5" />
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
       {/* 3. HOW IT WORKS STRIP */}
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 border-b border-[#1E2538]">
+      <section className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-10 border-b border-[#1E2538]">
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] font-mono font-bold text-[#5B8DEF] uppercase tracking-widest shadow-lg shadow-blue-950/10">
             <Layers className="w-3.5 h-3.5" />
@@ -575,7 +605,7 @@ export default function HomePage({ onSelectLab }) {
       </section>
 
       {/* 4. GUIDED PATH SECTION (Replaces old roadmap) */}
-      <section id="guided-path" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538] bg-linear-to-b from-[#0A0E16] via-[#0B111B] to-[#0A0D14]">
+      <section id="guided-path" className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-12 border-b border-[#1E2538] bg-linear-to-b from-[#0A0E16] via-[#0B111B] to-[#0A0D14]">
         <div className={`${sectionShellClass} p-4 sm:p-5 mb-8`}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
@@ -584,7 +614,7 @@ export default function HomePage({ onSelectLab }) {
                 <span>Protection Learning Path</span>
               </div>
               <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
-                Your Guided Path â€” from Easy to Expert
+                Your Guided Path — from Easy to Expert
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
                 Structured step-by-step from single component physics to multi-bus power system studies.
@@ -618,7 +648,7 @@ export default function HomePage({ onSelectLab }) {
                 </div>
                 <div className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5 self-end sm:self-auto">
                   <span>{lvl.labs.length} Labs</span>
-                  <span>â€¢</span>
+                  <span>•</span>
                   <span className="text-slate-300 font-semibold">{lvl.difficultyLabel}</span>
                 </div>
               </div>
@@ -686,7 +716,7 @@ export default function HomePage({ onSelectLab }) {
                               </span>
                             ) : (
                               <span className="text-[10px] font-mono text-slate-400 bg-[#161B28] border border-[#222B40] px-2 py-0.5 rounded-full">
-                                â—‹ Todo
+                                Todo
                               </span>
                             )}
                           </div>
@@ -715,7 +745,7 @@ export default function HomePage({ onSelectLab }) {
                               +{labConfig.xp} XP
                             </span>
                             <span className="text-slate-400 bg-[#161C2C] px-2 py-0.5 rounded border border-[#232D46] flex items-center gap-1">
-                              <Clock className="w-3 h-3 text-slate-400" /> â± {lab.estTime}
+                              <Clock className="w-3 h-3 text-slate-400" /> {lab.estTime}
                             </span>
                           </div>
 
@@ -772,7 +802,7 @@ export default function HomePage({ onSelectLab }) {
       </section>
 
       {/* 5. SANDBOX SECTION (Existing 13-card rich grid) */}
-      <section id="sandbox-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538]">
+      <section id="sandbox-section" className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-12 border-b border-[#1E2538]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
           <div>
             <div className="text-xs font-bold font-mono text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
@@ -780,7 +810,7 @@ export default function HomePage({ onSelectLab }) {
               <span>Full Engineering Suite</span>
             </div>
             <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
-              Sandbox â€” Explore Any Lab Freely
+              Sandbox — Explore Any Lab Freely
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
               Already know your topic? Jump straight into any of our 13 interactive IEC &amp; IEEE laboratory simulators.
@@ -788,16 +818,21 @@ export default function HomePage({ onSelectLab }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {sandboxCards.map((card) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 sm:gap-5">
+          {sandboxCards.map((card, idx) => {
             const isCompleted = completedLabs.includes(card.tab);
             const timeSpentSecs = labTimeSpent[card.tab] || 0;
             const labConfig = LAB_XP_CONFIG[card.tab] || { xp: 100 };
+            const CardIcon = LAB_TAB_ICON_MAP[card.tab] || Zap;
 
             return (
               <motion.div
                 key={card.id}
-                whileHover={{ y: -3 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: Math.min(idx * 0.03, 0.25), duration: 0.3 }}
+                whileHover={{ y: -4 }}
                 onClick={() => startLab(card.tab)}
                 className={`p-4 sm:p-5 rounded-2xl bg-[#12151E] border relative overflow-hidden group min-h-57.5 transition-all duration-200 cursor-pointer shadow-lg flex flex-col justify-between ${
                   isCompleted
@@ -835,8 +870,14 @@ export default function HomePage({ onSelectLab }) {
                     )}
                   </div>
 
-                  <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#5B8DEF] transition-colors">
+                  <div className="flex items-start gap-2.5 mb-2">
+                    <span
+                      className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-white/[0.08] mt-0.5"
+                      style={{ backgroundColor: `${card.accent}18`, color: card.accent }}
+                    >
+                      <CardIcon className="w-4 h-4" />
+                    </span>
+                    <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-400 transition-colors leading-snug">
                       {card.title}
                     </h3>
                   </div>
@@ -886,7 +927,7 @@ export default function HomePage({ onSelectLab }) {
       </section>
 
       {/* 6. CHALLENGE SCENARIOS (Pre-Built SLD Templates Moved Below Sandbox) */}
-      <section id="challenge-scenarios" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 border-b border-[#1E2538] bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.12),transparent_32%),linear-gradient(180deg,rgba(12,14,22,0.96),rgba(10,12,17,0.95))]">
+      <section id="challenge-scenarios" className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-12 border-b border-[#1E2538] bg-[radial-gradient(circle_at_top,rgba(168,85,247,0.12),transparent_32%),linear-gradient(180deg,rgba(12,14,22,0.96),rgba(10,12,17,0.95))]">
         <div className={`${sectionShellClass} p-4 sm:p-5 mb-8`}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
@@ -895,7 +936,7 @@ export default function HomePage({ onSelectLab }) {
                 <span>System Verification</span>
               </div>
               <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight">
-                Challenge Scenarios â€” Prove Your Skills
+                Challenge Scenarios — Prove Your Skills
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl leading-relaxed">
                 Pre-built contractor single-line diagrams (SLD templates) ready for selectivity testing, fault injection, and site verification. <span className="text-purple-300 font-semibold">Best after Level 2</span>.
@@ -967,7 +1008,7 @@ export default function HomePage({ onSelectLab }) {
       </section>
 
       {/* 7. STANDARDS & CONCEPTS COMPLIANCE BAR */}
-      <section id="standards-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538] bg-linear-to-b from-[#0A1017] via-[#0B1019] to-[#0A0D14]">
+      <section id="standards-section" className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-10 border-b border-[#1E2538] bg-linear-to-b from-[#0A1017] via-[#0B1019] to-[#0A0D14]">
         <div className={`${sectionShellClass} p-4 sm:p-5 mb-6`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -995,14 +1036,14 @@ export default function HomePage({ onSelectLab }) {
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span className="font-mono font-bold text-slate-200">{std.code}</span>
-              <span className="text-slate-500 text-[11px] hidden sm:inline">â€¢ {std.title}</span>
+              <span className="text-slate-500 text-[11px] hidden sm:inline">• {std.title}</span>
             </div>
           ))}
         </div>
       </section>
 
       {/* 8. ENGINEERING BLOG & ARTICLES PREVIEW */}
-      <section id="articles-section" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-[#1E2538] bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),transparent_30%),linear-gradient(180deg,rgba(11,14,23,0.96),rgba(8,11,17,0.96))]">
+      <section id="articles-section" className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-10 border-b border-[#1E2538] bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),transparent_30%),linear-gradient(180deg,rgba(11,14,23,0.96),rgba(8,11,17,0.96))]">
         <div className={`${sectionShellClass} p-4 sm:p-5 mb-6`}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
