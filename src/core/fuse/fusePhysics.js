@@ -5,7 +5,7 @@
  * and conventional fusing checks.
  */
 
-import fuseDataJson from './iec60269-gG.json' with { type: 'json' };
+import { getBreakingResult } from './voltageEffect.js';
 
 export const FUSE_CATALOG = fuseDataJson.fuses;
 export const FUSE_TYPES = fuseDataJson.fuseTypes;
@@ -45,8 +45,9 @@ export function getCurvePointsForType(ratingA, fuseType = 'gG') {
 export function getPreArcingTime(currentA, ratingA, fuseType = 'gG') {
   const I = Number(currentA);
   const In = Number(ratingA);
+  if (!Number.isFinite(I) || !Number.isFinite(In) || I <= 0 || In <= 0) return Infinity;
   const fuse = getFuseByRating(In);
-  if (!fuse || I <= 0) return Infinity;
+  if (!fuse) return Infinity;
 
   // 1. TYPE aM: Partial Range Motor Circuit
   // For I < 4 * In, return Infinity (does NOT melt on overloads)
@@ -82,6 +83,19 @@ export function getPreArcingTime(currentA, ratingA, fuseType = 'gG') {
 
   // If current is below the lowest gate point
   if (I <= normPoints[0].I) {
+    // Extrapolate from first two points if possible, else clamp to first gate time
+    if (normPoints.length >= 2 && normPoints[0].I > 0 && normPoints[1].I > normPoints[0].I) {
+      const p1 = normPoints[0];
+      const p2 = normPoints[1];
+      const logI = Math.log10(I);
+      const logI1 = Math.log10(p1.I);
+      const logI2 = Math.log10(p2.I);
+      const logT1 = Math.log10(p1.t);
+      const logT2 = Math.log10(p2.t);
+      const slope = (logT2 - logT1) / (logI2 - logI1);
+      const logT = logT1 + slope * (logI - logI1);
+      return Math.max(p1.t, Math.pow(10, logT));
+    }
     return normPoints[0].t;
   }
 
@@ -144,9 +158,10 @@ export function updateThermal(I, In, dt, state, fuseType = 'gG') {
   }
 
   const preArcingSec = getPreArcingTime(currentI, ratingIn, fuseType);
+  const fuse = getFuseByRating(ratingIn);
+  const preArcI2t = (fuse && Number.isFinite(fuse.preArcingI2t)) ? fuse.preArcingI2t : (Math.pow(ratingIn, 2) * 10);
   const ambientTemp = 25;
-  const meltTempThreshold = 300; // Melting threshold
-  const deltaTempToMelt = meltTempThreshold - ambientTemp; // 275 °C
+  const meltTempThreshold = 300;
 
   let newTemp = currentState.temp;
   let newEnergy = currentState.energy + (currentI * currentI * timeStep);
@@ -154,20 +169,22 @@ export function updateThermal(I, In, dt, state, fuseType = 'gG') {
   let isMelted = false;
 
   if (!isFinite(preArcingSec) || preArcingSec > 3600) {
-    // Non-melting zone
+    // Non-melting zone: equilibrium temp with cooling
     const targetEquilibriumTemp = ambientTemp + Math.pow(currentI / ratingIn, 2) * (fuseType === 'aM' ? 35 : 45);
     const thermalTimeConstant = 60.0;
     newTemp += ((targetEquilibriumTemp - newTemp) / thermalTimeConstant) * timeStep;
     newTemp = Math.min(115, Math.max(ambientTemp, newTemp));
     isMelted = false;
+    // reset energy accumulation in non-melting zone
+    newEnergy = Math.max(0, newEnergy * 0.99);
   } else {
-    // Active heating toward melting point
-    const rateDegPerSec = deltaTempToMelt / Math.max(0.0001, preArcingSec);
-    newTemp += rateDegPerSec * timeStep;
-
-    if (newTemp >= meltTempThreshold) {
+    // Active heating: melt when accumulated I²t reaches pre-arcing I²t
+    if (newEnergy >= preArcI2t) {
       newTemp = meltTempThreshold;
       isMelted = true;
+    } else {
+      const progress = Math.min(1, newEnergy / preArcI2t);
+      newTemp = ambientTemp + progress * (meltTempThreshold - ambientTemp);
     }
   }
 
@@ -416,10 +433,11 @@ export function generateFuseEventRecord({
   fuseRatingA = 32,
   fuseType = 'gG',
   systemVoltageV = 400,
-  fuseVoltageRatingV = 400,
-  xrRatio = 5.0,
-  powDeg = 90
-}) {
+   fuseVoltageRatingV = 400,
+   xrRatio = 5.0,
+   powDeg = 90,
+   breakingCapacityA = 120000
+ }) {
   const faultI = Number(faultCurrentA);
   const fuseIn = Number(fuseRatingA);
   const loadI = Number(loadCurrentA);
@@ -443,7 +461,7 @@ export function generateFuseEventRecord({
   const Vpk = sysV * Math.SQRT2;
   const arcVpk = regime === 'CURRENT LIMITING' ? Math.round(Vpk * 3.8) : Math.round(Vpk * 1.5);
 
-  const prospectivePeak = Math.round(faultI * Math.SQRT2);
+   const breaking = getBreakingResult(sysV, fuseV, faultI, breakingCapacityA);
   const letThroughPeak = regime === 'CURRENT LIMITING' 
     ? Math.round(prospectivePeak * Math.min(0.75, Math.sqrt((t_melt * 1000) / 10))) 
     : prospectivePeak;
@@ -470,8 +488,9 @@ export function generateFuseEventRecord({
     regime,
     arcVpk,
     letThroughPeak,
-    prospectivePeak,
-    isEquilibrium
+     prospectivePeak,
+     breakingResult: breaking,
+     isEquilibrium
   };
 }
 
