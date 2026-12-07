@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLabStore } from '../../store/useLabStore.js';
 import { NH_SIZES, FUSE_TYPES, generateFuseEventRecord } from '../../core/fuse/fusePhysics.js';
 import TouchSlider from '../ui/TouchSlider.jsx';
@@ -138,8 +138,8 @@ export default function LeftPanel() {
   // Option definitions for sheets/popovers
   const fuseTypeOptions = [
     { id: 'gG', label: 'gG - General Cable', badge: 'Full Range', subtext: 'Protects cables & lines against all overloads and short circuits.' },
-    { id: 'aM', label: 'aM - Motor Inrush', badge: 'Partial (â‰¥4Ã—In)', subtext: 'Designed for motor starting inrush; requires external overload relay.' },
-    { id: 'aR', label: 'aR / gR - Ultra-Fast', badge: '10Ã— Speed', subtext: 'Sub-cycle semiconductor protection for IGBTs & thyristors.' },
+    { id: 'aM', label: 'aM - Motor Inrush', badge: 'Partial (≥4×In)', subtext: 'Designed for motor starting inrush; requires external overload relay.' },
+    { id: 'aR', label: 'aR / gR - Ultra-Fast', badge: '10× Speed', subtext: 'Sub-cycle semiconductor protection for IGBTs & thyristors.' },
     { id: 'gS', label: 'gS - Semiconductor', badge: 'Balanced', subtext: 'Combines full-range cable protection with semiconductor speed.' }
   ];
 
@@ -157,7 +157,7 @@ export default function LeftPanel() {
     value: nh.id,
     label: `NH${nh.id} (${nh.name})`,
     subtext: `Rated for up to ${nh.maxRatingA}A continuous load`,
-    badge: `â‰¤${nh.maxRatingA}A`
+    badge: `≤${nh.maxRatingA}A`
   }));
 
   const systemVoltageOptions = [
@@ -271,11 +271,11 @@ export default function LeftPanel() {
           fuseVoltageRatingV
         });
 
-        const cableK2S2 = 82656; // 2.5mmÂ² Cu PVC cable withstand
+        const cableK2S2 = 82656; // 2.5mm² Cu PVC cable withstand
         const isCableProtected = rec.I2t_total <= cableK2S2;
 
         return (
-          <div className="p-3 bg-[#0a0d14] border-b border-[#1E2538] space-y-2 font-mono shrink-0">
+          <div className="p-2 bg-[#0a0d14] border-b border-[#1E2538] space-y-1.5 font-mono shrink-0">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
                 <Activity className="w-3.5 h-3.5 text-blue-400" />
@@ -294,15 +294,47 @@ export default function LeftPanel() {
               <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
                 <span className="text-[9px] text-slate-400 block font-sans">Predicted Trip (t_pred)</span>
                 <span className="font-bold text-slate-100">
-                  {rec.isEquilibrium ? 'âˆž (No Trip)' : `${rec.preArcingTimeMs} ms (${rec.t_melt}s)`}
+                  {rec.isEquilibrium ? '∞ (No Trip)' : `${rec.preArcingTimeMs} ms (${rec.t_melt}s)`}
                 </span>
               </div>
 
               <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
-                <span className="text-[9px] text-slate-400 block font-sans">Cable Withstand (kÂ²SÂ²)</span>
+                <span className="text-[9px] text-slate-400 block font-sans">Cable Withstand (k²S²)</span>
                 <span className={`font-bold ${isCableProtected ? 'text-emerald-400' : 'text-red-400'}`}>
-                  {isCableProtected ? 'PASS âœ“' : 'FAIL âš ï¸'} ({rec.I2t_total.toLocaleString()} AÂ²s)
+                  {isCableProtected ? 'PASS ✓' : 'FAIL ⚠'} ({rec.I2t_total.toLocaleString()} A²s)
                 </span>
+              </div>
+            </div>
+
+            {/* 1-Click Guided Physics Experiments */}
+            <div className="pt-1">
+              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                Guided Experiments
+              </span>
+              <div className="grid grid-cols-2 gap-1 text-[10px] font-mono">
+                {[
+                  { label: '1. Hold 1.15×In', type: 'gG', r: 32, v: 400, fv: 400, f: 37, desc: 'Safe non-fusing equilibrium' },
+                  { label: '2. M-Effect 5×In', type: 'gG', r: 32, v: 400, fv: 400, f: 160, desc: 'Thermal melting regime' },
+                  { label: '3. Limit 20kA', type: 'gG', r: 32, v: 400, fv: 400, f: 20000, desc: 'Sub-cycle current limiting' },
+                  { label: '4. Explode 690V', type: 'gG', r: 32, v: 690, fv: 400, f: 500, desc: 'Voltage rating exceeded' },
+                ].map((exp) => (
+                  <button
+                    key={exp.label}
+                    type="button"
+                    title={exp.desc}
+                    onClick={() => {
+                      resetCircuit();
+                      setFuseType(exp.type);
+                      updateFuseSetup('fuseRatingA', exp.r);
+                      updateFuseSetup('systemVoltageV', exp.v);
+                      updateFuseSetup('fuseVoltageRatingV', exp.fv);
+                      updateFaultCurrent(exp.f);
+                    }}
+                    className="px-2 py-1.5 rounded-lg bg-[#12151E] hover:bg-[#1E2538] border border-[#1E2538] hover:border-cyan-500/40 text-slate-300 hover:text-white text-left font-semibold truncate cursor-pointer transition-colors"
+                  >
+                    {exp.label}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -338,9 +370,9 @@ export default function LeftPanel() {
         /* ========================================================================= */
         /* SMART COMPACT REDESIGNED LAYOUT (Fits in 100vh with Zero Scroll)           */
         /* ========================================================================= */
-        <div className="flex-1 p-3 space-y-3 flex flex-col justify-between">
+        <div className="flex-1 p-2.5 space-y-2 flex flex-col justify-between overflow-y-auto">
           
-          <div className="space-y-3">
+          <div className="space-y-2">
             
             {/* 1. SCENARIO PRESET ROW (44px chips) */}
             <div>
@@ -498,7 +530,7 @@ export default function LeftPanel() {
                 ) : (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 )}
-                <span>{systemVoltageV > fuseVoltageRatingV ? 'V_sys > V_fuse (RESTRIKE)' : 'V_sys â‰¤ V_fuse'}</span>
+                <span>{systemVoltageV > fuseVoltageRatingV ? 'V_sys > V_fuse (RESTRIKE)' : 'V_sys ≤ V_fuse'}</span>
               </div>
 
               {/* Fault Breaking Capacity Badge */}
@@ -512,7 +544,7 @@ export default function LeftPanel() {
                 ) : (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 )}
-                <span>{(faultCurrentA / 1000) > breakingCapacitykA ? 'Exceeds Iâ‚ Cap' : 'I_fault â‰¤ Iâ‚'}</span>
+                <span>{(faultCurrentA / 1000) > breakingCapacitykA ? 'Exceeds Iâ‚ Cap' : 'I_fault ≤ Iâ‚'}</span>
               </div>
 
               {/* aM Overload Relay Popover Note Chip */}
@@ -547,11 +579,11 @@ export default function LeftPanel() {
                       ? 'bg-amber-950 text-amber-300 border-amber-800/80'
                       : 'bg-emerald-950 text-emerald-300 border-emerald-800/80'
                   }`}>
-                    {faultMultiple}Ã— In ({faultCurrentA}A)
+                    {faultMultiple}× In ({faultCurrentA}A)
                   </span>
 
                   <span className="text-[9.5px] font-mono text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800/40">
-                    ðŸ”¥ {elementTempC}Â°C
+                    ðŸ”¥ {elementTempC}°C
                   </span>
                 </div>
               </div>
@@ -580,7 +612,7 @@ export default function LeftPanel() {
               {/* Fault Current Slider */}
               <TouchSlider
                 label="Prospective Fault Current"
-                subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}Ã— In`}
+                subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}× In`}
                 value={faultCurrentA}
                 min={0}
                 max={1000}
@@ -594,8 +626,8 @@ export default function LeftPanel() {
                 onInput={(val) => updateFaultCurrent(val)}
                 onChange={(val) => updateFaultCurrent(val)}
                 presets={[
-                  { label: '1.5Ã—In', value: Math.round(1.5 * fuseRatingA) },
-                  { label: '4.0Ã—In', value: Math.round(4.0 * fuseRatingA) },
+                  { label: '1.5×In', value: Math.round(1.5 * fuseRatingA) },
+                  { label: '4.0×In', value: Math.round(4.0 * fuseRatingA) },
                   { label: '600 A', value: 600 },
                   { label: '1000 A', value: 1000 }
                 ]}
@@ -704,7 +736,7 @@ export default function LeftPanel() {
 
             <TouchSlider
               label="Prospective Fault Current"
-              subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}Ã— In`}
+              subtitle={`Multiple: ${(faultCurrentA / fuseRatingA).toFixed(1)}× In`}
               value={faultCurrentA}
               min={0}
               max={1000}
@@ -807,7 +839,7 @@ export default function LeftPanel() {
           {
             value: 'understood',
             label: 'Understood - Overload Relay Active',
-            subtext: 'aM fuses only trip for I â‰¥ 4Ã—In. In real switchboards, a thermal overload relay handles I < 4Ã—In.',
+            subtext: 'aM fuses only trip for I ≥ 4×In. In real switchboards, a thermal overload relay handles I < 4×In.',
             badge: 'IEC 60269-2'
           }
         ]}

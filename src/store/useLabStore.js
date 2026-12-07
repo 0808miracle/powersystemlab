@@ -6,6 +6,7 @@ import {
   checkConventional, 
   getFuseByRating, 
   simulateFuseTransients,
+  generateFuseEventRecord,
   getComparisonMatrix,
   NH_SIZES,
   FUSE_TYPES
@@ -207,6 +208,8 @@ export const useLabStore = create((set, get) => {
 
   return {
     // Learning Progress State (localStorage backed)
+    powDeg: 90,
+    setPowDeg: (deg) => set({ powDeg: Number(deg) }),
     completedLabs: persisted.completedLabs,
     injectedLabs: persisted.injectedLabs,
     xp: persisted.xp,
@@ -483,7 +486,7 @@ export const useLabStore = create((set, get) => {
           conventionalCheck: conv,
           comparisonMatrix: comp,
           nodes: buildFuseLabNodes(next.systemVoltageV, next.fuseRatingA, next.loadCurrentA, next.fuseState, type, next.nhSize),
-          edges: buildFuseLabEdges(next.loadCurrentA, next.isFaultActive, next.faultCurrentA, next.fuseState === 'CLEARED', next.fuseState === 'FAILED_EXPLODED')
+          edges: buildFuseLabEdges(next.loadCurrentA, next.isFaultActive, next.faultCurrentA, next.fuseState === 'CLEARED', next.fuseState === 'FAILED_EXPLODED', next.fuseRatingA)
         };
         syncFuseUrl({ ...state, ...nextState });
         return nextState;
@@ -506,7 +509,7 @@ export const useLabStore = create((set, get) => {
           state.systemVoltageV,
           state.fuseVoltageRatingV,
           state.faultCurrentA,
-          nhSpec.breakingCapacitykA * 1000
+          state.breakingCapacitykA * 1000
         );
 
         const conv = checkConventional(state.faultCurrentA, ratingA, state.fuseType);
@@ -515,7 +518,6 @@ export const useLabStore = create((set, get) => {
         const nextState = {
           nhSize: sizeId,
           fuseRatingA: ratingA,
-          breakingCapacitykA: nhSpec.breakingCapacitykA,
           breakingResult: bResult,
           canBreak: bResult.canBreak,
           canBreakReason: bResult.reason,
@@ -703,7 +705,7 @@ export const useLabStore = create((set, get) => {
         comparisonMatrix: comp,
         liveOperatingPoint: { i: faultI, t: 0.01 },
         waveformSeries: { timeMs: liveTimeMs, currentA: liveCurrentA, voltageV: liveVoltageV },
-        edges: buildFuseLabEdges(state.loadCurrentA, true, faultI, false, false)
+        edges: buildFuseLabEdges(state.loadCurrentA, true, faultI, false, false, fuseIn)
       });
 
       const dt = 0.05; // 50ms physics update step
@@ -754,7 +756,7 @@ export const useLabStore = create((set, get) => {
 
         // Update live store state
         set({
-          elementTempC: Math.min(300, Math.round(currentTemp)),
+          elementTempC: Math.min(960, Math.round(currentTemp)),
           totalI2t: currentEnergy,
           elapsedTimeSec: currentT,
           simProgressPercent: progressPct,
@@ -768,7 +770,7 @@ export const useLabStore = create((set, get) => {
 
         useFocusModeStore.getState().updatePredictor({
           simProgressPercent: progressPct,
-          elementTempC: Math.min(300, Math.round(currentTemp)),
+          elementTempC: Math.min(960, Math.round(currentTemp)),
           isEquilibrium
         });
 
@@ -793,7 +795,17 @@ export const useLabStore = create((set, get) => {
           const finalPreMs = Math.max(1, +(tPreSec * 1000).toFixed(1));
           const calculatedArcMs = bResult.arcingTimeMs;
           const finalTotalMs = +(finalPreMs + calculatedArcMs).toFixed(1);
-          const finalI2t = Math.round(Math.pow(faultI, 2) * (finalTotalMs / 1000));
+          const eventRec = generateFuseEventRecord({
+            faultCurrentA: faultI,
+            loadCurrentA: state.loadCurrentA,
+            fuseRatingA: fuseIn,
+            fuseType: fType,
+            systemVoltageV: sysV,
+            fuseVoltageRatingV: fuseV,
+            powDeg: state.powDeg ?? 90,
+            breakingCapacityA: breakingCapA
+          });
+          const finalI2t = eventRec.I2t_total;
           const measuredSec = +(tPreSec).toFixed(2);
 
           // 1. Transition to ARCING state
@@ -803,7 +815,7 @@ export const useLabStore = create((set, get) => {
             simProgressPercent: 100,
             measuredTripSec: measuredSec,
             liveOperatingPoint: { i: faultI, t: Math.max(0.01, tPreSec) },
-            edges: buildFuseLabEdges(s.loadCurrentA, true, s.faultCurrentA, false, false)
+            edges: buildFuseLabEdges(s.loadCurrentA, true, s.faultCurrentA, false, false, s.fuseRatingA)
           }));
 
           // 2. Transition based on breaking capability

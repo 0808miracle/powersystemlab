@@ -1,6 +1,7 @@
-﻿import React, { useMemo } from 'react';
+import React, { useMemo } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 import { getCurvePointsForType, getFuseByRating } from '../../core/fuse/fusePhysics.js';
 import manufacturerData from '../../data/manufacturerCurves.json';
 import { Building2, Layers } from 'lucide-react';
@@ -15,6 +16,8 @@ export default function TccChart() {
   const conventionalCheck = useLabStore((s) => s.conventionalCheck);
   const tccSourceMode = useLabStore((s) => s.tccSourceMode || 'generic');
   const setTccSourceMode = useLabStore((s) => s.setTccSourceMode);
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   const currentI = liveOperatingPoint?.i || faultCurrentA;
   const currentT = liveOperatingPoint?.t || 0.01;
@@ -117,7 +120,7 @@ export default function TccChart() {
       type: 'scatter',
       mode: 'markers+text',
       name: 'Operating Point',
-      text: [isSimulating ? `âš¡ ${currentI}A, ${currentT}s` : fuseState === 'CLEARED' ? `ðŸ’¥ TRIP (${currentT}s)` : `${currentI}A`],
+      text: [isSimulating ? `⚡ ${currentI}A, ${currentT}s` : fuseState === 'CLEARED' ? `TRIP (${currentT}s)` : `${currentI}A`],
       textposition: 'top center',
       textfont: { color: '#F87171', size: 11, family: 'JetBrains Mono' },
       marker: {
@@ -131,30 +134,30 @@ export default function TccChart() {
     const plotLayout = {
       autosize: true,
       margin: { l: 50, r: 20, t: 25, b: 45 },
-      paper_bgcolor: '#12151E',
-      plot_bgcolor: '#080A0F',
+      paper_bgcolor: isLight ? '#ffffff' : '#12151E',
+      plot_bgcolor: isLight ? '#f8fafc' : '#080A0F',
       showlegend: true,
       legend: {
         x: 0.02,
         y: 0.04,
-        font: { color: '#94A3B8', size: 9, family: 'Inter' },
-        bgcolor: 'rgba(18, 21, 30, 0.85)',
-        bordercolor: '#1E2538',
+        font: { color: isLight ? '#334155' : '#94A3B8', size: 9, family: 'Inter' },
+        bgcolor: isLight ? 'rgba(255, 255, 255, 0.9)' : 'rgba(18, 21, 30, 0.85)',
+        bordercolor: isLight ? '#cbd5e1' : '#1E2538',
         borderwidth: 1
       },
       xaxis: {
         type: 'log',
-        title: { text: 'Current (Amperes RMS)', font: { color: '#94A3B8', size: 11 } },
-        tickfont: { color: '#94A3B8', size: 10, family: 'JetBrains Mono' },
-        gridcolor: '#1E2538',
+        title: { text: 'Current (Amperes RMS)', font: { color: isLight ? '#334155' : '#94A3B8', size: 11 } },
+        tickfont: { color: isLight ? '#475569' : '#94A3B8', size: 10, family: 'JetBrains Mono' },
+        gridcolor: isLight ? '#e2e8f0' : '#1E2538',
         range: [1.0, 4.2],
         fixedrange: true
       },
       yaxis: {
         type: 'log',
-        title: { text: 'Time (Seconds)', font: { color: '#94A3B8', size: 11 } },
-        tickfont: { color: '#94A3B8', size: 10, family: 'JetBrains Mono' },
-        gridcolor: '#1E2538',
+        title: { text: 'Time (Seconds)', font: { color: isLight ? '#334155' : '#94A3B8', size: 11 } },
+        tickfont: { color: isLight ? '#475569' : '#94A3B8', size: 10, family: 'JetBrains Mono' },
+        gridcolor: isLight ? '#e2e8f0' : '#1E2538',
         range: [-3.0, 4.0],
         fixedrange: true
       }
@@ -169,7 +172,7 @@ export default function TccChart() {
     };
 
     return { plotData: traces, layout: plotLayout, config: plotConfig };
-  }, [fuseRatingA, fuseType, currentI, currentT, isSimulating, fuseState, tccSourceMode]);
+  }, [fuseRatingA, fuseType, currentI, currentT, isSimulating, fuseState, tccSourceMode, isLight]);
 
   return (
     <div className="flex flex-col h-full w-full bg-[#12151E] rounded-xl border border-[#1E2538] p-3 overflow-hidden">
@@ -236,13 +239,13 @@ export default function TccChart() {
       )}
 
       {/* Plotly Canvas Container */}
-      <div className="flex-1 w-full min-h-55 max-h-[360px] relative">
+      <div className="flex-1 w-full min-h-0 relative">
         <PlotWrapper 
           data={plotData} 
           layout={layout} 
           config={config}
           className="w-full h-full"
-          style={{ width: '100%', height: '100%', minHeight: '220px' }}
+          style={{ width: '100%', height: '100%' }}
         />
       </div>
 

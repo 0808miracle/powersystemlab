@@ -21,6 +21,7 @@ export default function DfrEnvelopeChart({ className = '' }) {
   const isSimulating = useLabStore((s) => s.isSimulating);
   const systemVoltageV = useLabStore((s) => s.systemVoltageV);
   const fuseVoltageRatingV = useLabStore((s) => s.fuseVoltageRatingV);
+  const powDeg = useLabStore((s) => s.powDeg ?? 90);
 
   // Single Source of Truth Event Record
   const eventRecord = useMemo(() => {
@@ -30,9 +31,10 @@ export default function DfrEnvelopeChart({ className = '' }) {
       fuseRatingA,
       fuseType,
       systemVoltageV,
-      fuseVoltageRatingV
+      fuseVoltageRatingV,
+      powDeg
     });
-  }, [faultCurrentA, loadCurrentA, fuseRatingA, fuseType, systemVoltageV, fuseVoltageRatingV]);
+  }, [faultCurrentA, loadCurrentA, fuseRatingA, fuseType, systemVoltageV, fuseVoltageRatingV, powDeg]);
 
   const dfrChart = useMemo(() => {
     const tMelt = eventRecord.preArcingTimeMs;

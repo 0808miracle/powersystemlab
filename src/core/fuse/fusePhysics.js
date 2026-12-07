@@ -5,6 +5,7 @@
  * and conventional fusing checks.
  */
 
+import fuseDataJson from './iec60269-gG.json';
 import { getBreakingResult } from './voltageEffect.js';
 
 export const FUSE_CATALOG = fuseDataJson.fuses;
@@ -161,7 +162,7 @@ export function updateThermal(I, In, dt, state, fuseType = 'gG') {
   const fuse = getFuseByRating(ratingIn);
   const preArcI2t = (fuse && Number.isFinite(fuse.preArcingI2t)) ? fuse.preArcingI2t : (Math.pow(ratingIn, 2) * 10);
   const ambientTemp = 25;
-  const meltTempThreshold = 300;
+  const meltTempThreshold = 960; // Silver/copper element melting point (232°C M-effect inflection -> 960°C vaporize)
 
   let newTemp = currentState.temp;
   let newEnergy = currentState.energy + (currentI * currentI * timeStep);
@@ -169,14 +170,13 @@ export function updateThermal(I, In, dt, state, fuseType = 'gG') {
   let isMelted = false;
 
   if (!isFinite(preArcingSec) || preArcingSec > 3600) {
-    // Non-melting zone: equilibrium temp with cooling
+    // Non-melting zone: equilibrium temp with exponential thermal cooling
     const targetEquilibriumTemp = ambientTemp + Math.pow(currentI / ratingIn, 2) * (fuseType === 'aM' ? 35 : 45);
     const thermalTimeConstant = 60.0;
     newTemp += ((targetEquilibriumTemp - newTemp) / thermalTimeConstant) * timeStep;
     newTemp = Math.min(115, Math.max(ambientTemp, newTemp));
     isMelted = false;
-    // reset energy accumulation in non-melting zone
-    newEnergy = Math.max(0, newEnergy * 0.99);
+    newEnergy = Math.max(0, newEnergy * Math.exp(-timeStep / 5.0));
   } else {
     // Active heating: melt when accumulated I²t reaches pre-arcing I²t
     if (newEnergy >= preArcI2t) {
@@ -184,7 +184,10 @@ export function updateThermal(I, In, dt, state, fuseType = 'gG') {
       isMelted = true;
     } else {
       const progress = Math.min(1, newEnergy / preArcI2t);
-      newTemp = ambientTemp + progress * (meltTempThreshold - ambientTemp);
+      // Two-stage thermal curve: rapid rise to 232°C M-effect eutectic, then accelerating climb to 960°C
+      newTemp = progress < 0.35
+        ? ambientTemp + (progress / 0.35) * (232 - ambientTemp)
+        : 232 + ((progress - 0.35) / 0.65) * (meltTempThreshold - 232);
     }
   }
 
@@ -356,6 +359,7 @@ export function simulateFuseTransients({
   ratingA = 32,
   voltageV = 400,
   prospectiveIrmsA = 300,
+  loadCurrentA = 20,
   fuseType = 'gG',
   durationSec = 0.6,
   timeSteps = 600
@@ -381,8 +385,8 @@ export function simulateFuseTransients({
     timeMs.push(+t.toFixed(3));
 
     if (t < 2.0) {
-      // Pre-fault
-      const iVal = 30 * Math.sin(omega * t);
+      // Pre-fault steady-state load
+      const iVal = loadCurrentA * Math.sqrt(2) * Math.sin(omega * t);
       const vVal = voltageV * Math.sqrt(2) * Math.sin(omega * t);
       currentA.push(+iVal.toFixed(1));
       voltageVArr.push(+vVal.toFixed(1));
@@ -443,7 +447,9 @@ export function generateFuseEventRecord({
   const loadI = Number(loadCurrentA);
   const sysV = Number(systemVoltageV);
   const fuseV = Number(fuseVoltageRatingV);
+  const prospectivePeak = Math.round(faultI * Math.SQRT2);
 
+  const fuse = getFuseByRating(fuseIn);
   const t_melt = getPreArcingTime(faultI, fuseIn, fuseType);
   const isFiniteTrip = isFinite(t_melt) && t_melt < 3600;
   const isEquilibrium = !isFiniteTrip;
@@ -452,19 +458,35 @@ export function generateFuseEventRecord({
   const t_arc = arcingTimeMs / 1000;
   const t_clear = isFiniteTrip ? (t_melt + t_arc) : Infinity;
 
-  const I2t_pre = isFiniteTrip ? Math.round(Math.pow(faultI, 2) * t_melt) : 0;
-  const I2t_arc = isFiniteTrip ? Math.round(Math.pow(faultI, 2) * t_arc * 0.5) : 0;
-  const I2t_total = I2t_pre + I2t_arc;
-
   const regime = (isFiniteTrip && t_melt < 0.005) ? 'CURRENT LIMITING' : 'THERMAL MELTING';
+
+  // Current-limiting cut-off physics: i(t) rises along prospective slope and is capped before reaching Ip_pk
+  const omega50 = 2 * Math.PI * 50;
+  const rawCutOffPeak = isFiniteTrip && regime === 'CURRENT LIMITING'
+    ? Math.round(prospectivePeak * Math.min(0.75, Math.max(0.12, Math.sin(Math.min(Math.PI / 2, omega50 * t_melt)) + 0.15)))
+    : prospectivePeak;
+  const datasheetCapA = fuse?.maxCutOffkA ? Math.round(fuse.maxCutOffkA * 1000) : prospectivePeak;
+  const letThroughPeak = regime === 'CURRENT LIMITING'
+    ? Math.min(prospectivePeak, Math.max(Math.round(fuseIn * Math.SQRT2 * 2), Math.min(rawCutOffPeak, datasheetCapA)))
+    : prospectivePeak;
+
+  // Accurate I²t: in current-limiting regime, triangular/ramp integral ∫i(t)²dt ≈ (i_c² * t) / 3
+  const I2t_pre = !isFiniteTrip
+    ? 0
+    : regime === 'CURRENT LIMITING'
+    ? Math.round((Math.pow(letThroughPeak, 2) * t_melt) / 3)
+    : Math.round(Math.pow(faultI, 2) * t_melt);
+  const I2t_arc = !isFiniteTrip
+    ? 0
+    : regime === 'CURRENT LIMITING'
+    ? Math.round((Math.pow(letThroughPeak, 2) * t_arc) / 3)
+    : Math.round(Math.pow(faultI, 2) * t_arc * 0.5);
+  const I2t_total = I2t_pre + I2t_arc;
 
   const Vpk = sysV * Math.SQRT2;
   const arcVpk = regime === 'CURRENT LIMITING' ? Math.round(Vpk * 3.8) : Math.round(Vpk * 1.5);
 
    const breaking = getBreakingResult(sysV, fuseV, faultI, breakingCapacityA);
-  const letThroughPeak = regime === 'CURRENT LIMITING' 
-    ? Math.round(prospectivePeak * Math.min(0.75, Math.sqrt((t_melt * 1000) / 10))) 
-    : prospectivePeak;
 
   return {
     theta: powDeg,
@@ -476,9 +498,9 @@ export function generateFuseEventRecord({
     fuseType,
     systemVoltageV: sysV,
     fuseVoltageRatingV: fuseV,
-    t_melt: isFiniteTrip ? +t_melt.toFixed(4) : Infinity,
-    t_arc: +t_arc.toFixed(4),
-    t_clear: isFiniteTrip ? +t_clear.toFixed(4) : Infinity,
+    t_melt: isFiniteTrip ? +t_melt.toFixed(6) : Infinity,
+    t_arc: +t_arc.toFixed(6),
+    t_clear: isFiniteTrip ? +t_clear.toFixed(6) : Infinity,
     preArcingTimeMs: isFiniteTrip ? +(t_melt * 1000).toFixed(1) : Infinity,
     arcingTimeMs: +arcingTimeMs.toFixed(1),
     totalClearingTimeMs: isFiniteTrip ? +((t_melt + t_arc) * 1000).toFixed(1) : Infinity,

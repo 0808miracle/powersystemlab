@@ -79,32 +79,32 @@ import { useThemeStore } from '../../store/useThemeStore.js';
 import { usePerformanceStore } from '../../store/usePerformanceStore.js';
 import { useAudioStore } from '../../store/useAudioStore.js';
 import { LAB_XP_CONFIG, LAB_ORDER, TOTAL_LABS } from '../../core/learning/progressConfig.js';
-import { 
-  Zap, 
-  Sliders, 
-  Home, 
-  ShieldCheck, 
-  Activity, 
-  ChevronUp, 
-  ChevronDown, 
-  Cpu, 
-  Layers, 
-  Menu, 
-  Sparkles, 
-  Grid, 
-  Sun, 
-  Moon, 
-  Share2, 
-  HelpCircle, 
-  CheckCircle2, 
-  ArrowRight, 
-  Flame, 
-  Award, 
-  WifiOff, 
-  Download, 
-  Gauge, 
-  X, 
-  FlaskConical, 
+import {
+  Zap,
+  Sliders,
+  Home,
+  ShieldCheck,
+  Activity,
+  ChevronUp,
+  ChevronDown,
+  Cpu,
+  Layers,
+  Menu,
+  Sparkles,
+  Grid,
+  Sun,
+  Moon,
+  Share2,
+  HelpCircle,
+  CheckCircle2,
+  ArrowRight,
+  Flame,
+  Award,
+  WifiOff,
+  Download,
+  Gauge,
+  X,
+  FlaskConical,
   MoreHorizontal,
   BookOpen,
   Volume2,
@@ -117,7 +117,9 @@ import {
   Radio,
   Network,
   Building2,
-  Atom
+  Atom,
+  Maximize2,
+  Minimize2
 } from 'lucide-react';
 
 const LAB_ICON_MAP = {
@@ -227,6 +229,24 @@ export default function AppShell() {
   const [showInstallBanner, setShowInstallBanner] = useState(false);
   const [isOffline, setIsOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false);
   const [isLandscape, setIsLandscape] = useState(false);
+  const [isBrowserFullscreen, setIsBrowserFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => setIsBrowserFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleBrowserFullscreen = async () => {
+    triggerHaptic();
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (e) { }
+  };
 
   // Detect if running inside livesimulators.com iframe (or ?embed=1) vs standalone
   const [isEmbedded] = useState(() => {
@@ -291,7 +311,7 @@ export default function AppShell() {
       if (typeof navigator !== 'undefined' && navigator.vibrate) {
         navigator.vibrate(10);
       }
-    } catch (e) {}
+    } catch (e) { }
   };
 
   // Close desktop dropdowns on click outside
@@ -318,7 +338,7 @@ export default function AppShell() {
       if (visitCount >= 2 && !dismissed) {
         setShowInstallBanner(true);
       }
-    } catch (e) {}
+    } catch (e) { }
 
     const handleBeforeInstall = (e) => {
       e.preventDefault();
@@ -360,20 +380,20 @@ export default function AppShell() {
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         setShowInstallBanner(false);
-        try { localStorage.setItem('psl_install_dismissed', 'installed'); } catch (e) {}
+        try { localStorage.setItem('psl_install_dismissed', 'installed'); } catch (e) { }
       }
       setDeferredPrompt(null);
     } else {
       alert("To install Power Systems Lab:\n\n• On iOS (Safari): Tap the Share icon and choose 'Add to Home Screen'\n• On Android (Chrome): Tap the menu (⋮) and select 'Install app' or 'Add to Home screen'");
       setShowInstallBanner(false);
-      try { localStorage.setItem('psl_install_dismissed', 'ios_prompted'); } catch (e) {}
+      try { localStorage.setItem('psl_install_dismissed', 'ios_prompted'); } catch (e) { }
     }
   };
 
   const handleDismissInstall = () => {
     triggerHaptic();
     setShowInstallBanner(false);
-    try { localStorage.setItem('psl_install_dismissed', Date.now().toString()); } catch (e) {}
+    try { localStorage.setItem('psl_install_dismissed', Date.now().toString()); } catch (e) { }
   };
 
   // Trip detection listener to offer "Share this TCC" after trip animation
@@ -714,11 +734,10 @@ export default function AppShell() {
 
       {/* Top Application Header — Standalone (LiveSimulators aligned) vs Embedded (Compact Workbench Bar) */}
       <header
-        className={`${
-          isEmbedded
+        className={`${isEmbedded
             ? 'h-11 bg-[#060a13]/95 backdrop-blur-xl border-b border-white/[0.08]'
             : 'h-14 bg-[#04070e]/90 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_1px_0_rgba(255,255,255,0.04),0_10px_30px_-12px_rgba(0,0,0,0.85)]'
-        } flex items-center justify-between px-3 sm:px-5 z-30 shrink-0 pt-safe`}
+          } flex items-center justify-between px-3 sm:px-5 z-30 shrink-0 pt-safe`}
       >
         {/* Left: Mobile Hamburger / Brand */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -775,12 +794,12 @@ export default function AppShell() {
                     {isSelectivityLab
                       ? 'Main Fuse (100A) → MCCB (63A) → MCB (16A) Coordination SLD'
                       : isMccbLab
-                      ? 'MCCB Electronic LSI 4-Dial Tuning & TMD Trip Physics'
-                      : isMcbLab
-                      ? 'MCB Dual-Zone Physics & SLD Simulator'
-                      : isFuseLab
-                      ? 'High Voltage & Low Voltage Protection Lab'
-                      : 'Power Systems & Protection Lab'}
+                        ? 'MCCB Electronic LSI 4-Dial Tuning & TMD Trip Physics'
+                        : isMcbLab
+                          ? 'MCB Dual-Zone Physics & SLD Simulator'
+                          : isFuseLab
+                            ? 'High Voltage & Low Voltage Protection Lab'
+                            : 'Power Systems & Protection Lab'}
                   </p>
                 </div>
               </div>
@@ -804,11 +823,10 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => handleNavChange('home')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-              isHomeView
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isHomeView
                 ? 'bg-white/[0.09] text-white font-semibold shadow-sm'
                 : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
-            }`}
+              }`}
           >
             <Home className="w-3.5 h-3.5 text-cyan-400" />
             <span>Home</span>
@@ -822,11 +840,10 @@ export default function AppShell() {
                 setDesktopDropdownOpen(!desktopDropdownOpen);
                 setSuitesDropdownOpen(false);
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-                !isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${!isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView
                   ? 'bg-white/[0.09] text-cyan-300 font-semibold border border-cyan-500/30'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
-              }`}
+                }`}
             >
               <Grid className="w-3.5 h-3.5 text-cyan-400" />
               <span>Labs</span>
@@ -874,11 +891,10 @@ export default function AppShell() {
                                   handleNavChange(lab.id);
                                   setDesktopDropdownOpen(false);
                                 }}
-                                className={`w-full text-left px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 transition-all cursor-pointer ${
-                                  isCurrent
+                                className={`w-full text-left px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 transition-all cursor-pointer ${isCurrent
                                     ? 'bg-[#1C2336] border border-cyan-500/60 ring-1 ring-cyan-500/30'
                                     : 'hover:bg-[#151924] border border-transparent'
-                                }`}
+                                  }`}
                               >
                                 <div className="flex items-center gap-2.5 min-w-0">
                                   <span
@@ -927,11 +943,10 @@ export default function AppShell() {
                 setSuitesDropdownOpen(!suitesDropdownOpen);
                 setDesktopDropdownOpen(false);
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-                suitesDropdownOpen
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${suitesDropdownOpen
                   ? 'bg-white/[0.09] text-white font-semibold'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
-              }`}
+                }`}
             >
               <FlaskConical className="w-3.5 h-3.5 text-emerald-400" />
               <span>Simulators</span>
@@ -1022,9 +1037,8 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => handleNavChange('standards')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-              isStandardsView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
-            }`}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isStandardsView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+              }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
             <span>Standards</span>
@@ -1034,9 +1048,8 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => handleNavChange('blog')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-              isBlogView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
-            }`}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isBlogView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+              }`}
           >
             <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
             <span>Blog</span>
@@ -1046,9 +1059,8 @@ export default function AppShell() {
           <button
             type="button"
             onClick={() => handleNavChange('templates')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-              isTemplatesView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
-            }`}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isTemplatesView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+              }`}
           >
             <Layers className="w-3.5 h-3.5 text-purple-400" />
             <span>Guides</span>
@@ -1056,7 +1068,7 @@ export default function AppShell() {
         </nav>
 
         {/* Learning Progress Widget in Header */}
-        <div 
+        <div
           onClick={() => handleNavChange('certificates')}
           className="hidden lg:flex items-center gap-2 sm:gap-2.5 bg-white/[0.03] px-2.5 py-1 rounded-xl border border-white/[0.08] hover:border-amber-500/40 shrink-0 cursor-pointer transition-all"
           title="Click to view Certification Track"
@@ -1074,7 +1086,7 @@ export default function AppShell() {
               </span>
             </div>
             <div className="w-full h-1.5 bg-[#181D2C] rounded-full overflow-hidden">
-              <div 
+              <div
                 className="h-full bg-linear-to-r from-[#5B8DEF] via-emerald-400 to-teal-300 rounded-full transition-all duration-500"
                 style={{ width: `${Math.max(4, (completedCount / TOTAL_LABS) * 100)}%` }}
               />
@@ -1123,11 +1135,10 @@ export default function AppShell() {
               triggerHaptic();
               toggleLowDataMode();
             }}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all active:scale-95 ${
-              lowDataMode
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all active:scale-95 ${lowDataMode
                 ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/60 shadow-sm shadow-emerald-950/50 ring-1 ring-emerald-400/30 font-bold'
                 : 'bg-[#080A0F] text-slate-300 hover:text-white border-[#1E2538] hover:border-slate-600'
-            }`}
+              }`}
             title={lowDataMode ? "Low-Data Mode ON (Animations disabled, 15 FPS)" : "Switch to Low-Data Mode (15 FPS, Saves Battery)"}
           >
             <Gauge className={`w-3.5 h-3.5 ${lowDataMode ? 'text-emerald-400' : 'text-slate-400'}`} />
@@ -1217,9 +1228,8 @@ export default function AppShell() {
               triggerHaptic();
               toggleAudioMute();
             }}
-            className={`p-2 rounded-xl bg-[#080A0F] border border-[#1E2538] hover:border-slate-600 text-xs cursor-pointer transition-all active:scale-95 min-w-9 min-h-9 flex items-center justify-center ${
-              isAudioMuted ? 'text-slate-500' : 'text-cyan-400'
-            }`}
+            className={`p-2 rounded-xl bg-[#080A0F] border border-[#1E2538] hover:border-slate-600 text-xs cursor-pointer transition-all active:scale-95 min-w-9 min-h-9 flex items-center justify-center ${isAudioMuted ? 'text-slate-500' : 'text-cyan-400'
+              }`}
             title={isAudioMuted ? "Unmute Physics Audio Sound Effects" : "Mute Physics Audio Sound Effects"}
             aria-label="Toggle Audio Mute"
           >
@@ -1245,17 +1255,32 @@ export default function AppShell() {
             )}
           </button>
 
-          {/* Pop-out to Standalone Fullscreen when inside livesimulators.com iframe */}
+          {/* Enter / Exit Fullscreen Button (All Simulators) */}
+          <button
+            type="button"
+            onClick={toggleBrowserFullscreen}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-cyan-300 border border-white/[0.08] hover:border-cyan-500/40 text-[11px] font-mono font-semibold cursor-pointer transition-all active:scale-95 min-h-8.5"
+            title={isBrowserFullscreen ? 'Exit Fullscreen (Esc)' : 'Enter Fullscreen Mode'}
+            aria-label={isBrowserFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+          >
+            {isBrowserFullscreen ? (
+              <Minimize2 className="w-3.5 h-3.5 text-cyan-400" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5 text-cyan-400" />
+            )}
+            <span className="hidden xl:inline">{isBrowserFullscreen ? 'Exit' : 'Fullscreen'}</span>
+          </button>
+
+          {/* Pop-out to Standalone Tab when inside livesimulators.com iframe */}
           {isEmbedded && (
             <a
               href={typeof window !== 'undefined' ? window.location.pathname + window.location.search.replace(/[?&]embed=1/, '') : '/'}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 border border-cyan-500/30 text-[11px] font-mono font-semibold transition-colors"
-              title="Open in Standalone Fullscreen Tab"
+              title="Open in New Standalone Tab"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">Fullscreen</span>
             </a>
           )}
         </div>
@@ -1269,11 +1294,10 @@ export default function AppShell() {
               triggerHaptic();
               toggleAudioMute();
             }}
-            className={`p-2 rounded-xl border cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95 transition-all ${
-              isAudioMuted
+            className={`p-2 rounded-xl border cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95 transition-all ${isAudioMuted
                 ? 'bg-[#181D2C] text-slate-500 border-[#2B354F]'
                 : 'bg-cyan-950/80 text-cyan-300 border-cyan-700/60'
-            }`}
+              }`}
             aria-label="Toggle Audio Mute"
             title={isAudioMuted ? "Unmute Sound" : "Mute Sound"}
           >
@@ -1298,11 +1322,10 @@ export default function AppShell() {
               triggerHaptic();
               toggleLowDataMode();
             }}
-            className={`p-2 rounded-xl border cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95 transition-all ${
-              lowDataMode 
-                ? 'bg-emerald-950 text-emerald-300 border-emerald-500/60 ring-1 ring-emerald-400/30' 
+            className={`p-2 rounded-xl border cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95 transition-all ${lowDataMode
+                ? 'bg-emerald-950 text-emerald-300 border-emerald-500/60 ring-1 ring-emerald-400/30'
                 : 'bg-[#181D2C] text-slate-300 border-[#2B354F]'
-            }`}
+              }`}
             aria-label="Toggle Low-Data Mode"
             title={lowDataMode ? "Low-Data Mode ON (15 FPS)" : "Enable Low-Data Mode"}
           >
@@ -1331,6 +1354,21 @@ export default function AppShell() {
               <Sun className="w-4 h-4 text-amber-400" />
             ) : (
               <Moon className="w-4 h-4 text-blue-400" />
+            )}
+          </button>
+
+          {/* Mobile Fullscreen Toggle */}
+          <button
+            type="button"
+            onClick={toggleBrowserFullscreen}
+            className="p-2 rounded-xl bg-[#181D2C] text-cyan-400 border border-[#2B354F] cursor-pointer min-w-9.5 min-h-9.5 flex items-center justify-center active:scale-95"
+            aria-label={isBrowserFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+            title={isBrowserFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+          >
+            {isBrowserFullscreen ? (
+              <Minimize2 className="w-4 h-4" />
+            ) : (
+              <Maximize2 className="w-4 h-4" />
             )}
           </button>
 
@@ -1372,18 +1410,18 @@ export default function AppShell() {
       {!isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView && (
         <LabPathStepper activeLabId={
           isFuseLab ? 'fuse' :
-          isMcbLab ? 'mcb' :
-          isRcdLab ? 'rcd' :
-          isCableLab ? 'cable' :
-          isMccbLab ? 'mccb' :
-          isMotorLab ? 'motor' :
-          isSelectivityLab ? 'selectivity' :
-          isAcbLab ? 'acb' :
-          isShortcircuitLab ? 'short-circuit' :
-          isLoadflowLab ? 'load-flow' :
-          isRelayLab ? 'relay' :
-          isTransformerLab ? 'transformer' :
-          isArcflashLab ? 'arc-flash' : null
+            isMcbLab ? 'mcb' :
+              isRcdLab ? 'rcd' :
+                isCableLab ? 'cable' :
+                  isMccbLab ? 'mccb' :
+                    isMotorLab ? 'motor' :
+                      isSelectivityLab ? 'selectivity' :
+                        isAcbLab ? 'acb' :
+                          isShortcircuitLab ? 'short-circuit' :
+                            isLoadflowLab ? 'load-flow' :
+                              isRelayLab ? 'relay' :
+                                isTransformerLab ? 'transformer' :
+                                  isArcflashLab ? 'arc-flash' : null
         } />
       )}
 
@@ -1444,319 +1482,319 @@ export default function AppShell() {
           </div>
         }
       >
-      {isHomeView ? (
-        <div className="flex-1 h-full overflow-y-auto">
-          <HomePage onSelectLab={(tab) => handleNavChange(tab)} />
-        </div>
-      ) : isBlogView ? (
-        <div className="flex-1 h-full overflow-y-auto">
-          <BlogPage 
-            initialSlug={selectedBlogSlug}
-            onSelectLab={(tab) => handleNavChange(tab)} 
-            onBackHome={() => handleNavChange('home')} 
+        {isHomeView ? (
+          <div className="flex-1 h-full overflow-y-auto">
+            <HomePage onSelectLab={(tab) => handleNavChange(tab)} />
+          </div>
+        ) : isBlogView ? (
+          <div className="flex-1 h-full overflow-y-auto">
+            <BlogPage
+              initialSlug={selectedBlogSlug}
+              onSelectLab={(tab) => handleNavChange(tab)}
+              onBackHome={() => handleNavChange('home')}
+            />
+          </div>
+        ) : isCertificatesView ? (
+          <div className="flex-1 h-full overflow-y-auto">
+            <CertificatesPage
+              onSelectLab={(tab) => handleNavChange(tab)}
+              onBackHome={() => handleNavChange('home')}
+            />
+          </div>
+        ) : isStandardsView ? (
+          <div className="flex-1 h-full overflow-y-auto">
+            <StandardsPage
+              onSelectLab={(tab) => handleNavChange(tab)}
+              onBackHome={() => handleNavChange('home')}
+            />
+          </div>
+        ) : isTemplatesView ? (
+          <div className="flex-1 h-full overflow-y-auto">
+            <TemplatesPage
+              onSelectLab={(tab) => handleNavChange(tab)}
+              onBackHome={() => handleNavChange('home')}
+            />
+          </div>
+        ) : isLegalView ? (
+          <div className="flex-1 h-full overflow-y-auto">
+            <LegalPage
+              onBackHome={() => handleNavChange('home')}
+            />
+          </div>
+        ) : isArcFlashLab ? (
+          /* ARC FLASH LAB (IEEE 1584 / NFPA 70E) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<ArcFlashLeftPanel />}
+            canvas={<ArcFlashCanvas />}
+            rightPanel={<ArcFlashRightPanel />}
+            leftTitle="Arc Flash Parameters"
+            rightTitle="Incident Energy & Results"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-red-600 via-amber-600 to-red-700 active:from-red-700 active:to-amber-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              >
+                <Flame className="w-4 h-4 text-amber-300" />
+                <span>Arc Flash Parameters &amp; Config</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
           />
-        </div>
-      ) : isCertificatesView ? (
-        <div className="flex-1 h-full overflow-y-auto">
-          <CertificatesPage 
-            onSelectLab={(tab) => handleNavChange(tab)} 
-            onBackHome={() => handleNavChange('home')} 
+        ) : isTransformerLab ? (
+          /* TRANSFORMER LAB (IEC 60076) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<TransformerLeftPanel />}
+            canvas={<TransformerCanvas />}
+            rightPanel={<TransformerRightPanel />}
+            leftTitle="Transformer Setup"
+            rightTitle="Inrush Waveforms & Protection"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-indigo-600 to-amber-700 active:from-amber-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-amber-300" />
+                <span>Transformer Setup &amp; Controls</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
           />
-        </div>
-      ) : isStandardsView ? (
-        <div className="flex-1 h-full overflow-y-auto">
-          <StandardsPage 
-            onSelectLab={(tab) => handleNavChange(tab)} 
-            onBackHome={() => handleNavChange('home')} 
+        ) : isMotorLab ? (
+          /* MOTOR STARTING LAB (IEC 60034) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<MotorLeftPanel />}
+            canvas={<MotorCanvas />}
+            rightPanel={<MotorRightPanel />}
+            leftTitle="Motor Starting Setup"
+            rightTitle="Torque & Starting Curves"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-amber-300" />
+                <span>Motor Setup &amp; Start Controls</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
           />
-        </div>
-      ) : isTemplatesView ? (
-        <div className="flex-1 h-full overflow-y-auto">
-          <TemplatesPage 
-            onSelectLab={(tab) => handleNavChange(tab)} 
-            onBackHome={() => handleNavChange('home')} 
+        ) : isFuseLab ? (
+          /* FUSE LAB 3-PANEL SHELL */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<LeftPanel />}
+            canvas={<PowerCanvas />}
+            rightPanel={<RightPanel />}
+            leftTitle="Fuse Rating & Fault Setup"
+            rightTitle="TCC Curves & Arc Physics"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-yellow-300" />
+                <span>Fuse Setup &amp; Inject Fault</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
           />
-        </div>
-      ) : isLegalView ? (
-        <div className="flex-1 h-full overflow-y-auto">
-          <LegalPage 
-            onBackHome={() => handleNavChange('home')} 
+        ) : isMcbLab ? (
+          /* MCB LAB 3-PANEL SHELL */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<McbLeftPanel />}
+            canvas={<McbPowerCanvas />}
+            rightPanel={<McbRightPanel />}
+            leftTitle="MCB Curve & Tuning"
+            rightTitle="Trip Zones & Oscilloscope"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-yellow-300" />
+                <span>MCB Setup &amp; Inject Fault</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
           />
-        </div>
-      ) : isArcFlashLab ? (
-        /* ARC FLASH LAB (IEEE 1584 / NFPA 70E) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<ArcFlashLeftPanel />}
-          canvas={<ArcFlashCanvas />}
-          rightPanel={<ArcFlashRightPanel />}
-          leftTitle="Arc Flash Parameters"
-          rightTitle="Incident Energy & Results"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-red-600 via-amber-600 to-red-700 active:from-red-700 active:to-amber-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
-            >
-              <Flame className="w-4 h-4 text-amber-300" />
-              <span>Arc Flash Parameters &amp; Config</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isTransformerLab ? (
-        /* TRANSFORMER LAB (IEC 60076) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<TransformerLeftPanel />}
-          canvas={<TransformerCanvas />}
-          rightPanel={<TransformerRightPanel />}
-          leftTitle="Transformer Setup"
-          rightTitle="Inrush Waveforms & Protection"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-indigo-600 to-amber-700 active:from-amber-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-amber-300" />
-              <span>Transformer Setup &amp; Controls</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isMotorLab ? (
-        /* MOTOR STARTING LAB (IEC 60034) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<MotorLeftPanel />}
-          canvas={<MotorCanvas />}
-          rightPanel={<MotorRightPanel />}
-          leftTitle="Motor Starting Setup"
-          rightTitle="Torque & Starting Curves"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-amber-300" />
-              <span>Motor Setup &amp; Start Controls</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isFuseLab ? (
-        /* FUSE LAB 3-PANEL SHELL */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<LeftPanel />}
-          canvas={<PowerCanvas />}
-          rightPanel={<RightPanel />}
-          leftTitle="Fuse Rating & Fault Setup"
-          rightTitle="TCC Curves & Arc Physics"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span>Fuse Setup &amp; Inject Fault</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isMcbLab ? (
-        /* MCB LAB 3-PANEL SHELL */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<McbLeftPanel />}
-          canvas={<McbPowerCanvas />}
-          rightPanel={<McbRightPanel />}
-          leftTitle="MCB Curve & Tuning"
-          rightTitle="Trip Zones & Oscilloscope"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span>MCB Setup &amp; Inject Fault</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isMccbLab ? (
-        /* MCCB LAB 3-PANEL SHELL */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<MccbLeftPanel />}
-          canvas={<MccbPowerCanvas />}
-          rightPanel={<MccbRightPanel />}
-          leftTitle="MCCB Electronic Trip Dials"
-          rightTitle="LSI Curves & Short-Time Delay"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span>MCCB Setup &amp; Inject Fault</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isAcbLab ? (
-        /* ACB LAB 3-PANEL SHELL (CATEGORY B INCOMER) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<AcbLeftPanel />}
-          canvas={<AcbPowerCanvas />}
-          rightPanel={<AcbRightPanel />}
-          leftTitle="ACB Micrologic Dials"
-          rightTitle="Icw / Icu Withstand & Curves"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-rose-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span>ACB Setup &amp; Inject Fault</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isRelayLab ? (
-        /* RELAY LAB 3-PANEL SHELL (ANSI 51 NUMERICAL IDMT) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<RelayLeftPanel />}
-          canvas={<RelayPowerCanvas />}
-          rightPanel={<RelayRightPanel />}
-          leftTitle="ANSI 51 IDMT Settings"
-          rightTitle="Pickup Timing & Trip Signals"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-indigo-600 to-purple-700 active:from-indigo-700 active:to-purple-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span>Relay Setup &amp; Inject Fault</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isCableLab ? (
-        /* CABLE SIZING LAB (IEC 60364-5-52) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<CableLeftPanel />}
-          canvas={<CablePowerCanvas />}
-          rightPanel={<CableRightPanel />}
-          leftTitle="Cable Derating & Standards"
-          rightTitle="Voltage Drop & Thermal Limits"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-blue-600 to-emerald-700 active:from-blue-700 active:to-emerald-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-cyan-300" />
-              <span>Cable Sizing &amp; Parameters</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isRcdLab ? (
-        /* RCD / RCCB LAB (IEC 61008 / 62423) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<RcdLeftPanel />}
-          canvas={<RcdPowerCanvas />}
-          rightPanel={<RcdRightPanel />}
-          leftTitle="RCD Sensitivities & Classes"
-          rightTitle="Toroid Flux & Trip Times"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-red-600 via-rose-600 to-red-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span>RCD Setup &amp; Inject Fault</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isShortcircuitLab ? (
-        /* SHORT-CIRCUIT LAB (IEC 60909) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<ShortCircuitLeftPanel />}
-          canvas={<ShortCircuitCanvas />}
-          rightPanel={<ShortCircuitRightPanel />}
-          leftTitle="IEC 60909 Grid Fault Setup"
-          rightTitle="Ik'' Subtransient Vector Plots"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-amber-300" />
-              <span>Short-Circuit Setup &amp; Fault</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : isLoadflowLab ? (
-        /* 2-BUS LOAD FLOW LAB */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<LoadflowLeftPanel />}
-          canvas={<LoadflowCanvas />}
-          rightPanel={<LoadflowRightPanel />}
-          leftTitle="2-Bus Grid & Line Setup"
-          rightTitle="Newton-Raphson Voltage Profile"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-cyan-600 via-indigo-600 to-cyan-700 active:from-cyan-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-950/60 cursor-pointer"
-            >
-              <Activity className="w-4 h-4 text-cyan-300" />
-              <span>Load Flow Grid &amp; Line Setup</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      ) : (
-        /* SELECTIVITY LAB (3 DEVICES IN SERIES) */
-        <LandscapeLabView
-          isLandscape={isLandscape}
-          leftPanel={<SelectivityLeftPanel />}
-          canvas={<SelectivityCanvas />}
-          rightPanel={<SelectivityRightPanel />}
-          leftTitle="Cascade Dial Settings"
-          rightTitle="Cascade TCC Curves & Evaluation"
-          bottomMobileAction={
-            <button
-              type="button"
-              onClick={() => setMobileSheetOpen(true)}
-              className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
-            >
-              <Zap className="w-4 h-4 text-yellow-300" />
-              <span>Selectivity Setup &amp; Inject</span>
-              <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
-            </button>
-          }
-        />
-      )}
+        ) : isMccbLab ? (
+          /* MCCB LAB 3-PANEL SHELL */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<MccbLeftPanel />}
+            canvas={<MccbPowerCanvas />}
+            rightPanel={<MccbRightPanel />}
+            leftTitle="MCCB Electronic Trip Dials"
+            rightTitle="LSI Curves & Short-Time Delay"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-yellow-300" />
+                <span>MCCB Setup &amp; Inject Fault</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        ) : isAcbLab ? (
+          /* ACB LAB 3-PANEL SHELL (CATEGORY B INCOMER) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<AcbLeftPanel />}
+            canvas={<AcbPowerCanvas />}
+            rightPanel={<AcbRightPanel />}
+            leftTitle="ACB Micrologic Dials"
+            rightTitle="Icw / Icu Withstand & Curves"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-rose-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-yellow-300" />
+                <span>ACB Setup &amp; Inject Fault</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        ) : isRelayLab ? (
+          /* RELAY LAB 3-PANEL SHELL (ANSI 51 NUMERICAL IDMT) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<RelayLeftPanel />}
+            canvas={<RelayPowerCanvas />}
+            rightPanel={<RelayRightPanel />}
+            leftTitle="ANSI 51 IDMT Settings"
+            rightTitle="Pickup Timing & Trip Signals"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-indigo-600 to-purple-700 active:from-indigo-700 active:to-purple-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-yellow-300" />
+                <span>Relay Setup &amp; Inject Fault</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        ) : isCableLab ? (
+          /* CABLE SIZING LAB (IEC 60364-5-52) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<CableLeftPanel />}
+            canvas={<CablePowerCanvas />}
+            rightPanel={<CableRightPanel />}
+            leftTitle="Cable Derating & Standards"
+            rightTitle="Voltage Drop & Thermal Limits"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-blue-600 to-emerald-700 active:from-blue-700 active:to-emerald-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-cyan-300" />
+                <span>Cable Sizing &amp; Parameters</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        ) : isRcdLab ? (
+          /* RCD / RCCB LAB (IEC 61008 / 62423) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<RcdLeftPanel />}
+            canvas={<RcdPowerCanvas />}
+            rightPanel={<RcdRightPanel />}
+            leftTitle="RCD Sensitivities & Classes"
+            rightTitle="Toroid Flux & Trip Times"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-red-600 via-rose-600 to-red-700 active:from-red-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-yellow-300" />
+                <span>RCD Setup &amp; Inject Fault</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        ) : isShortcircuitLab ? (
+          /* SHORT-CIRCUIT LAB (IEC 60909) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<ShortCircuitLeftPanel />}
+            canvas={<ShortCircuitCanvas />}
+            rightPanel={<ShortCircuitRightPanel />}
+            leftTitle="IEC 60909 Grid Fault Setup"
+            rightTitle="Ik'' Subtransient Vector Plots"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-amber-600 via-rose-600 to-amber-700 active:from-amber-700 active:to-rose-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-amber-300" />
+                <span>Short-Circuit Setup &amp; Fault</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        ) : isLoadflowLab ? (
+          /* 2-BUS LOAD FLOW LAB */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<LoadflowLeftPanel />}
+            canvas={<LoadflowCanvas />}
+            rightPanel={<LoadflowRightPanel />}
+            leftTitle="2-Bus Grid & Line Setup"
+            rightTitle="Newton-Raphson Voltage Profile"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-cyan-600 via-indigo-600 to-cyan-700 active:from-cyan-700 active:to-indigo-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-950/60 cursor-pointer"
+              >
+                <Activity className="w-4 h-4 text-cyan-300" />
+                <span>Load Flow Grid &amp; Line Setup</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        ) : (
+          /* SELECTIVITY LAB (3 DEVICES IN SERIES) */
+          <LandscapeLabView
+            isLandscape={isLandscape}
+            leftPanel={<SelectivityLeftPanel />}
+            canvas={<SelectivityCanvas />}
+            rightPanel={<SelectivityRightPanel />}
+            leftTitle="Cascade Dial Settings"
+            rightTitle="Cascade TCC Curves & Evaluation"
+            bottomMobileAction={
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(true)}
+                className="flex-1 min-h-12 bg-linear-to-r from-red-600 to-red-700 active:from-red-700 active:to-red-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 cursor-pointer"
+              >
+                <Zap className="w-4 h-4 text-yellow-300" />
+                <span>Selectivity Setup &amp; Inject</span>
+                <ChevronUp className="w-4 h-4 ml-1 opacity-75" />
+              </button>
+            }
+          />
+        )}
       </Suspense>
 
       {/* Quiz Drawer on all active laboratories */}
@@ -1793,11 +1831,10 @@ export default function AppShell() {
                 key={lab.id}
                 type="button"
                 onClick={() => handleNavChange(lab.id)}
-                className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer min-h-18 ${
-                  isSelected
+                className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer min-h-18 ${isSelected
                     ? 'bg-linear-to-r from-[#18233C] to-[#141C30] border-[#5B8DEF] ring-1 ring-[#5B8DEF]/60 shadow-lg'
                     : 'bg-[#131622] border-[#1E2538] hover:border-slate-600 text-slate-300'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`w-11 h-11 rounded-xl bg-linear-to-tr ${lab.color} flex items-center justify-center text-white shrink-0 shadow-md`}>
@@ -1831,7 +1868,7 @@ export default function AppShell() {
 
       {/* Bottom Sticky Banner on Mobile: "Next: MCCB Lab - 100XP ->" */}
       {nextLabConfig && (
-        <div 
+        <div
           onClick={() => handleNavChange(nextLabConfig.id)}
           className="md:hidden w-full px-3 py-2 bg-linear-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] border-t border-[#334155] shadow-lg flex items-center justify-between text-xs cursor-pointer active:brightness-125 transition-all z-20 shrink-0"
         >
@@ -1860,9 +1897,8 @@ export default function AppShell() {
         <button
           type="button"
           onClick={() => handleNavChange('home')}
-          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
-            isHomeView ? 'text-[#5B8DEF] font-bold' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${isHomeView ? 'text-[#5B8DEF] font-bold' : 'text-slate-400 hover:text-slate-200'
+            }`}
           aria-label="Home"
         >
           <Home className={`w-5 h-5 mb-0.5 ${isHomeView ? 'text-[#5B8DEF]' : 'text-slate-400'}`} />
@@ -1876,18 +1912,16 @@ export default function AppShell() {
             triggerHaptic();
             setMobileLabsSheetOpen(true);
           }}
-          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
-            mobileLabsSheetOpen || (!isHomeView && !isFuseLab && !isSelectivityLab && !isCertificatesView && !isStandardsView && !isTemplatesView)
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${mobileLabsSheetOpen || (!isHomeView && !isFuseLab && !isSelectivityLab && !isCertificatesView && !isStandardsView && !isTemplatesView)
               ? 'text-[#5B8DEF] font-bold'
               : 'text-slate-400 hover:text-slate-200'
-          }`}
+            }`}
           aria-label="Labs"
         >
-          <Grid className={`w-5 h-5 mb-0.5 ${
-            mobileLabsSheetOpen || (!isHomeView && !isFuseLab && !isSelectivityLab && !isCertificatesView && !isStandardsView && !isTemplatesView)
+          <Grid className={`w-5 h-5 mb-0.5 ${mobileLabsSheetOpen || (!isHomeView && !isFuseLab && !isSelectivityLab && !isCertificatesView && !isStandardsView && !isTemplatesView)
               ? 'text-[#5B8DEF]'
               : 'text-slate-400'
-          }`} />
+            }`} />
           <span className="text-[10px] font-bold">Labs</span>
         </button>
 
@@ -1895,9 +1929,8 @@ export default function AppShell() {
         <button
           type="button"
           onClick={() => handleNavChange('fuse_lab')}
-          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
-            isFuseLab ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${isFuseLab ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            }`}
           aria-label="Fuse"
         >
           <ShieldCheck className={`w-5 h-5 mb-0.5 ${isFuseLab ? 'text-emerald-400' : 'text-slate-400'}`} />
@@ -1908,9 +1941,8 @@ export default function AppShell() {
         <button
           type="button"
           onClick={() => handleNavChange('selectivity_lab')}
-          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
-            isSelectivityLab ? 'text-purple-400 font-bold' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${isSelectivityLab ? 'text-purple-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+            }`}
           aria-label="Selectivity"
         >
           <Layers className={`w-5 h-5 mb-0.5 ${isSelectivityLab ? 'text-purple-400' : 'text-slate-400'}`} />
@@ -1924,18 +1956,16 @@ export default function AppShell() {
             triggerHaptic();
             setMobileDrawerOpen(true);
           }}
-          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${
-            mobileDrawerOpen || isCertificatesView || isStandardsView || isTemplatesView
+          className={`flex flex-col items-center justify-center min-w-12 flex-1 h-14 min-h-12 cursor-pointer transition-all active:scale-90 ${mobileDrawerOpen || isCertificatesView || isStandardsView || isTemplatesView
               ? 'text-amber-400 font-bold'
               : 'text-slate-400 hover:text-slate-200'
-          }`}
+            }`}
           aria-label="More"
         >
-          <MoreHorizontal className={`w-5 h-5 mb-0.5 ${
-            mobileDrawerOpen || isCertificatesView || isStandardsView || isTemplatesView
+          <MoreHorizontal className={`w-5 h-5 mb-0.5 ${mobileDrawerOpen || isCertificatesView || isStandardsView || isTemplatesView
               ? 'text-amber-400'
               : 'text-slate-400'
-          }`} />
+            }`} />
           <span className="text-[10px] font-bold">More</span>
         </button>
       </nav>
@@ -2045,33 +2075,33 @@ export default function AppShell() {
               }).map((lab) => {
                 const LabIcon = LAB_ICON_MAP[lab.id] || Zap;
                 return (
-                <button
-                  key={lab.id}
-                  type="button"
-                  onClick={() => {
-                    handleNavChange(lab.id);
-                    setQuickSearchOpen(false);
-                  }}
-                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/[0.06] flex items-center justify-between gap-3 transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-white/[0.08]"
-                      style={{ backgroundColor: `${lab.color}18`, color: lab.color }}
-                    >
-                      <LabIcon className="w-3.5 h-3.5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-xs font-mono font-bold text-white truncate">
-                        {lab.num} {lab.name}
-                      </div>
-                      <div className="text-[11px] text-slate-400 truncate">
-                        {lab.standard ? `${lab.standard} • ` : ''}{lab.description}
+                  <button
+                    key={lab.id}
+                    type="button"
+                    onClick={() => {
+                      handleNavChange(lab.id);
+                      setQuickSearchOpen(false);
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/[0.06] flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-white/[0.08]"
+                        style={{ backgroundColor: `${lab.color}18`, color: lab.color }}
+                      >
+                        <LabIcon className="w-3.5 h-3.5" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-mono font-bold text-white truncate">
+                          {lab.num} {lab.name}
+                        </div>
+                        <div className="text-[11px] text-slate-400 truncate">
+                          {lab.standard ? `${lab.standard} • ` : ''}{lab.description}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                </button>
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  </button>
                 );
               })}
             </div>

@@ -495,6 +495,16 @@ html[data-theme="light"] .react-flow__controls-button:hover {
   fill: #0f172a !important;
 }
 
+html[data-theme="light"] .react-flow__edge-textbg {
+  fill: #ffffff !important;
+  stroke: #cbd5e1 !important;
+  stroke-width: 1px !important;
+}
+
+html[data-theme="light"] .react-flow__edge-text {
+  fill: #0f172a !important;
+}
+
 /* Keep oscilloscope screens high-contrast dark in both themes */
 html[data-theme="light"] .bg-scope-screen,
 html[data-theme="light"] .bg-scope-screen * {

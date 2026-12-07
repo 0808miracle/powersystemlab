@@ -42,10 +42,10 @@ export default function LandscapeLabView({
   const dismissFocus = useFocusModeStore((s) => s.dismissFocus);
   const replay = useFocusModeStore((s) => s.replay);
 
-  // Landscape Drawer States
+  // Landscape Drawer States (keep both desktop panels open by default so inputs, SLD, scope & results are all visible)
   const [leftOpen, setLeftOpen] = useState(false);
   const [rightOpen, setRightOpen] = useState(false);
-  const [panelCompactState, setPanelCompactState] = useState({ left: false, right: true });
+  const [panelCompactState, setPanelCompactState] = useState({ left: false, right: false });
 
   // Touch gesture tracking for smooth mobile drag handle
   const touchStartYRef = useRef(null);
@@ -176,6 +176,15 @@ export default function LandscapeLabView({
           metric: 'border-purple-500/25 bg-purple-500/8 text-purple-200'
         };
 
+    // On Desktop (!mobileOnly), render the panel directly at full height with zero redundant shell chrome so all inputs/scope/results fit on one screen
+    if (!mobileOnly) {
+      return (
+        <div className="h-full min-h-0 flex flex-col bg-[#0E111A] overflow-hidden">
+          {panel}
+        </div>
+      );
+    }
+
     return (
       <div className="h-full flex flex-col bg-[#0E111A]">
         <div className={`sticky top-0 z-10 border-b backdrop-blur-md ${accentClasses.header}`}>
@@ -244,9 +253,9 @@ export default function LandscapeLabView({
   return (
     <div className="flex-1 min-h-0 flex overflow-hidden relative w-full h-full">
       {/* ========================================================================= */}
-      {/* 1. DESKTOP / TABLET 3-PANEL VIEW (Visible on md: screens and above)       */}
+      {/* 1. DESKTOP / TABLET 3-PANEL VIEW (Balanced fit-to-screen allocation)      */}
       {/* ========================================================================= */}
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-64 lg:w-76 xl:w-84 2xl:w-96 shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-68 lg:w-78 xl:w-[21.5rem] 2xl:w-[24rem] shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
         {renderPanelShell({
           panel: leftPanel,
           title: leftTitle,
@@ -269,7 +278,7 @@ export default function LandscapeLabView({
         </div>
       </main>
 
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-72 lg:w-[22rem] xl:w-[26rem] 2xl:w-[30rem] shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-80 lg:w-[24.5rem] xl:w-[29.5rem] 2xl:w-[34rem] shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
         {renderPanelShell({
           panel: rightPanel,
           title: rightTitle,

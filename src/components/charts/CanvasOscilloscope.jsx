@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -349,7 +349,7 @@ export default function CanvasOscilloscope({
       </div>
 
       {/* Main HTML5 Canvas Element with Accessibility aria-label */}
-      <div className="flex-1 relative overflow-hidden min-h-55">
+      <div className="flex-1 relative overflow-hidden min-h-0">
         <canvas 
           ref={canvasRef} 
           className="w-full h-full block cursor-crosshair"
@@ -358,10 +358,10 @@ export default function CanvasOscilloscope({
       </div>
 
       {/* Point-on-Wave POW & Source X/R Control Footer */}
-      <div className="p-2 bg-[#0C101A] border-t border-[#1E2538] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono shrink-0">
-        <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+      <div className="p-1.5 bg-[#0C101A] border-t border-[#1E2538] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono shrink-0">
+        <div className="flex items-center gap-2 flex-1 min-w-[160px]">
           <Sliders className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-          <span className="text-slate-400 shrink-0">POW Î¸:</span>
+          <span className="text-slate-400 shrink-0">POW θ:</span>
           <input
             type="range"
             min="0"
@@ -372,7 +372,7 @@ export default function CanvasOscilloscope({
             className="flex-1 accent-blue-500 h-1.5 bg-[#1B2234] rounded-lg cursor-pointer min-w-[60px]"
           />
           <span className="font-bold text-blue-300 shrink-0 min-w-[32px] text-right">
-            {powDeg}Â°
+            {powDeg}°
           </span>
         </div>
 
@@ -397,7 +397,7 @@ export default function CanvasOscilloscope({
           type="button"
           onClick={() => { setPowDeg(90); setXrVal(7.0); }}
           className="px-2 py-1 rounded bg-[#141824] hover:bg-[#1E2538] text-slate-400 hover:text-slate-200 border border-[#232B40] text-[10px] font-bold cursor-pointer shrink-0"
-          title="Reset to default 90Â° (Max DC) & X/R=7.0"
+          title="Reset to default 90° (Symmetrical) & X/R=7.0"
         >
           Reset
         </button>

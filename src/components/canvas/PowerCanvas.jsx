@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -12,6 +12,7 @@ import FuseNode from './FuseNode.jsx';
 import { SourceNode, BreakerNode, BusNode, LoadNode } from './CustomNodes.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 
 const nodeTypes = {
   fuseNode: FuseNode,
@@ -42,6 +43,8 @@ function PowerCanvasInner() {
 
   const { fitView } = useReactFlow();
   const lastTapRef = useRef(0);
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   const isFiniteTrip = typeof predictedTripSec === 'number' && isFinite(predictedTripSec) && !isEquilibrium;
   const remainingSec = isFiniteTrip ? Math.max(0, +(predictedTripSec - elapsedTimeSec).toFixed(1)) : null;
@@ -75,7 +78,12 @@ function PowerCanvasInner() {
           <div className="h-3.5 w-px bg-slate-700 mx-0.5 shrink-0" />
 
           {/* Fault State Indicator */}
-          {fuseState === 'CLEARED' ? (
+          {fuseState === 'FAILED_EXPLODED' ? (
+            <div className="flex items-center gap-1 text-[11px] text-red-400 font-bold truncate">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-ping shrink-0" />
+              <span className="truncate">Exploded (Arc Restrike)</span>
+            </div>
+          ) : fuseState === 'CLEARED' ? (
             <div className="flex items-center gap-1 text-[11px] text-red-400 font-medium truncate">
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
               <span className="truncate">Cleared ({transientResults?.clearingTimeSec ? `${(transientResults.clearingTimeSec * 1000).toFixed(1)}ms` : '12ms'})</span>
@@ -88,9 +96,9 @@ function PowerCanvasInner() {
           ) : isSimulating ? (
             /* Live Mini-Pill Badge during simulation */
             <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-amber-300">
-              <span>ðŸ”¥ {simProgressPercent}%</span>
-              <span>â€¢</span>
-              <span className="text-red-400">{isEquilibrium ? 'âˆž no trip' : `T-${remainingSec}s`}</span>
+              <span>🔥 {simProgressPercent}%</span>
+              <span>•</span>
+              <span className="text-red-400">{isEquilibrium ? '∞ no trip' : `T-${remainingSec}s`}</span>
             </div>
           ) : (
             <div className="flex items-center gap-1 text-[11px] text-emerald-400 font-medium truncate">
@@ -109,8 +117,8 @@ function PowerCanvasInner() {
               className="flex items-center gap-1.5 px-3 py-1.5 min-h-10 bg-red-950/90 hover:bg-red-900 text-red-200 text-xs font-bold font-mono rounded-xl border border-red-700/80 shadow-lg cursor-pointer transition-all active:scale-95 animate-pulse"
               title="Abort simulation and restore link"
             >
-              <span>{isEquilibrium ? 'âˆž no trip' : `T-${remainingSec}s`}</span>
-              <span className="px-1.5 py-0.2 rounded bg-black/40 border border-red-500/40 text-[10px]">âœ• Abort</span>
+              <span>{isEquilibrium ? '∞ no trip' : `T-${remainingSec}s`}</span>
+              <span className="px-1.5 py-0.5 rounded bg-black/40 border border-red-500/40 text-[10px]">✕ Abort</span>
             </button>
           ) : (
             <div className="hidden sm:flex items-center gap-2">
@@ -127,9 +135,9 @@ function PowerCanvasInner() {
               <button
                 type="button"
                 onClick={triggerFault}
-                disabled={fuseState === 'CLEARED'}
+                disabled={fuseState === 'CLEARED' || fuseState === 'FAILED_EXPLODED'}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-10 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
-                  fuseState === 'CLEARED'
+                  fuseState === 'CLEARED' || fuseState === 'FAILED_EXPLODED'
                     ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
                     : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
                 }`}
@@ -164,12 +172,12 @@ function PowerCanvasInner() {
           variant={BackgroundVariant.Dots} 
           gap={24} 
           size={1.5} 
-          color="#1e2538" 
+          color={isLight ? '#cbd5e1' : '#1e2538'} 
         />
         <MiniMap 
           nodeStrokeWidth={3}
-          nodeColor="#1e2538"
-          maskColor="rgba(8, 10, 15, 0.75)"
+          nodeColor={isLight ? '#cbd5e1' : '#1e2538'}
+          maskColor={isLight ? 'rgba(241, 245, 249, 0.78)' : 'rgba(8, 10, 15, 0.75)'}
           position="bottom-left"
           className="hidden lg:block m-4 !w-36 !h-24"
         />
