@@ -2,9 +2,9 @@ import React, { useMemo } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
-import { getCurvePointsForType, getFuseByRating } from '../../core/fuse/fusePhysics.js';
+import { getCurvePointsForType, getFuseByRating, solveFuseTransientODE } from '../../core/fuse/fusePhysics.js';
 import manufacturerData from '../../data/manufacturerCurves.json';
-import { Building2, Layers } from 'lucide-react';
+import { Building2, Layers, TrendingUp } from 'lucide-react';
 
 export default function TccChart() {
   const fuseRatingA = useLabStore((s) => s.fuseRatingA);
@@ -32,8 +32,55 @@ export default function TccChart() {
   const { plotData, layout, config } = useMemo(() => {
     const traces = [];
     const isManufacturerMode = tccSourceMode === 'manufacturer';
+    const isCutoffMode = tccSourceMode === 'cutoff';
 
-    if (isManufacturerMode) {
+    if (isCutoffMode) {
+      const ipList = [200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
+      const symPeak = ipList.map((ip) => Math.round(ip * Math.SQRT2));
+      const asymPeak = ipList.map((ip) => Math.round(ip * 2.2 * Math.SQRT2));
+      const cutOffCurve = ipList.map((ip) =>
+        solveFuseTransientODE({ faultCurrentA: ip, fuseRatingA, fuseType, systemVoltageV: 400, powDeg: 90 }).letThroughPeak
+      );
+
+      traces.push({
+        x: ipList,
+        y: asymPeak,
+        type: 'scatter',
+        mode: 'lines',
+        name: 'Max Asymmetrical Peak (2.2√2·Ip)',
+        line: { color: '#64748B', width: 1.5, dash: 'dot' }
+      });
+      traces.push({
+        x: ipList,
+        y: symPeak,
+        type: 'scatter',
+        mode: 'lines',
+        name: 'Symmetrical Peak (√2·Ip)',
+        line: { color: '#94A3B8', width: 1.5, dash: 'dash' }
+      });
+      traces.push({
+        x: ipList,
+        y: cutOffCurve,
+        type: 'scatter',
+        mode: 'lines+markers',
+        name: `${fuseRatingA}A ${fuseType} Cut-Off Îc`,
+        line: { color: '#06B6D4', width: 3.5 },
+        marker: { color: '#06B6D4', size: 6 }
+      });
+
+      const currentOde = solveFuseTransientODE({ faultCurrentA: currentI, fuseRatingA, fuseType, systemVoltageV: 400 });
+      traces.push({
+        x: [currentI],
+        y: [currentOde.letThroughPeak],
+        type: 'scatter',
+        mode: 'markers+text',
+        name: 'Operating Cut-Off',
+        text: [`Îc=${(currentOde.letThroughPeak / 1000).toFixed(2)}kA`],
+        textposition: 'top center',
+        textfont: { color: '#F87171', size: 11, family: 'JetBrains Mono' },
+        marker: { color: '#EF4444', size: 11, line: { color: '#FFFFFF', width: 2 } }
+      });
+    } else if (isManufacturerMode) {
       // ----------------------------------------------------------------------
       // REAL MANUFACTURER MODE: Eaton Bussmann NH gG Dataset
       // ----------------------------------------------------------------------
@@ -68,6 +115,30 @@ export default function TccChart() {
         const yVals = points.map(p => p.t);
 
         if (isSelected) {
+          const xMin = xVals.map((v) => +(v * 0.9).toFixed(1));
+          const xMax = xVals.map((v) => +(v * 1.1).toFixed(1));
+          traces.push({
+            x: xMin,
+            y: yVals,
+            type: 'scatter',
+            mode: 'lines',
+            name: `${type} Min Pre-Arc (-10%)`,
+            line: { color: typeColors[type] || '#22C55E', width: 1, dash: 'dot' },
+            opacity: 0.45,
+            showlegend: false
+          });
+          traces.push({
+            x: xMax,
+            y: yVals,
+            type: 'scatter',
+            mode: 'lines',
+            fill: 'tonextx',
+            fillcolor: isLight ? 'rgba(6, 182, 212, 0.12)' : 'rgba(34, 197, 94, 0.12)',
+            name: `${type} IEC ±10% Band`,
+            line: { color: typeColors[type] || '#22C55E', width: 1, dash: 'dot' },
+            opacity: 0.45
+          });
+
           traces.push({
             x: xVals,
             y: yVals,
@@ -103,33 +174,35 @@ export default function TccChart() {
       });
     }
 
-    // Fault current vertical projection
-    traces.push({
-      x: [currentI, currentI],
-      y: [0.0001, 10000],
-      type: 'scatter',
-      mode: 'lines',
-      name: `Injected I (${currentI}A)`,
-      line: { color: '#EF4444', width: 1.5, dash: 'dashdot' }
-    });
+    // Fault current vertical projection (for TCC modes)
+    if (!isCutoffMode) {
+      traces.push({
+        x: [currentI, currentI],
+        y: [0.0001, 10000],
+        type: 'scatter',
+        mode: 'lines',
+        name: `Injected I (${currentI}A)`,
+        line: { color: '#EF4444', width: 1.5, dash: 'dashdot' }
+      });
 
-    // Live operating point marker
-    traces.push({
-      x: [currentI],
-      y: [currentT],
-      type: 'scatter',
-      mode: 'markers+text',
-      name: 'Operating Point',
-      text: [isSimulating ? `⚡ ${currentI}A, ${currentT}s` : fuseState === 'CLEARED' ? `TRIP (${currentT}s)` : `${currentI}A`],
-      textposition: 'top center',
-      textfont: { color: '#F87171', size: 11, family: 'JetBrains Mono' },
-      marker: {
-        color: '#EF4444',
-        size: isSimulating ? 14 : 10,
-        symbol: 'circle',
-        line: { color: '#FFFFFF', width: 2 }
-      }
-    });
+      // Live operating point marker
+      traces.push({
+        x: [currentI],
+        y: [currentT],
+        type: 'scatter',
+        mode: 'markers+text',
+        name: 'Operating Point',
+        text: [isSimulating ? `⚡ ${currentI}A, ${currentT}s` : fuseState === 'CLEARED' ? `TRIP (${currentT}s)` : `${currentI}A`],
+        textposition: 'top center',
+        textfont: { color: '#F87171', size: 11, family: 'JetBrains Mono' },
+        marker: {
+          color: '#EF4444',
+          size: isSimulating ? 14 : 10,
+          symbol: 'circle',
+          line: { color: '#FFFFFF', width: 2 }
+        }
+      });
+    }
 
     const plotLayout = {
       autosize: true,
@@ -147,18 +220,18 @@ export default function TccChart() {
       },
       xaxis: {
         type: 'log',
-        title: { text: 'Current (Amperes RMS)', font: { color: isLight ? '#334155' : '#94A3B8', size: 11 } },
+        title: { text: isCutoffMode ? 'Prospective Fault Ip (A RMS)' : 'Current (Amperes RMS)', font: { color: isLight ? '#334155' : '#94A3B8', size: 11 } },
         tickfont: { color: isLight ? '#475569' : '#94A3B8', size: 10, family: 'JetBrains Mono' },
         gridcolor: isLight ? '#e2e8f0' : '#1E2538',
-        range: [1.0, 4.2],
+        range: isCutoffMode ? [2.0, 5.1] : [1.0, 4.2],
         fixedrange: true
       },
       yaxis: {
         type: 'log',
-        title: { text: 'Time (Seconds)', font: { color: isLight ? '#334155' : '#94A3B8', size: 11 } },
+        title: { text: isCutoffMode ? 'Peak Let-Through Îc (A pk)' : 'Time (Seconds)', font: { color: isLight ? '#334155' : '#94A3B8', size: 11 } },
         tickfont: { color: isLight ? '#475569' : '#94A3B8', size: 10, family: 'JetBrains Mono' },
         gridcolor: isLight ? '#e2e8f0' : '#1E2538',
-        range: [-3.0, 4.0],
+        range: isCutoffMode ? [2.0, 5.4] : [-3.0, 4.0],
         fixedrange: true
       }
     };
@@ -222,7 +295,19 @@ export default function TccChart() {
             }`}
           >
             <Building2 className="w-3 h-3 text-cyan-400" />
-            <span>Real Manufacturer</span>
+            <span>OEM</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTccSourceMode('cutoff')}
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+              tccSourceMode === 'cutoff'
+                ? 'bg-amber-950 text-amber-300 border border-amber-700/60 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <TrendingUp className="w-3 h-3 text-amber-400" />
+            <span>Cut-Off Îc</span>
           </button>
         </div>
       </div>

@@ -275,13 +275,13 @@ export default function LeftPanel() {
         const isCableProtected = rec.I2t_total <= cableK2S2;
 
         return (
-          <div className="p-2 bg-[#0a0d14] border-b border-[#1E2538] space-y-1.5 font-mono shrink-0">
+          <div className="p-1.5 bg-[#0a0d14] border-b border-[#1E2538] space-y-1 font-mono shrink-0">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
                 <Activity className="w-3.5 h-3.5 text-blue-400" />
                 Prediction Summary
               </span>
-              <span className={`text-[9.5px] font-bold px-2 py-0.5 rounded border ${
+              <span className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded border ${
                 rec.regime === 'CURRENT LIMITING'
                   ? 'bg-purple-950/80 text-purple-300 border-purple-700/80'
                   : 'bg-amber-950/80 text-amber-300 border-amber-700/80'
@@ -290,15 +290,15 @@ export default function LeftPanel() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 text-[10.5px]">
-              <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
+            <div className="grid grid-cols-2 gap-1 text-[10.5px]">
+              <div className="bg-[#12151E] px-2 py-1 rounded-lg border border-[#1E2538]">
                 <span className="text-[9px] text-slate-400 block font-sans">Predicted Trip (t_pred)</span>
                 <span className="font-bold text-slate-100">
                   {rec.isEquilibrium ? '∞ (No Trip)' : `${rec.preArcingTimeMs} ms (${rec.t_melt}s)`}
                 </span>
               </div>
 
-              <div className="bg-[#12151E] p-2 rounded-xl border border-[#1E2538]">
+              <div className="bg-[#12151E] px-2 py-1 rounded-lg border border-[#1E2538]">
                 <span className="text-[9px] text-slate-400 block font-sans">Cable Withstand (k²S²)</span>
                 <span className={`font-bold ${isCableProtected ? 'text-emerald-400' : 'text-red-400'}`}>
                   {isCableProtected ? 'PASS ✓' : 'FAIL ⚠'} ({rec.I2t_total.toLocaleString()} A²s)
@@ -306,118 +306,59 @@ export default function LeftPanel() {
               </div>
             </div>
 
-            {/* 1-Click Guided Physics Experiments */}
-            <div className="pt-1">
-              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                Guided Experiments
-              </span>
-              <div className="grid grid-cols-2 gap-1 text-[10px] font-mono">
-                {[
-                  { label: '1. Hold 1.15×In', type: 'gG', r: 32, v: 400, fv: 400, f: 37, desc: 'Safe non-fusing equilibrium' },
-                  { label: '2. M-Effect 5×In', type: 'gG', r: 32, v: 400, fv: 400, f: 160, desc: 'Thermal melting regime' },
-                  { label: '3. Limit 20kA', type: 'gG', r: 32, v: 400, fv: 400, f: 20000, desc: 'Sub-cycle current limiting' },
-                  { label: '4. Explode 690V', type: 'gG', r: 32, v: 690, fv: 400, f: 500, desc: 'Voltage rating exceeded' },
-                ].map((exp) => (
-                  <button
-                    key={exp.label}
-                    type="button"
-                    title={exp.desc}
-                    onClick={() => {
-                      resetCircuit();
-                      setFuseType(exp.type);
-                      updateFuseSetup('fuseRatingA', exp.r);
-                      updateFuseSetup('systemVoltageV', exp.v);
-                      updateFuseSetup('fuseVoltageRatingV', exp.fv);
-                      updateFaultCurrent(exp.f);
-                    }}
-                    className="px-2 py-1.5 rounded-lg bg-[#12151E] hover:bg-[#1E2538] border border-[#1E2538] hover:border-cyan-500/40 text-slate-300 hover:text-white text-left font-semibold truncate cursor-pointer transition-colors"
-                  >
-                    {exp.label}
-                  </button>
-                ))}
-              </div>
+            {/* 1-Click Guided Physics Experiments (2x2 Zero-Truncation Grid) */}
+            <div className="grid grid-cols-2 gap-1 text-[10px] font-mono">
+              {[
+                { label: '1.15× Hold', type: 'gG', r: 32, v: 400, fv: 400, f: 37, desc: 'Safe non-fusing equilibrium' },
+                { label: '5× M-Effect', type: 'gG', r: 32, v: 400, fv: 400, f: 160, desc: 'Thermal melting regime' },
+                { label: '20kA Limit', type: 'gG', r: 32, v: 400, fv: 400, f: 20000, desc: 'Sub-cycle current limiting' },
+                { label: '690V Fail', type: 'gG', r: 32, v: 690, fv: 400, f: 500, desc: '690V on 400V fuse restrike' },
+              ].map((exp) => (
+                <button
+                  key={exp.label}
+                  type="button"
+                  title={exp.desc}
+                  onClick={() => {
+                    resetCircuit();
+                    setFuseType(exp.type);
+                    updateFuseSetup('fuseRatingA', exp.r);
+                    updateFuseSetup('systemVoltageV', exp.v);
+                    updateFuseSetup('fuseVoltageRatingV', exp.fv);
+                    updateFaultCurrent(exp.f);
+                  }}
+                  className="px-2 py-1 rounded-lg bg-[#12151E] hover:bg-[#1E2538] border border-[#1E2538] hover:border-cyan-500/40 text-slate-300 hover:text-white text-center font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  {exp.label}
+                </button>
+              ))}
             </div>
-
-            {!quizDismissed && (
-              <div className="p-2 rounded-xl bg-linear-to-r from-indigo-950/80 to-blue-950/80 border border-indigo-500/40 flex items-center justify-between gap-2 text-[10px]">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <Award className="w-3.5 h-3.5 text-yellow-300 shrink-0" />
-                  <span className="text-slate-200 truncate">Pass Quiz: Earn Certificate</span>
-                </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  <a
-                    href="/quiz/fuse"
-                    className="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold text-[9.5px]"
-                  >
-                    Quiz
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleDismissQuiz}
-                    className="p-1 text-slate-400 hover:text-slate-200 cursor-pointer"
-                    title="Dismiss Quiz Banner Forever"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         );
       })()}
 
       {layoutMode === 'compact' ? (
         /* ========================================================================= */
-        /* SMART COMPACT REDESIGNED LAYOUT (Fits in 100vh with Zero Scroll)           */
+        /* SMART COMPACT SINGLE-SCREEN LAYOUT (Zero Scroll, All Params Visible)      */
         /* ========================================================================= */
-        <div className="flex-1 p-2.5 space-y-2 flex flex-col justify-between overflow-y-auto">
+        <div className="flex-1 min-h-0 p-2 flex flex-col justify-between gap-1 overflow-hidden">
           
-          <div className="space-y-2">
+          <div className="space-y-1 min-h-0">
             
-            {/* 1. SCENARIO PRESET ROW (44px chips) */}
-            <div>
-              <div className="text-[10px] font-mono text-slate-400 font-bold uppercase tracking-wider mb-1.5 flex items-center justify-between">
-                <span>Quick Scenario Presets</span>
-                <span className="text-[9.5px] text-[#5B8DEF] font-mono font-bold">IEC 60269</span>
-              </div>
-
-              <div className="grid grid-cols-4 gap-1.5">
-                {scenarioPresets.map((p) => {
-                  const isActive = scenarioPreset === p.id;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => applyScenarioPreset(p.id)}
-                      className={`min-h-11 px-2 py-1.5 rounded-xl border text-center font-mono text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 ${
-                        isActive
-                          ? 'bg-blue-600/25 border-blue-500 text-blue-200 ring-1 ring-blue-500/60 shadow-md'
-                          : 'bg-[#0d1017] border-[#1E2538] hover:border-slate-600 text-slate-300 hover:bg-[#161B28]'
-                      }`}
-                    >
-                      {isActive && <Check className="w-3 h-3 text-blue-400 shrink-0" />}
-                      <span className="truncate">{p.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 2. DEVICE SUMMARY STRIP (1 Row of Compact Editable Chips) */}
-            <div className="bg-[#0d1017] p-2.5 rounded-2xl border border-[#1E2538] space-y-2 shadow-md">
+            {/* 1. DEVICE SUMMARY STRIP (2x3 Compact Editable Chips) */}
+            <div className="bg-[#0d1017] p-1.5 rounded-xl border border-[#1E2538] space-y-1 shadow-md">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-slate-400 font-bold uppercase tracking-wider">
-                  Device Parameters
+                <span className="text-[9.5px] font-mono text-slate-400 font-bold uppercase tracking-wider">
+                  Device Parameters (IEC 60269)
                 </span>
-                <span className="text-[10px] font-mono text-slate-500">Tap chip to edit</span>
+                <span className="text-[9px] font-mono text-slate-500">Tap to edit</span>
               </div>
 
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-1">
                 {/* Chip 1: Fuse Type */}
                 <button
                   type="button"
                   onClick={() => setActiveSheet('type')}
-                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-8.5 px-2 py-1 rounded-lg bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   {isTypeModified && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400" />}
                   <span className="text-[9px] font-mono text-slate-400">Class</span>
@@ -431,7 +372,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('rating')}
-                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-8.5 px-2 py-1 rounded-lg bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   {isRatingModified && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400" />}
                   <span className="text-[9px] font-mono text-slate-400">In (Rating)</span>
@@ -445,7 +386,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('nh')}
-                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-8.5 px-2 py-1 rounded-lg bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   <div className="flex items-center justify-between w-full">
                     <span className="text-[9px] font-mono text-slate-400">NH Size</span>
@@ -465,7 +406,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('voltage')}
-                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-8.5 px-2 py-1 rounded-lg bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   {isVoltageModified && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400" />}
                   <span className="text-[9px] font-mono text-slate-400">System Un</span>
@@ -479,10 +420,10 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('breakingCap')}
-                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-8.5 px-2 py-1 rounded-lg bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   <div className="flex items-center justify-between w-full">
-                    <span className="text-[9px] font-mono text-slate-400">Cap Iâ‚</span>
+                    <span className="text-[9px] font-mono text-slate-400">Cap I₁</span>
                     {isAutoI1 && (
                       <span className="text-[8px] font-mono font-extrabold px-1 rounded bg-blue-950 text-blue-300 border border-blue-800">
                         AUTO
@@ -499,7 +440,7 @@ export default function LeftPanel() {
                 <button
                   type="button"
                   onClick={() => setActiveSheet('fuseVoltage')}
-                  className="min-h-10.5 px-2 py-1.5 rounded-xl bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
+                  className="min-h-8.5 px-2 py-1 rounded-lg bg-[#141824] hover:bg-[#1B2132] border border-[#232B40] text-left flex flex-col justify-center relative cursor-pointer group transition-all"
                 >
                   <div className="flex items-center justify-between w-full">
                     <span className="text-[9px] font-mono text-slate-400">Un_fuse</span>
@@ -544,7 +485,7 @@ export default function LeftPanel() {
                 ) : (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 )}
-                <span>{(faultCurrentA / 1000) > breakingCapacitykA ? 'Exceeds Iâ‚ Cap' : 'I_fault ≤ Iâ‚'}</span>
+                <span>{(faultCurrentA / 1000) > breakingCapacitykA ? 'Exceeds I₁ Cap' : 'I_fault ≤ I₁'}</span>
               </div>
 
               {/* aM Overload Relay Popover Note Chip */}
@@ -555,14 +496,14 @@ export default function LeftPanel() {
                   className="px-2.5 py-1 rounded-xl bg-amber-950/90 hover:bg-amber-900 border border-amber-700/80 text-amber-300 font-bold flex items-center gap-1 cursor-pointer transition-all"
                 >
                   <Info className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span>aM overload relay required â„¹</span>
+                  <span>aM overload relay required ℹ</span>
                 </button>
               )}
             </div>
 
             {/* 4. INJECTION BENCH (Sliders & Integrated Header Badges) */}
-            <div className="bg-[#0d1017] p-3 rounded-2xl border border-[#1E2538] space-y-3 shadow-md">
-              <div className="flex items-center justify-between pb-1.5 border-b border-[#1E2538]">
+            <div className="bg-[#0d1017] p-2 rounded-xl border border-[#1E2538] space-y-1.5 shadow-md">
+              <div className="flex items-center justify-between pb-1 border-b border-[#1E2538]">
                 <div className="flex items-center gap-1.5">
                   <Zap className="w-4 h-4 text-red-400" />
                   <span className="text-[11px] font-mono text-slate-200 font-bold uppercase tracking-wider">
@@ -582,8 +523,8 @@ export default function LeftPanel() {
                     {faultMultiple}× In ({faultCurrentA}A)
                   </span>
 
-                  <span className="text-[9.5px] font-mono text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800/40">
-                    ðŸ”¥ {elementTempC}°C
+                  <span className="text-[9.5px] font-mono text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800/40 font-bold">
+                    {elementTempC}°C
                   </span>
                 </div>
               </div>
@@ -601,12 +542,6 @@ export default function LeftPanel() {
                 disabled={isTerminated || isSimulating}
                 onInput={(val) => updateLoadCurrent(val)}
                 onChange={(val) => updateLoadCurrent(val)}
-                presets={[
-                  { label: '0 A', value: 0 },
-                  { label: '50 A', value: 50 },
-                  { label: '80 A', value: 80 },
-                  { label: '100 A', value: 100 }
-                ]}
               />
 
               {/* Fault Current Slider */}
@@ -625,23 +560,17 @@ export default function LeftPanel() {
                 hapticMultipliers={[1.25, 2, 4, 10]}
                 onInput={(val) => updateFaultCurrent(val)}
                 onChange={(val) => updateFaultCurrent(val)}
-                presets={[
-                  { label: '1.5×In', value: Math.round(1.5 * fuseRatingA) },
-                  { label: '4.0×In', value: Math.round(4.0 * fuseRatingA) },
-                  { label: '600 A', value: 600 },
-                  { label: '1000 A', value: 1000 }
-                ]}
               />
             </div>
           </div>
 
-          {/* 5. STICKY INJECT FAULT BUTTON (Bottom Anchor with Zero Scrolling) */}
-          <div className="sticky bottom-0 z-20 bg-linear-to-t from-[#12151E] via-[#12151E]/95 to-transparent pt-3 pb-1 -mx-3 px-3">
+          {/* 5. INJECT FAULT BUTTON (Bottom Anchor with Zero Scrolling) */}
+          <div className="shrink-0 pt-0.5">
             <button
               type="button"
               onClick={triggerFault}
               disabled={isTerminated || isSimulating}
-              className={`w-full min-h-13 sm:min-h-14 rounded-2xl font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xl ${
+              className={`w-full min-h-9.5 py-2 rounded-xl font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg ${
                 isTerminated
                   ? 'bg-[#1e1518] text-slate-500 border border-slate-800 cursor-not-allowed'
                   : isSimulating
@@ -669,9 +598,6 @@ export default function LeftPanel() {
               </button>
             )}
 
-            <div className="mt-2">
-              <LabCompactFooter />
-            </div>
           </div>
         </div>
       ) : (
@@ -822,7 +748,7 @@ export default function LeftPanel() {
       <ActionSheet
         isOpen={activeSheet === 'breakingCap'}
         onClose={() => setActiveSheet(null)}
-        title="Select Rated Breaking Capacity (Iâ‚)"
+        title="Select Rated Breaking Capacity (I₁)"
         subtitle="Typical OEM datasheet maximum short-circuit interrupting capacity"
         options={breakingCapOptions}
         selectedValue={breakingCapacitykA}

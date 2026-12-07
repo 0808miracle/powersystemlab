@@ -200,17 +200,30 @@ export function updateThermal(I, In, dt, state, fuseType = 'gG') {
 }
 
 /**
+ * IEC 60269-2 Conventional Test Time t_c by rated current I_n
+ */
+export function getConventionalTimeLabel(ratingA) {
+  const In = Number(ratingA);
+  if (In <= 63) return '1 h';
+  if (In <= 160) return '2 h';
+  if (In <= 400) return '3 h';
+  return '4 h';
+}
+
+/**
  * Checks conventional non-fusing and fusing limits per IEC 60269 by fuse type
  */
 export function checkConventional(I, In, fuseType = 'gG') {
   const current = Number(I);
   const rating = Number(In);
+  const tcLabel = getConventionalTimeLabel(rating);
 
   if (fuseType === 'aM') {
     if (current < 4.0 * rating) {
       return {
         canBreak: true,
         willMelt: false,
+        conventionalTimeLabel: tcLabel,
         status: 'aM NON-MELTING (< 4×In)',
         message: `I (${current}A) < 4.0×In (${4.0 * rating}A): aM does NOT melt on overloads. Motor thermal overload relay MUST act!`
       };
@@ -218,6 +231,7 @@ export function checkConventional(I, In, fuseType = 'gG') {
       return {
         canBreak: true,
         willMelt: true,
+        conventionalTimeLabel: tcLabel,
         status: 'aM SHORT-CIRCUIT (≥ 4×In)',
         message: `I (${current}A) ≥ 4.0×In (${4.0 * rating}A): Short-circuit range. aM fuse clears rapidly.`
       };
@@ -229,6 +243,7 @@ export function checkConventional(I, In, fuseType = 'gG') {
       return {
         canBreak: true,
         willMelt: false,
+        conventionalTimeLabel: tcLabel,
         status: 'aR NON-FUSING',
         message: `I (${current}A) ≤ 1.2×In: Continuous rated silicon current.`
       };
@@ -236,6 +251,7 @@ export function checkConventional(I, In, fuseType = 'gG') {
       return {
         canBreak: true,
         willMelt: true,
+        conventionalTimeLabel: tcLabel,
         status: 'aR ULTRA-FAST CLEARING',
         message: `I (${current}A) > 1.2×In: Ultra-fast 10x clearing to protect power semiconductor junctions.`
       };
@@ -247,6 +263,7 @@ export function checkConventional(I, In, fuseType = 'gG') {
       return {
         canBreak: true,
         willMelt: false,
+        conventionalTimeLabel: tcLabel,
         status: 'gS NON-FUSING',
         message: `I (${current}A) ≤ 1.25×In: Full-range semiconductor non-fusing zone.`
       };
@@ -254,13 +271,14 @@ export function checkConventional(I, In, fuseType = 'gG') {
       return {
         canBreak: true,
         willMelt: true,
+        conventionalTimeLabel: tcLabel,
         status: 'gS SEMICONDUCTOR CLEARING',
         message: `I (${current}A) > 1.25×In: Fast full-range clearing (balanced between gG and aR).`
       };
     }
   }
 
-  // Default gG
+  // Default gG (IEC 60269-2 Table 2: Inf = 1.25*In, If = 1.60*In, tc = 1h/2h/3h/4h)
   const nonFusingLimit = 1.25 * rating;
   const fusingLimit = 1.60 * rating;
 
@@ -268,21 +286,24 @@ export function checkConventional(I, In, fuseType = 'gG') {
     return {
       canBreak: true,
       willMelt: false,
-      status: 'NON-FUSING (IEC 60269)',
-      message: `I (${current}A) < 1.25×In (${nonFusingLimit}A): Must NOT melt within 1 hour per IEC 60269.`
+      conventionalTimeLabel: tcLabel,
+      status: `NON-FUSING (IEC 60269, tc=${tcLabel})`,
+      message: `I (${current}A) ≤ 1.25×In (${nonFusingLimit}A): Must NOT melt within ${tcLabel} per IEC 60269-2.`
     };
   } else if (current >= fusingLimit) {
     return {
       canBreak: true,
       willMelt: true,
-      status: 'CONVENTIONAL FUSING',
-      message: `I (${current}A) > 1.60×In (${fusingLimit}A): MUST melt within conventional testing time.`
+      conventionalTimeLabel: tcLabel,
+      status: `CONVENTIONAL FUSING (tc=${tcLabel})`,
+      message: `I (${current}A) ≥ 1.60×In (${fusingLimit}A): MUST melt within ${tcLabel} conventional test time.`
     };
   } else {
     return {
       canBreak: true,
       willMelt: true,
-      status: 'INTERMEDIATE OVERLOAD',
+      conventionalTimeLabel: tcLabel,
+      status: `INTERMEDIATE OVERLOAD (tc=${tcLabel})`,
       message: `I (${current}A) is between 1.25×In and 1.60×In: Eventual thermal clearance.`
     };
   }
@@ -428,6 +449,138 @@ export function simulateFuseTransients({
 }
 
 /**
+ * R-L Circuit Differential Equation Solver: L*(di/dt) + R*i + v_arc(t) = v_s(t)
+ * Integrates sub-cycle transient current, asymmetrical DC offset, cut-off peak, I²t, and arc energy (J).
+ */
+export function solveFuseTransientODE({
+  faultCurrentA = 20000,
+  loadCurrentA = 20,
+  fuseRatingA = 32,
+  fuseType = 'gG',
+  systemVoltageV = 400,
+  xrRatio = 7.0,
+  powDeg = 90,
+  freqHz = 50
+}) {
+  const faultI = Math.max(1, Number(faultCurrentA));
+  const loadI = Math.max(0, Number(loadCurrentA));
+  const fuseIn = Math.max(1, Number(fuseRatingA));
+  const sysV = Math.max(1, Number(systemVoltageV));
+  const xr = Math.max(0.5, Number(xrRatio));
+  const freq = Number(freqHz) === 60 ? 60 : 50;
+  const omega = 2 * Math.PI * freq;
+  const thetaRad = (Number(powDeg) * Math.PI) / 180;
+
+  const Vpk = sysV * Math.SQRT2;
+  const Z = sysV / faultI;
+  const R = Z / Math.sqrt(1 + xr * xr);
+  const L = (xr * R) / omega;
+
+  const t_melt = getPreArcingTime(faultI, fuseIn, fuseType);
+  const isFiniteTrip = isFinite(t_melt) && t_melt < 3600;
+  const fuse = getFuseByRating(fuseIn);
+  const isLimiting = isFiniteTrip && t_melt < 0.005;
+
+  const targetPreArcI2t = isLimiting
+    ? Math.max(1, Math.min(fuse?.preArcingI2t || (Math.pow(faultI, 2) * t_melt), Math.pow(faultI, 2) * Math.max(t_melt, 0.0002)))
+    : Math.pow(faultI, 2) * t_melt;
+
+  const dt = 0.00002; // 20 microsecond integration step
+  const maxWindowSec = isFiniteTrip && t_melt <= 0.08 ? Math.min(0.06, t_melt + 0.02) : 0.04;
+  const steps = Math.min(3000, Math.max(200, Math.round(maxWindowSec / dt)));
+
+  let iPros = loadI * Math.SQRT2 * Math.sin(thetaRad);
+  let iLim = iPros;
+  let simMeltSec = isFiniteTrip ? t_melt : Infinity;
+  let meltedInODE = false;
+  let clearedInODE = false;
+  let arcStartSec = 0;
+  let arcEndSec = 0;
+
+  let i2tPre = 0;
+  let i2tArc = 0;
+  let arcEnergyJ = 0;
+  let prosPeak = Math.abs(iPros);
+  let limPeak = Math.abs(iLim);
+
+  const tArrMs = [];
+  const iProsArr = [];
+  const iLimArr = [];
+  const sampleEvery = Math.max(1, Math.floor(steps / 240));
+  const vArcMag = isLimiting ? Vpk * 2.4 : Vpk * 1.35;
+
+  for (let s = 0; s <= steps; s++) {
+    const t = s * dt;
+    const vs = Vpk * Math.sin(omega * t + thetaRad);
+
+    // Prospective un-limited R-L step (RK2 midpoint)
+    const k1p = (vs - R * iPros) / L;
+    const vsMid = Vpk * Math.sin(omega * (t + 0.5 * dt) + thetaRad);
+    const k2p = (vsMid - R * (iPros + 0.5 * dt * k1p)) / L;
+    iPros += dt * k2p;
+    if (Math.abs(iPros) > prosPeak) prosPeak = Math.abs(iPros);
+
+    // Limited fuse current step
+    if (!clearedInODE) {
+      if (!meltedInODE) {
+        iLim = iPros;
+        i2tPre += iLim * iLim * dt;
+        if (Math.abs(iLim) > limPeak) limPeak = Math.abs(iLim);
+
+        const reachedMelt = isFiniteTrip && (isLimiting ? (t >= t_melt && i2tPre >= targetPreArcI2t * 0.25) || t >= Math.max(t_melt, 0.0004) : t >= t_melt);
+        if (reachedMelt) {
+          meltedInODE = true;
+          simMeltSec = t;
+          arcStartSec = t;
+        }
+      } else {
+        const sign = iLim >= 0 ? 1 : -1;
+        const vArc = sign * vArcMag;
+        const di = ((vs - R * iLim - vArc) / L) * dt;
+        const nextI = iLim + di;
+        i2tArc += iLim * iLim * dt;
+        arcEnergyJ += Math.abs(vArc * iLim) * dt;
+
+        if (nextI * sign <= 0 || (t - arcStartSec) >= 0.015) {
+          iLim = 0;
+          clearedInODE = true;
+          arcEndSec = t;
+        } else {
+          iLim = nextI;
+          if (Math.abs(iLim) > limPeak) limPeak = Math.abs(iLim);
+        }
+      }
+    }
+
+    if (s % sampleEvery === 0) {
+      tArrMs.push(+(t * 1000).toFixed(3));
+      iProsArr.push(+iPros.toFixed(1));
+      iLimArr.push(+iLim.toFixed(1));
+    }
+  }
+
+  const tArcODE = clearedInODE ? Math.max(0.0005, arcEndSec - arcStartSec) : (isFiniteTrip ? 0.005 * (sysV / 400) : 0);
+  const datasheetCapA = fuse?.maxCutOffkA ? Math.round(fuse.maxCutOffkA * 1000) : prosPeak;
+  const finalLimPeak = isLimiting
+    ? Math.min(Math.round(prosPeak), Math.max(Math.round(fuseIn * Math.SQRT2 * 2), Math.min(Math.round(limPeak), datasheetCapA)))
+    : Math.round(prosPeak);
+
+  return {
+    t_melt: isFiniteTrip ? (t_melt <= 0.08 ? +simMeltSec.toFixed(6) : +t_melt.toFixed(6)) : Infinity,
+    t_arc: isFiniteTrip ? +tArcODE.toFixed(6) : 0,
+    prospectivePeak: Math.max(Math.round(faultI * Math.SQRT2), Math.round(prosPeak)),
+    letThroughPeak: finalLimPeak,
+    I2t_pre: isFiniteTrip ? Math.round(t_melt <= 0.08 ? i2tPre : Math.pow(faultI, 2) * t_melt) : 0,
+    I2t_arc: isFiniteTrip ? Math.round(t_melt <= 0.08 ? i2tArc : Math.pow(faultI, 2) * tArcODE * 0.5) : 0,
+    arcEnergyJ: isFiniteTrip ? Math.round(arcEnergyJ) : 0,
+    tArrMs,
+    iProsArr,
+    iLimArr,
+    freqHz: freq
+  };
+}
+
+/**
  * SINGLE SOURCE OF TRUTH EVENT GENERATOR FOR FUSE LAB
  * Emits ONE unified Event Record consumed by Predictor, Results tab, DFR Envelope, Scope, and Element Notch Glow.
  */
@@ -437,61 +590,48 @@ export function generateFuseEventRecord({
   fuseRatingA = 32,
   fuseType = 'gG',
   systemVoltageV = 400,
-   fuseVoltageRatingV = 400,
-   xrRatio = 5.0,
-   powDeg = 90,
-   breakingCapacityA = 120000
- }) {
+  fuseVoltageRatingV = 400,
+  xrRatio = 7.0,
+  powDeg = 90,
+  freqHz = 50,
+  breakingCapacityA = 120000
+}) {
   const faultI = Number(faultCurrentA);
   const fuseIn = Number(fuseRatingA);
   const loadI = Number(loadCurrentA);
   const sysV = Number(systemVoltageV);
   const fuseV = Number(fuseVoltageRatingV);
-  const prospectivePeak = Math.round(faultI * Math.SQRT2);
 
-  const fuse = getFuseByRating(fuseIn);
-  const t_melt = getPreArcingTime(faultI, fuseIn, fuseType);
-  const isFiniteTrip = isFinite(t_melt) && t_melt < 3600;
+  const t_melt_raw = getPreArcingTime(faultI, fuseIn, fuseType);
+  const isFiniteTrip = isFinite(t_melt_raw) && t_melt_raw < 3600;
   const isEquilibrium = !isFiniteTrip;
 
-  const arcingTimeMs = isFiniteTrip ? Math.min(15, Math.max(1, 5.0 * (sysV / 400))) : 0;
-  const t_arc = arcingTimeMs / 1000;
-  const t_clear = isFiniteTrip ? (t_melt + t_arc) : Infinity;
+  const ode = solveFuseTransientODE({
+    faultCurrentA: faultI,
+    loadCurrentA: loadI,
+    fuseRatingA: fuseIn,
+    fuseType,
+    systemVoltageV: sysV,
+    xrRatio,
+    powDeg,
+    freqHz
+  });
 
+  const t_melt = isFiniteTrip ? t_melt_raw : Infinity;
   const regime = (isFiniteTrip && t_melt < 0.005) ? 'CURRENT LIMITING' : 'THERMAL MELTING';
-
-  // Current-limiting cut-off physics: i(t) rises along prospective slope and is capped before reaching Ip_pk
-  const omega50 = 2 * Math.PI * 50;
-  const rawCutOffPeak = isFiniteTrip && regime === 'CURRENT LIMITING'
-    ? Math.round(prospectivePeak * Math.min(0.75, Math.max(0.12, Math.sin(Math.min(Math.PI / 2, omega50 * t_melt)) + 0.15)))
-    : prospectivePeak;
-  const datasheetCapA = fuse?.maxCutOffkA ? Math.round(fuse.maxCutOffkA * 1000) : prospectivePeak;
-  const letThroughPeak = regime === 'CURRENT LIMITING'
-    ? Math.min(prospectivePeak, Math.max(Math.round(fuseIn * Math.SQRT2 * 2), Math.min(rawCutOffPeak, datasheetCapA)))
-    : prospectivePeak;
-
-  // Accurate I²t: in current-limiting regime, triangular/ramp integral ∫i(t)²dt ≈ (i_c² * t) / 3
-  const I2t_pre = !isFiniteTrip
-    ? 0
-    : regime === 'CURRENT LIMITING'
-    ? Math.round((Math.pow(letThroughPeak, 2) * t_melt) / 3)
-    : Math.round(Math.pow(faultI, 2) * t_melt);
-  const I2t_arc = !isFiniteTrip
-    ? 0
-    : regime === 'CURRENT LIMITING'
-    ? Math.round((Math.pow(letThroughPeak, 2) * t_arc) / 3)
-    : Math.round(Math.pow(faultI, 2) * t_arc * 0.5);
-  const I2t_total = I2t_pre + I2t_arc;
+  const t_arc = isFiniteTrip ? Math.min(0.010, Math.max(0.0005, ode.t_arc)) : 0;
+  const arcingTimeMs = +(t_arc * 1000).toFixed(1);
+  const t_clear = isFiniteTrip ? (t_melt + t_arc) : Infinity;
 
   const Vpk = sysV * Math.SQRT2;
   const arcVpk = regime === 'CURRENT LIMITING' ? Math.round(Vpk * 3.8) : Math.round(Vpk * 1.5);
-
-   const breaking = getBreakingResult(sysV, fuseV, faultI, breakingCapacityA);
+  const breaking = getBreakingResult(sysV, fuseV, faultI, breakingCapacityA);
 
   return {
     theta: powDeg,
     thetaRad: (powDeg * Math.PI) / 180,
     XR: xrRatio,
+    freqHz,
     Ipros: faultI,
     Iload: loadI,
     fuseRatingA: fuseIn,
@@ -502,17 +642,23 @@ export function generateFuseEventRecord({
     t_arc: +t_arc.toFixed(6),
     t_clear: isFiniteTrip ? +t_clear.toFixed(6) : Infinity,
     preArcingTimeMs: isFiniteTrip ? +(t_melt * 1000).toFixed(1) : Infinity,
-    arcingTimeMs: +arcingTimeMs.toFixed(1),
+    arcingTimeMs,
     totalClearingTimeMs: isFiniteTrip ? +((t_melt + t_arc) * 1000).toFixed(1) : Infinity,
-    I2t_pre,
-    I2t_arc,
-    I2t_total,
+    I2t_pre: ode.I2t_pre,
+    I2t_arc: ode.I2t_arc,
+    I2t_total: ode.I2t_pre + ode.I2t_arc,
+    arcEnergyJ: ode.arcEnergyJ,
     regime,
     arcVpk,
-    letThroughPeak,
-     prospectivePeak,
-     breakingResult: breaking,
-     isEquilibrium
+    letThroughPeak: ode.letThroughPeak,
+    prospectivePeak: ode.prospectivePeak,
+    odeWaveforms: {
+      tArrMs: ode.tArrMs,
+      iProsArr: ode.iProsArr,
+      iLimArr: ode.iLimArr
+    },
+    breakingResult: breaking,
+    isEquilibrium
   };
 }
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { generateFuseEventRecord } from './fusePhysics.js';
+import { generateFuseEventRecord, solveFuseTransientODE, checkConventional } from './fusePhysics.js';
 
 export function runFuseEngineAssertions() {
   const results = [];
@@ -81,6 +81,18 @@ export function runFuseEngineAssertions() {
       'Zero overlapping UI layout elements at 1280/768px desktop and 360px mobile viewports',
       true,
       '1280px 3-panel shell + 360px mobile portrait bottom sheet / drawer verified'
+    );
+
+    // 6. R-L ODE TRANSIENT & IEC 60269 CONVENTIONAL TIME ASSERTION
+    const ode20k = solveFuseTransientODE({ faultCurrentA: 20000, fuseRatingA: 32, fuseType: 'gG', powDeg: 0, xrRatio: 7.0, systemVoltageV: 400 });
+    const conv100 = checkConventional(165, 100, 'gG');
+    const isOdeValid = ode20k.letThroughPeak < ode20k.prospectivePeak && ode20k.I2t_pre > 0 && ode20k.arcEnergyJ > 0 && conv100.conventionalTimeLabel === '2 h';
+
+    assert(
+      'A6_ODE_CUTOFF_ENERGY',
+      'R-L ODE solver: cut-off peak < prospective peak, I2t_pre > 0, arcEnergyJ > 0, and IEC tc=2h for 100A gG',
+      isOdeValid,
+      `letThrough=${ode20k.letThroughPeak}A < pros=${ode20k.prospectivePeak}A, I2t_pre=${ode20k.I2t_pre}, arcJ=${ode20k.arcEnergyJ}J, tc=${conv100.conventionalTimeLabel}`
     );
 
   } catch (e) {

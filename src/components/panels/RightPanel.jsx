@@ -135,8 +135,8 @@ export default function RightPanel() {
         })}
       </div>
 
-      {/* Always-Visible Live Results & Telemetry Strip (shown alongside Waveform / TCC) */}
-      <div className="grid grid-cols-4 gap-1.5 px-2.5 py-2 bg-[#0a0d14] border-b border-[#1E2538] shrink-0 font-mono">
+      {/* Always-Visible Live Results & Telemetry Strip (Recessed Instrument Console) */}
+      <div className="grid grid-cols-4 gap-1 px-2 py-1.5 bg-[#060910] border-b border-[#1E273B] shrink-0 font-mono">
         <div className="px-2 py-1 rounded-lg bg-[#12151E] border border-[#1E2538]">
           <span className="text-[9px] text-slate-400 block uppercase">Pre-Arc</span>
           <span className="text-[11px] font-bold text-slate-100">
@@ -212,7 +212,7 @@ export default function RightPanel() {
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
-                    Predicted {typeof predictedTripSec === 'number' && isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(1)}s` : preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} → Measured {preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} âœ“
+                    Predicted {typeof predictedTripSec === 'number' && isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(1)}s` : preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} → Measured {preArcingTimeMs ? `${(preArcingTimeMs/1000).toFixed(1)}s` : '0.0s'} ✓
                   </span>
                 </div>
                 <span className="text-[10px] text-emerald-400/80 font-normal">
@@ -245,23 +245,23 @@ export default function RightPanel() {
 
                   <div className="grid grid-cols-4 gap-1.5 text-[10px] text-center border-b border-[#1E2538]/60 pb-2">
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400 block text-[9px]">ðŸš© F (Fault)</span>
+                      <span className="text-slate-400 block text-[9px]">F (Fault)</span>
                       <span className="font-bold text-red-400">0.0 ms</span>
                     </div>
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
                       <span className="text-slate-400 block text-[9px]">⚡ M (Melt)</span>
                       <span className="font-bold text-amber-300">
-                        {isFinite(rec.preArcingTimeMs) ? `${rec.preArcingTimeMs} ms` : 'âˆž'}
+                        {isFinite(rec.preArcingTimeMs) ? `${rec.preArcingTimeMs} ms` : '∞'}
                       </span>
                     </div>
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400 block text-[9px]">ðŸ”¥ A (Arc)</span>
+                      <span className="text-slate-400 block text-[9px]">A (Arc)</span>
                       <span className="font-bold text-yellow-300">{rec.arcingTimeMs} ms</span>
                     </div>
                     <div className="bg-[#12151E] p-1.5 rounded-lg border border-[#1E2538]">
-                      <span className="text-slate-400 block text-[9px]">âœ… C (Clear)</span>
+                      <span className="text-slate-400 block text-[9px]">C (Clear)</span>
                       <span className="font-bold text-emerald-400">
-                        {isFinite(rec.totalClearingTimeMs) ? `${rec.totalClearingTimeMs} ms` : 'âˆž'}
+                        {isFinite(rec.totalClearingTimeMs) ? `${rec.totalClearingTimeMs} ms` : '∞'}
                       </span>
                     </div>
                   </div>
@@ -270,7 +270,7 @@ export default function RightPanel() {
                   <div className="p-2 rounded-xl bg-[#12151E] border border-blue-500/30 text-center text-xs font-mono font-bold text-slate-200">
                     {isFinite(rec.t_melt) 
                       ? `pre-arc ${(rec.t_melt).toFixed(2)}s + arc ${(rec.t_arc).toFixed(2)}s = total ${(rec.t_clear).toFixed(2)}s`
-                      : 'âˆž no trip (holding at thermal equilibrium)'}
+                      : '∞ no trip (holding at thermal equilibrium)'}
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-[10px]">
@@ -392,20 +392,20 @@ export default function RightPanel() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  Breaking Capacity (Iâ‚) Check
+                  Breaking Capacity (I₁) Check
                 </span>
                 <span className={`text-xs font-bold px-2.5 py-1 rounded-lg border font-mono ${
                   canBreak 
                     ? 'bg-emerald-950/80 text-emerald-400 border-emerald-800/60' 
                     : 'bg-red-950/80 text-red-400 border-red-800/60'
                 }`}>
-                  {canBreak ? 'âœ“ PASS' : 'âš  FAIL'}
+                  {canBreak ? '✓ PASS' : '⚠ FAIL'}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
-                  <span className="text-[10px] text-slate-400 block">Rated Iâ‚ (NH{nhSize})</span>
+                  <span className="text-[10px] text-slate-400 block">Rated I₁ (NH{nhSize})</span>
                   <span className="text-amber-300 font-bold">{breakingCapacitykA} kA</span>
                 </div>
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
@@ -439,13 +439,13 @@ export default function RightPanel() {
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
                   <span className="text-[10px] text-slate-400 block">Pre-arcing Time</span>
                   <span className="text-blue-400 font-bold">
-                    {hasInjectedFault ? `${preArcingTimeMs} ms` : (!isFinite(liveExpectedPreArcSec) ? 'âˆž (Safe)' : `~${(liveExpectedPreArcSec * 1000).toFixed(0)} ms`)}
+                    {hasInjectedFault ? `${preArcingTimeMs} ms` : (!isFinite(liveExpectedPreArcSec) ? '∞ (Safe)' : `~${(liveExpectedPreArcSec * 1000).toFixed(0)} ms`)}
                   </span>
                 </div>
                 <div className="bg-[#12151E] p-2 rounded-lg border border-[#1E2538]">
                   <span className="text-[10px] text-slate-400 block">Total Clearing Time</span>
                   <span className="text-emerald-400 font-bold">
-                    {hasInjectedFault ? (isExploded ? 'âˆž (Failed)' : `${totalClearingTimeMs} ms`) : (!isFinite(liveExpectedClearingSec) ? 'âˆž (Safe)' : `~${(liveExpectedClearingSec * 1000).toFixed(0)} ms`)}
+                    {hasInjectedFault ? (isExploded ? '∞ (Failed)' : `${totalClearingTimeMs} ms`) : (!isFinite(liveExpectedClearingSec) ? '∞ (Safe)' : `~${(liveExpectedClearingSec * 1000).toFixed(0)} ms`)}
                   </span>
                 </div>
               </div>
@@ -460,7 +460,7 @@ export default function RightPanel() {
               />
               <WhyLink 
                 question={`Why does ${fuseType} fuse have a total I²t let-through of ${totalI2t.toLocaleString()} A²s?`}
-                explanation="The fuse restricts the short-circuit peak current before it reaches its natural crest, drastically limiting the thermal energy (âˆ« i² dt) delivered into downstream cables and switchgear."
+                explanation="The fuse restricts the short-circuit peak current before it reaches its natural crest, drastically limiting the thermal energy (∫ i² dt) delivered into downstream cables and switchgear."
                 iecRef="IEC 60269-1 Clause 8.7"
               />
             </div>
@@ -643,7 +643,7 @@ export default function RightPanel() {
                   • <strong><GlossaryTerm term="gG">gG</GlossaryTerm>:</strong> Will melt in ~100s (Full-range cable protection).
                 </div>
                 <div className="text-slate-300">
-                  • <strong><GlossaryTerm term="aM">aM</GlossaryTerm>:</strong> Will <strong>NOT melt</strong> (âˆž). Motor overload relay must act!
+                  • <strong><GlossaryTerm term="aM">aM</GlossaryTerm>:</strong> Will <strong>NOT melt</strong> (∞). Motor overload relay must act!
                 </div>
               </div>
             </div>

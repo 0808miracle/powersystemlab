@@ -23,6 +23,8 @@ export default function StackedWaveformCharts() {
   const [viewMode, setViewMode] = useState('scope');
   const powDeg = useLabStore((s) => s.powDeg ?? 90);
   const setPowDeg = useLabStore((s) => s.setPowDeg);
+  const freqHz = useLabStore((s) => s.freqHz ?? 50);
+  const setFreqHz = useLabStore((s) => s.setFreqHz);
 
   // Share Event DFR PNG Handler
   const handleShareDfr = () => {
@@ -48,67 +50,87 @@ export default function StackedWaveformCharts() {
 
   return (
     <div className="flex flex-col h-full gap-2.5 overflow-hidden select-none">
-      {/* SCOPE PRO HEADER: View Mode Switcher */}
-      <div className="p-2 bg-[#0c0e15] rounded-xl border border-[#1E2538] flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-1 bg-[#141824] p-1 rounded-xl border border-[#232B40]">
+      {/* SCOPE PRO HEADER: Compact Single-Row Segmented Bar + POW / Hz */}
+      <div className="px-2 py-1.5 bg-[#080B12] rounded-xl border border-[#1E273B] flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+        <div className="flex items-center gap-0.5 bg-[#101522] p-0.5 rounded-lg border border-[#232B40]">
           <button
             type="button"
             onClick={() => setViewMode('scope')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-2 py-1 rounded-md text-[11px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
               viewMode === 'scope'
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <Activity className="w-3.5 h-3.5" />
-            <span>Scope (View A)</span>
+            <Activity className="w-3 h-3" />
+            <span>Scope</span>
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode('dfr')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-2 py-1 rounded-md text-[11px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
               viewMode === 'dfr'
-                ? 'bg-amber-600 text-white shadow-md'
+                ? 'bg-amber-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <LineChart className="w-3.5 h-3.5" />
-            <span>DFR Envelope (View B)</span>
+            <LineChart className="w-3 h-3" />
+            <span>DFR</span>
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode('both')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-2 py-1 rounded-md text-[11px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap ${
               viewMode === 'both'
-                ? 'bg-purple-600 text-white shadow-md'
+                ? 'bg-purple-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
-            <span>Stacked Dual</span>
+            <Layers className="w-3 h-3" />
+            <span>Dual</span>
           </button>
         </div>
 
-        {/* Point-on-Wave (POW) Inception Angle Selector */}
-        <div className="flex items-center gap-1 bg-[#141824] p-1 rounded-xl border border-[#232B40] text-[10px] font-mono">
-          <span className="text-slate-400 px-1.5">POW:</span>
-          {[0, 45, 90].map((deg) => (
-            <button
-              key={deg}
-              type="button"
-              onClick={() => setPowDeg(deg)}
-              title={deg === 0 ? '0° Voltage Zero (Max DC Offset)' : deg === 90 ? '90° Voltage Peak (Symmetrical)' : '45° Intermediate Offset'}
-              className={`px-2 py-0.5 rounded-lg font-bold cursor-pointer transition-all ${
-                powDeg === deg
-                  ? 'bg-cyan-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              {deg}°
-            </button>
-          ))}
+        {/* Point-on-Wave (POW) & Grid Frequency Selector */}
+        <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 bg-[#141824] p-1 rounded-xl border border-[#232B40] text-[10px] font-mono">
+            <span className="text-slate-400 px-1">POW:</span>
+            {[0, 45, 90].map((deg) => (
+              <button
+                key={deg}
+                type="button"
+                onClick={() => setPowDeg(deg)}
+                title={deg === 0 ? '0° Voltage Zero (Max DC Offset)' : deg === 90 ? '90° Voltage Peak (Symmetrical)' : '45° Intermediate Offset'}
+                className={`px-1.5 py-0.5 rounded-lg font-bold cursor-pointer transition-all ${
+                  powDeg === deg
+                    ? 'bg-cyan-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {deg}°
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-0.5 bg-[#141824] p-1 rounded-xl border border-[#232B40] text-[10px] font-mono">
+            {[50, 60].map((hz) => (
+              <button
+                key={hz}
+                type="button"
+                onClick={() => setFreqHz(hz)}
+                title={`Switch Grid Frequency to ${hz} Hz`}
+                className={`px-1.5 py-0.5 rounded-lg font-bold cursor-pointer transition-all ${
+                  freqHz === hz
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {hz}Hz
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -128,6 +150,7 @@ export default function StackedWaveformCharts() {
               totalClearingTimeMs={totalClearingTimeMs}
               elapsedTimeSec={elapsedTimeSec}
               pointOnWaveDeg={powDeg}
+              freqHz={freqHz}
               timeLapseSpeed={timeLapseSpeed}
             />
           </div>

@@ -19,11 +19,13 @@ export default function CanvasOscilloscope({
   elapsedTimeSec = 0,
   pointOnWaveDeg = 90,
   xrRatio = 7.0,
+  freqHz = 50,
   timeLapseSpeed = 1,
   className = ''
 }) {
   const canvasRef = useRef(null);
   const animFrameRef = useRef(null);
+  const hoverXRef = useRef(null);
 
   // Scope State Controls
   const [powDeg, setPowDeg] = useState(pointOnWaveDeg);
@@ -102,11 +104,11 @@ export default function CanvasOscilloscope({
       // 2. Analytical Waveform Calculation
       const isArcZoom = freezeScope && fuseState === 'CLEARED';
       const windowMs = isArcZoom ? 50 : 200; // 50ms zoomed window [tClear-30ms, tClear+20ms] or 200ms
-      const freqHz = 50;
-      const omega = 2 * Math.PI * (freqHz / 1000); // rad/ms
+      const gridFreqHz = freqHz === 60 ? 60 : 50;
+      const omega = 2 * Math.PI * (gridFreqHz / 1000); // rad/ms
       const thetaRad = (powDeg * Math.PI) / 180;
       const phiRad = Math.atan(xrVal); // Impedance angle
-      const tauMs = (xrVal / (2 * Math.PI * freqHz)) * 1000; // X/R time constant in ms
+      const tauMs = (xrVal / (2 * Math.PI * gridFreqHz)) * 1000; // X/R time constant in ms
 
       const Vpk = systemVoltageV * Math.SQRT2;
       const IloadPk = loadCurrentA * Math.SQRT2;
@@ -121,45 +123,42 @@ export default function CanvasOscilloscope({
       const scaleV = (height * 0.38) / Math.max(Vpk * 1.25, 400);
       const centerY = height / 2;
 
-      // Analytical Point Evaluator
+      // Analytical Point Evaluator (returns limited i, prospective iPros, vFuse, vSys, vLoad)
       const getSample = (tMs) => {
         let i = 0;
+        let iPros = 0;
         let vFuse = 0;
         let vLoad = 0;
         const vSys = Vpk * Math.sin(omega * tMs + thetaRad);
 
-        if (!isFaulted) {
-          // Healthy Steady State Load
+        if (!isFaulted || tMs < 0) {
           i = IloadPk * Math.sin(omega * tMs + thetaRad);
+          iPros = i;
           vFuse = 0;
           vLoad = vSys;
-        } else if (tMs < 0) {
-          // Pre-fault period
-          i = IloadPk * Math.sin(omega * tMs + thetaRad);
-          vFuse = 0;
-          vLoad = vSys;
-        } else if (tMs < tMelt) {
-          // Pre-arcing fault current with DC decay offset
+        } else {
           const dcOffset = Math.sin(thetaRad - phiRad) * Math.exp(-tMs / tauMs);
           const acComp = Math.sin(omega * tMs + thetaRad - phiRad);
-          i = IfaultPk * (acComp - dcOffset);
-          vFuse = i * 0.05; // tiny notch resistance drop
-          vLoad = vSys - vFuse;
-        } else if (tMs < tClear) {
-          // Arcing phase (sub-cycle arc quenching)
-          const arcFraction = Math.max(0, 1 - (tMs - tMelt) / (tClear - tMelt));
-          const iRaw = IfaultPk * Math.sin(omega * tMs + thetaRad - phiRad);
-          i = iRaw * Math.pow(arcFraction, 1.5);
-          vFuse = 1.5 * Vpk * Math.sign(i || 1); // 1.5x arc voltage spike
-          vLoad = 0;
-        } else {
-          // POST-CLEAR PHASE (i=0, vFuse=vSys recovery sine, vLoad=0)
-          i = 0;
-          vFuse = vSys;
-          vLoad = 0;
+          iPros = IfaultPk * (acComp - dcOffset);
+
+          if (tMs < tMelt) {
+            i = iPros;
+            vFuse = i * 0.05;
+            vLoad = vSys - vFuse;
+          } else if (tMs < tClear) {
+            const arcFraction = Math.max(0, 1 - (tMs - tMelt) / Math.max(0.5, tClear - tMelt));
+            const iRaw = IfaultPk * Math.sin(omega * tMs + thetaRad - phiRad);
+            i = iRaw * Math.pow(arcFraction, 1.5);
+            vFuse = 1.5 * Vpk * Math.sign(i || 1);
+            vLoad = 0;
+          } else {
+            i = 0;
+            vFuse = vSys;
+            vLoad = 0;
+          }
         }
 
-        return { i, vFuse, vSys, vLoad };
+        return { i, iPros, vFuse, vSys, vLoad };
       };
 
       // 3. Render Neon Glow Traces
@@ -206,6 +205,38 @@ export default function CanvasOscilloscope({
         ctx.stroke();
       }
 
+      // Draw Prospective Un-Limited Fault Ghost Wave (Dashed Slate) + Shaded I²t Area
+      if (isFaulted && (activeTrace === 'current' || activeTrace === 'both' || activeTrace === 'all')) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        for (let x = 0; x < numSamples; x++) {
+          const tMs = timeStartMs + (x / width) * windowMs;
+          const { iPros } = getSample(tMs);
+          const y = centerY - iPros * scaleI;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Shaded I²t let-through energy region under i_lim(t)
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(0, centerY);
+        for (let x = 0; x < numSamples; x++) {
+          const tMs = timeStartMs + (x / width) * windowMs;
+          const { i } = getSample(tMs);
+          ctx.lineTo(x, centerY - i * scaleI);
+        }
+        ctx.lineTo(numSamples - 1, centerY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       // Draw CH1 Current Trace i(t) (Red Glow)
       if (activeTrace === 'current' || activeTrace === 'both' || activeTrace === 'all') {
         ctx.shadowBlur = 8;
@@ -225,13 +256,56 @@ export default function CanvasOscilloscope({
       }
       ctx.shadowBlur = 0;
 
-      // 4. Oscilloscope HUD Overlays
+      // Interactive DSO Hover Cursor & Live Readout
+      const hx = hoverXRef.current;
+      if (hx !== null && hx >= 0 && hx <= width) {
+        const tHoverMs = timeStartMs + (hx / width) * windowMs;
+        const sample = getSample(tHoverMs);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(hx, 0);
+        ctx.lineTo(hx, height);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const yi = centerY - sample.i * scaleI;
+        ctx.fillStyle = '#F87171';
+        ctx.beginPath();
+        ctx.arc(hx, yi, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        const boxW = 195;
+        const boxX = hx + boxW + 12 < width ? hx + 8 : Math.max(8, hx - boxW - 8);
+        ctx.fillStyle = 'rgba(8, 13, 22, 0.9)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.fillRect(boxX, 38, boxW, 42);
+        ctx.strokeRect(boxX, 38, boxW, 42);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(`t: ${tHoverMs.toFixed(2)} ms | i: ${Math.round(sample.i)}A`, boxX + 6, 53);
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText(`i_pros: ${Math.round(sample.iPros)}A | vF: ${Math.round(sample.vFuse)}V`, boxX + 6, 70);
+        ctx.restore();
+      }
+
+      // 4. Oscilloscope HUD Overlays (left/right aligned so they never overlap on compact RHS)
+      const fmtI = faultCurrentA >= 1000 ? `${(faultCurrentA / 1000).toFixed(1)}kA` : `${faultCurrentA}A`;
+      const fmtIpk = IfaultPk >= 1000 ? `${(IfaultPk / 1000).toFixed(1)}kA` : `${Math.round(IfaultPk)}A`;
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`CH1: ${fmtI} RMS • ${fmtIpk} pk`, 8, 16);
+      ctx.fillText(`CH2: ${systemVoltageV}V • ${Math.round(Vpk)}V pk`, 8, 30);
+
+      ctx.textAlign = 'right';
       ctx.fillStyle = '#94A3B8';
-      ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillText(`CH1 i(t): ${faultCurrentA}A RMS â€¢ ${Math.round(IfaultPk)}A pk`, 10, 16);
-      ctx.fillText(`CH2 v(fuse): ${systemVoltageV}V RMS â€¢ ${Math.round(Vpk)}V pk`, 10, 30);
-      ctx.fillText(isArcZoom ? 'ARC WINDOW: 50ms [t_clear-30ms, t_clear+20ms]' : 'WINDOW: 200ms (10 cycles)', width - 210, 16);
-      ctx.fillText(`POW Î¸: ${powDeg}Â° â€¢ X/R: ${xrVal}`, width - 210, 30);
+      ctx.fillText(isArcZoom ? 'ARC: 50ms' : `200ms • ${gridFreqHz}Hz`, width - 8, 16);
+      ctx.fillText(`θ:${powDeg}° • X/R:${xrVal}`, width - 8, 30);
+      ctx.textAlign = 'left';
 
       // Status Badge
       ctx.fillStyle = freezeScope ? '#0284C7' : isFaulted ? (fuseState === 'CLEARED' ? '#EF4444' : '#F59E0B') : '#10B981';
@@ -240,14 +314,14 @@ export default function CanvasOscilloscope({
       ctx.font = 'bold 11px "JetBrains Mono", monospace';
       
       const statusMsg = isArcZoom
-        ? `ARC WINDOW â€” COLLAPSE & RECOVERY (Captured @ ${totalClearingTimeMs}ms)`
+        ? `ARC WINDOW — COLLAPSE & RECOVERY (Captured @ ${totalClearingTimeMs}ms)`
         : freezeScope
-        ? `â„ FROZEN ON CLEAR â€” ARC WINDOW CAPTURED (${totalClearingTimeMs}ms)`
+        ? `❄ FROZEN ON CLEAR — ARC WINDOW CAPTURED (${totalClearingTimeMs}ms)`
         : isFaulted 
         ? (fuseState === 'CLEARED' 
-            ? 'POST-CLEAR â€” RECOVERY VOLTAGE ACROSS FUSE (400V RMS SINE)' 
+            ? `POST-CLEAR — RECOVERY VOLTAGE ACROSS FUSE (${systemVoltageV}V RMS)` 
             : `SIMULATING FAULT SURGE (${faultCurrentA}A RMS)...`)
-        : `HEALTHY LOAD (${loadCurrentA}A RMS â€¢ ${Math.round(IloadPk)}A pk @ 50Hz)`;
+        : `HEALTHY LOAD (${loadCurrentA}A RMS • ${Math.round(IloadPk)}A pk @ ${gridFreqHz}Hz)`;
         
       ctx.fillText(statusMsg, 24, height - 14);
 
@@ -258,7 +332,7 @@ export default function CanvasOscilloscope({
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };
-  }, [fuseState, isSimulating, faultCurrentA, loadCurrentA, fuseRatingA, systemVoltageV, preArcingTimeMs, arcingTimeMs, totalClearingTimeMs, powDeg, xrVal, timeLapseSpeed, activeTrace, freezeScope]);
+  }, [fuseState, isSimulating, faultCurrentA, loadCurrentA, fuseRatingA, systemVoltageV, preArcingTimeMs, arcingTimeMs, totalClearingTimeMs, powDeg, xrVal, freqHz, timeLapseSpeed, activeTrace, freezeScope]);
 
   return (
     <div className={`w-full h-full flex flex-col bg-[#05080E] rounded-2xl border border-[#1E2538] overflow-hidden select-none relative ${className}`}>
@@ -331,7 +405,7 @@ export default function CanvasOscilloscope({
               }`}
               title="Auto-pause scope on C-flag clearing event window"
             >
-              <span>{freezeScope ? 'â„ Frozen' : 'â„ Freeze'}</span>
+              <span>{freezeScope ? '❄ Frozen' : '❄ Freeze'}</span>
             </button>
 
             {freezeScope && (
@@ -352,13 +426,20 @@ export default function CanvasOscilloscope({
       <div className="flex-1 relative overflow-hidden min-h-0">
         <canvas 
           ref={canvasRef} 
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            hoverXRef.current = e.clientX - rect.left;
+          }}
+          onMouseLeave={() => {
+            hoverXRef.current = null;
+          }}
           className="w-full h-full block cursor-crosshair"
           aria-label={`60FPS CRT Oscilloscope rendering prospective fault current ${faultCurrentA}A RMS, pre-arcing melt time ${preArcingTimeMs}ms, arcing time ${arcingTimeMs}ms, and total clearing time ${totalClearingTimeMs}ms.`}
         />
       </div>
 
       {/* Point-on-Wave POW & Source X/R Control Footer */}
-      <div className="p-1.5 bg-[#0C101A] border-t border-[#1E2538] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono shrink-0">
+      <div className="px-2 py-1 bg-[#0C101A] border-t border-[#1E2538] flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-mono shrink-0">
         <div className="flex items-center gap-2 flex-1 min-w-[160px]">
           <Sliders className="w-3.5 h-3.5 text-blue-400 shrink-0" />
           <span className="text-slate-400 shrink-0">POW θ:</span>

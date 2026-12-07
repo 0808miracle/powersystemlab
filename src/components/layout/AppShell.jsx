@@ -736,11 +736,13 @@ export default function AppShell() {
       <header
         className={`${isEmbedded
             ? 'h-11 bg-[#060a13]/95 backdrop-blur-xl border-b border-white/[0.08]'
-            : 'h-14 bg-[#04070e]/90 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_1px_0_rgba(255,255,255,0.04),0_10px_30px_-12px_rgba(0,0,0,0.85)]'
+            : isHomeView
+              ? 'h-14 bg-[#04070e]/90 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_1px_0_rgba(255,255,255,0.04),0_10px_30px_-12px_rgba(0,0,0,0.85)]'
+              : 'h-12 bg-[#04070e]/95 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_1px_0_rgba(255,255,255,0.04)]'
           } flex items-center justify-between px-3 sm:px-5 z-30 shrink-0 pt-safe`}
       >
         {/* Left: Mobile Hamburger / Brand */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Mobile Hamburger Menu Button */}
           <button
             type="button"
@@ -790,7 +792,7 @@ export default function AppShell() {
                       {isHomeView ? `Power Systems • ${TOTAL_LABS} Labs` : currentLabLabel}
                     </span>
                   </div>
-                  <p className="text-[10px] font-mono tracking-[0.12em] uppercase text-slate-400 hidden sm:block mt-0.5">
+                  <p className="text-[10px] font-mono tracking-[0.12em] uppercase text-slate-400 hidden 2xl:block mt-0.5">
                     {isSelectivityLab
                       ? 'Main Fuse (100A) → MCCB (63A) → MCB (16A) Coordination SLD'
                       : isMccbLab
@@ -808,7 +810,7 @@ export default function AppShell() {
                 href="https://livesimulators.com/"
                 target="_top"
                 rel="noopener noreferrer"
-                className="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-cyan-300 hover:bg-white/[0.05] border border-white/[0.08] transition-colors shrink-0"
+                className="hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono text-slate-400 hover:text-cyan-300 hover:bg-white/[0.05] border border-white/[0.08] transition-colors shrink-0"
                 title="Back to LiveSimulators.com"
               >
                 <ArrowLeft className="w-3 h-3" />
@@ -819,7 +821,7 @@ export default function AppShell() {
         </div>
 
         {/* Desktop Navigation Tabs with Labs Mega Dropdown */}
-        <nav className="hidden md:flex items-center gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/[0.08]" aria-label="Power Systems Lab Navigation">
+        <nav className="hidden md:flex items-center gap-0.5 bg-white/[0.03] p-1 rounded-xl border border-white/[0.08] shrink-0" aria-label="Power Systems Lab Navigation">
           <button
             type="button"
             onClick={() => handleNavChange('home')}
@@ -1033,33 +1035,33 @@ export default function AppShell() {
             )}
           </div>
 
-          {/* Standards */}
+          {/* Standards (hidden below xl when inside a lab to keep header spacious) */}
           <button
             type="button"
             onClick={() => handleNavChange('standards')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isStandardsView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+            className={`${!isHomeView ? 'hidden xl:flex' : 'flex'} items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isStandardsView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
               }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
             <span>Standards</span>
           </button>
 
-          {/* Blog */}
+          {/* Blog (shown on Home or 2xl+) */}
           <button
             type="button"
             onClick={() => handleNavChange('blog')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isBlogView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+            className={`${!isHomeView ? 'hidden 2xl:flex' : 'flex'} items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isBlogView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
               }`}
           >
             <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
             <span>Blog</span>
           </button>
 
-          {/* Guides / Templates */}
+          {/* Guides / Templates (shown on Home or 2xl+) */}
           <button
             type="button"
             onClick={() => handleNavChange('templates')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isTemplatesView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+            className={`${!isHomeView ? 'hidden 2xl:flex' : 'flex'} items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${isTemplatesView ? 'bg-white/[0.09] text-white font-semibold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
               }`}
           >
             <Layers className="w-3.5 h-3.5 text-purple-400" />
@@ -1070,7 +1072,7 @@ export default function AppShell() {
         {/* Learning Progress Widget in Header */}
         <div
           onClick={() => handleNavChange('certificates')}
-          className="hidden lg:flex items-center gap-2 sm:gap-2.5 bg-white/[0.03] px-2.5 py-1 rounded-xl border border-white/[0.08] hover:border-amber-500/40 shrink-0 cursor-pointer transition-all"
+          className="hidden 2xl:flex items-center gap-2 bg-white/[0.03] px-2.5 py-1 rounded-xl border border-white/[0.08] hover:border-amber-500/40 shrink-0 cursor-pointer transition-all"
           title="Click to view Certification Track"
         >
           {/* Progress Bar & Counter */}
@@ -1109,8 +1111,8 @@ export default function AppShell() {
           )}
         </div>
 
-        {/* Desktop Header Badges & Actions */}
-        <div className="hidden md:flex items-center gap-2">
+        {/* Desktop Header Badges & Actions (Clean SaaS Spacing, Zero Clipping) */}
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
           {/* Quick Lab Switcher (Ctrl+K) */}
           <button
             type="button"
@@ -1118,38 +1120,37 @@ export default function AppShell() {
               setQuickSearchQuery('');
               setQuickSearchOpen(true);
             }}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.04] text-slate-300 hover:text-white border border-white/[0.08] hover:border-cyan-500/40 text-xs font-mono cursor-pointer transition-all"
+            className="flex items-center gap-1 px-2 py-1 rounded-xl bg-white/[0.04] text-slate-300 hover:text-white border border-white/[0.08] hover:border-cyan-500/40 text-xs font-mono cursor-pointer transition-all"
             title="Quick Jump to Lab (Ctrl+K)"
             aria-label="Quick Jump to Lab"
           >
             <Search className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="hidden xl:inline text-[11px] text-slate-400">Jump</span>
-            <kbd className="hidden lg:inline-block px-1 py-0.2 text-[10px] rounded bg-white/[0.06] border border-white/[0.1] text-slate-400">
+            <kbd className="hidden xl:inline-block px-1 py-0.2 text-[10px] rounded bg-white/[0.06] border border-white/[0.1] text-slate-400">
               ⌘K
             </kbd>
           </button>
-          {/* Low Data Mode Toggle (Header Button) */}
+          {/* Low Data Mode Toggle (Compact Icon-First Button) */}
           <button
             type="button"
             onClick={() => {
               triggerHaptic();
               toggleLowDataMode();
             }}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all active:scale-95 ${lowDataMode
+            className={`flex items-center gap-1 px-2 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all active:scale-95 ${lowDataMode
                 ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/60 shadow-sm shadow-emerald-950/50 ring-1 ring-emerald-400/30 font-bold'
                 : 'bg-[#080A0F] text-slate-300 hover:text-white border-[#1E2538] hover:border-slate-600'
               }`}
             title={lowDataMode ? "Low-Data Mode ON (Animations disabled, 15 FPS)" : "Switch to Low-Data Mode (15 FPS, Saves Battery)"}
           >
             <Gauge className={`w-3.5 h-3.5 ${lowDataMode ? 'text-emerald-400' : 'text-slate-400'}`} />
-            <span>{lowDataMode ? 'Low-Data (15 FPS)' : 'Low-Data'}</span>
+            <span className="hidden 2xl:inline">{lowDataMode ? '15 FPS' : 'Eco'}</span>
           </button>
 
           {isFuseLab && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#080A0F] border border-[#1E2538] text-xs font-mono">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#080A0F] border border-[#1E2538] text-[11px] font-mono">
               <span className={`w-2 h-2 rounded-full ${fuseState === 'CLEARED' ? 'bg-red-500 animate-ping' : fuseState === 'ARCING' ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}`} />
               <span className="text-slate-300">
-                {fuseState === 'CLEARED' ? 'Fuse Blown' : fuseState === 'ARCING' ? 'Arcing' : 'Circuit Closed'}
+                {fuseState === 'CLEARED' ? 'Cleared' : fuseState === 'ARCING' ? 'Arcing' : 'Closed'}
               </span>
             </div>
           )}
@@ -1206,6 +1207,22 @@ export default function AppShell() {
                 {selectivityEval?.isSelective ? 'Selective (✓)' : 'Miscoordinated (⚠)'}
               </span>
             </div>
+          )}
+
+          {/* Distinct Top Quiz Button (replaces bottom floating Quiz bar) */}
+          {!isHomeView && !isCertificatesView && (
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic();
+                useQuizStore.getState().openQuiz(mobileNavTab);
+              }}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/50 text-xs font-bold shadow-md cursor-pointer transition-all active:scale-95 shrink-0"
+              title="Take 10-MCQ Lab Quiz & Earn Certificate"
+            >
+              <Award className="w-3.5 h-3.5 text-amber-300" />
+              <span>Quiz</span>
+            </button>
           )}
 
           {/* Tour button for Fuse Lab */}

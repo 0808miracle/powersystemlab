@@ -255,7 +255,7 @@ export default function LandscapeLabView({
       {/* ========================================================================= */}
       {/* 1. DESKTOP / TABLET 3-PANEL VIEW (Balanced fit-to-screen allocation)      */}
       {/* ========================================================================= */}
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-68 lg:w-78 xl:w-[21.5rem] 2xl:w-[24rem] shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-r border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-64 lg:w-72 xl:w-[19.5rem] 2xl:w-[21.5rem] shrink-0 h-full min-h-0 z-20 bg-[#0F1420] border-r border-[#26324A]`}>
         {renderPanelShell({
           panel: leftPanel,
           title: leftTitle,
@@ -266,19 +266,17 @@ export default function LandscapeLabView({
         })}
       </aside>
 
-      <main className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} flex-1 min-w-0 min-h-0 h-full relative overflow-hidden flex-col bg-[#080d16]`}>
+      <main className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} flex-1 min-w-0 min-h-0 h-full relative overflow-hidden flex-col bg-[radial-gradient(ellipse_at_center,_#0E172A_0%,_#070B13_72%,_#05070C_100%)]`}>
         <div className="flex-1 relative overflow-hidden overscroll-contain">
           {canvas}
           {/* Floating Live Teaching Badge */}
           <div className="absolute top-3 left-3 z-20 pointer-events-none">
             <LiveTeachingBadge />
           </div>
-          {/* Central Focus Mode Overlay for Desktop (Replay & Trip Feedback) */}
-          <FocusModeOverlay onExpandResults={handleExpandResults} />
         </div>
       </main>
 
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-80 lg:w-[24.5rem] xl:w-[29.5rem] 2xl:w-[34rem] shrink-0 h-full min-h-0 z-20 bg-[#0E111A] border-l border-[#1E2538]`}>
+      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-72 lg:w-[20.5rem] xl:w-[23rem] 2xl:w-[26rem] shrink-0 h-full min-h-0 z-20 bg-[#090C14] border-l border-[#26324A]`}>
         {renderPanelShell({
           panel: rightPanel,
           title: rightTitle,

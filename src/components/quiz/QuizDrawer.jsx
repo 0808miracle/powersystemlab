@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   HelpCircle, 
@@ -52,43 +52,7 @@ export default function QuizDrawer({ labId }) {
 
   return (
     <>
-      {/* Floating Bottom Quiz Launcher Bar when Drawer is closed */}
-      {!isDrawerOpen && (
-        <div className="fixed bottom-14 md:bottom-3 left-1/2 -translate-x-1/2 z-40 px-3 w-full max-w-lg pointer-events-auto">
-          <motion.button
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => openQuiz(effectiveLabId)}
-            className="w-full min-h-13 bg-linear-to-r from-[#18233C] via-[#1E2E4E] to-[#18233C] border border-[#3E5280] hover:border-emerald-400/80 rounded-2xl shadow-2xl p-3 flex items-center justify-between text-white transition-all cursor-pointer backdrop-blur-md group"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-linear-to-br from-emerald-500/20 to-blue-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
-                <Award className="w-4 h-4 text-emerald-400" />
-              </div>
-              <div className="text-left">
-                <div className="text-xs font-bold text-white flex items-center gap-1.5 leading-none">
-                  <span>Take {labConfig.shortName} Quiz</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                    10 MCQs
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-400 mt-0.5 font-sans">
-                  Score &ge; 80% to earn Certificate of Completion
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold font-mono group-hover:bg-emerald-500/20 transition-all">
-              <span>Start</span>
-              <ChevronUp className="w-4 h-4" />
-            </div>
-          </motion.button>
-        </div>
-      )}
-
-      {/* Quiz Bottom Drawer / Full Sheet */}
+      {/* Quiz Drawer Modal / Full Sheet (Launched from Top Header Quiz Button) */}
       <AnimatePresence>
         {isDrawerOpen && (
           <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-sm">

@@ -40,6 +40,8 @@ function PowerCanvasInner() {
   const elapsedTimeSec = useLabStore((s) => s.elapsedTimeSec);
   const isEquilibrium = useLabStore((s) => s.isEquilibrium);
   const abortSimulation = useLabStore((s) => s.abortSimulation);
+  const timeLapseSpeed = useLabStore((s) => s.timeLapseSpeed ?? 1);
+  const setTimeLapseSpeed = useLabStore((s) => s.setTimeLapseSpeed);
 
   const { fitView } = useReactFlow();
   const lastTapRef = useRef(0);
@@ -54,7 +56,7 @@ function PowerCanvasInner() {
     const now = Date.now();
     const DOUBLE_TAP_DELAY = 300;
     if (now - lastTapRef.current < DOUBLE_TAP_DELAY) {
-      fitView({ duration: 350, padding: 0.25 });
+      fitView({ duration: 350, padding: 0.08 });
     }
     lastTapRef.current = now;
   };
@@ -62,7 +64,7 @@ function PowerCanvasInner() {
   return (
     <div 
       onTouchEnd={handleCanvasTouchEnd}
-      className="relative w-full h-full bg-[#080A0F] overflow-hidden select-none overscroll-contain touch-none"
+      className="relative w-full h-full bg-transparent overflow-hidden select-none overscroll-contain touch-none"
     >
       {/* Top Floating SLD Overlay Bar */}
       <div className="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
@@ -108,8 +110,27 @@ function PowerCanvasInner() {
           )}
         </div>
 
-        {/* Live Simulation Abort Chip / Action Buttons */}
+        {/* Live Simulation Speed + Abort Chip / Action Buttons */}
         <div className="flex items-center gap-2 pointer-events-auto">
+          {/* Slow-Motion Speed Selector */}
+          <div className="hidden sm:flex items-center gap-0.5 bg-[#12151E]/95 p-1 rounded-xl border border-[#1E2538] shadow-lg font-mono text-[11px]" title="Simulation Speed (Slow Motion to inspect thermal melting & arcing)">
+            <span className="text-slate-400 px-1.5 font-semibold">Speed:</span>
+            {[0.1, 0.25, 0.5, 1].map((spd) => (
+              <button
+                key={spd}
+                type="button"
+                onClick={() => setTimeLapseSpeed(spd)}
+                className={`px-2 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                  timeLapseSpeed === spd
+                    ? 'bg-cyan-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                }`}
+              >
+                {spd}×
+              </button>
+            ))}
+          </div>
+
           {isSimulating ? (
             <button
               type="button"
@@ -158,7 +179,7 @@ function PowerCanvasInner() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         fitView
-        fitViewOptions={{ padding: 0.25 }}
+        fitViewOptions={{ padding: 0.08 }}
         minZoom={0.25}
         maxZoom={2.5}
         panOnScroll={false}
@@ -169,10 +190,10 @@ function PowerCanvasInner() {
         proOptions={{ hideAttribution: true }}
       >
         <Background 
-          variant={BackgroundVariant.Dots} 
-          gap={24} 
-          size={1.5} 
-          color={isLight ? '#cbd5e1' : '#1e2538'} 
+          variant={BackgroundVariant.Lines} 
+          gap={32} 
+          lineWidth={1}
+          color={isLight ? 'rgba(148, 163, 184, 0.25)' : 'rgba(56, 189, 248, 0.07)'} 
         />
         <MiniMap 
           nodeStrokeWidth={3}

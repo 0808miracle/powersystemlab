@@ -150,8 +150,7 @@ export const useFocusModeStore = create((set, get) => ({
       set({ shakeActive: false });
     }, 150);
 
-    // Fire celebratory / trip electrical confetti
-    fireTripConfetti();
+    // Confetti disabled so SLD animations stay unobstructed
 
     // Auto-expand timer for 2.5s
     const prevTimer = get().timerId;

@@ -33,18 +33,168 @@ import {
 const LAB_TAB_ICON_MAP = {
   fuse_lab: ShieldCheck,
   mcb_lab: Cpu,
-  rcd_lab: ShieldAlert,
+  rcd_lab: Radio,
   cable_lab: Cable,
   mccb_lab: Sliders,
   motor_lab: Gauge,
   selectivity_lab: Layers,
   acb_lab: Zap,
-  shortcircuit_lab: Zap,
-  loadflow_lab: Activity,
-  relay_lab: Radio,
-  transformer_lab: Network,
-  arcflash_lab: Flame,
+  shortcircuit_lab: Flame,
+  loadflow_lab: Network,
+  relay_lab: Activity,
+  transformer_lab: Zap,
+  arcflash_lab: ShieldAlert,
 };
+
+// Approved IEC 60617 / IEEE C37.2 Schematic Symbols for All 13 Power Systems Labs
+function renderIecSymbol(labId, stroke = '#38BDF8') {
+  const common = {
+    viewBox: '0 0 40 24',
+    className: 'w-9 h-5.5 shrink-0',
+    fill: 'none',
+    stroke,
+    strokeWidth: '1.8',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  };
+
+  switch (labId) {
+    case 'fuse_lab':
+      // IEC 60617 S00419 Fuse (rectangle with continuous element line)
+      return (
+        <svg {...common} aria-label="IEC 60617 Fuse">
+          <line x1="2" y1="12" x2="38" y2="12" />
+          <rect x="10" y="6" width="20" height="12" rx="1.5" />
+        </svg>
+      );
+    case 'mcb_lab':
+      // IEC 60617 Miniature Circuit Breaker (x contact + thermal/magnetic trips)
+      return (
+        <svg {...common} aria-label="IEC 60617 MCB">
+          <line x1="2" y1="14" x2="12" y2="14" />
+          <line x1="10" y1="12" x2="14" y2="16" />
+          <line x1="14" y1="12" x2="10" y2="16" />
+          <line x1="12" y1="14" x2="26" y2="6" />
+          <line x1="28" y1="14" x2="38" y2="14" />
+          <path d="M 16 11 v 6 h 5" strokeWidth="1.4" />
+        </svg>
+      );
+    case 'rcd_lab':
+      // IEC 60617 Core-Balance Toroidal CT + Residual Trip
+      return (
+        <svg {...common} aria-label="IEC 60617 RCD">
+          <line x1="2" y1="9" x2="38" y2="9" />
+          <line x1="2" y1="15" x2="38" y2="15" />
+          <ellipse cx="20" cy="12" rx="4.5" ry="8" />
+          <line x1="24.5" y1="12" x2="31" y2="12" strokeDasharray="2 2" />
+        </svg>
+      );
+    case 'cable_lab':
+      // IEC 60617 3-Conductor Armored Cable (3~ slashes)
+      return (
+        <svg {...common} aria-label="IEC 60617 3-Phase Cable">
+          <line x1="3" y1="12" x2="37" y2="12" strokeWidth="2.2" />
+          <line x1="14" y1="6" x2="18" y2="18" />
+          <line x1="19" y1="6" x2="23" y2="18" />
+          <line x1="24" y1="6" x2="28" y2="18" />
+        </svg>
+      );
+    case 'mccb_lab':
+      // IEC 60617 S00242 Molded Case Circuit Breaker with LSI box
+      return (
+        <svg {...common} aria-label="IEC 60617 MCCB">
+          <line x1="2" y1="12" x2="12" y2="12" />
+          <line x1="10" y1="10" x2="14" y2="14" />
+          <line x1="14" y1="10" x2="10" y2="14" />
+          <line x1="12" y1="12" x2="27" y2="5" />
+          <line x1="28" y1="12" x2="38" y2="12" />
+          <rect x="16" y="15" width="9" height="6" rx="1" strokeWidth="1.4" />
+        </svg>
+      );
+    case 'motor_lab':
+      // IEC 60617 3-Phase Induction Motor (M 3~)
+      return (
+        <svg {...common} aria-label="IEC 60617 3-Phase Motor">
+          <line x1="2" y1="12" x2="11" y2="12" />
+          <circle cx="21" cy="12" r="9.5" />
+          <text x="21" y="15.5" textAnchor="middle" fill={stroke} stroke="none" fontSize="9.5" fontWeight="bold" fontFamily="monospace">M</text>
+        </svg>
+      );
+    case 'selectivity_lab':
+      // IEC 60617 Series Fuse + Breaker Coordination
+      return (
+        <svg {...common} aria-label="IEC 60617 Selectivity Cascade">
+          <line x1="2" y1="12" x2="38" y2="12" />
+          <rect x="7" y="8" width="10" height="8" rx="1" />
+          <line x1="23" y1="10" x2="27" y2="14" />
+          <line x1="27" y1="10" x2="23" y2="14" />
+          <line x1="25" y1="12" x2="33" y2="6" />
+        </svg>
+      );
+    case 'acb_lab':
+      // IEC 60617 Draw-Out Air Circuit Breaker (<< >>)
+      return (
+        <svg {...common} aria-label="IEC 60617 Drawout ACB">
+          <path d="M 6 9 L 3 12 L 6 15 M 34 9 L 37 12 L 34 15" />
+          <line x1="8" y1="12" x2="15" y2="12" />
+          <line x1="13" y1="10" x2="17" y2="14" />
+          <line x1="17" y1="10" x2="13" y2="14" />
+          <line x1="15" y1="12" x2="26" y2="6" />
+          <line x1="26" y1="12" x2="32" y2="12" />
+        </svg>
+      );
+    case 'shortcircuit_lab':
+      // IEC 60617 Fault Lightning + Earth Ground
+      return (
+        <svg {...common} aria-label="IEC 60617 Short Circuit Fault">
+          <path d="M 16 3 L 11 12 L 17 12 L 12 20" />
+          <line x1="25" y1="6" x2="25" y2="15" />
+          <line x1="19" y1="15" x2="31" y2="15" />
+          <line x1="21" y1="18" x2="29" y2="18" />
+          <line x1="23" y1="21" x2="27" y2="21" />
+        </svg>
+      );
+    case 'loadflow_lab':
+      // IEC 60617 Busbar + Power Flow Vector
+      return (
+        <svg {...common} aria-label="IEC 60617 Load Flow">
+          <line x1="8" y1="4" x2="8" y2="20" strokeWidth="2.6" />
+          <line x1="8" y1="12" x2="34" y2="12" />
+          <path d="M 28 8 L 34 12 L 28 16" />
+          <circle cx="20" cy="12" r="2.2" fill={stroke} />
+        </svg>
+      );
+    case 'relay_lab':
+      // IEC 60617 / IEEE 51 IDMT Overcurrent Relay (I> + CT)
+      return (
+        <svg {...common} aria-label="IEEE 51 IDMT Relay">
+          <rect x="11" y="4" width="18" height="16" rx="2" />
+          <text x="20" y="15" textAnchor="middle" fill={stroke} stroke="none" fontSize="9.5" fontWeight="bold" fontFamily="monospace">I&gt;</text>
+          <line x1="2" y1="12" x2="11" y2="12" />
+          <line x1="29" y1="12" x2="38" y2="12" />
+        </svg>
+      );
+    case 'transformer_lab':
+      // IEC 60617 Two-Winding Delta-Wye Transformer
+      return (
+        <svg {...common} aria-label="IEC 60617 Transformer">
+          <line x1="2" y1="12" x2="9" y2="12" />
+          <circle cx="16" cy="12" r="7" />
+          <circle cx="24" cy="12" r="7" />
+          <line x1="31" y1="12" x2="38" y2="12" />
+        </svg>
+      );
+    case 'arcflash_lab':
+    default:
+      // IEEE 1584 Arc Flash Boundary Symbol
+      return (
+        <svg {...common} aria-label="IEEE 1584 Arc Flash">
+          <path d="M 20 3 L 15 12 L 21 12 L 17 21" />
+          <circle cx="20" cy="12" r="9.5" strokeDasharray="3 2" />
+        </svg>
+      );
+  }
+}
 import Footer from '../layout/Footer.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
@@ -658,138 +808,123 @@ export default function HomePage({ onSelectLab }) {
                 {/* Mobile Edge Fade Gradient Hints */}
                 <div className="md:hidden absolute right-0 top-0 bottom-0 w-8 bg-linear-to-l from-[#080A0F] to-transparent z-20 pointer-events-none" />
 
-                <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto pb-3 snap-x scrollbar-none">
+                <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3 overflow-x-auto pb-2 snap-x scrollbar-none">
                   {lvl.labs.map((lab) => {
                     const isCompleted = completedLabs.includes(lab.id);
                     const isNext = nextLabKey === lab.id;
-                    const isExpanded = !!expandedLabs[lab.id];
                     const labConfig = LAB_XP_CONFIG[lab.id] || { xp: lab.xp };
                     const labUrl = getLabUrl(lab.id);
+                    const tierChipBg =
+                      lvl.level === 1
+                        ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                        : lvl.level === 2
+                        ? 'bg-amber-600 hover:bg-amber-500 text-white'
+                        : 'bg-purple-600 hover:bg-purple-500 text-white';
 
                     return (
                       <div
                         key={lab.id}
                         onClick={() => startLab(lab.id)}
-                        className={`snap-start shrink-0 w-67.5 sm:w-70 md:w-auto p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between cursor-pointer relative group/card min-h-55 overflow-hidden ${
+                        className={`snap-start shrink-0 w-64 sm:w-68 md:w-auto p-3.5 rounded-xl border transition-all duration-200 flex flex-col justify-between cursor-pointer relative group/card overflow-hidden hover:-translate-y-0.5 ${
                           isNext
-                            ? 'bg-[#121929] border-blue-400 ring-2 ring-blue-500/60 shadow-2xl shadow-blue-950/80 scale-[1.02]'
+                            ? 'bg-[#121929] border-blue-500 ring-2 ring-blue-500/40 shadow-lg'
                             : isCompleted
-                            ? 'bg-[#0D1617] border-emerald-500/60 hover:border-emerald-400 shadow-lg shadow-emerald-950/30'
+                            ? 'bg-[#0D1617] border-emerald-500/60 hover:border-emerald-400 shadow-sm'
                             : lvl.level === 1
-                            ? 'bg-linear-to-br from-emerald-500/6 via-[#101420] to-[#101420] border-emerald-500/25 hover:border-emerald-400/60 shadow-[0_18px_30px_rgba(16,185,129,0.08)]'
+                            ? 'bg-[#101420] border-emerald-500/25 hover:border-emerald-400/70 shadow-sm'
                             : lvl.level === 2
-                            ? 'bg-linear-to-br from-amber-500/6 via-[#101420] to-[#101420] border-amber-500/25 hover:border-amber-400/60 shadow-[0_18px_30px_rgba(245,158,11,0.08)]'
-                            : 'bg-linear-to-br from-purple-500/6 via-[#101420] to-[#101420] border-purple-500/25 hover:border-purple-400/60 shadow-[0_18px_30px_rgba(168,85,247,0.08)]'
+                            ? 'bg-[#101420] border-amber-500/25 hover:border-amber-400/70 shadow-sm'
+                            : 'bg-[#101420] border-purple-500/25 hover:border-purple-400/70 shadow-sm'
                         }`}
                       >
                         <div className={`absolute inset-x-0 top-0 h-1 ${
-                          lvl.level === 1 ? 'bg-linear-to-r from-emerald-400 to-emerald-500' : lvl.level === 2 ? 'bg-linear-to-r from-amber-400 to-amber-500' : 'bg-linear-to-r from-purple-400 to-purple-500'
+                          lvl.level === 1 ? 'bg-linear-to-r from-emerald-400 to-cyan-500' : lvl.level === 2 ? 'bg-linear-to-r from-amber-400 to-orange-500' : 'bg-linear-to-r from-purple-400 to-indigo-500'
                         }`} />
-                        {/* Glow indicator for NEXT lab */}
-                        {isNext && (
-                          <div className="absolute -top-3 right-3 px-2.5 py-0.5 rounded-full bg-linear-to-r from-blue-600 to-emerald-500 text-white font-mono font-black text-[10px] tracking-wider uppercase shadow-lg shadow-blue-950 flex items-center gap-1 border border-blue-300 animate-pulse">
-                            <Sparkles className="w-3 h-3 text-yellow-300" />
-                            <span>START HERE</span>
-                          </div>
-                        )}
 
                         <div>
-                          {/* Top Row: Index number + Difficulty chip + Status */}
-                          <div className="flex items-center justify-between mb-3 gap-1">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-mono text-sm font-black text-slate-400 bg-[#161C2C] px-2 py-0.5 rounded-md border border-[#232D46]">
-                                {lab.num}
-                              </span>
-                              <span className={`text-[9.5px] font-mono font-bold px-2 py-0.5 rounded border ${lvl.diffBg}`}>
-                                {lvl.difficultyLabel}
-                              </span>
+                          {/* Top Row: Approved IEC 60617 Symbol Plate + Number + Status */}
+                          <div className="flex items-center justify-between mb-2 gap-1.5">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div className={`px-1.5 py-1 rounded-lg border flex items-center justify-center shrink-0 ${
+                                lvl.level === 1
+                                  ? 'bg-emerald-950/60 border-emerald-700/50'
+                                  : lvl.level === 2
+                                  ? 'bg-amber-950/60 border-amber-700/50'
+                                  : 'bg-purple-950/60 border-purple-700/50'
+                              }`}>
+                                {renderIecSymbol(
+                                  lab.id,
+                                  lvl.level === 1 ? '#10B981' : lvl.level === 2 ? '#F59E0B' : '#A855F7'
+                                )}
+                              </div>
+                              <div className="min-w-0">
+                                <span className={`font-mono text-[10px] font-black block leading-none ${
+                                  lvl.level === 1
+                                    ? 'text-emerald-400'
+                                    : lvl.level === 2
+                                    ? 'text-amber-400'
+                                    : 'text-purple-400'
+                                }`}>
+                                  LAB {lab.num}
+                                </span>
+                                <span className="text-[10px] font-mono font-semibold text-slate-400 truncate block mt-0.5">
+                                  {lab.standard}
+                                </span>
+                              </div>
                             </div>
 
-                            {/* Status Pill */}
                             {isCompleted ? (
-                              <span className="text-[10px] font-mono font-extrabold text-emerald-300 bg-emerald-950/90 border border-emerald-600/70 px-2 py-0.5 rounded-full flex items-center gap-1">
+                              <span className="text-[10px] font-mono font-extrabold text-emerald-300 bg-emerald-950/90 border border-emerald-600/70 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
                                 <Check className="w-3 h-3 text-emerald-400" /> Done
                               </span>
                             ) : isNext ? (
-                              <span className="text-[10px] font-mono font-extrabold text-blue-300 bg-blue-950/90 border border-blue-500 px-2 py-0.5 rounded-full flex items-center gap-1">
-                                <Play className="w-3 h-3 text-blue-400 fill-blue-400" /> Next
+                              <span className="text-[10px] font-mono font-extrabold text-white bg-blue-600 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0 shadow-sm">
+                                <Play className="w-2.5 h-2.5 fill-white" /> Next
                               </span>
                             ) : (
-                              <span className="text-[10px] font-mono text-slate-400 bg-[#161B28] border border-[#222B40] px-2 py-0.5 rounded-full">
-                                Todo
+                              <span className="text-[10px] font-mono font-semibold text-slate-400 bg-[#161B28] border border-[#222B40] px-2 py-0.5 rounded-full shrink-0">
+                                {lab.estTime}
                               </span>
                             )}
                           </div>
 
-                          {/* Lab Title & Standard */}
-                          <div className="mb-2">
-                            <a
-                              href={labUrl}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                startLab(lab.id);
-                              }}
-                              className="text-sm font-extrabold text-white group-hover/card:text-[#5B8DEF] transition-colors leading-snug hover:underline block"
-                            >
-                              {lab.title}
-                            </a>
-                            <div className="text-[10.5px] font-mono text-slate-400 mt-0.5">
-                              {lab.standard}
-                            </div>
-                          </div>
-
-                          {/* XP & Est Time Chips */}
-                          <div className="flex items-center gap-2 font-mono text-[10px] mb-3">
-                            <span className="text-amber-400 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-800/40 font-bold">
-                              +{labConfig.xp} XP
-                            </span>
-                            <span className="text-slate-400 bg-[#161C2C] px-2 py-0.5 rounded border border-[#232D46] flex items-center gap-1">
-                              <Clock className="w-3 h-3 text-slate-400" /> {lab.estTime}
-                            </span>
-                          </div>
-
-                          {/* Expandable "What you'll learn" chevron */}
-                          <div className="pt-2 border-t border-[#1C2436]">
-                            <button
-                              type="button"
-                              onClick={(e) => toggleExpand(lab.id, e)}
-                              className="w-full flex items-center justify-between text-[11px] text-slate-400 hover:text-slate-200 font-mono py-1 cursor-pointer transition-colors"
-                            >
-                              <span>What you'll learn</span>
-                              {isExpanded ? (
-                                <ChevronUp className="w-3.5 h-3.5 text-blue-400" />
-                              ) : (
-                                <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
-                              )}
-                            </button>
-
-                            {isExpanded && (
-                              <p className="text-[11px] text-slate-300 leading-relaxed pt-1.5 pb-1 font-sans border-t border-[#161D2E] mt-1">
-                                {lab.desc}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* ONE CTA Button (Full Width 48px target) */}
-                        <div className="mt-4 pt-2">
-                          <div
+                          {/* Lab Title & Concise 2-Line Description */}
+                          <a
+                            href={labUrl}
                             onClick={(e) => {
+                              e.preventDefault();
                               e.stopPropagation();
                               startLab(lab.id);
                             }}
-                            className={`w-full min-h-11 sm:min-h-12 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md ${
+                            className="text-sm font-extrabold text-slate-100 group-hover/card:text-blue-400 transition-colors leading-snug block mb-1"
+                          >
+                            {lab.title}
+                          </a>
+                          <p className="text-[11px] text-slate-400 leading-snug line-clamp-2 font-sans">
+                            {lab.desc}
+                          </p>
+                        </div>
+
+                        {/* Compact Footer: XP + Crisp Colored Launch Pill */}
+                        <div className="mt-3 pt-2 border-t border-[#1C2436] flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 font-mono text-[10.5px]">
+                            <span className="text-amber-400 bg-amber-950/50 px-1.5 py-0.5 rounded border border-amber-800/40 font-bold">
+                              +{labConfig.xp} XP
+                            </span>
+                          </div>
+
+                          <span
+                            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all shadow-sm ${
                               isNext
-                                ? 'bg-linear-to-r from-emerald-500 to-[#5B8DEF] hover:from-emerald-400 hover:to-blue-500 text-white shadow-emerald-950/50'
+                                ? 'bg-blue-600 hover:bg-blue-500 text-white'
                                 : isCompleted
-                                ? 'bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60'
-                                : 'bg-[#182032] hover:bg-[#202B42] text-blue-300 hover:text-white border border-[#263450]'
+                                ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                                : tierChipBg
                             }`}
                           >
-                            <span>{isCompleted ? 'Review Lab' : isNext ? 'Open Lab (Next)' : 'Open Lab'}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </div>
+                            <span>{isCompleted ? 'Review' : isNext ? 'Start Lab' : 'Launch'}</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </span>
                         </div>
                       </div>
                     );
@@ -870,14 +1005,14 @@ export default function HomePage({ onSelectLab }) {
                     )}
                   </div>
 
-                  <div className="flex items-start gap-2.5 mb-2">
+                  <div className="flex items-center gap-2.5 mb-2">
                     <span
-                      className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-white/[0.08] mt-0.5"
-                      style={{ backgroundColor: `${card.accent}18`, color: card.accent }}
+                      className="px-2 py-1 rounded-xl flex items-center justify-center shrink-0 border border-white/[0.1]"
+                      style={{ backgroundColor: `${card.accent}18` }}
                     >
-                      <CardIcon className="w-4 h-4" />
+                      {renderIecSymbol(card.tab, card.accent)}
                     </span>
-                    <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-400 transition-colors leading-snug">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-100 group-hover:text-cyan-400 transition-colors leading-snug">
                       {card.title}
                     </h3>
                   </div>

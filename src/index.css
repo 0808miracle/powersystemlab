@@ -15,7 +15,7 @@
 
   html {
     color-scheme: dark;
-    font-size: 15px; /* Minimum body readability ≥14px */
+    font-size: 16px; /* Crisp global readability across all simulators */
     -webkit-text-size-adjust: 100%;
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
@@ -182,6 +182,86 @@ input[type="range"]::-moz-range-thumb {
   display: none !important;
 }
 
+/* Solid Copper/XLPE Conductor Sheath behind animated current flow on SLD */
+.react-flow__edge.cu-conductor-edge path.react-flow__edge-path {
+  filter: drop-shadow(0 0 3px rgba(59, 130, 246, 0.35));
+}
+
+/* ==========================================================================
+   SLD SIMULATOR ONLY — CRISP READABLE SCALE (BALANCED WITH HARDWARE SVGs)
+   ========================================================================== */
+.react-flow__node {
+  font-size: 16px !important;
+  line-height: 1.25 !important;
+}
+
+.react-flow__node .text-\[8px\],
+.react-flow__node .text-\[8\.5px\],
+.react-flow__node .text-\[9px\],
+.react-flow__node .text-\[9\.5px\] {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+}
+
+.react-flow__node .text-\[10px\],
+.react-flow__node .text-\[10\.5px\] {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+
+.react-flow__node .text-\[11px\],
+.react-flow__node .text-xs {
+  font-size: 15px !important;
+  line-height: 1.25 !important;
+}
+
+.react-flow__node .text-sm {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+}
+
+.react-flow__node .text-base {
+  font-size: 20px !important;
+  line-height: 1.25 !important;
+}
+
+.react-flow__node .truncate {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+}
+
+.react-flow__edge-text {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   GLOBAL DARK MODE CONTRAST & MINIMUM READABLE TEXT SIZE (ALL SIMULATORS)
+   ========================================================================== */
+html.dark .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* Enforce readable minimum font size for tiny utility classes across all simulators */
+.text-\[8px\],
+.text-\[8\.5px\],
+.text-\[9px\],
+.text-\[9\.5px\] {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+}
+
+.text-\[10px\],
+.text-\[10\.5px\] {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+
 /* ==========================================================================
    DAYLIGHT / LIGHT MODE OVERRIDES (Universal coverage across all labs & cards)
    ========================================================================== */
@@ -275,9 +355,9 @@ html[data-theme="light"] section[class*="bg-[radial-gradient"] {
   background-color: #f8fafc !important;
 }
 
-html[data-theme="light"] div[class*="via-[#"],
-html[data-theme="light"] div[class*="to-[#"],
-html[data-theme="light"] div[class*="from-[#"],
+html[data-theme="light"] div[class*="via-[#"]:not([class*="from-emerald-500"]):not([class*="from-blue-600"]),
+html[data-theme="light"] div[class*="to-[#"]:not([class*="from-emerald-500"]):not([class*="from-blue-600"]),
+html[data-theme="light"] div[class*="from-[#"]:not([class*="to-emerald-500"]):not([class*="to-blue-600"]),
 html[data-theme="light"] div[class*="bg-[radial-gradient"] {
   background-image: none !important;
   background-color: #ffffff !important;
@@ -358,7 +438,7 @@ html[data-theme="light"] .text-slate-200 {
   color: #0f172a !important;
 }
 
-html[data-theme="light"] .text-white:not(button):not(a) {
+html[data-theme="light"] .text-white:not(button):not([class*="bg-linear-to-"]):not([class*="bg-blue-600"]):not([class*="bg-emerald-600"]):not([class*="bg-purple-600"]):not([class*="bg-cyan-600"]):not([class*="bg-red-600"]) {
   color: #0f172a !important;
 }
 

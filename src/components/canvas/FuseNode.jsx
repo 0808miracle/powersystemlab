@@ -35,8 +35,11 @@ export default function FuseNode({ data, isConnectable }) {
   const triggerFault = useLabStore((state) => state.triggerFault);
   const isSimulating = useLabStore((state) => state.isSimulating);
 
-  // X-Ray Cutaway Toggle State (default: true for immediate X-Ray view)
-  const [isXray, setIsXray] = useState(true);
+  // View Mode State: 'xray' (Cutaway) | 'iec' (IEC 60617 Schematic) | 'solid' (Ceramic Body)
+  const [viewMode, setViewMode] = useState('xray');
+  const isXray = viewMode === 'xray';
+  const isIecSchematic = viewMode === 'iec';
+  const cycleViewMode = () => setViewMode((m) => (m === 'xray' ? 'iec' : m === 'iec' ? 'solid' : 'xray'));
 
   const isBlown = fuseState === 'CLEARED';
   const isArcing = fuseState === 'ARCING';
@@ -110,35 +113,37 @@ export default function FuseNode({ data, isConnectable }) {
             {!(isBlown || isExploded) && <line x1="7" y1="7" x2="23" y2="7" />}
             <line x1="23" y1="7" x2="29" y2="7" />
           </svg>
-          <span className="text-xs font-bold tracking-wider text-slate-200 uppercase font-mono">
+          <span className="text-sm font-bold tracking-wider text-slate-100 uppercase font-mono">
             NH{nhSize} • {fuseType}
           </span>
         </div>
 
         <div className="flex items-center gap-1">
-          {/* X-Ray Cutaway Toggle Chip */}
+          {/* View Mode Toggle Chip: X-Ray / IEC 60617 / Solid */}
           <button
             type="button"
-            onClick={() => setIsXray(!isXray)}
-            className={`px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+            onClick={cycleViewMode}
+            className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold border transition-all cursor-pointer flex items-center gap-1 ${
               isXray
                 ? 'bg-cyan-950 text-cyan-300 border-cyan-700/80'
+                : isIecSchematic
+                ? 'bg-blue-950 text-blue-300 border-blue-700/80'
                 : 'bg-[#080A0F] text-slate-400 border-[#1E2538]'
             }`}
-            title="Toggle X-Ray Cutaway Cartridge View"
+            title="Cycle View: X-Ray Cutaway -> IEC 60617 Schematic -> Solid Ceramic"
           >
-            {isXray ? <Eye className="w-3 h-3 text-cyan-400" /> : <EyeOff className="w-3 h-3 text-slate-500" />}
-            <span>{isXray ? 'X-Ray' : 'Solid'}</span>
+            {isXray ? <Eye className="w-3 h-3 text-cyan-400" /> : isIecSchematic ? <Shield className="w-3 h-3 text-blue-400" /> : <EyeOff className="w-3 h-3 text-slate-500" />}
+            <span>{isXray ? 'X-Ray' : isIecSchematic ? 'IEC 60617' : 'Solid'}</span>
           </button>
 
-          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold border ${
+          <span className={`text-xs font-mono px-1.5 py-0.5 rounded font-bold border ${
             typeBadgeColors[fuseType] || typeBadgeColors.gG
           }`}>
             {fuseRatingA}A
           </span>
 
           {/* Single Thermal Truth Badge */}
-          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border font-bold ${
+          <span className={`text-xs font-mono px-1.5 py-0.5 rounded border font-bold ${
             elementTempC >= 900 
               ? 'text-yellow-300 bg-red-950 border-red-700 animate-pulse' 
               : elementTempC >= 400
@@ -150,20 +155,12 @@ export default function FuseNode({ data, isConnectable }) {
         </div>
       </div>
 
-      {/* REGIME BANNER BADGE */}
-      <div className={`mb-2 px-2 py-0.5 rounded-md text-[9.5px] font-mono font-extrabold flex items-center justify-between border ${
-        isSubCycleLimiting
-          ? 'bg-purple-950/80 text-purple-300 border-purple-700/70'
-          : 'bg-amber-950/80 text-amber-300 border-amber-700/70'
-      }`}>
-        <span className="truncate">{regimeLabel}</span>
-        <span className="shrink-0 ml-1 opacity-80">{isSubCycleLimiting ? '⚡ <5ms' : '🔥 ≥5ms'}</span>
-      </div>
+      {/* Hardware Cutaway — Pure Apparatus View (no duplicate regime banner) */}
 
-      {/* CARTRIDGE CUTAWAY & ELEMENT GRAPHIC */}
+      {/* CARTRIDGE CUTAWAY & ELEMENT GRAPHIC — HIGH-DETAIL NH DIN HRC FUSE */}
       <div 
-        style={{ height: `${Math.round(62 * Math.min(1.4, Math.max(0.9, bladeScale)))}px` }}
-        className="relative my-2 py-1 flex items-center justify-center bg-[#07090e] rounded-xl border border-[#1e2538] overflow-hidden shadow-inner"
+        style={{ height: `${Math.round(128 * Math.min(1.25, Math.max(0.95, bladeScale)))}px` }}
+        className="relative my-2 p-1.5 flex items-center justify-center bg-[#070A11] rounded-xl border border-[#1E273B] overflow-hidden shadow-inner"
       >
         {/* Explosion overlay if voltage exceeded */}
         {isExploded && (
@@ -180,7 +177,7 @@ export default function FuseNode({ data, isConnectable }) {
           </motion.div>
         )}
 
-        {/* In-Cartridge Quench Sparks Overlay (Replaces full-screen confetti) */}
+        {/* In-Cartridge Quench Sparks Overlay */}
         <AnimatePresence>
           {isArcing && (
             <motion.div 
@@ -191,148 +188,227 @@ export default function FuseNode({ data, isConnectable }) {
                 filter: ['brightness(1)', 'brightness(1.9)', 'brightness(1.3)']
               }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-linear-to-r from-amber-500/40 via-yellow-400/60 to-orange-500/40 flex items-center justify-center z-20 pointer-events-none"
+              className="absolute inset-0 bg-linear-to-r from-amber-500/35 via-yellow-400/50 to-orange-500/35 flex items-center justify-center z-20 pointer-events-none"
             >
-              <Zap className="w-8 h-8 text-yellow-200 drop-shadow-[0_0_12px_rgba(251,191,36,0.9)] animate-pulse" />
+              <Zap className="w-10 h-10 text-yellow-200 drop-shadow-[0_0_12px_rgba(251,191,36,0.9)] animate-pulse" />
             </motion.div>
           )}
         </AnimatePresence>
 
-        <svg viewBox="0 0 160 40" className="w-full h-full select-none px-2">
-          {/* Left metal terminal contact blade */}
-          <line x1="6" y1="20" x2="35" y2="20" stroke="#94A3B8" strokeWidth={4 * bladeScale} strokeLinecap="round" />
+        <svg viewBox="0 0 280 96" className="w-full h-full select-none">
+          <defs>
+            <linearGradient id="nhBladeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#E2E8F0" />
+              <stop offset="50%" stopColor="#94A3B8" />
+              <stop offset="100%" stopColor="#475569" />
+            </linearGradient>
+            <linearGradient id="nhBrassCap" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FBBF24" />
+              <stop offset="50%" stopColor="#D97706" />
+              <stop offset="100%" stopColor="#92400E" />
+            </linearGradient>
+            <linearGradient id="nhCeramic" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#334155" />
+              <stop offset="50%" stopColor="#1E293B" />
+              <stop offset="100%" stopColor="#0F172A" />
+            </linearGradient>
+          </defs>
 
-          {/* Cartridge Body: X-Ray Cutaway translucent or Ceramic Solid */}
+          {/* Left & Right Silver-Plated Copper Knife-Blade Contacts (DIN 43620) */}
+          <path d="M 8 39 L 44 39 L 44 57 L 8 57 L 4 53 L 4 43 Z" fill="url(#nhBladeGrad)" stroke="#CBD5E1" strokeWidth="1" />
+          <path d="M 236 39 L 272 39 L 276 43 L 276 53 L 272 57 L 236 57 Z" fill="url(#nhBladeGrad)" stroke="#CBD5E1" strokeWidth="1" />
+
+          {!isIecSchematic && (
+            <>
+              {/* Bolted Brass/Bronze End-Cap Ferrules */}
+              <rect x="44" y="20" width="16" height="56" rx="3" fill="url(#nhBrassCap)" stroke="#FDE68A" strokeWidth="1" />
+              <rect x="220" y="20" width="16" height="56" rx="3" fill="url(#nhBrassCap)" stroke="#FDE68A" strokeWidth="1" />
+              {/* Hex Retaining Screws on End-Caps */}
+              <circle cx="52" cy="28" r="2.6" fill="#0F172A" stroke="#FDE68A" strokeWidth="0.8" />
+              <circle cx="52" cy="68" r="2.6" fill="#0F172A" stroke="#FDE68A" strokeWidth="0.8" />
+              <circle cx="228" cy="28" r="2.6" fill="#0F172A" stroke="#FDE68A" strokeWidth="0.8" />
+              <circle cx="228" cy="68" r="2.6" fill="#0F172A" stroke="#FDE68A" strokeWidth="0.8" />
+            </>
+          )}
+
+          {isIecSchematic ? (
+            /* Pure IEC 60617 Standard Fuse Schematic Symbol (S00419) */
+            <g>
+              <rect
+                x="68"
+                y="22"
+                width="144"
+                height="48"
+                rx="3"
+                fill="#0B111E"
+                stroke={isExploded || isBlown ? '#EF4444' : '#38BDF8'}
+                strokeWidth="3"
+              />
+              {!(isBlown || isExploded) ? (
+                <line x1="44" y1="46" x2="236" y2="46" stroke={isArcing ? '#FACC15' : '#38BDF8'} strokeWidth="3.2" />
+              ) : (
+                <>
+                  <line x1="44" y1="46" x2="112" y2="46" stroke="#EF4444" strokeWidth="3.2" />
+                  <line x1="168" y1="46" x2="236" y2="46" stroke="#EF4444" strokeWidth="3.2" />
+                </>
+              )}
+              <text x="140" y="86" textAnchor="middle" fill="#94A3B8" fontSize="11" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">
+                IEC 60617 S00419 • F1 ({fuseRatingA}A {fuseType})
+              </text>
+            </g>
+          ) : (
+          <>
+          {/* Steatite Ceramic Cartridge Body (Solid vs X-Ray Cutaway) */}
           <rect 
-            x="35" 
-            y={4 - (bladeScale - 1) * 2} 
-            width="90" 
-            height={32 + (bladeScale - 1) * 4} 
+            x="60" 
+            y="14" 
+            width="160" 
+            height="68" 
             rx="6" 
-            fill={isXray ? (isExploded ? '#3a1010' : '#0B111E') : (isExploded ? '#3a1010' : '#171E2D')} 
-            stroke={isExploded ? '#EF4444' : isXray ? '#38BDF8' : '#334155'} 
-            strokeWidth={isXray ? '1.8' : '1.5'} 
-            strokeDasharray={isXray ? '4 2' : 'none'}
+            fill={isXray ? (isExploded ? '#3A1010' : '#090F1D') : (isExploded ? '#3A1010' : 'url(#nhCeramic)')} 
+            stroke={isExploded ? '#EF4444' : isXray ? '#38BDF8' : '#475569'} 
+            strokeWidth={isXray ? '2' : '2'} 
+            strokeDasharray={isXray ? '6 3' : 'none'}
           />
 
-          {/* Quartz Sand Granular Texture Dots inside Cartridge */}
-          {isXray && (
-            <g opacity="0.45">
-              <circle cx="45" cy="10" r="0.9" fill="#94A3B8" />
-              <circle cx="54" cy="28" r="0.9" fill="#94A3B8" />
-              <circle cx="68" cy="12" r="0.9" fill="#94A3B8" />
-              <circle cx="76" cy="30" r="0.9" fill="#94A3B8" />
-              <circle cx="92" cy="10" r="0.9" fill="#94A3B8" />
-              <circle cx="106" cy="28" r="0.9" fill="#94A3B8" />
-              <circle cx="114" cy="14" r="0.9" fill="#94A3B8" />
+          {/* Solid Ceramic Label Plate */}
+          {!isXray && (
+            <g>
+              <rect x="84" y="28" width="112" height="40" rx="3" fill="#0F172A" stroke="#475569" strokeWidth="1" />
+              <text x="140" y="45" textAnchor="middle" fill="#E2E8F0" fontSize="11" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">
+                NH{nhSize} {fuseType} • {fuseRatingA}A
+              </text>
+              <text x="140" y="60" textAnchor="middle" fill="#94A3B8" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+                IEC 60269 • {fuseVoltageRatingV}V
+              </text>
             </g>
           )}
 
-          {/* FUSE ELEMENT WIRE STATES */}
-          {isExploded ? (
-            /* Sustained Violent Arc & Severed Link */
+          {/* Quartz Silica Sand (SiO2) Arc-Quenching Granules inside X-Ray Cutaway */}
+          {isXray && (
+            <g opacity="0.5">
+              {[72, 86, 100, 114, 128, 142, 156, 170, 184, 198, 210].map((sx, idx) => (
+                <g key={sx}>
+                  <circle cx={sx} cy={idx % 2 === 0 ? 24 : 29} r="1.4" fill="#94A3B8" />
+                  <circle cx={sx + 4} cy={idx % 2 === 0 ? 68 : 73} r="1.4" fill="#94A3B8" />
+                  <circle cx={sx - 2} cy={idx % 2 === 0 ? 36 : 60} r="1.1" fill="#64748B" />
+                </g>
+              ))}
+            </g>
+          )}
+
+          {/* PURE SILVER (Ag) NOTCHED FUSE ELEMENT + M-EFFECT + ARC/FULGURITE */}
+          {isXray && (isExploded ? (
             <g>
-              <path d="M 38 20 L 55 20" stroke="#EF4444" strokeWidth="3.5" strokeLinecap="round" />
-              <path d="M 105 20 L 122 20" stroke="#EF4444" strokeWidth="3.5" strokeLinecap="round" />
-              
-              {/* Violent Restrike Arc */}
+              <path d="M 60 48 L 96 48" stroke="#EF4444" strokeWidth="5" strokeLinecap="round" />
+              <path d="M 184 48 L 220 48" stroke="#EF4444" strokeWidth="5" strokeLinecap="round" />
               <motion.path 
-                d="M 55 20 L 65 28 L 75 12 L 85 28 L 95 12 L 105 20" 
+                d="M 96 48 L 114 64 L 132 32 L 150 64 L 168 32 L 184 48" 
                 fill="none" 
                 stroke="#FACC15" 
-                strokeWidth="3.5" 
+                strokeWidth="4.5" 
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 animate={{
                   d: [
-                    "M 55 20 L 65 28 L 75 12 L 85 28 L 95 12 L 105 20",
-                    "M 55 20 L 66 10 L 76 30 L 86 11 L 96 26 L 105 20"
+                    "M 96 48 L 114 64 L 132 32 L 150 64 L 168 32 L 184 48",
+                    "M 96 48 L 116 30 L 134 66 L 152 30 L 170 62 L 184 48"
                   ]
                 }}
                 transition={{ repeat: Infinity, duration: 0.12 }}
               />
             </g>
           ) : isBlown ? (
-            /* Cleanly Cleared / Quenched Link with 3 Melted Notch Gaps & Fulgurite Glass */
+            /* Cleared Link: 3 Melted Notch Gaps + Fulgurite Glass Tubes (SiO2 + Ag) */
             <g>
-              {/* Silver Ribbon Segments */}
-              <path d="M 38 20 L 54 20" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
-              <path d="M 62 20 L 76 20" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
-              <path d="M 84 20 L 98 20" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
-              <path d="M 106 20 L 122 20" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
+              <path d="M 60 48 L 92 48" stroke="#64748B" strokeWidth="4.5" strokeLinecap="round" />
+              <path d="M 110 48 L 131 48" stroke="#64748B" strokeWidth="4.5" strokeLinecap="round" />
+              <path d="M 149 48 L 170 48" stroke="#64748B" strokeWidth="4.5" strokeLinecap="round" />
+              <path d="M 188 48 L 220 48" stroke="#64748B" strokeWidth="4.5" strokeLinecap="round" />
 
-              {/* 3 Quenched Fulgurite Glassy Beads */}
-              <circle cx="58" cy="20" r="3.5" fill="#3B82F6" opacity="0.8" />
-              <circle cx="80" cy="20" r="3.5" fill="#3B82F6" opacity="0.8" />
-              <circle cx="102" cy="20" r="3.5" fill="#3B82F6" opacity="0.8" />
+              {[101, 140, 179].map((cx) => (
+                <g key={cx}>
+                  <ellipse cx={cx} cy="48" rx="9" ry="7" fill="#38BDF8" opacity="0.28" stroke="#60A5FA" strokeWidth="1.3" />
+                  <circle cx={cx} cy="48" r="3.5" fill="#93C5FD" opacity="0.9" />
+                </g>
+              ))}
 
-              <text x="80" y="34" textAnchor="middle" fill="#EF4444" fontSize="8" fontFamily="JetBrains Mono" fontWeight="bold">
-                0A RMS — CLEARED
+              <text x="140" y="75" textAnchor="middle" fill="#EF4444" fontSize="10" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">
+                0A RMS — QUENCHED IN FULGURITE
               </text>
             </g>
           ) : isArcing ? (
-            /* Arcing across the 3 reduced notches */
+            /* 3-Notch Series Plasma Arcs inside Quartz Sand */
             <g>
-              {/* Silver Ribbon Segments */}
-              <path d="M 38 20 L 54 20" stroke={notchColor} strokeWidth="3" />
-              <path d="M 62 20 L 76 20" stroke={notchColor} strokeWidth="3" />
-              <path d="M 84 20 L 98 20" stroke={notchColor} strokeWidth="3" />
-              <path d="M 106 20 L 122 20" stroke={notchColor} strokeWidth="3" />
+              <path d="M 60 48 L 92 48" stroke={notchColor} strokeWidth="4.5" />
+              <path d="M 110 48 L 131 48" stroke={notchColor} strokeWidth="4.5" />
+              <path d="M 149 48 L 170 48" stroke={notchColor} strokeWidth="4.5" />
+              <path d="M 188 48 L 220 48" stroke={notchColor} strokeWidth="4.5" />
 
-              {/* 3 Micro Arc Flashes across Gaps */}
-              <motion.circle cx="58" cy="20" r="4.5" fill="#FACC15" animate={{ r: [3, 6, 3], opacity: [0.6, 1, 0.6] }} transition={{ repeat: Infinity, duration: 0.16 }} />
-              <motion.circle cx="80" cy="20" r="4.5" fill="#FACC15" animate={{ r: [3, 6, 3], opacity: [0.6, 1, 0.6] }} transition={{ repeat: Infinity, duration: 0.16, delay: 0.05 }} />
-              <motion.circle cx="102" cy="20" r="4.5" fill="#FACC15" animate={{ r: [3, 6, 3], opacity: [0.6, 1, 0.6] }} transition={{ repeat: Infinity, duration: 0.16, delay: 0.1 }} />
+              {[101, 140, 179].map((cx, i) => (
+                <g key={cx}>
+                  <motion.circle
+                    cx={cx} cy="48" r="10" fill="none" stroke="#F59E0B" strokeWidth="2"
+                    animate={{ r: [5, 14, 5], opacity: [0.85, 0.2, 0.85] }}
+                    transition={{ repeat: Infinity, duration: 0.2, delay: i * 0.05 }}
+                  />
+                  <motion.circle
+                    cx={cx} cy="48" r="6" fill="#FEF08A"
+                    animate={{ r: [4, 9, 4], opacity: [0.75, 1, 0.75] }}
+                    transition={{ repeat: Infinity, duration: 0.14, delay: i * 0.04 }}
+                  />
+                </g>
+              ))}
             </g>
           ) : (
-            /* INTACT SILVER ELEMENT WITH 3 REDUCED NOTCHES + M-EFFECT DIFFUSION */
+            /* INTACT SILVER ELEMENT WITH 3 REDUCED NOTCHES + M-EFFECT TIN DIFFUSION DOT */
             <g>
-              {/* Main Silver Ribbon */}
               <path 
-                d="M 38 20 L 54 20 M 62 20 L 76 20 M 84 20 L 98 20 M 106 20 L 122 20" 
-                stroke="#94A3B8" 
-                strokeWidth="3.5" 
+                d="M 60 48 L 92 48 M 110 48 L 131 48 M 149 48 L 170 48 M 188 48 L 220 48" 
+                stroke="#CBD5E1" 
+                strokeWidth="5.5" 
                 strokeLinecap="round" 
               />
 
-              {/* 3 Reduced Notches with Blackbody Glow Map */}
-              <g style={{ filter: elementTempC > 220 ? `drop-shadow(0 0 6px ${notchColor})` : 'none' }}>
-                <path d="M 54 20 L 62 20" stroke={notchColor} strokeWidth="1.8" />
-                <motion.circle
-                  cx="58" cy="20" r={isSimulating ? 2.4 : 1.6} fill={notchColor}
-                  animate={isSimulating ? { r: [1.8, 3.2, 1.8], opacity: [0.75, 1, 0.75] } : {}}
-                  transition={{ repeat: Infinity, duration: 0.4 }}
-                />
+              {/* M-Effect Tin/Solder Eutectic Ball on Center Notch (diffuses at >=200°C) */}
+              <motion.ellipse
+                cx="140"
+                cy="41"
+                rx={elementTempC >= 200 ? 7.5 : 4.5}
+                ry={elementTempC >= 200 ? 3.8 : 2.8}
+                fill={elementTempC >= 200 ? '#F59E0B' : '#38BDF8'}
+                opacity="0.9"
+                animate={isSimulating ? { rx: [4.5, 8.5, 4.5], opacity: [0.65, 1, 0.65] } : {}}
+                transition={{ repeat: Infinity, duration: 0.5 }}
+              />
 
-                <path d="M 76 20 L 84 20" stroke={notchColor} strokeWidth="1.8" />
-                <motion.circle
-                  cx="80" cy="20" r={isSimulating ? 2.4 : 1.6} fill={notchColor}
-                  animate={isSimulating ? { r: [1.8, 3.2, 1.8], opacity: [0.75, 1, 0.75] } : {}}
-                  transition={{ repeat: Infinity, duration: 0.4, delay: 0.1 }}
-                />
-
-                <path d="M 98 20 L 106 20" stroke={notchColor} strokeWidth="1.8" />
-                <motion.circle
-                  cx="102" cy="20" r={isSimulating ? 2.4 : 1.6} fill={notchColor}
-                  animate={isSimulating ? { r: [1.8, 3.2, 1.8], opacity: [0.75, 1, 0.75] } : {}}
-                  transition={{ repeat: Infinity, duration: 0.4, delay: 0.2 }}
-                />
+              {/* 3 Reduced Cross-Section Notches with Blackbody Radiation Glow */}
+              <g style={{ filter: elementTempC > 220 ? `drop-shadow(0 0 8px ${notchColor})` : 'none' }}>
+                {[101, 140, 179].map((cx, i) => (
+                  <g key={cx}>
+                    <path d={`M ${cx - 9} 48 L ${cx + 9} 48`} stroke={notchColor} strokeWidth="2.8" />
+                    <motion.circle
+                      cx={cx} cy="48" r={isSimulating ? 4.2 : 2.8} fill={notchColor}
+                      animate={isSimulating ? { r: [3, 5.5, 3], opacity: [0.75, 1, 0.75] } : {}}
+                      transition={{ repeat: Infinity, duration: 0.4, delay: i * 0.1 }}
+                    />
+                  </g>
+                ))}
               </g>
             </g>
-          )}
+          ))}
 
-          {/* Spring-loaded Striker / Blown Indicator Pin on top of Cartridge */}
+          {/* Spring-Loaded Mechanical Striker / Blown Indicator Pin */}
           <rect
-            x="114"
-            y={isBlown || isExploded ? 0 : 3}
-            width="6"
-            height={isBlown || isExploded ? 5 : 2}
-            rx="1"
-            fill={isBlown || isExploded ? '#EF4444' : '#475569'}
+            x="198"
+            y={isBlown || isExploded ? 4 : 10}
+            width="12"
+            height={isBlown || isExploded ? 10 : 4}
+            rx="1.5"
+            fill={isBlown || isExploded ? '#EF4444' : '#64748B'}
           />
-
-          {/* Right metal terminal contact blade */}
-          <line x1="125" y1="20" x2="154" y2="20" stroke="#94A3B8" strokeWidth={4 * bladeScale} strokeLinecap="round" />
+          </>
+          )}
         </svg>
       </div>
 
@@ -363,25 +439,13 @@ export default function FuseNode({ data, isConnectable }) {
           )}
         </div>
 
-        {isBlown || isExploded ? (
+        {(isBlown || isExploded) && (
           <button
             onClick={resetCircuit}
             className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-red-950 hover:bg-red-900 text-red-100 rounded-lg border border-red-700/60 cursor-pointer shadow-md active:scale-95 transition-all"
             title="Replace blown fuse cartridge"
           >
             <RotateCcw className="w-3 h-3" /> Replace Link
-          </button>
-        ) : (
-          <button
-            onClick={triggerFault}
-            disabled={isSimulating}
-            className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border cursor-pointer transition-all active:scale-95 ${
-              isSimulating 
-                ? 'bg-amber-950/60 text-amber-300 border-amber-800/50' 
-                : 'bg-[#1E2538] hover:bg-red-950/80 text-slate-300 hover:text-red-300 border-[#2B354F]'
-            }`}
-          >
-            {isSimulating ? 'Heating...' : 'Inject Fault'}
           </button>
         )}
       </div>

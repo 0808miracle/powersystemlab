@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import WhyButton from './WhyButton.jsx';
 
 export default function TouchSlider({
@@ -174,10 +174,10 @@ export default function TouchSlider({
         {/* Interactive Track Area */}
         <div 
           ref={trackRef}
-          className="relative w-full h-11 flex items-center cursor-pointer touch-none"
+          className="relative w-full h-8 flex items-center cursor-pointer touch-none"
         >
-          {/* Background Track (12px height) */}
-          <div className="w-full h-3 bg-[#1A202F] rounded-full overflow-hidden border border-[#2B354F] relative shadow-inner">
+          {/* Background Track (10px height) */}
+          <div className="w-full h-2.5 bg-[#1A202F] rounded-full overflow-hidden border border-[#2B354F] relative shadow-inner">
             {/* Active Fill Track */}
             <div
               className={`h-full transition-all duration-75 rounded-full ${colorStyles.track}`}
@@ -185,16 +185,16 @@ export default function TouchSlider({
             />
           </div>
 
-          {/* Large 32px Thumb */}
+          {/* 24px Thumb */}
           <div
-            className={`absolute w-8 h-8 rounded-full border-2 bg-slate-900 shadow-xl flex items-center justify-center transition-transform active:scale-110 pointer-events-none z-20 ${
+            className={`absolute w-6 h-6 rounded-full border-2 bg-slate-900 shadow-xl flex items-center justify-center transition-transform active:scale-110 pointer-events-none z-20 ${
               isDragging ? 'ring-4 ring-white/30 scale-110' : ''
             }`}
             style={{
-              left: `calc(${percentage}% - 16px)`
+              left: `calc(${percentage}% - 12px)`
             }}
           >
-            <div className={`w-3.5 h-3.5 rounded-full ${colorStyles.track} shadow-sm`} />
+            <div className={`w-2.5 h-2.5 rounded-full ${colorStyles.track} shadow-sm`} />
           </div>
 
           {/* Native Invisible Range Input for Full Accessibility & Touch Events */}

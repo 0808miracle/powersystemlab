@@ -98,12 +98,12 @@ function savePersistedProgress(state) {
   }
 }
 
-// Build initial SLD nodes specifically for Fuse Lab
+// Build initial SLD nodes specifically for Fuse Lab (compact spacing so fitView renders larger, readable text)
 const buildFuseLabNodes = (systemVoltageV = 400, fuseRatingA = 32, loadCurrentA = 20, fuseState = 'INTACT', fuseType = 'gG', nhSize = '00') => [
   {
     id: 'source-1',
     type: 'sourceNode',
-    position: { x: 60, y: 150 },
+    position: { x: 20, y: 110 },
     data: { 
       label: `AC Supply (${systemVoltageV}V)`, 
       voltageKV: systemVoltageV / 1000, 
@@ -114,7 +114,7 @@ const buildFuseLabNodes = (systemVoltageV = 400, fuseRatingA = 32, loadCurrentA 
   {
     id: 'fuse-1',
     type: 'fuseNode',
-    position: { x: 360, y: 150 },
+    position: { x: 500, y: 75 },
     data: { 
       label: `Fuse F-1 (${fuseType})`, 
       ratingA: fuseRatingA, 
@@ -126,9 +126,9 @@ const buildFuseLabNodes = (systemVoltageV = 400, fuseRatingA = 32, loadCurrentA 
   {
     id: 'load-1',
     type: 'loadNode',
-    position: { x: 700, y: 150 },
+    position: { x: 1140, y: 110 },
     data: { 
-      label: fuseType === 'aM' ? 'Motor Load Feeder' : 'Feeder Distribution Load', 
+      label: fuseType === 'aM' ? 'Motor Load Feeder' : 'Feeder Load', 
       currentA: loadCurrentA,
       voltageV: systemVoltageV
     }
@@ -150,12 +150,12 @@ const buildFuseLabEdges = (loadCurrentA = 20, isFault = false, faultCurrentA = 3
   }
 
   const edgeLabel = isExploded 
-    ? `💥 SUSTAINED FAULT: ${faultCurrentA} A (ARC RE-IGNITED)` 
+    ? `Cu Busbar: ${faultCurrentA}A (ARC RESTRIKE)` 
     : isBlown 
-    ? '0 A (Circuit Interrupted)' 
+    ? 'Cu Busbar: 0A (Open)' 
     : isFault 
-    ? `⚡ FAULT: ${faultCurrentA} A` 
-    : `${loadCurrentA}A Feeder Load`;
+    ? `Cu Busbar: ⚡ ${faultCurrentA}A` 
+    : `Cu Busbar: ${loadCurrentA}A`;
 
   const isAnimated = !isBlown && activeCurrentA > 0;
 
@@ -165,21 +165,31 @@ const buildFuseLabEdges = (loadCurrentA = 20, isFault = false, faultCurrentA = 3
       source: 'source-1',
       target: 'fuse-1',
       animated: isAnimated,
+      className: 'cu-conductor-edge',
       style: { 
         stroke: edgeStroke, 
-        strokeWidth: isFault || isExploded ? 4.5 : 3 
+        strokeWidth: isFault || isExploded ? 6 : 5 
       },
       label: edgeLabel,
-      labelBgStyle: { fill: '#080A0F', color: '#94A3B8' }
+      labelStyle: { fill: '#E2E8F0', fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
+      labelBgPadding: [8, 5],
+      labelBgBorderRadius: 6,
+      labelBgStyle: { fill: '#0D1322', stroke: '#334155', strokeWidth: 1 }
     },
     {
       id: 'e-fuse-load',
       source: 'fuse-1',
       target: 'load-1',
       animated: !isBlown && !isExploded && loadCurrentA > 0,
+      className: 'cu-conductor-edge',
+      label: isBlown || isExploded ? 'XLPE Feeder: 0A' : `XLPE Feeder: ${loadCurrentA}A`,
+      labelStyle: { fill: '#E2E8F0', fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
+      labelBgPadding: [8, 5],
+      labelBgBorderRadius: 6,
+      labelBgStyle: { fill: '#0D1322', stroke: '#334155', strokeWidth: 1 },
       style: { 
-        stroke: isBlown || isExploded ? '#334155' : loadCurrentA > 0 ? '#3B82F6' : '#475569', 
-        strokeWidth: 3 
+        stroke: isBlown || isExploded ? '#475569' : loadCurrentA > 0 ? '#3B82F6' : '#475569', 
+        strokeWidth: 5 
       }
     }
   ];
@@ -210,6 +220,8 @@ export const useLabStore = create((set, get) => {
     // Learning Progress State (localStorage backed)
     powDeg: 90,
     setPowDeg: (deg) => set({ powDeg: Number(deg) }),
+    freqHz: 50,
+    setFreqHz: (hz) => set({ freqHz: Number(hz) === 60 ? 60 : 50 }),
     completedLabs: persisted.completedLabs,
     injectedLabs: persisted.injectedLabs,
     xp: persisted.xp,
@@ -803,6 +815,7 @@ export const useLabStore = create((set, get) => {
             systemVoltageV: sysV,
             fuseVoltageRatingV: fuseV,
             powDeg: state.powDeg ?? 90,
+            freqHz: state.freqHz ?? 50,
             breakingCapacityA: breakingCapA
           });
           const finalI2t = eventRec.I2t_total;

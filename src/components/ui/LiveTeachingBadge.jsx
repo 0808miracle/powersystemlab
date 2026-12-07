@@ -31,6 +31,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { IEC_EXPLANATIONS } from '../../data/iecExplanations.js';
+import { getPreArcingTime } from '../../core/fuse/fusePhysics.js';
 
 export default function LiveTeachingBadge({ labId: explicitLabId }) {
   const activeLabNav = useLabStore((s) => s.mobileNavTab);
@@ -40,6 +41,7 @@ export default function LiveTeachingBadge({ labId: explicitLabId }) {
   // Read primitive store values directly to maintain selector snapshot referential equality
   const fuseFaultCurrentA = useLabStore((s) => s.faultCurrentA);
   const fuseRatingA = useLabStore((s) => s.fuseRatingA);
+  const fuseType = useLabStore((s) => s.fuseType);
 
   const mcbFaultCurrentA = useMcbStore((s) => s.faultCurrentA);
   const mcbRatingA = useMcbStore((s) => s.ratingA);
@@ -135,20 +137,23 @@ export default function LiveTeachingBadge({ labId: explicitLabId }) {
       case 'fuse_lab': {
         const I = fuseFaultCurrentA || 100;
         const In = fuseRatingA || 32;
+        const fType = fuseType || 'gG';
         const multiple = I / In;
-        if (multiple < 1.25) {
+        const tMelt = getPreArcingTime(I, In, fType);
+        if (!isFinite(tMelt) || tMelt >= 3600) {
           return {
-            title: "Continuous Load - Element intact",
-            sub: `Current is ${multiple.toFixed(2)}× In (< 1.25× Inf). Silver/copper neck temperature remains below melting point.`,
+            title: fType === 'aM' ? "aM Motor Inrush Hold (< 4× In)" : "Continuous Load - Element intact",
+            sub: `Current is ${multiple.toFixed(2)}× In. ${fType} fuse remains in thermal equilibrium without melting.`,
             tag: "NORMAL LOAD",
             color: "emerald",
             icon: ShieldCheck,
             iecRef: "IEC 60269-1 Clause 7.3 (Conventional Non-Fusing Current Inf = 1.25 In)"
           };
-        } else if (multiple < 5) {
+        } else if (tMelt >= 0.005) {
+          const tLabel = tMelt < 1 ? `${(tMelt * 1000).toFixed(0)}ms` : `${tMelt.toFixed(2)}s`;
           return {
-            title: "Thermal Overload - Slow M-effect diffusion",
-            sub: `Overload range (${multiple.toFixed(1)}× In). Tin bead dissolves copper strip via M-effect, causing controlled melting.`,
+            title: `Thermal Melting (~${tLabel}) - M-effect diffusion`,
+            sub: `Overload/moderate fault (${multiple.toFixed(1)}× In). Tin bead diffuses into silver/copper strip for controlled melting.`,
             tag: "THERMAL MELTING",
             color: "amber",
             icon: Flame,
@@ -156,8 +161,8 @@ export default function LiveTeachingBadge({ labId: explicitLabId }) {
           };
         } else {
           return {
-            title: "Sub-Cycle Adiabatic Vaporization",
-            sub: `Fault current (${multiple.toFixed(1)}× In) enters adiabatic zone. Fuse clears in < 5ms; quartz sand quenches arc into fulgurite glass.`,
+            title: `Sub-Cycle Adiabatic Vaporization (${(tMelt * 1000).toFixed(2)}ms)`,
+            sub: `Severe fault (${multiple.toFixed(1)}× In) enters current-limiting zone (< 5ms). Quartz sand quenches arc into fulgurite glass.`,
             tag: "CURRENT LIMITING",
             color: "red",
             icon: Zap,
