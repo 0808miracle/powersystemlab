@@ -89,7 +89,7 @@ export default function LoadflowTheoryCard({
                 <span>Without Local Capacitor:</span>
               </div>
               <p className="text-[10px] text-slate-300 font-sans">
-                All Q must travel hundreds of km from the central power plant generator through the transmission lines. This causes high line current I, massive IÂ²R heat losses, and severe bus voltage sag.
+                All Q must travel hundreds of km from the central power plant generator through the transmission lines. This causes high line current I, massive I²R heat losses, and severe bus voltage sag.
               </p>
             </div>
 
@@ -114,11 +114,11 @@ export default function LoadflowTheoryCard({
             <span>EN 50160 European Grid Standard</span>
           </span>
           <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-950 border border-cyan-700 text-cyan-300">
-            Â±10% Range
+            ±10% Range
           </span>
         </div>
         <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
-          Under standard <strong>EN 50160</strong>, 95% of 10-minute rms voltage measurements must stay within <strong>Un Â± 10% (0.90 pu to 1.10 pu)</strong> during normal operations. Voltages below 0.90 pu trip industrial undervoltage relays and overheat AC induction motors.
+          Under standard <strong>EN 50160</strong>, 95% of 10-minute rms voltage measurements must stay within <strong>Un ± 10% (0.90 pu to 1.10 pu)</strong> during normal operations. Voltages below 0.90 pu trip industrial undervoltage relays and overheat AC induction motors.
         </p>
       </div>
 

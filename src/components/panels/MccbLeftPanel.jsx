@@ -5,12 +5,12 @@ import ActionSheet, { ActionSheetTrigger } from '../ui/ActionSheet.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
 import ShareScenarioButton from '../ui/ShareScenarioButton.jsx';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
-import { 
-  Zap, 
-  RotateCcw, 
-  Activity, 
-  Cpu, 
-  Sliders, 
+import {
+  Zap,
+  RotateCcw,
+  Activity,
+  Cpu,
+  Sliders,
   Layers,
   Sparkles,
   Gauge,
@@ -18,11 +18,11 @@ import {
   Flame,
   Clock
 } from 'lucide-react';
-import { 
-  TRIP_UNIT_TYPES, 
-  MCCB_RATINGS, 
-  MCCB_ICU_OPTIONS, 
-  MCCB_ICS_PERCENTAGES 
+import {
+  TRIP_UNIT_TYPES,
+  MCCB_RATINGS,
+  MCCB_ICU_OPTIONS,
+  MCCB_ICS_PERCENTAGES
 } from '../../core/mccb/mccbPhysics.js';
 
 export default function MccbLeftPanel() {
@@ -39,7 +39,7 @@ export default function MccbLeftPanel() {
   const faultCurrentA = useMccbStore((s) => s.faultCurrentA);
   const isSimulating = useMccbStore((s) => s.isSimulating);
   const mccbState = useMccbStore((s) => s.mccbState);
-  
+
   const setTripUnitType = useMccbStore((s) => s.setTripUnitType);
   const setRatingA = useMccbStore((s) => s.setRatingA);
   const setIrMultiplier = useMccbStore((s) => s.setIrMultiplier);
@@ -113,7 +113,7 @@ export default function MccbLeftPanel() {
             Trip Unit Architecture
             <WhyButton topic="mccbFrame" />
           </span>
-          <span 
+          <span
             className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-teal-950/80 text-teal-300 border border-teal-800/50 cursor-help"
             title="Model reference: methods of IEC 60947-2. Independent educational implementation â€” not affiliated with or approved by IEC."
           >
@@ -129,11 +129,10 @@ export default function MccbLeftPanel() {
                 key={type.id}
                 type="button"
                 onClick={() => setTripUnitType(type.id)}
-                className={`min-h-[54px] p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
-                  isSelected
-                    ? 'bg-[#152422] border-[#10B981] shadow-lg shadow-emerald-950/50 ring-1 ring-[#10B981]'
-                    : 'bg-[#0a0d14] border-[#1E2538] hover:border-slate-600'
-                }`}
+                className={`min-h-[54px] p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${isSelected
+                  ? 'bg-[#152422] border-[#10B981] shadow-lg shadow-emerald-950/50 ring-1 ring-[#10B981]'
+                  : 'bg-[#0a0d14] border-[#1E2538] hover:border-slate-600'
+                  }`}
               >
                 <span className={`text-xs font-bold ${isSelected ? 'text-white' : 'text-slate-300'}`}>
                   {type.name.split(' ')[0]} {type.name.split(' ')[1]}
@@ -388,19 +387,17 @@ export default function MccbLeftPanel() {
           type="button"
           onClick={injectFault}
           disabled={isSimulating}
-          className={`w-full min-h-14 py-3.5 px-4 rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all shadow-xl cursor-pointer active:scale-98 ${
-            isTripped
-              ? 'bg-linear-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
-              : isSimulating
+          className={`w-full min-h-14 py-3.5 px-4 rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all shadow-xl cursor-pointer active:scale-98 ${isTripped
+            ? 'bg-linear-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
+            : isSimulating
               ? 'bg-amber-600 text-white animate-pulse border border-amber-400'
               : 'bg-linear-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/80 border border-red-400/50'
-          }`}
+            }`}
         >
           <Zap className={`w-5 h-5 ${isSimulating ? 'animate-bounce' : 'text-yellow-300'}`} />
-          <span>{isSimulating ? 'Clearing Fault...' : isTripped ? 'Re-Inject Fault' : 'INJECT FAULT (56px)'}</span>
+          <span>{isSimulating ? 'Clearing Fault...' : isTripped ? 'Re-Inject Fault' : 'INJECT FAULT'}</span>
         </button>
         <ShareScenarioButton className="w-full mt-2" />
-        <LabCompactFooter />
       </div>
 
       {/* Action Sheets for In, Icu, and Ics */}

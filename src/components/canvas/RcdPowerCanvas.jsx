@@ -1,10 +1,11 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
 
 import React from 'react';
 import { useRcdStore } from '../../store/useRcdStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 import { 
   Zap, 
   ShieldAlert, 
@@ -34,18 +35,25 @@ export default function RcdPowerCanvas() {
   const pressTestButton = useRcdStore((s) => s.pressTestButton);
 
   const status = useRcdStore((s) => s.getComputedStatus)();
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
   const isTripped = rcdState === 'TRIPPED' || rcdState === 'TEST_TRIP';
   const hasLeakage = !isTripped && leakageCurrentMa > 0;
 
   return (
-    <div className="relative w-full h-full bg-[#080B12] overflow-hidden flex flex-col p-3 sm:p-4 select-none">
-      {/* Background Engineering Blueprint Grid */}
+    <div className={`relative w-full h-full overflow-hidden flex flex-col p-3 sm:p-4 select-none ${
+      isLight
+        ? 'bg-slate-50'
+        : 'bg-[radial-gradient(ellipse_at_center,_#0E172A_0%,_#070B13_72%,_#05070C_100%)]'
+    }`}>
+      {/* CAD Engineering Blueprint Grid */}
       <div 
-        className="absolute inset-0 opacity-15 pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(#10B981 1px, transparent 1px), radial-gradient(#1E293B 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-          backgroundPosition: '0 0, 12px 12px'
+          backgroundImage: isLight
+            ? 'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)'
+            : 'linear-gradient(to right, rgba(56,189,248,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.07) 1px, transparent 1px)',
+          backgroundSize: '32px 32px'
         }}
       />
 
@@ -90,8 +98,8 @@ export default function RcdPowerCanvas() {
               {isTripped
                 ? tripReason || 'RCD contacts opened. Shock current extinguished instantly.'
                 : hasLeakage
-                ? `Core flux imbalance Î”Î¦ = ${status.fluxImbalance.toFixed(2)} p.u. (Evaluating trip...)`
-                : 'Current in Live equals Neutral (Î£I = 0). Toroid net flux = 0.'}
+                ? `Core flux imbalance ΔΦ = ${status.fluxImbalance.toFixed(2)} p.u. (Evaluating trip...)`
+                : 'Current in Live equals Neutral (ΣI = 0). Toroid net flux = 0.'}
             </p>
           </div>
         </div>

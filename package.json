@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "esbuild scripts/verifyAllLabs.mjs --bundle --platform=node --format=esm --outfile=dist-test.mjs && node dist-test.mjs && del dist-test.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

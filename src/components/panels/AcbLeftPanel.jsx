@@ -4,12 +4,12 @@ import TouchSlider from '../ui/TouchSlider.jsx';
 import ActionSheet, { ActionSheetTrigger } from '../ui/ActionSheet.jsx';
 import WhyButton from '../ui/WhyButton.jsx';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
-import { 
-  Zap, 
-  RotateCcw, 
-  Activity, 
-  Cpu, 
-  Sliders, 
+import {
+  Zap,
+  RotateCcw,
+  Activity,
+  Cpu,
+  Sliders,
   Layers,
   Sparkles,
   Gauge,
@@ -26,9 +26,9 @@ import {
   AlertTriangle,
   X
 } from 'lucide-react';
-import { 
-  ACB_RATINGS, 
-  ACB_ICU_OPTIONS, 
+import {
+  ACB_RATINGS,
+  ACB_ICU_OPTIONS,
   ACB_ICW_OPTIONS,
   ACB_DRAWOUT_POSITIONS
 } from '../../core/acb/acbPhysics.js';
@@ -51,7 +51,7 @@ export default function AcbLeftPanel() {
   const isSimulating = useAcbStore((s) => s.isSimulating);
   const acbState = useAcbStore((s) => s.acbState);
   const lockoutAlert = useAcbStore((s) => s.lockoutAlert);
-  
+
   const setRatingA = useAcbStore((s) => s.setRatingA);
   const setIrMultiplier = useAcbStore((s) => s.setIrMultiplier);
   const setIsdMultiplier = useAcbStore((s) => s.setIsdMultiplier);
@@ -135,11 +135,10 @@ export default function AcbLeftPanel() {
                 key={rate}
                 type="button"
                 onClick={() => setRatingA(rate)}
-                className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex items-center justify-between cursor-pointer active:scale-95 ${
-                  isSelected
-                    ? 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-900/50'
-                    : 'bg-[#181D2C] hover:bg-[#20273A] text-slate-300 border-[#2B354F]'
-                }`}
+                className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex items-center justify-between cursor-pointer active:scale-95 ${isSelected
+                  ? 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-900/50'
+                  : 'bg-[#181D2C] hover:bg-[#20273A] text-slate-300 border-[#2B354F]'
+                  }`}
               >
                 <span>{rate} A</span>
                 {isSelected && <span className="w-2 h-2 rounded-full bg-white animate-pulse" />}
@@ -156,13 +155,12 @@ export default function AcbLeftPanel() {
             <ArrowLeftRight className="w-3.5 h-3.5 text-cyan-400" />
             Drawout Racking Mechanism
           </span>
-          <span className={`text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border ${
-            drawoutPosition === 'CONNECTED' 
-              ? 'text-emerald-400 bg-emerald-950/60 border-emerald-800' 
-              : drawoutPosition === 'TEST'
+          <span className={`text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border ${drawoutPosition === 'CONNECTED'
+            ? 'text-emerald-400 bg-emerald-950/60 border-emerald-800'
+            : drawoutPosition === 'TEST'
               ? 'text-amber-400 bg-amber-950/60 border-amber-800'
               : 'text-rose-400 bg-rose-950/60 border-rose-800'
-          }`}>
+            }`}>
             {drawoutPosition}
           </span>
         </div>
@@ -175,15 +173,14 @@ export default function AcbLeftPanel() {
                 key={pos.id}
                 type="button"
                 onClick={() => setDrawoutPosition(pos.id)}
-                className={`py-2 px-1.5 rounded-xl border text-[11px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
-                  isSelected
-                    ? pos.id === 'CONNECTED'
-                      ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
-                      : pos.id === 'TEST'
+                className={`py-2 px-1.5 rounded-xl border text-[11px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${isSelected
+                  ? pos.id === 'CONNECTED'
+                    ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
+                    : pos.id === 'TEST'
                       ? 'bg-amber-600 text-black border-amber-300 shadow-md'
                       : 'bg-rose-700 text-white border-rose-400 shadow-md'
-                    : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
-                }`}
+                  : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
+                  }`}
               >
                 <span>{pos.name.split(' ')[0]}</span>
                 <span className="text-[9px] opacity-75 font-sans">
@@ -222,13 +219,12 @@ export default function AcbLeftPanel() {
             type="button"
             onClick={closeAcb}
             disabled={isClosed}
-            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
-              isClosed
-                ? 'bg-emerald-950/80 text-emerald-400 border-emerald-700/80 cursor-default'
-                : isDisconnected || isVoltageDipTrip
+            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${isClosed
+              ? 'bg-emerald-950/80 text-emerald-400 border-emerald-700/80 cursor-default'
+              : isDisconnected || isVoltageDipTrip
                 ? 'bg-[#181D2C] text-slate-500 border-[#2B354F] hover:border-amber-500/50'
                 : 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-950'
-            }`}
+              }`}
           >
             <Power className="w-4 h-4 text-emerald-300" />
             <span>{isClosed ? 'CLOSED (ON)' : 'Close Breaker'}</span>
@@ -238,11 +234,10 @@ export default function AcbLeftPanel() {
             type="button"
             onClick={openAcb}
             disabled={!isClosed}
-            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
-              !isClosed
-                ? 'bg-slate-900 text-slate-500 border-slate-800 cursor-default'
-                : 'bg-rose-600 hover:bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-950'
-            }`}
+            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${!isClosed
+              ? 'bg-slate-900 text-slate-500 border-slate-800 cursor-default'
+              : 'bg-rose-600 hover:bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-950'
+              }`}
           >
             <Power className="w-4 h-4 text-rose-300" />
             <span>Open (OFF)</span>
@@ -257,11 +252,10 @@ export default function AcbLeftPanel() {
             <Zap className="w-3.5 h-3.5 text-cyan-400" />
             UV Coil Voltage Dip (<span className="text-rose-400">&lt; 70% Un</span>)
           </span>
-          <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${
-            controlVoltagePercent >= 70
-              ? 'text-emerald-400 bg-emerald-950/60 border-emerald-800'
-              : 'text-red-400 bg-red-950/80 border-red-700 animate-pulse'
-          }`}>
+          <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${controlVoltagePercent >= 70
+            ? 'text-emerald-400 bg-emerald-950/60 border-emerald-800'
+            : 'text-red-400 bg-red-950/80 border-red-700 animate-pulse'
+            }`}>
             {controlVoltageV}V ({controlVoltagePercent}%)
           </span>
         </div>
@@ -285,11 +279,10 @@ export default function AcbLeftPanel() {
           <button
             type="button"
             onClick={() => setControlVoltagePercent(100)}
-            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
-              controlVoltagePercent === 100
-                ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
-                : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
-            }`}
+            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${controlVoltagePercent === 100
+              ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
+              : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
+              }`}
           >
             <span>100% (230V)</span>
             <span className="text-[8px] font-sans opacity-80">Normal</span>
@@ -298,11 +291,10 @@ export default function AcbLeftPanel() {
           <button
             type="button"
             onClick={() => setControlVoltagePercent(85)}
-            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
-              controlVoltagePercent === 85
-                ? 'bg-blue-600 text-white border-blue-400 shadow-md'
-                : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
-            }`}
+            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${controlVoltagePercent === 85
+              ? 'bg-blue-600 text-white border-blue-400 shadow-md'
+              : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
+              }`}
           >
             <span>85% (195V)</span>
             <span className="text-[8px] font-sans opacity-80">Min Close</span>
@@ -311,11 +303,10 @@ export default function AcbLeftPanel() {
           <button
             type="button"
             onClick={() => setControlVoltagePercent(60)}
-            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
-              controlVoltagePercent === 60
-                ? 'bg-red-600 text-white border-red-400 shadow-md animate-pulse'
-                : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
-            }`}
+            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${controlVoltagePercent === 60
+              ? 'bg-red-600 text-white border-red-400 shadow-md animate-pulse'
+              : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
+              }`}
           >
             <span>60% (138V)</span>
             <span className="text-[8px] font-sans opacity-80 text-rose-300 font-bold">Dip Trip</span>
@@ -324,11 +315,10 @@ export default function AcbLeftPanel() {
           <button
             type="button"
             onClick={() => setControlVoltagePercent(0)}
-            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
-              controlVoltagePercent === 0
-                ? 'bg-red-700 text-white border-red-400 shadow-md'
-                : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
-            }`}
+            className={`py-2 px-1 rounded-xl border text-[10px] font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${controlVoltagePercent === 0
+              ? 'bg-red-700 text-white border-red-400 shadow-md'
+              : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
+              }`}
           >
             <span>0V (Blackout)</span>
             <span className="text-[8px] font-sans opacity-80">E-Stop</span>
@@ -350,11 +340,10 @@ export default function AcbLeftPanel() {
           <button
             type="button"
             onClick={() => setIcwDurationSec(1.0)}
-            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
-              icwDurationSec === 1.0
-                ? 'bg-amber-600 text-black border-amber-300 shadow-md shadow-amber-950 font-black'
-                : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
-            }`}
+            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${icwDurationSec === 1.0
+              ? 'bg-amber-600 text-black border-amber-300 shadow-md shadow-amber-950 font-black'
+              : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
+              }`}
           >
             <span>50 kA / 1.0s</span>
             <span className="text-[9px] font-sans opacity-80">Standard Incomer</span>
@@ -363,11 +352,10 @@ export default function AcbLeftPanel() {
           <button
             type="button"
             onClick={() => setIcwDurationSec(3.0)}
-            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${
-              icwDurationSec === 3.0
-                ? 'bg-amber-600 text-black border-amber-300 shadow-md shadow-amber-950 font-black'
-                : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
-            }`}
+            className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all min-h-12 flex flex-col items-center justify-center cursor-pointer active:scale-95 ${icwDurationSec === 3.0
+              ? 'bg-amber-600 text-black border-amber-300 shadow-md shadow-amber-950 font-black'
+              : 'bg-[#181D2C] text-slate-400 border-[#2B354F] hover:text-slate-200'
+              }`}
           >
             <span>50 kA / 3.0s</span>
             <span className="text-[9px] font-sans opacity-80">Heavy Duty Busway</span>
@@ -474,11 +462,10 @@ export default function AcbLeftPanel() {
           type="button"
           onClick={injectFault}
           disabled={isSimulating || isTripped || drawoutPosition !== 'CONNECTED' || !isClosed}
-          className={`w-full py-3 px-4 rounded-xl text-xs font-bold font-mono transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98 min-h-12 ${
-            isTripped || drawoutPosition !== 'CONNECTED' || !isClosed
-              ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-              : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/60 border border-red-400/40 animate-pulse'
-          }`}
+          className={`w-full py-3 px-4 rounded-xl text-xs font-bold font-mono transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98 min-h-12 ${isTripped || drawoutPosition !== 'CONNECTED' || !isClosed
+            ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+            : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/60 border border-red-400/40 animate-pulse'
+            }`}
         >
           <Zap className="w-4 h-4 text-yellow-300" />
           <span>{isSimulating ? 'Simulating Fault...' : 'Inject Short-Circuit Fault'}</span>
@@ -492,7 +479,6 @@ export default function AcbLeftPanel() {
           <RotateCcw className="w-4 h-4 text-slate-400" />
           <span>Reset ACB & Charge Mechanism</span>
         </button>
-        <LabCompactFooter />
       </div>
     </div>
   );

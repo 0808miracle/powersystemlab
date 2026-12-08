@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useRelayStore } from '../../store/useRelayStore.js';
 import { CT_RATIOS, RELAY_CURVES } from '../../core/relay/relayPhysics.js';
 import WhyButton from '../ui/WhyButton.jsx';
@@ -124,7 +124,7 @@ export default function RelayLeftPanel() {
             <WhyButton topic="relayIs" />
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-emerald-400 font-bold text-sm">{pickupMultiplier.toFixed(2)} Ã— In</span>
+            <span className="text-emerald-400 font-bold text-sm">{pickupMultiplier.toFixed(2)} × In</span>
             <span className="text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">
               ({pickupPrimaryA}A Pri / {pickupSecA}A Sec)
             </span>
@@ -142,10 +142,10 @@ export default function RelayLeftPanel() {
         />
 
         <div className="flex justify-between text-[10px] font-mono text-slate-500">
-          <span>0.50Ã— ({ctPrimaryA * 0.5}A)</span>
-          <span>1.00Ã— ({ctPrimaryA * 1.0}A)</span>
-          <span>1.50Ã— ({ctPrimaryA * 1.5}A)</span>
-          <span>2.00Ã— ({ctPrimaryA * 2.0}A)</span>
+          <span>0.50× ({ctPrimaryA * 0.5}A)</span>
+          <span>1.00× ({ctPrimaryA * 1.0}A)</span>
+          <span>1.50× ({ctPrimaryA * 1.5}A)</span>
+          <span>2.00× ({ctPrimaryA * 2.0}A)</span>
         </div>
       </div>
 
@@ -338,14 +338,14 @@ export default function RelayLeftPanel() {
           <div>
             <span className="text-[10px] text-slate-400 block">Plug Setting Multiplier:</span>
             <span className={`font-bold ${psm > 1.0 ? 'text-amber-400' : 'text-slate-400'}`}>
-              PSM = {psm.toFixed(2)}Ã— {psm > 1.0 ? '(Pickup Exceeded)' : '(Below Pickup)'}
+              PSM = {psm.toFixed(2)}× {psm > 1.0 ? '(Pickup Exceeded)' : '(Below Pickup)'}
             </span>
           </div>
 
           <div className="text-right">
             <span className="text-[10px] text-slate-400 block">Calculated Trip Time:</span>
             <span className={`font-bold text-sm ${tripTimeSec ? 'text-cyan-400' : 'text-slate-500'}`}>
-              {tripTimeSec ? `${tripTimeSec.toFixed(3)} s` : 'âˆž (No Trip)'}
+              {tripTimeSec ? `${tripTimeSec.toFixed(3)} s` : '∞ (No Trip)'}
             </span>
           </div>
         </div>
@@ -375,7 +375,6 @@ export default function RelayLeftPanel() {
             <span>Reset Relay</span>
           </button>
         </div>
-        <LabCompactFooter />
       </div>
     </div>
   );

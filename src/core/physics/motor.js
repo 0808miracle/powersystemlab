@@ -568,3 +568,28 @@ export function generateComparisonCurves(motorKw = 37, loadTorquePercent = 100, 
     }
   };
 }
+
+/**
+ * IEC 60034 Kloss Speed-Torque Equation for 3-Phase Induction Motors
+ * Te / Tmax = 2 / (s / sMax + sMax / s)
+ */
+export function evaluateMotorKlossTorque(slip = 0.03, tMaxRatio = 2.4, sMax = 0.22) {
+  const s = Math.max(0.001, Math.min(1.0, Number(slip)));
+  const ratio = (2 * Number(tMaxRatio)) / (s / sMax + sMax / s);
+  return +ratio.toFixed(3);
+}
+
+/**
+ * IEC 60034 Locked-Rotor Thermal Withstand (I²t) Stall Check
+ */
+export function evaluateMotorThermalStall({ startDurationSec = 3.2, peakInrushMultiple = 6.5, lockedRotorLimitSec = 10.0 }) {
+  const actualI2tPu = Math.pow(Number(peakInrushMultiple), 2) * Number(startDurationSec);
+  const limitI2tPu = Math.pow(6.0, 2) * Number(lockedRotorLimitSec);
+  const safe = actualI2tPu <= limitI2tPu;
+  return {
+    actualI2tPu: +actualI2tPu.toFixed(1),
+    limitI2tPu: +limitI2tPu.toFixed(1),
+    safe,
+    thermalMarginPct: +(((limitI2tPu - actualI2tPu) / limitI2tPu) * 100).toFixed(1)
+  };
+}

@@ -15,22 +15,22 @@ import ExportReportButton from '../ui/ExportReportButton.jsx';
 import ShareScenarioButton from '../ui/ShareScenarioButton.jsx';
 import ShareModal from '../ui/ShareModal.jsx';
 import { WhyLink } from '../ui/WhyButton.jsx';
-import { 
-  Activity, 
-  LineChart, 
-  FileText, 
-  BookOpen, 
-  ShieldCheck, 
-  AlertTriangle, 
-  Zap, 
-  CheckCircle2, 
-  ShieldAlert, 
-  Thermometer, 
-  Clock, 
-  Flame, 
-  Cpu, 
-  Layers, 
-  Scale, 
+import {
+  Activity,
+  LineChart,
+  FileText,
+  BookOpen,
+  ShieldCheck,
+  AlertTriangle,
+  Zap,
+  CheckCircle2,
+  ShieldAlert,
+  Thermometer,
+  Clock,
+  Flame,
+  Cpu,
+  Layers,
+  Scale,
   Info,
   Magnet,
   ArrowRight,
@@ -44,7 +44,7 @@ export default function McbRightPanel() {
   const activeRightTab = useMcbStore((s) => s.activeRightTab);
   const setActiveRightTab = useMcbStore((s) => s.setActiveRightTab);
   const setMobileNavTab = useLabStore((s) => s.setMobileNavTab);
-  
+
   const mcbState = useMcbStore((s) => s.mcbState);
   const curve = useMcbStore((s) => s.curve);
   const ratingA = useMcbStore((s) => s.ratingA);
@@ -91,9 +91,9 @@ export default function McbRightPanel() {
         }
       ],
       engineeringNotes: [
-        `â€¢ IEC 60898-1 Tripping: Operating under ${tripMechanism || 'Normal'} mode with magnetic instantaneous trip point at ${magThreshA}A (${curveData.magneticThreshold}x In).`,
-        `â€¢ Breaking Capacity: Rated at ${icukA}kA (Energy Limiting Class 3), prospective short-circuit fault of ${faultCurrentA}A is ${isWithinIcu ? 'within rated limit (SAFE)' : 'EXCEEDS RATED ICU (DANGEROUS)'}.`,
-        `â€¢ Bimetal Thermal State: Equilibrium element temperature ${bimetalTempC}Â°C with total IÂ²t let-through energy ${totalI2t.toLocaleString()} AÂ²s.`
+        `• IEC 60898-1 Tripping: Operating under ${tripMechanism || 'Normal'} mode with magnetic instantaneous trip point at ${magThreshA}A (${curveData.magneticThreshold}x In).`,
+        `• Breaking Capacity: Rated at ${icukA}kA (Energy Limiting Class 3), prospective short-circuit fault of ${faultCurrentA}A is ${isWithinIcu ? 'within rated limit (SAFE)' : 'EXCEEDS RATED ICU (DANGEROUS)'}.`,
+        `• Bimetal Thermal State: Equilibrium element temperature ${bimetalTempC}°C with total I²t let-through energy ${totalI2t.toLocaleString()} A²s.`
       ]
     };
   };
@@ -106,9 +106,9 @@ export default function McbRightPanel() {
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#12151E] border-l border-[#1E2538] overflow-hidden select-none relative">
+    <div className="flex flex-col h-full bg-[#090C14] border-l border-[#1E2538] overflow-hidden select-none relative">
       {/* Top Tab Switcher */}
-      <div className="flex items-center border-b border-[#1E2538] bg-[#0c0e15] p-1.5 gap-1 shrink-0 overflow-x-auto">
+      <div className="flex items-center border-b border-[#1E2538] bg-[#060910] p-1.5 gap-1 shrink-0 overflow-x-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeRightTab === tab.id;
@@ -116,11 +116,10 @@ export default function McbRightPanel() {
             <button
               key={tab.id}
               onClick={() => setActiveRightTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-11 ${
-                isActive
-                  ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
-              }`}
+              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-11 ${isActive
+                ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
+                }`}
             >
               <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#5B8DEF]' : 'text-slate-400'}`} />
               <span>{tab.label}</span>
@@ -142,11 +141,39 @@ export default function McbRightPanel() {
         </button>
       </div>
 
-      {/* Tab Content Body */}
-      <div className="flex-1 overflow-y-auto p-3 sm:p-4">
+      {/* Always-Visible 4-KPI Telemetry Strip (Recessed Instrument Console) */}
+      <div className="grid grid-cols-4 gap-1 px-2 py-1.5 bg-[#060910] border-b border-[#1E273B] shrink-0 font-mono">
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Release</span>
+          <span className="text-[11px] font-bold text-slate-100 truncate block">
+            {isTripped ? (tripMechanism === 'MAGNETIC' ? 'Mag 10ms' : 'Thermal') : `Type ${curve}${ratingA}`}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Trip t</span>
+          <span className="text-[11px] font-bold text-cyan-300">
+            {hasInjectedFault && isFinite(tripTimeSec) ? `${(tripTimeSec * 1000).toFixed(0)} ms` : isFinite(mcbTripTime(faultCurrentA, ratingA, curve)) ? `${(mcbTripTime(faultCurrentA, ratingA, curve) * 1000).toFixed(0)} ms` : 'Hold'}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">I²t Energy</span>
+          <span className="text-[11px] font-bold text-amber-300">
+            {totalI2t > 0 ? totalI2t.toLocaleString() : '0'} A²s
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Bimetal</span>
+          <span className={`text-[11px] font-bold ${!isWithinIcu ? 'text-red-400' : isTripped ? 'text-amber-300' : 'text-emerald-400'}`}>
+            {!isWithinIcu ? 'Icu FAIL' : `${Math.round(bimetalTempC)}°C`}
+          </span>
+        </div>
+      </div>
+
+      {/* Tab Content Body (zero scroll for Waveform & TCC) */}
+      <div className={`flex-1 min-h-0 p-2 sm:p-2.5 ${activeRightTab === 'waveform' || activeRightTab === 'tcc' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto'}`}>
         {/* Tab 1: Waveform (ScopePro Clone) */}
         {activeRightTab === 'waveform' && (
-          <div className="h-full">
+          <div className="flex-1 min-h-0 h-full">
             <McbScopePro />
           </div>
         )}
@@ -193,13 +220,12 @@ export default function McbRightPanel() {
                 {comparisonMatrix && comparisonMatrix.map((item) => {
                   const isSelected = item.curve === curve;
                   return (
-                    <div 
+                    <div
                       key={item.curve}
-                      className={`p-2.5 rounded-xl border transition-all ${
-                        isSelected 
-                          ? 'bg-[#181f33] border-[#5B8DEF] ring-1 ring-[#5B8DEF]/60' 
-                          : 'bg-[#12151E] border-[#1E2538]'
-                      }`}
+                      className={`p-2.5 rounded-xl border transition-all ${isSelected
+                        ? 'bg-[#181f33] border-[#5B8DEF] ring-1 ring-[#5B8DEF]/60'
+                        : 'bg-[#12151E] border-[#1E2538]'
+                        }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-1.5">
@@ -211,9 +237,8 @@ export default function McbRightPanel() {
                             </span>
                           )}
                         </div>
-                        <span className={`font-bold ${
-                          item.mechanism === 'MAGNETIC' ? 'text-amber-400' : item.mechanism === 'THERMAL' ? 'text-emerald-400' : 'text-slate-400'
-                        }`}>
+                        <span className={`font-bold ${item.mechanism === 'MAGNETIC' ? 'text-amber-400' : item.mechanism === 'THERMAL' ? 'text-emerald-400' : 'text-slate-400'
+                          }`}>
                           {item.outcomeText}
                         </span>
                       </div>

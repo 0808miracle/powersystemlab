@@ -17,6 +17,7 @@ import { fireLabCompletionConfetti } from '../utils/confetti.js';
 import { useFocusModeStore } from './useFocusModeStore.js';
 import { triggerPhysicsFeedback } from '../utils/soundEffects.js';
 import { updateLabUrlState } from '../utils/deepLink.js';
+import { trackGaEvent } from '../utils/analytics.js';
 
 function syncFuseUrl(state) {
   updateLabUrlState('fuse_lab', {
@@ -234,6 +235,7 @@ export const useLabStore = create((set, get) => {
     recordFaultInjection: (labId) => {
       const state = get();
       if (!labId) return;
+      trackGaEvent('fault_injected', { lab_id: labId });
       const alreadyInjected = (state.injectedLabs || []).includes(labId);
       if (alreadyInjected) return;
 
@@ -275,6 +277,7 @@ export const useLabStore = create((set, get) => {
       const today = new Date().toISOString().split('T')[0];
 
       fireLabCompletionConfetti(labConfig.name);
+      trackGaEvent('lab_completed', { lab_id: labId, xp: awardXp });
 
       const nextState = {
         completedLabs: newCompletedLabs,

@@ -183,25 +183,13 @@ export default function McbNode({ data, isConnectable }) {
           )}
         </div>
 
-        {isTripped ? (
+        {isTripped && (
           <button
             onClick={resetMcb}
             className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-emerald-950 hover:bg-emerald-900 text-emerald-200 rounded-lg border border-emerald-700/60 cursor-pointer shadow-md active:scale-95 transition-all"
             title="Reset MCB lever to ON"
           >
             <RotateCcw className="w-3 h-3" /> Reset MCB
-          </button>
-        ) : (
-          <button
-            onClick={triggerFault}
-            disabled={isSimulating}
-            className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border cursor-pointer transition-all active:scale-95 ${
-              isSimulating 
-                ? 'bg-amber-950/60 text-amber-300 border-amber-800/50' 
-                : 'bg-[#1E2538] hover:bg-red-950/80 text-slate-300 hover:text-red-300 border-[#2B354F]'
-            }`}
-          >
-            {isSimulating ? 'Testing...' : 'Inject Fault'}
           </button>
         )}
       </div>

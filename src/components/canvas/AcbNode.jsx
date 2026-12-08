@@ -1,4 +1,4 @@
-﻿import React, { useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -79,8 +79,16 @@ export default function AcbNode({ isConnectable }) {
         {/* Top Header: Brand, Model & Utilization Category B */}
         <div className="flex items-center justify-between pb-2 border-b border-[#232B40]">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-linear-to-br from-blue-600 to-indigo-800 text-white shadow-md">
-              <Layers className="w-5 h-5" />
+            {/* IEC 60617 Draw-Out Air Circuit Breaker Symbol (<< >> + S00242) */}
+            <div className="px-1.5 py-1.5 rounded-xl bg-blue-950/70 border border-blue-700/50 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 20" className="w-9 h-4.5" fill="none" stroke={isTripped ? '#EF4444' : '#38BDF8'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 6 6 L 2 10 L 6 14 M 34 6 L 38 10 L 34 14" />
+                <line x1="7" y1="10" x2="14" y2="10" />
+                <line x1="12" y1="8" x2="16" y2="12" />
+                <line x1="16" y1="8" x2="12" y2="12" />
+                <line x1="14" y1="10" x2={isTripped ? '25' : '27'} y2={isTripped ? '3' : '10'} />
+                <line x1="27" y1="10" x2="33" y2="10" />
+              </svg>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
@@ -92,7 +100,7 @@ export default function AcbNode({ isConnectable }) {
                 </span>
               </div>
               <span className="text-[10px] text-slate-400 font-mono">
-                {ratingA}A Frame â€¢ Icu {icukA}kA â€¢ Icw 50kA ({icwDurationSec}s)
+                {ratingA}A Frame • Icu {icukA}kA • Icw 50kA ({icwDurationSec}s)
               </span>
             </div>
           </div>

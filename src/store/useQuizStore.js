@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import quizzesData from '../data/quizzes.json';
 import { LAB_XP_CONFIG } from '../core/learning/progressConfig.js';
 import { useLabStore } from './useLabStore.js';
+import { trackGaEvent } from '../utils/analytics.js';
 
 // Helper to shuffle and pick N random items
 function getRandomQuestions(bank = [], count = 10) {
@@ -118,7 +119,9 @@ export const useQuizStore = create((set, get) => {
       if (passed && state.activeLabId) {
         // Also ensure lab is completed in lab store
         useLabStore.getState().completeLab(state.activeLabId);
+        trackGaEvent('quiz_passed', { lab_id: state.activeLabId, score_pct: scorePct });
       }
+      trackGaEvent('quiz_submitted', { lab_id: state.activeLabId, score_pct: scorePct, passed });
 
       set({
         isSubmitted: true,

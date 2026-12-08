@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -13,24 +13,41 @@ import { Zap, RotateCcw, Activity, Server, AlertTriangle, ShieldCheck, Power } f
 import AcbNode from './AcbNode.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useAcbStore } from '../../store/useAcbStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 
 function AcbSourceNode({ data, isConnectable }) {
   const systemVoltageV = useAcbStore((s) => s.systemVoltageV);
 
   return (
-    <div className="px-4 py-3 rounded-2xl border border-[#1E2538] bg-[#12151E] hover:border-blue-500/60 min-w-[180px] shadow-xl">
-      <div className="flex items-center gap-2 mb-2">
-        <div className="p-2 rounded-xl bg-blue-500/10 text-blue-400">
-          <Server className="w-4 h-4" />
-        </div>
+    <div className="px-4 py-3 rounded-2xl border border-[#24304A] bg-linear-to-b from-[#151A28] to-[#0E121D] hover:border-blue-500/70 min-w-[245px] shadow-2xl">
+      <div className="flex items-center justify-between gap-2 mb-2">
         <div>
-          <div className="text-xs font-bold text-slate-200">Substation Transformer</div>
-          <div className="text-[10px] text-slate-400">11kV / 400V 3Î¦ (2000kVA)</div>
+          <div className="text-sm font-bold text-slate-100 tracking-tight">Substation Transformer</div>
+          <div className="text-[11px] font-mono text-slate-400">IEC 60617 • 11kV / 400V 3Φ</div>
         </div>
+        <span className="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-500/30 text-[11px] font-mono font-bold text-blue-300">
+          2000 kVA
+        </span>
       </div>
-      <div className="flex justify-between items-center text-xs font-mono bg-[#0a0d14] p-2 rounded-lg border border-[#1e2538]">
-        <span className="text-slate-400">{systemVoltageV} V AC</span>
-        <span className="text-blue-400 font-semibold">Ik" = 42kA</span>
+
+      <div className="my-2 p-2 rounded-xl bg-[#070A11] border border-[#1E273B] shadow-inner">
+        <svg viewBox="0 0 220 72" className="w-full h-18 select-none" fill="none">
+          <rect x="4" y="4" width="212" height="64" rx="6" fill="#0B101B" stroke="#1E293B" strokeWidth="1" />
+          <circle cx="36" cy="34" r="16" fill="#0F172A" stroke="#3B82F6" strokeWidth="2.2" />
+          <path d="M 26 34 C 30 27, 33 27, 36 34 C 39 41, 42 41, 46 34" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" />
+          <line x1="52" y1="34" x2="80" y2="34" stroke="#60A5FA" strokeWidth="2.2" />
+          <circle cx="94" cy="34" r="13" stroke="#60A5FA" strokeWidth="2" fill="#0B1324" />
+          <circle cx="122" cy="34" r="13" stroke="#F59E0B" strokeWidth="2" fill="#171209" />
+          <line x1="122" y1="47" x2="122" y2="56" stroke="#10B981" strokeWidth="1.5" />
+          <line x1="115" y1="56" x2="129" y2="56" stroke="#10B981" strokeWidth="1.5" />
+          <line x1="135" y1="34" x2="192" y2="34" stroke="#F59E0B" strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="188" y="25" width="20" height="18" rx="3" fill="#D97706" stroke="#FBBF24" strokeWidth="1" />
+        </svg>
+      </div>
+
+      <div className="flex justify-between items-center text-sm font-mono bg-[#070A11] px-3 py-1.5 rounded-lg border border-[#1E273B]">
+        <span className="text-slate-200 font-bold">{systemVoltageV} V AC</span>
+        <span className="text-blue-400 font-bold">Ik&quot; = 42 kA</span>
       </div>
       <Handle 
         type="source" 
@@ -44,15 +61,14 @@ function AcbSourceNode({ data, isConnectable }) {
 
 function AcbLoadNode({ data, isConnectable }) {
   const loadCurrentA = useAcbStore((s) => s.loadCurrentA);
-  const injectFault = useAcbStore((s) => s.injectFault);
   const acbState = useAcbStore((s) => s.acbState);
   const drawoutPosition = useAcbStore((s) => s.drawoutPosition);
 
   const isDeEnergized = acbState === 'TRIPPED' || drawoutPosition !== 'CONNECTED';
 
   return (
-    <div className={`px-4 py-3 rounded-2xl border transition-all min-w-[190px] shadow-xl ${
-      isDeEnergized ? 'border-slate-800 bg-[#0d0f15] opacity-60' : 'border-[#1E2538] bg-[#12151E]'
+    <div className={`px-4 py-3 rounded-2xl border transition-all min-w-[245px] shadow-2xl ${
+      isDeEnergized ? 'border-slate-800 bg-[#0d0f15] opacity-75' : 'border-[#24304A] bg-linear-to-b from-[#151A28] to-[#0E121D]'
     }`}>
       <Handle 
         type="target" 
@@ -61,33 +77,39 @@ function AcbLoadNode({ data, isConnectable }) {
         className="w-3.5 h-3.5 bg-emerald-500 border-2 border-[#080A0F]" 
       />
       
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-1.5">
-          <Activity className={`w-4 h-4 ${isDeEnergized ? 'text-slate-500' : 'text-emerald-400'}`} />
-          <span className="text-xs font-bold text-slate-200">Main Switchboard</span>
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <div>
+          <div className="text-sm font-bold text-slate-100 tracking-tight">Main Switchboard</div>
+          <div className="text-[11px] font-mono text-slate-400">IEC 60617 • 400V 50Hz</div>
         </div>
-        <span className="text-[10px] font-mono text-slate-400">400V 50Hz</span>
-      </div>
-
-      <div className="flex justify-between items-center text-xs font-mono bg-[#0a0d14] p-2 rounded-lg mb-2 border border-[#1e2538]">
-        <span className="text-slate-400">Bus Demand:</span>
-        <span className={isDeEnergized ? 'text-slate-500' : 'text-emerald-400 font-bold'}>
-          {isDeEnergized ? '0.0 A' : `${loadCurrentA} A`}
+        <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${
+          isDeEnergized ? 'bg-slate-900 text-slate-400 border-slate-700' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+        }`}>
+          {isDeEnergized ? 'ISOLATED' : 'LIVE BUS'}
         </span>
       </div>
 
-      <button
-        type="button"
-        onClick={injectFault}
-        disabled={isDeEnergized}
-        className={`w-full py-2 px-2 text-xs font-bold rounded-xl border flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-11 ${
-          isDeEnergized
-            ? 'bg-slate-900/50 text-slate-600 border-slate-800 cursor-not-allowed'
-            : 'bg-red-950/80 hover:bg-red-900 text-red-200 border-red-800/60 shadow-md shadow-red-950/40'
-        }`}
-      >
-        <Zap className="w-4 h-4 text-red-400" /> Apply Heavy Short-Circuit
-      </button>
+      <div className="my-2 p-2 rounded-xl bg-[#070A11] border border-[#1E273B] shadow-inner">
+        <svg viewBox="0 0 220 72" className="w-full h-18 select-none" fill="none">
+          <rect x="4" y="4" width="212" height="64" rx="6" fill="#0B101B" stroke="#1E293B" strokeWidth="1" />
+          <rect x="12" y="25" width="20" height="18" rx="3" fill={isDeEnergized ? '#334155' : '#D97706'} stroke={isDeEnergized ? '#475569' : '#FBBF24'} strokeWidth="1" />
+          <line x1="32" y1="34" x2="72" y2="34" stroke={isDeEnergized ? '#475569' : '#10B981'} strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="72" y="14" width="76" height="40" rx="7" fill="#0F172A" stroke={isDeEnergized ? '#334155' : '#10B981'} strokeWidth="2" />
+          <circle cx="110" cy="34" r="13" fill="#090D16" stroke={isDeEnergized ? '#475569' : '#34D399'} strokeWidth="2" />
+          <text x="110" y="38" textAnchor="middle" fill={isDeEnergized ? '#64748B' : '#34D399'} fontSize="10" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">BUS</text>
+          <line x1="148" y1="34" x2="174" y2="34" stroke="#10B981" strokeWidth="1.6" />
+          <line x1="174" y1="34" x2="174" y2="52" stroke="#10B981" strokeWidth="1.6" />
+          <line x1="167" y1="52" x2="181" y2="52" stroke="#10B981" strokeWidth="1.5" />
+          <circle cx="198" cy="34" r="5" fill={isDeEnergized ? '#1E293B' : '#10B981'} />
+        </svg>
+      </div>
+
+      <div className="flex justify-between items-center text-sm font-mono bg-[#070A11] px-3 py-1.5 rounded-lg border border-[#1E273B]">
+        <span className="text-slate-400">Bus Demand:</span>
+        <span className={isDeEnergized ? 'text-slate-500 font-bold' : 'text-emerald-400 font-bold'}>
+          {isDeEnergized ? '0.0 A (Open)' : `${loadCurrentA} A RMS`}
+        </span>
+      </div>
     </div>
   );
 }
@@ -236,7 +258,12 @@ function AcbPowerCanvasInner() {
         elementsSelectable={false}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={20} size={1.5} color="#181e2e" />
+        <Background
+          variant={BackgroundVariant.Lines}
+          gap={32}
+          lineWidth={1}
+          color={useThemeStore.getState().theme === 'light' ? 'rgba(148, 163, 184, 0.25)' : 'rgba(56, 189, 248, 0.07)'}
+        />
         <MiniMap
           nodeStrokeWidth={3}
           zoomable

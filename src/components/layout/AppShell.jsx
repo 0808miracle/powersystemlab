@@ -76,6 +76,7 @@ import { LABS_CONFIG, LAB_TIERS, getGroupedLabs } from '../../config/labs.config
 import LabPathStepper from '../navigation/LabPathStepper.jsx';
 import { useQuizStore } from '../../store/useQuizStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
+import { useStandardStore } from '../../store/useStandardStore.js';
 import { usePerformanceStore } from '../../store/usePerformanceStore.js';
 import { useAudioStore } from '../../store/useAudioStore.js';
 import { LAB_XP_CONFIG, LAB_ORDER, TOTAL_LABS } from '../../core/learning/progressConfig.js';
@@ -266,6 +267,8 @@ export default function AppShell() {
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
   const setTheme = useThemeStore((s) => s.setTheme);
+  const standardRegion = useStandardStore((s) => s.standardRegion);
+  const toggleStandardRegion = useStandardStore((s) => s.toggleStandardRegion);
   const isAudioMuted = useAudioStore((s) => s.isMuted);
   const toggleAudioMute = useAudioStore((s) => s.toggleMute);
   const setAudioMuted = useAudioStore((s) => s.setMuted);
@@ -486,6 +489,21 @@ export default function AppShell() {
     window.addEventListener('popstate', handleUrlSync);
     return () => window.removeEventListener('popstate', handleUrlSync);
   }, [setMobileNavTab]);
+
+  // Track SPA route / lab navigation in Google Analytics (G-WX8V8HH57V)
+  const gaInitialMountRef = useRef(true);
+  useEffect(() => {
+    if (gaInitialMountRef.current) {
+      gaInitialMountRef.current = false;
+      return;
+    }
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: window.location.pathname + window.location.search,
+        page_title: document.title
+      });
+    }
+  }, [mobileNavTab, selectedBlogSlug]);
 
   // Track active time spent on current lab
   useEffect(() => {
@@ -1255,6 +1273,23 @@ export default function AppShell() {
             ) : (
               <Volume2 className="w-4 h-4 text-cyan-400" />
             )}
+          </button>
+
+          {/* Global IEC 50Hz / IEEE 60Hz Regional Standard Toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic();
+              toggleStandardRegion();
+            }}
+            className={`px-2 py-1 rounded-xl border text-[11px] font-mono font-bold cursor-pointer transition-all active:scale-95 ${
+              standardRegion === 'IEEE'
+                ? 'bg-indigo-950/90 text-indigo-300 border-indigo-500/50'
+                : 'bg-[#080A0F] text-cyan-300 border-[#1E2538] hover:border-cyan-500/40'
+            }`}
+            title="Switch between IEC (50 Hz / Metric) and IEEE/NEC (60 Hz)"
+          >
+            {standardRegion === 'IEEE' ? 'IEEE 60Hz' : 'IEC 50Hz'}
           </button>
 
           {/* Dark / Light Mode Toggle Button */}

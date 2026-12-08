@@ -127,3 +127,31 @@ export function generatePsmTccPoints(curve = 'SI', TDS = 0.3, numPoints = 80) {
 
   return points;
 }
+
+/**
+ * IEC 60255-151 / IEEE C37.112 IDMT Reset Time (when M = I/Ipickup < 1.0)
+ * tr = TDS * kr / (1 - M^2)
+ */
+export function resetTime(I, Ipickup, TDS = 0.3, curve = 'SI') {
+  const M = Ipickup > 0 ? I / Ipickup : 0;
+  if (M >= 1.0) return Infinity;
+  const krMap = { SI: 13.5, VI: 43.2, EI: 58.2, LTI: 80.0, IEEE_MI: 4.85, IEEE_VI: 21.6, IEEE_EI: 29.1 };
+  const kr = krMap[curve] || 13.5;
+  return Number(((TDS * kr) / Math.max(0.05, 1 - M * M)).toFixed(3));
+}
+
+/**
+ * CT Knee-Point Saturation Check (Vk >= Isec * (Rct + Rb))
+ */
+export function checkCtSaturation({ faultCurrentA = 1000, ctPrimaryA = 100, ctSecondaryA = 5, rctOhms = 0.4, burdenOhms = 1.0, kneeVoltageV = 150 }) {
+  const iSec = (Number(faultCurrentA) / Math.max(1, Number(ctPrimaryA))) * Number(ctSecondaryA);
+  const vRequired = iSec * (Number(rctOhms) + Number(burdenOhms));
+  const isSaturated = vRequired > Number(kneeVoltageV);
+  return {
+    iSec: +iSec.toFixed(1),
+    vRequired: +vRequired.toFixed(1),
+    kneeVoltageV: Number(kneeVoltageV),
+    isSaturated,
+    marginPct: +(((Number(kneeVoltageV) - vRequired) / Math.max(1, Number(kneeVoltageV))) * 100).toFixed(1)
+  };
+}

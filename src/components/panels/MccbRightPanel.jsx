@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useMccbStore } from '../../store/useMccbStore.js';
 import { useLabStore } from '../../store/useLabStore.js';
 import MccbWaveformCharts from '../charts/MccbWaveformCharts.jsx';
@@ -98,9 +98,9 @@ export default function MccbRightPanel() {
         }
       ],
       engineeringNotes: [
-        `â€¢ IEC 60947-2 Category B Selectivity: Equipped with intentional short-time withstand delay (tsd = ${tsdSec}s) up to Icw = ${(IcwA/1000).toFixed(1)}kA for full downstream discrimination.`,
-        `â€¢ Breaking Capacity Audit: Rated Icu = ${icukA}kA (Service Ics = ${icsPercent}%). Fault current of ${faultCurrentA}A is ${isIcuExceeded ? 'NON-COMPLIANT - EXCEEDS ICU' : 'FULLY WITHIN BREAKING RATING (SAFE)'}.`,
-        `â€¢ Active Release Zone: ${tripZone || 'Continuous Duty Zone'} with total clearing energy IÂ²t = ${totalI2t.toLocaleString()} AÂ²s.`
+        `• IEC 60947-2 Category B Selectivity: Equipped with intentional short-time withstand delay (tsd = ${tsdSec}s) up to Icw = ${(IcwA/1000).toFixed(1)}kA for full downstream discrimination.`,
+        `• Breaking Capacity Audit: Rated Icu = ${icukA}kA (Service Ics = ${icsPercent}%). Fault current of ${faultCurrentA}A is ${isIcuExceeded ? 'NON-COMPLIANT - EXCEEDS ICU' : 'FULLY WITHIN BREAKING RATING (SAFE)'}.`,
+        `• Active Release Zone: ${tripZone || 'Continuous Duty Zone'} with total clearing energy I²t = ${totalI2t.toLocaleString()} A²s.`
       ]
     };
   };
@@ -113,9 +113,9 @@ export default function MccbRightPanel() {
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#12151E] border-l border-[#1E2538] overflow-hidden select-none">
-      {/* Top Tab Switcher with 48px Touch Targets */}
-      <div className="flex items-center border-b border-[#1E2538] bg-[#0c0e15] p-1.5 gap-1.5 shrink-0 overflow-x-auto scrollbar-none">
+    <div className="flex flex-col h-full bg-[#090C14] border-l border-[#1E2538] overflow-hidden select-none">
+      {/* Top Tab Switcher */}
+      <div className="flex items-center border-b border-[#1E2538] bg-[#060910] p-1.5 gap-1 shrink-0 overflow-x-auto scrollbar-none">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeRightTab === tab.id;
@@ -123,17 +123,45 @@ export default function MccbRightPanel() {
             <button
               key={tab.id}
               onClick={() => setActiveRightTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-12 active:scale-95 ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-10 active:scale-95 ${
                 isActive
                   ? 'bg-[#1E2538] text-white shadow-lg border border-[#384566] ring-1 ring-emerald-500/40'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-400' : 'text-slate-400'}`} />
+              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-400' : 'text-slate-400'}`} />
               <span>{tab.label}</span>
             </button>
           );
         })}
+      </div>
+
+      {/* Always-Visible 4-KPI Telemetry Strip (Recessed Instrument Console) */}
+      <div className="grid grid-cols-4 gap-1 px-2 py-1.5 bg-[#060910] border-b border-[#1E273B] shrink-0 font-mono">
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Zone</span>
+          <span className="text-[11px] font-bold text-slate-100 truncate block">
+            {tripZone || (tripUnitType === 'ELECTRONIC_LSI' ? 'LSI Ready' : 'TMD')}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Trip t</span>
+          <span className="text-[11px] font-bold text-cyan-300">
+            {hasInjectedFault && isFinite(tripTimeSec) ? `${(tripTimeSec * 1000).toFixed(0)} ms` : 'Standby'}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">I²t Energy</span>
+          <span className="text-[11px] font-bold text-amber-300">
+            {totalI2t > 0 ? totalI2t.toLocaleString() : '0'} A²s
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Breaking</span>
+          <span className={`text-[11px] font-bold ${isIcuExceeded ? 'text-red-400' : 'text-emerald-400'}`}>
+            {isIcuExceeded ? 'Icu FAIL' : `${icukA}kA OK`}
+          </span>
+        </div>
       </div>
 
       {/* Global Breaking Check Warning Banner if fault > Icu */}
@@ -205,7 +233,7 @@ export default function MccbRightPanel() {
                 <div>
                   <span className="text-[11px] font-semibold text-slate-400 block">MCCB Operating State</span>
                   <span className="text-xs text-slate-200 font-mono font-bold">
-                    Frame {ratingA}A â€¢ {icukA}kA @ {systemVoltageV}V (Cat B)
+                    Frame {ratingA}A • {icukA}kA @ {systemVoltageV}V (Cat B)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -290,9 +318,9 @@ export default function MccbRightPanel() {
 
                 {/* 4. Let-through I2t */}
                 <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] flex flex-col justify-between min-h-[58px]">
-                  <span className="text-[10px] text-slate-400 block font-medium">Let-through IÂ²t</span>
+                  <span className="text-[10px] text-slate-400 block font-medium">Let-through I²t</span>
                   <span className="text-xs font-mono font-bold text-rose-400">
-                    {totalI2t > 0 ? `${(totalI2t / 1000).toFixed(1)} kAÂ²s` : `${((Math.pow(faultCurrentA, 2) * (tripTimeSec || 0.02))/1000).toFixed(1)} kAÂ²s`}
+                    {totalI2t > 0 ? `${(totalI2t / 1000).toFixed(1)} kA²s` : `${((Math.pow(faultCurrentA, 2) * (tripTimeSec || 0.02))/1000).toFixed(1)} kA²s`}
                   </span>
                   <span className="text-[9px] font-mono text-slate-500">Thermal energy</span>
                 </div>
@@ -334,7 +362,7 @@ export default function MccbRightPanel() {
                     : faultCurrentA < Ir
                     ? `The current (${faultCurrentA}A) is strictly below the Long-Time overload pickup Ir (${Ir}A). The breaker maintains continuous closed conduction indefinitely.`
                     : faultCurrentA < Isd
-                    ? `The current is between Ir (${Ir}A) and Isd (${Isd}A). The MCCB operates on an inverse-time thermal curve (t âˆ 1/IÂ²), giving cables time to carry temporary overloads.`
+                    ? `The current is between Ir (${Ir}A) and Isd (${Isd}A). The MCCB operates on an inverse-time thermal curve (t âˆ 1/I²), giving cables time to carry temporary overloads.`
                     : faultCurrentA < Ii
                     ? `The current exceeds Short-Time pickup Isd (${Isd}A) but is below Instantaneous Ii (${Ii}A). The breaker delays tripping by exactly tsd (${tsdSec}s) so downstream MCBs clear first.`
                     : `The current exceeds Instantaneous pickup Ii (${Ii}A = ${iiMultiplier}Ã—Ir). The un-delayed magnetic latch triggers in <10ms to protect the busbar from electrodynamic stress.`
@@ -401,7 +429,7 @@ export default function MccbRightPanel() {
                     </h4>
                   </div>
                   <p className="text-[11px] text-amber-100/90 leading-relaxed">
-                    Fault current is in the Long-Time (L) inverse-time thermal zone ({Ir}A &le; I &lt; {Isd}A). Continuous excess current causes conductor heating proportional to IÂ²R. The trip unit integrates thermal energy (IÂ²t = constant) to isolate the circuit before cable insulation reaches its thermal degradation temperature (70Â°C PVC / 90Â°C XLPE).
+                    Fault current is in the Long-Time (L) inverse-time thermal zone ({Ir}A &le; I &lt; {Isd}A). Continuous excess current causes conductor heating proportional to I²R. The trip unit integrates thermal energy (I²t = constant) to isolate the circuit before cable insulation reaches its thermal degradation temperature (70°C PVC / 90°C XLPE).
                   </p>
                 </div>
               )}
@@ -429,7 +457,7 @@ export default function MccbRightPanel() {
                     </h4>
                   </div>
                   <p className="text-[11px] text-purple-100/90 leading-relaxed">
-                    Fault current exceeds instantaneous pickup Ii ({Ii}A). Massive electrodynamic repulsion forces and explosive arc flash hazards exist. The trip unit commands ultra-fast unlatching in &le; 10ms with zero intentional delay to minimize let-through energy (IÂ²t) and prevent breaker self-destruction.
+                    Fault current exceeds instantaneous pickup Ii ({Ii}A). Massive electrodynamic repulsion forces and explosive arc flash hazards exist. The trip unit commands ultra-fast unlatching in &le; 10ms with zero intentional delay to minimize let-through energy (I²t) and prevent breaker self-destruction.
                   </p>
                 </div>
               )}
@@ -480,7 +508,7 @@ export default function MccbRightPanel() {
               <ul className="space-y-2 text-[11px] text-slate-400">
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-amber-400 block font-mono">L - Long-Time Overload (Ir, tr):</strong>
-                  Inverse-time (IÂ²t = const) overload protection. Adjustable pickup from 0.4â€“1.0 &times; In. Protects feeder cables from thermal degradation.
+                  Inverse-time (I²t = const) overload protection. Adjustable pickup from 0.4â€“1.0 &times; In. Protects feeder cables from thermal degradation.
                 </li>
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-blue-400 block font-mono">S - Short-Time Delay (Isd, tsd):</strong>

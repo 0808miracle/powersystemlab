@@ -1,7 +1,8 @@
-﻿import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { 
   ReactFlow, 
   Background, 
+  BackgroundVariant,
   MiniMap,
   useReactFlow,
   ReactFlowProvider
@@ -14,6 +15,7 @@ import SeriesMcbNode from './SeriesMcbNode.jsx';
 import SeriesLoadNode from './SeriesLoadNode.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 import { 
   Zap, 
   RotateCcw, 
@@ -48,6 +50,8 @@ function SelectivityFlowInner() {
   const resetSelectivityLab = useSelectivityStore((s) => s.resetSelectivityLab);
   const applyAutoCoordination = useSelectivityStore((s) => s.applyAutoCoordination);
 
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
   const { fitView } = useReactFlow();
   const lastTapRef = useRef(0);
 
@@ -56,7 +60,7 @@ function SelectivityFlowInner() {
   const handleCanvasTouchEnd = () => {
     const now = Date.now();
     if (now - lastTapRef.current < 300) {
-      fitView({ duration: 350, padding: 0.25 });
+      fitView({ duration: 350, padding: 0.12 });
     }
     lastTapRef.current = now;
   };
@@ -167,7 +171,7 @@ function SelectivityFlowInner() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         fitView
-        fitViewOptions={{ padding: 0.25 }}
+        fitViewOptions={{ padding: 0.12 }}
         minZoom={0.25}
         maxZoom={2.5}
         panOnScroll={false}
@@ -175,10 +179,15 @@ function SelectivityFlowInner() {
         zoomOnPinch={true}
         zoomOnScroll={false}
         preventScrolling={true}
-        className="bg-[#080A0F]"
+        className="bg-transparent"
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#1E2538" gap={20} size={1} />
+        <Background
+          variant={BackgroundVariant.Lines}
+          color={isLight ? 'rgba(148, 163, 184, 0.25)' : 'rgba(56, 189, 248, 0.07)'}
+          gap={32}
+          lineWidth={1}
+        />
         <MiniMap 
           nodeColor={(node) => {
             if (node.id.includes('fuse')) return '#10B981';
@@ -186,8 +195,8 @@ function SelectivityFlowInner() {
             if (node.id.includes('mcb')) return '#3B82F6';
             return '#64748B';
           }}
-          className="!bg-[#12151E] !border-[#1E2538] !rounded-xl overflow-hidden hidden lg:block" 
-          maskColor="rgba(8, 10, 15, 0.75)"
+          className="!rounded-xl overflow-hidden hidden lg:block" 
+          maskColor={isLight ? 'rgba(241, 245, 249, 0.78)' : 'rgba(8, 10, 15, 0.75)'}
           position="bottom-left"
         />
       </ReactFlow>

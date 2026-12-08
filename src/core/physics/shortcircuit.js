@@ -121,18 +121,39 @@ export function getKappaCurvePoints() {
  */
 export function calculateThermalFactors(kappa, xrRatio, tkSec = 1.0, fHz = 50) {
   const tk = Math.max(0.01, tkSec);
-  const kappaMinus1 = Math.max(0.01, kappa - 1.0);
-  const denom = 2 * fHz * tk * Math.log(Math.max(0.001, kappaMinus1));
+  const kappaMinus1 = Math.max(0.001, kappa - 1.0);
+  // IEC 60909-0 Eq. (94): m = [exp(2 * f * tk * ln(kappa - 1)) - 1] / [2 * f * tk * ln(kappa - 1)]
+  // As kappa -> 2.0, ln(kappa - 1) -> 0 and limit is exp(0)-1/0 -> 1.0 if unbounded, or 0 for pure DC non-decay;
+  // for physical kappa <= 1.9999, ln(kappa-1) < 0 so exp(denom) -> 0 and m = -1 / denom > 0.
   let m = 0;
-  if (Math.abs(denom) > 1e-4) {
-    m = (Math.exp(denom) - 1) / denom;
-    if (isNaN(m) || m < 0) m = (kappa - 1) * 0.4;
+  if (kappaMinus1 >= 0.9999) {
+    m = 1.0; // Non-decaying pure inductive DC limit (R -> 0)
   } else {
-    m = 0.1;
+    const denom = 2 * fHz * tk * Math.log(kappaMinus1);
+    if (Math.abs(denom) > 1e-4) {
+      m = (Math.exp(denom) - 1) / denom;
+      if (!isFinite(m) || m < 0) m = 0;
+    }
   }
   m = Math.min(2.5, Math.max(0, m));
-  const n = 1.0;
+  const n = 1.0; // Far-from-generator AC factor (n=1.0; use calculateThermalFactorN for near-to-generator)
   return { m, n };
+}
+
+/**
+ * IEC 60909-0 Symmetrical Breaking Current Ib = mu * Ik''
+ */
+export function calculateBreakingCurrentIb(ikKa, tMinSec = 0.05, muFactor = 1.0) {
+  return Number((Number(ikKa) * Math.max(0.6, Math.min(1.0, Number(muFactor)))).toFixed(3));
+}
+
+/**
+ * IEC 60909-0 Near-to-Generator AC Thermal Decay Factor n (<= 1.0)
+ */
+export function calculateThermalFactorN(ikSteadyOverIkInitial = 1.0, tkSec = 1.0) {
+  const ratio = Math.max(0.2, Math.min(1.0, Number(ikSteadyOverIkInitial)));
+  if (ratio >= 0.99) return 1.0;
+  return Number(Math.max(ratio, 1.0 - (1.0 - ratio) * (1 - Math.exp(-tkSec / 0.5))).toFixed(3));
 }
 
 /**

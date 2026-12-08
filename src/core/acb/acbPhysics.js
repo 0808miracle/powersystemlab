@@ -382,3 +382,34 @@ export function generateAcbWaveforms({
     totalI2t: accumulatedI2t
   };
 }
+
+/**
+ * IEC 60947-2 Cat B Short-Time Withstand Thermal Energy Check:
+ * Actual let-through energy I²t <= Rated Icw² * t_rated (default 1s)
+ */
+export function evaluateAcbIcwThermalWithstand(faultCurrentA, holdTimeSec = 0.4, icwKa = 50, icwRatingSec = 1.0) {
+  const actualI2t = Math.pow(Number(faultCurrentA) || 0, 2) * Math.max(0.01, Number(holdTimeSec) || 0.4);
+  const ratedI2t = Math.pow((Number(icwKa) || 50) * 1000, 2) * Math.max(0.5, Number(icwRatingSec) || 1.0);
+  const withinWithstand = actualI2t <= ratedI2t;
+  const thermalUsedPct = +((actualI2t / ratedI2t) * 100).toFixed(1);
+  return {
+    actualI2t,
+    ratedI2t,
+    withinWithstand,
+    thermalUsedPct,
+    status: withinWithstand ? `PASS (${thermalUsedPct}% Icw²t)` : 'FAIL: Icw²t Exceeded'
+  };
+}
+
+/**
+ * IEC 60947-2 Table 2 Making Capacity Check: Icm = n * Icu (n=2.2 for >=50kA)
+ */
+export function evaluateAcbMakingCapacity(faultCurrentkA, icukA = 65, nFactor = 2.2) {
+  const peakFaultkA = (Number(faultCurrentkA) || 0) * Math.SQRT2 * 1.15;
+  const ratedIcmkA = (Number(icukA) || 65) * Number(nFactor);
+  return {
+    peakFaultkA: +peakFaultkA.toFixed(1),
+    ratedIcmkA: +ratedIcmkA.toFixed(1),
+    canMake: peakFaultkA <= ratedIcmkA
+  };
+}

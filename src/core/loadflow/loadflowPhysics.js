@@ -128,3 +128,21 @@ export function generatePvNoseCurve(params) {
   const res = generatePvNoseCurveCore(params);
   return res.points;
 }
+
+/**
+ * PV -> PQ Bus Switching Enforcement when Generator Reactive Limits Saturate
+ */
+export function enforcePvReactiveLimit({ qGenMvar = 25, qMinMvar = -20, qMaxMvar = 40 }) {
+  const q = Number(qGenMvar);
+  if (q > qMaxMvar) return { busType: 'PQ', clampedQMvar: qMaxMvar, saturated: 'Qmax' };
+  if (q < qMinMvar) return { busType: 'PQ', clampedQMvar: qMinMvar, saturated: 'Qmin' };
+  return { busType: 'PV', clampedQMvar: q, saturated: null };
+}
+
+/**
+ * OLTC Tap-Changer Voltage Regulation (+/-10% tap range)
+ */
+export function applyOltcTapRatio(vBusPu = 0.94, tapPu = 1.05) {
+  const clampedTap = Math.max(0.90, Math.min(1.10, Number(tapPu)));
+  return +(Number(vBusPu) * clampedTap).toFixed(4);
+}

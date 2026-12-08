@@ -226,6 +226,35 @@ export function calculateRcdTripTime(leakageMa, sensitivityMa, isTypeDetected = 
 }
 
 /**
+ * Evaluates RCD compliance against IEC 61008-1 Table 1 operating time limits:
+ * - 0.5 x IΔn: Must NOT trip (non-operating threshold)
+ * - 1.0 x IΔn: Must trip <= 300 ms
+ * - 2.0 x IΔn: Must trip <= 150 ms
+ * - 5.0 x IΔn: Must trip <= 40 ms
+ */
+export function evaluateIec61008Compliance(leakageMa, sensitivityMa, tripTimeMs = null, isTypeDetected = true) {
+  const ratio = sensitivityMa > 0 ? leakageMa / sensitivityMa : 0;
+  if (!isTypeDetected) {
+    return { compliant: false, maxLimitMs: null, gate: 'Waveform Blindness', status: 'FAIL: RCD Blinded' };
+  }
+  if (ratio <= 0.5) {
+    const ok = tripTimeMs === null;
+    return { compliant: ok, maxLimitMs: null, gate: '0.5×IΔn Non-Trip', status: ok ? 'PASS: Holds Safely' : 'FAIL: Nuisance Trip' };
+  }
+  const maxLimitMs = ratio >= 5 ? 40 : ratio >= 2 ? 150 : 300;
+  if (ratio < 1.0) {
+    return { compliant: true, maxLimitMs: 300, gate: '0.5–1.0×IΔn Band', status: 'PASS: Permissible Band' };
+  }
+  const ok = tripTimeMs !== null && tripTimeMs <= maxLimitMs;
+  return {
+    compliant: ok,
+    maxLimitMs,
+    gate: ratio >= 5 ? '5×IΔn (≤40ms)' : ratio >= 2 ? '2×IΔn (≤150ms)' : '1×IΔn (≤300ms)',
+    status: ok ? `PASS (${tripTimeMs}ms ≤ ${maxLimitMs}ms)` : `FAIL (>${maxLimitMs}ms)`
+  };
+}
+
+/**
  * Direct Contact Protection Evaluation per IEC 60364-4-41:
  * Only 30mA (IΔn ≤ 30mA) provides protection against direct contact!
  * 100mA and 300mA provide fire & indirect contact protection only.

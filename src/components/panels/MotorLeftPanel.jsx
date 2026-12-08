@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -155,7 +155,7 @@ export default function MotorLeftPanel() {
               <span>Starting Method:</span>
             </span>
             <span className="text-[10px] text-slate-400">
-              {startMethod === 'dol' ? '6x Inrush' : startMethod === 'star_delta' ? '2x Star â†’ Delta' : startMethod === 'soft_starter' ? '1.5x In Ramp' : '1.1x VFD'}
+              {startMethod === 'dol' ? '6x Inrush' : startMethod === 'star_delta' ? '2x Star → Delta' : startMethod === 'soft_starter' ? '1.5x In Ramp' : '1.1x VFD'}
             </span>
           </label>
 
@@ -364,7 +364,7 @@ export default function MotorLeftPanel() {
               >
                 {STANDARD_CABLES.map((c) => (
                   <option key={c.sizeMm2} value={c.sizeMm2}>
-                    {c.sizeMm2} mmÂ² (Iz = {c.izA}A)
+                    {c.sizeMm2} mm² (Iz = {c.izA}A)
                   </option>
                 ))}
               </select>
@@ -432,7 +432,6 @@ export default function MotorLeftPanel() {
           {result.peakInrushA} A ({result.peakInrushMultiple}x In)
         </span>
       </div>
-      <LabCompactFooter />
     </div>
   );
 }

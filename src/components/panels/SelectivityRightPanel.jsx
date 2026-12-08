@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import SelectivityTimelineChart from '../charts/SelectivityTimelineChart.jsx';
 import SelectivityTccChart from '../charts/SelectivityTccChart.jsx';
@@ -79,27 +79,27 @@ export default function SelectivityRightPanel() {
       ctiTable: [
         {
           pair: 'Feeder MCCB vs Branch MCB',
-          req: 'CTI â‰¥ 0.250 s',
+          req: 'CTI ≥ 0.250 s',
           calc: evaluation?.ctiMccbMcb !== null ? `+${evaluation.ctiMccbMcb.toFixed(3)} s` : 'N/A',
           status: evaluation?.ctiMccbMcb !== null && evaluation.ctiMccbMcb >= 0.25 ? 'PASS' : 'FAIL'
         },
         {
           pair: 'Main Fuse vs Feeder MCCB',
-          req: 'IEC 60269 Ratio â‰¥ 1.6 : 1',
+          req: 'IEC 60269 Ratio ≥ 1.6 : 1',
           calc: `${evaluation?.fuseRatio || (mainFuse.ratingA / mccb.ratingA).toFixed(2)} : 1`,
           status: (evaluation?.fuseRatio || (mainFuse.ratingA / mccb.ratingA)) >= 1.6 ? 'PASS' : 'WARNING'
         },
         {
-          pair: 'Energy Let-Through (IÂ²t)',
-          req: 'IÂ²t (Pre-arc up) > IÂ²t (Total down)',
+          pair: 'Energy Let-Through (I²t)',
+          req: 'I²t (Pre-arc up) > I²t (Total down)',
           calc: isSelective ? 'Pre-arc > Total' : 'Overlap detected',
           status: isSelective ? 'PASS' : 'FAIL'
         }
       ],
       engineeringNotes: [
-        'â€¢ IEC 60947-2 Category B: Incorporates intentional short-time delay (tsd = 0.3s) for downstream energy selectivity without nuisance tripping.',
-        'â€¢ IEC 60898-1: MCB magnetic trip threshold guarantees sub-cycle (10ms) disconnection under branch prospective short-circuit.',
-        'â€¢ IEC 60269-1 / 60269-2: High Rupturing Capacity (HRC) fuse ensures ultimate breaking capacity (Icu = 120kA) backing up the installation.'
+        '• IEC 60947-2 Category B: Incorporates intentional short-time delay (tsd = 0.3s) for downstream energy selectivity without nuisance tripping.',
+        '• IEC 60898-1: MCB magnetic trip threshold guarantees sub-cycle (10ms) disconnection under branch prospective short-circuit.',
+        '• IEC 60269-1 / 60269-2: High Rupturing Capacity (HRC) fuse ensures ultimate breaking capacity (Icu = 120kA) backing up the installation.'
       ]
     };
   };
@@ -112,9 +112,9 @@ export default function SelectivityRightPanel() {
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#12151E] border-l border-[#1E2538] overflow-hidden select-none">
+    <div className="flex flex-col h-full bg-[#090C14] border-l border-[#1E2538] overflow-hidden select-none">
       {/* Top Tab Switcher */}
-      <div className="flex items-center border-b border-[#1E2538] bg-[#0c0e15] p-1.5 gap-1 shrink-0 overflow-x-auto">
+      <div className="flex items-center border-b border-[#1E2538] bg-[#060910] p-1.5 gap-1 shrink-0 overflow-x-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeRightTab === tab.id;
@@ -122,7 +122,7 @@ export default function SelectivityRightPanel() {
             <button
               key={tab.id}
               onClick={() => setActiveRightTab(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-11 ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer min-h-10 ${
                 isActive
                   ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-[#151924]'
@@ -133,6 +133,34 @@ export default function SelectivityRightPanel() {
             </button>
           );
         })}
+      </div>
+
+      {/* Always-Visible 4-KPI Telemetry Strip (Recessed Instrument Console) */}
+      <div className="grid grid-cols-4 gap-1 px-2 py-1.5 bg-[#060910] border-b border-[#1E273B] shrink-0 font-mono">
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Verdict</span>
+          <span className={`text-[11px] font-bold truncate block ${evaluation?.isSelective ? 'text-emerald-400' : 'text-red-400'}`}>
+            {evaluation?.isSelective ? 'SELECTIVE' : 'MISCOORD'}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">1st Trip</span>
+          <span className="text-[11px] font-bold text-cyan-300 truncate block">
+            {evaluation?.fastestDevice?.shortName || 'Hold'}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">CTI Gap</span>
+          <span className="text-[11px] font-bold text-amber-300">
+            {evaluation?.ctiMccbMcb !== null && evaluation?.ctiMccbMcb !== undefined ? `${evaluation.ctiMccbMcb}s` : '—'}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Fuse/MCCB</span>
+          <span className="text-[11px] font-bold text-slate-100">
+            {evaluation?.fuseRatio ? `${evaluation.fuseRatio}:1` : '—'}
+          </span>
+        </div>
       </div>
 
       {/* Tab Content Body */}

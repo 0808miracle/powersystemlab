@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { applyNodeChanges, applyEdgeChanges } from '../utils/flowUtils.js';
-import { 
-  calculateMccbTripTime, 
+import {
+  calculateMccbTripTime,
   generateMccbWaveforms,
   MCCB_RATINGS,
   MCCB_ICU_OPTIONS,
@@ -42,56 +42,56 @@ const buildMccbLabNodes = ({
   icukA = 36,
   icsPercent = 100
 }) => [
-  {
-    id: 'source-1',
-    type: 'sourceNode',
-    position: { x: 50, y: 150 },
-    data: { 
-      label: `3Φ Main Bus (${systemVoltageV}V)`, 
-      voltageKV: systemVoltageV / 1000, 
-      voltageV: systemVoltageV,
-      mvaSc: 35 
+    {
+      id: 'source-1',
+      type: 'sourceNode',
+      position: { x: 20, y: 120 },
+      data: {
+        label: `3Φ Main Bus (${systemVoltageV}V)`,
+        voltageKV: systemVoltageV / 1000,
+        voltageV: systemVoltageV,
+        mvaSc: 35
+      }
+    },
+    {
+      id: 'mccb-1',
+      type: 'mccbNode',
+      position: { x: 470, y: 80 },
+      data: {
+        label: `MCCB QF-1 (Frame ${ratingA}A)`,
+        ratingA,
+        state: mccbState,
+        tripUnitType,
+        irMultiplier,
+        isdMultiplier,
+        tsdSec,
+        iiMultiplier,
+        icukA,
+        icsPercent,
+        Ir: ratingA * irMultiplier,
+        Isd: ratingA * irMultiplier * isdMultiplier,
+        Ii: ratingA * irMultiplier * iiMultiplier
+      }
+    },
+    {
+      id: 'load-1',
+      type: 'loadNode',
+      position: { x: 1080, y: 120 },
+      data: {
+        label: 'Main Distribution Feeder Load',
+        currentA: loadCurrentA,
+        voltageV: systemVoltageV
+      }
     }
-  },
-  {
-    id: 'mccb-1',
-    type: 'mccbNode',
-    position: { x: 350, y: 120 },
-    data: { 
-      label: `MCCB QF-1 (Frame ${ratingA}A)`, 
-      ratingA, 
-      state: mccbState,
-      tripUnitType,
-      irMultiplier,
-      isdMultiplier,
-      tsdSec,
-      iiMultiplier,
-      icukA,
-      icsPercent,
-      Ir: ratingA * irMultiplier,
-      Isd: ratingA * irMultiplier * isdMultiplier,
-      Ii: ratingA * irMultiplier * iiMultiplier
-    }
-  },
-  {
-    id: 'load-1',
-    type: 'loadNode',
-    position: { x: 730, y: 150 },
-    data: { 
-      label: 'Main Distribution Feeder Load', 
-      currentA: loadCurrentA,
-      voltageV: systemVoltageV
-    }
-  }
-];
+  ];
 
 const buildMccbLabEdges = (loadCurrentA = 60, isFault = false, faultCurrentA = 1500, isTripped = false) => {
   const currentVal = isTripped ? 0 : isFault ? faultCurrentA : loadCurrentA;
-  const edgeLabel = isTripped 
-    ? '0 A (MCCB Tripped / Open)' 
-    : isFault 
-    ? `⚡ Fault: ${(faultCurrentA >= 1000 ? (faultCurrentA / 1000).toFixed(1) + ' kA' : faultCurrentA + ' A')}` 
-    : `${loadCurrentA} A`;
+  const edgeLabel = isTripped
+    ? '0 A (MCCB Tripped / Open)'
+    : isFault
+      ? `⚡ Fault: ${(faultCurrentA >= 1000 ? (faultCurrentA / 1000).toFixed(1) + ' kA' : faultCurrentA + ' A')}`
+      : `${loadCurrentA} A`;
 
   const isGlowing = currentVal > 0;
   const strokeColor = isTripped ? '#475569' : isFault ? '#EF4444' : '#10B981';
@@ -161,7 +161,9 @@ export const useMccbStore = create((set, get) => {
     // Navigation inside MCCB Lab
     activeRightTab: 'waveform', // 'waveform' | 'tcc' | 'results' | 'learn'
     tccSourceMode: 'generic', // 'generic' | 'manufacturer'
+    timeLapseSpeed: 1,
     setTccSourceMode: (mode) => set({ tccSourceMode: mode }),
+    setTimeLapseSpeed: (speed) => set({ timeLapseSpeed: speed }),
 
     // Parameters
     tripUnitType: defaultParams.tripUnitType,
@@ -457,7 +459,7 @@ export const useMccbStore = create((set, get) => {
       });
 
       // Animate trip delay (compressed for simulation UX: scale long times to <= 3000ms)
-      const visualDelayMs = tripResult.isTripped 
+      const visualDelayMs = tripResult.isTripped
         ? Math.min(3000, Math.max(120, tripResult.tripTimeSec * 1000))
         : 2000;
 

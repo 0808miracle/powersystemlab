@@ -319,6 +319,22 @@ export function calculateCableSizing({
 }
 
 /**
+ * IEC 60364-5-52 Table B.52.14 Ambient Temperature Derating Factor (ref = 30°C)
+ */
+export function getAmbientDeratingFactor(ambientTempC = 30, insulationType = 'PVC') {
+  const maxTemp = insulationType === 'XLPE' ? 90 : 70;
+  const tAmb = Math.min(maxTemp - 5, Math.max(10, Number(ambientTempC) || 30));
+  return +Math.sqrt((maxTemp - tAmb) / (maxTemp - 30)).toFixed(3);
+}
+
+/**
+ * IEC copper resistivity at operating temperature theta (alpha_20 = 0.00393 /°C)
+ */
+export function getThermalResistivity(tempC = 70) {
+  return +(RHO_COPPER_20C * (1 + 0.00393 * (Number(tempC) - 20))).toFixed(5);
+}
+
+/**
  * Generate Vd vs Length Bar Chart Points for visualization
  * Evaluates voltage drop across a range of lengths (e.g. from 5m to 150m)
  * @param {Object} params - Cable and load configuration

@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import {
   ReactFlow,
   Background,
@@ -13,6 +13,7 @@ import { Zap, Server, Activity } from 'lucide-react';
 import RelayNode from './RelayNode.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useRelayStore } from '../../store/useRelayStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 
 function RelaySourceNode({ data, isConnectable }) {
   return (
@@ -146,23 +147,31 @@ function RelayCanvasInternal() {
     }
   ], [isFaultActive, isCbOpen]);
 
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
+
   return (
-    <div className="w-full h-full relative bg-[#080A0F]">
+    <div className="w-full h-full relative bg-transparent">
       <ReactFlow
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
         fitView
-        fitViewOptions={{ padding: 0.15 }}
+        fitViewOptions={{ padding: 0.12 }}
         minZoom={0.3}
         maxZoom={2.0}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#1E2538" />
+        <Background
+          variant={BackgroundVariant.Lines}
+          gap={32}
+          lineWidth={1}
+          color={isLight ? 'rgba(148, 163, 184, 0.25)' : 'rgba(56, 189, 248, 0.07)'}
+        />
         <MiniMap 
           nodeStrokeWidth={3} 
-          className="!bg-[#0c0f17] !border-[#1E2538] !rounded-xl overflow-hidden" 
-          maskColor="rgba(8, 10, 15, 0.7)"
+          className="!rounded-xl overflow-hidden hidden lg:block" 
+          maskColor={isLight ? 'rgba(241, 245, 249, 0.78)' : 'rgba(8, 10, 15, 0.75)'}
         />
         <CanvasZoomControls />
       </ReactFlow>

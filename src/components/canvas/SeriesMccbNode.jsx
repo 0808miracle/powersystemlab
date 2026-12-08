@@ -51,12 +51,20 @@ export default function SeriesMccbNode({ data, isConnectable }) {
         </span>
       </div>
 
-      <div className="flex items-center justify-between text-xs font-sans font-bold text-slate-100 mb-1">
+      <div className="flex items-center justify-between text-xs font-sans font-bold text-slate-100 mb-1 gap-2">
+        {/* IEC 60617 S00242 MCCB Symbol */}
+        <svg viewBox="0 0 36 18" className="w-9 h-4.5 shrink-0" fill="none" stroke={isTripped ? '#EF4444' : '#F59E0B'} strokeWidth="1.8" strokeLinecap="round">
+          <line x1="2" y1="9" x2="11" y2="9" />
+          <line x1="9.5" y1="7" x2="13" y2="11" />
+          <line x1="13" y1="7" x2="9.5" y2="11" />
+          <line x1="11" y1="9" x2={isTripped ? '22' : '25'} y2={isTripped ? '3' : '9'} />
+          <line x1="25" y1="9" x2="34" y2="9" />
+        </svg>
         <span>IEC 60947-2</span>
         <span className={`text-[10px] font-mono font-bold ${
           isTripped ? 'text-amber-400' : 'text-slate-400'
         }`}>
-          {isTripped ? '⚡ TRIPPED (O)' : 'CLOSED (I)'}
+          {isTripped ? 'TRIPPED' : 'CLOSED'}
         </span>
       </div>
 

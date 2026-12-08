@@ -7,17 +7,17 @@ import React, { useMemo } from 'react';
 import { useLoadflowStore } from '../../store/useLoadflowStore.js';
 import { LOADFLOW_PRESETS, solve2BusLoadFlow, solve3BusLoadFlow } from '../../core/loadflow/loadflowPhysics.js';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
-import { 
-  Sliders, 
-  Zap, 
-  RotateCcw, 
-  Activity, 
-  Layers, 
-  Sparkles, 
-  ShieldAlert, 
-  Gauge, 
-  Compass, 
-  ArrowRight, 
+import {
+  Sliders,
+  Zap,
+  RotateCcw,
+  Activity,
+  Layers,
+  Sparkles,
+  ShieldAlert,
+  Gauge,
+  Compass,
+  ArrowRight,
   TrendingDown,
   BatteryCharging,
   Network,
@@ -101,14 +101,14 @@ export default function LoadflowLeftPanel() {
     });
   }, [
     busCount,
-    sourceVoltagePu, 
-    sBaseMva, 
-    baseVoltageKv, 
-    rPu, 
-    xPu, 
-    lengthKm, 
-    lineRatingMva, 
-    loadActiveMw, 
+    sourceVoltagePu,
+    sBaseMva,
+    baseVoltageKv,
+    rPu,
+    xPu,
+    lengthKm,
+    lineRatingMva,
+    loadActiveMw,
     loadReactiveMvar,
     qCapMvar,
     hasRingTie,
@@ -119,7 +119,7 @@ export default function LoadflowLeftPanel() {
 
   return (
     <div className="h-full bg-[#0E111A] border-r border-[#1E2538] flex flex-col justify-between overflow-y-auto select-none p-4 space-y-5 scrollbar-thin text-slate-200">
-      
+
       {/* 1. TOP HEADER & TOPOLOGY TOGGLE */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
@@ -163,11 +163,10 @@ export default function LoadflowLeftPanel() {
             <button
               type="button"
               onClick={() => setBusCount(2)}
-              className={`py-2 px-3 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                busCount === 2 
-                  ? 'bg-linear-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-600/30' 
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`py-2 px-3 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${busCount === 2
+                ? 'bg-linear-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-600/30'
+                : 'text-slate-400 hover:text-white'
+                }`}
             >
               <Zap className="w-3.5 h-3.5" />
               <span>2-Bus Radial</span>
@@ -176,11 +175,10 @@ export default function LoadflowLeftPanel() {
             <button
               type="button"
               onClick={() => setBusCount(3)}
-              className={`py-2 px-3 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                busCount === 3 
-                  ? 'bg-linear-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30' 
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`py-2 px-3 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${busCount === 3
+                ? 'bg-linear-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30'
+                : 'text-slate-400 hover:text-white'
+                }`}
             >
               <Network className="w-3.5 h-3.5" />
               <span>3-Bus Ring</span>
@@ -370,11 +368,10 @@ export default function LoadflowLeftPanel() {
             <button
               type="button"
               onClick={() => setHasRingTie(!hasRingTie)}
-              className={`px-3 py-1 rounded-lg font-black transition-all ${
-                hasRingTie 
-                  ? 'bg-emerald-600 text-white shadow-md' 
-                  : 'bg-slate-800 text-slate-400'
-              }`}
+              className={`px-3 py-1 rounded-lg font-black transition-all ${hasRingTie
+                ? 'bg-emerald-600 text-white shadow-md'
+                : 'bg-slate-800 text-slate-400'
+                }`}
             >
               {hasRingTie ? 'CLOSED (Ring Grid)' : 'OPEN (Radial Grid)'}
             </button>
@@ -539,14 +536,13 @@ export default function LoadflowLeftPanel() {
         <div className={`p-3 rounded-2xl border flex items-center justify-between text-xs font-mono ${(result.en50160?.isCompliant ?? result.en50160_b2?.isCompliant) ? 'bg-emerald-950/70 border-emerald-500 text-emerald-300' : 'bg-red-950/90 border-red-500 text-red-300 animate-pulse'}`}>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4" />
-            <span className="font-bold">EN 50160: V within Â±10%?</span>
+            <span className="font-bold">EN 50160: V within ±10%?</span>
           </div>
           <span className="font-black px-2 py-0.5 rounded bg-black/40 uppercase">
-            {(result.en50160?.isCompliant ?? result.en50160_b2?.isCompliant) ? 'PASS (Â±10%)' : 'FAIL'}
+            {(result.en50160?.isCompliant ?? result.en50160_b2?.isCompliant) ? 'PASS (±10%)' : 'FAIL'}
           </span>
         </div>
       ) : null}
-      <LabCompactFooter />
     </div>
   );
 }

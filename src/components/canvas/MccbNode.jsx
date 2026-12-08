@@ -53,6 +53,14 @@ export default function MccbNode({ data, isConnectable }) {
               ? 'bg-amber-400 animate-ping' 
               : 'bg-emerald-400'
           }`} />
+          {/* IEC 60617 S00242 Molded Case Circuit Breaker Symbol */}
+          <svg viewBox="0 0 32 18" className="w-7 h-4 shrink-0" fill="none" stroke={isTripped ? '#EF4444' : '#10B981'} strokeWidth="1.8" strokeLinecap="round">
+            <line x1="2" y1="9" x2="10" y2="9" />
+            <line x1="8.5" y1="7" x2="12" y2="11" />
+            <line x1="12" y1="7" x2="8.5" y2="11" />
+            <line x1="10" y1="9" x2={isTripped ? '20' : '22'} y2={isTripped ? '3' : '9'} />
+            <line x1="22" y1="9" x2="30" y2="9" />
+          </svg>
           <span className="text-xs font-bold tracking-wider text-slate-100 uppercase font-mono">
             MCCB • IEC 60947-2
           </span>
@@ -184,25 +192,13 @@ export default function MccbNode({ data, isConnectable }) {
           )}
         </div>
 
-        {isTripped ? (
+        {isTripped && (
           <button
             onClick={resetMccb}
             className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-emerald-950 hover:bg-emerald-900 text-emerald-200 rounded-lg border border-emerald-700/60 cursor-pointer shadow-md active:scale-95 transition-all"
             title="Reset MCCB mechanism"
           >
             <RotateCcw className="w-3 h-3" /> Reset MCCB
-          </button>
-        ) : (
-          <button
-            onClick={injectFault}
-            disabled={isSimulating}
-            className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border cursor-pointer transition-all active:scale-95 ${
-              isSimulating 
-                ? 'bg-amber-950/60 text-amber-300 border-amber-800/50' 
-                : 'bg-[#1E2538] hover:bg-red-950/80 text-slate-300 hover:text-red-300 border-[#2B354F]'
-            }`}
-          >
-            {isSimulating ? 'Testing...' : 'Inject Fault'}
           </button>
         )}
       </div>

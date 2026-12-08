@@ -52,12 +52,18 @@ export default function SeriesFuseNode({ data, isConnectable }) {
         </span>
       </div>
 
-      <div className="flex items-center justify-between text-xs font-sans font-bold text-slate-100 mb-1">
+      <div className="flex items-center justify-between text-xs font-sans font-bold text-slate-100 mb-1 gap-2">
+        {/* IEC 60617 S00419 Fuse Symbol */}
+        <svg viewBox="0 0 36 16" className="w-9 h-4 shrink-0" fill="none" stroke={isBlown ? '#EF4444' : '#10B981'} strokeWidth="1.8">
+          <line x1="2" y1="8" x2="34" y2="8" strokeDasharray={isBlown ? '4 4' : 'none'} />
+          <rect x="9" y="2.5" width="18" height="11" rx="1.2" fill="#0B1218" />
+          {!isBlown && <line x1="9" y1="8" x2="27" y2="8" />}
+        </svg>
         <span>IEC 60269-2</span>
         <span className={`text-[10px] font-mono font-bold ${
           isBlown ? 'text-red-400' : 'text-slate-400'
         }`}>
-          {isBlown ? '⚡ BLOWN' : 'CLOSED (I)'}
+          {isBlown ? 'BLOWN' : 'CLOSED'}
         </span>
       </div>
 

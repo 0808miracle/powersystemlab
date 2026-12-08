@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -65,15 +65,15 @@ export default function ShortCircuitLeftPanel() {
     useFocusModeStore.getState().startFocusInjection({
       labId: 'shortcircuit_lab',
       faultText: `Simulating ${result.faultTypeLabel} @ ${locLabel}...`,
-      tripTitle: `SHORT-CIRCUIT BURST â€¢ Ik'' = ${result.ikInitialRmskA.toFixed(2)} kA`,
+      tripTitle: `SHORT-CIRCUIT BURST • Ik'' = ${result.ikInitialRmskA.toFixed(2)} kA`,
       tripMechanism: 'IEC 60909 FAULT DYNAMICS',
-      tripSubtitle: `Ip Peak = ${result.ipPeakKa.toFixed(2)} kA â€¢ Peak Factor Îº = ${result.kappa.toFixed(2)} â€¢ Ith = ${result.ithThermalKa.toFixed(2)} kA`,
+      tripSubtitle: `Ip Peak = ${result.ipPeakKa.toFixed(2)} kA • Peak Factor κ = ${result.kappa.toFixed(2)} • Ith = ${result.ithThermalKa.toFixed(2)} kA`,
       subtransientText: `${result.ikInitialRmskA.toFixed(2)} kA`,
       peakText: `${result.ipPeakKa.toFixed(2)} kA`,
       badges: [
         { label: "Ik'' Initial RMS", val: `${result.ikInitialRmskA.toFixed(2)} kA` },
         { label: "Ip Peak Current", val: `${result.ipPeakKa.toFixed(2)} kA` },
-        { label: "Peak Factor Îº", val: `${result.kappa.toFixed(2)}` },
+        { label: "Peak Factor κ", val: `${result.kappa.toFixed(2)}` },
         { label: "Thermal Ith", val: `${result.ithThermalKa.toFixed(2)} kA` }
       ],
       autoTripAfterMs: 350,
@@ -140,7 +140,7 @@ export default function ShortCircuitLeftPanel() {
                 className="px-2 py-1.5 text-left rounded-lg bg-[#141A29] hover:bg-[#1C253B] border border-[#222C44] text-[11px] font-mono text-slate-300 transition-colors flex flex-col cursor-pointer"
               >
                 <span className="font-bold text-slate-100 truncate">{p.name}</span>
-                <span className="text-[9.5px] text-slate-400 truncate">{p.gridMvaSc} MVA â€¢ {p.faultType.toUpperCase()}</span>
+                <span className="text-[9.5px] text-slate-400 truncate">{p.gridMvaSc} MVA • {p.faultType.toUpperCase()}</span>
               </button>
             ))}
           </div>
@@ -376,10 +376,9 @@ export default function ShortCircuitLeftPanel() {
           <span>IEC 60909 Core Physics:</span>
         </div>
         <p className="text-[10px] text-slate-300">
-          Zth = âˆš(RthÂ²+XthÂ²), Ik = cÂ·Un/(âˆš3Â·Zth) [c=1.1 max], Ip = ÎºÂ·âˆš2Â·Ik, Îº = 1.02 + 0.98Â·e^(-3Â·R/X).
+          Zth = √(Rth²+Xth²), Ik = c·Un/(√3·Zth) [c=1.1 max], Ip = κ·√2·Ik, κ = 1.02 + 0.98·e^(-3·R/X).
         </p>
       </div>
-      <LabCompactFooter />
     </div>
   );
 }

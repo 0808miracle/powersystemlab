@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import { useLabStore } from '../../store/useLabStore.js';
 import TEMPLATES_DATA from '../../data/templates.json';
@@ -102,7 +102,7 @@ export default function SelectivityLeftPanel() {
             <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider font-mono">
               Series Coordination
             </h3>
-            <span className="text-[10px] text-slate-400">Fuse â†’ MCCB â†’ MCB Series SLD</span>
+            <span className="text-[10px] text-slate-400">Fuse → MCCB → MCB Series SLD</span>
           </div>
         </div>
 
@@ -208,7 +208,7 @@ export default function SelectivityLeftPanel() {
                 <span className="text-xs font-bold text-slate-200 uppercase tracking-wider font-mono block">
                   Section 1: Main Fuse ({mainFuse.ratingA}A {mainFuse.type})
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono">Iâ‚ = 120 kA â€¢ IEC 60269-2</span>
+                <span className="text-[10px] text-slate-400 font-mono">Iâ‚ = 120 kA • IEC 60269-2</span>
               </div>
             </div>
             {openSection.fuse ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -285,7 +285,7 @@ export default function SelectivityLeftPanel() {
                 <span className="text-xs font-bold text-slate-200 uppercase tracking-wider font-mono block">
                   Section 2: Feeder MCCB ({mccb.ratingA}A)
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono">Icu = 36 kA â€¢ IEC 60947-2</span>
+                <span className="text-[10px] text-slate-400 font-mono">Icu = 36 kA • IEC 60947-2</span>
               </div>
             </div>
             {openSection.mccb ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -382,7 +382,7 @@ export default function SelectivityLeftPanel() {
                 <span className="text-xs font-bold text-slate-200 uppercase tracking-wider font-mono block">
                   Section 3: Branch MCB ({branchMcb.curve}{branchMcb.ratingA})
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono">Icn = 10 kA â€¢ IEC 60898-1</span>
+                <span className="text-[10px] text-slate-400 font-mono">Icn = 10 kA • IEC 60898-1</span>
               </div>
             </div>
             {openSection.mcb ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -558,7 +558,6 @@ export default function SelectivityLeftPanel() {
             Reset
           </button>
         </div>
-        <LabCompactFooter />
       </div>
     </div>
   );

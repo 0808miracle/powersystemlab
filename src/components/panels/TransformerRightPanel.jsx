@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -80,9 +80,9 @@ export default function TransformerRightPanel() {
         }
       ],
       engineeringNotes: [
-        `â€¢ 87T Dual Slope Characteristic: Configured with 2nd harmonic restraint at ${harmonicBlockThresholdPct}% threshold. Current 2nd harmonic is ${inrush.harmonic2ndRatioPercent}% â€” ${inrush.is87TRestrained ? 'RESTRAINT APPLIED (No nuisance trip)' : 'INSTANTANEOUS TRIP ALLOWED'}.`,
-        `â€¢ Vector Group Matrix Compensation: Software phase rotation (+30Â° for ${vectorGroup}) and zero-sequence elimination applied to prevent false differential current on external earth faults.`,
-        `â€¢ Buchholz & Mechanical Tank Protection: Oil surge velocity ${protection.oilVelocityMs} m/s and gas accumulation ${protection.gasVolumeMl} ml.`
+        `• 87T Dual Slope Characteristic: Configured with 2nd harmonic restraint at ${harmonicBlockThresholdPct}% threshold. Current 2nd harmonic is ${inrush.harmonic2ndRatioPercent}% â€” ${inrush.is87TRestrained ? 'RESTRAINT APPLIED (No nuisance trip)' : 'INSTANTANEOUS TRIP ALLOWED'}.`,
+        `• Vector Group Matrix Compensation: Software phase rotation (+30° for ${vectorGroup}) and zero-sequence elimination applied to prevent false differential current on external earth faults.`,
+        `• Buchholz & Mechanical Tank Protection: Oil surge velocity ${protection.oilVelocityMs} m/s and gas accumulation ${protection.gasVolumeMl} ml.`
       ]
     };
   };
@@ -104,12 +104,12 @@ export default function TransformerRightPanel() {
   }, [inrush]);
 
   return (
-    <div className="w-full lg:w-80 xl:w-96 flex flex-col h-full bg-[#0D111A] text-slate-200 border-l border-[#1E2538] shrink-0 select-none">
+    <div className="w-full lg:w-80 xl:w-96 flex flex-col h-full bg-[#090C14] text-slate-200 border-l border-[#1E2538] shrink-0 select-none">
       
-      {/* Header Tabs */}
-      <div className="p-2 border-b border-[#1E2538] bg-[#111624] grid grid-cols-4 gap-1 font-mono text-[11px]">
+      {/* Header Tabs (Recessed Instrument Console) */}
+      <div className="p-2 border-b border-[#1E2538] bg-[#060910] grid grid-cols-4 gap-1 font-mono text-[11px]">
         {[
-          { id: 'inrush', label: 'Inrush & 2nd Harm' },
+          { id: 'inrush', label: 'Inrush & 2nd' },
           { id: 'differential', label: '87T Zone' },
           { id: 'buchholz', label: 'Buchholz' },
           { id: 'learn', label: 'IEC Theory' }
@@ -127,6 +127,28 @@ export default function TransformerRightPanel() {
             {tab.label}
           </button>
         ))}
+      </div>
+
+      {/* Always-Visible 4-KPI Telemetry Strip */}
+      <div className="grid grid-cols-4 gap-1 px-2 py-1.5 bg-[#060910] border-b border-[#1E273B] shrink-0 font-mono">
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Vector</span>
+          <span className="text-[11px] font-bold text-slate-100">{specs.vectorGroup.id}</span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Inrush</span>
+          <span className="text-[11px] font-bold text-amber-300">{inrush.iInrushPeakMultiple}× In</span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">2nd Harm</span>
+          <span className="text-[11px] font-bold text-cyan-300">{protection.ratio2ndPercent}%</span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">87T</span>
+          <span className={`text-[11px] font-bold ${protection.diffTrip ? 'text-red-400' : 'text-emerald-400'}`}>
+            {protection.diffTrip ? 'TRIP' : protection.is2ndHarmonicRestrained ? 'BLOCK' : 'SAFE'}
+          </span>
+        </div>
       </div>
 
       {/* Panel Body */}
@@ -333,7 +355,7 @@ export default function TransformerRightPanel() {
               {/* Exact Formula Box */}
               <div className="p-2.5 rounded-xl bg-[#121724] border border-[#232E47] space-y-1.5">
                 <div className="font-mono text-[11px] text-cyan-300 font-black">
-                  Idiff = |I_HV - I_LV Ã— turns_ratio|
+                  Idiff = |I_HV - I_LV × turns_ratio|
                 </div>
                 <div className="text-[10px] text-slate-300 leading-relaxed font-semibold">
                   Criterion: If <span className="text-amber-300 font-bold">Idiff &gt; 20%</span> of In_HV <span className="text-rose-400 font-bold">â‡’ TRIP</span>, except if <span className="text-emerald-400 font-bold">2nd Harmonic &gt; 15%</span> (Inrush Block / Restraint).
@@ -363,7 +385,7 @@ export default function TransformerRightPanel() {
                   <strong className="text-purple-300 font-mono">{protection.turnsRatio} ({specs.vLvV}V / {specs.vHvKv * 1000}V)</strong>
                 </div>
                 <div className="flex justify-between p-2 rounded-xl bg-[#121622] border border-[#20293D]">
-                  <span className="text-slate-400">Referred I_LV (I_LV Ã— ratio):</span>
+                  <span className="text-slate-400">Referred I_LV (I_LV × ratio):</span>
                   <strong className="text-cyan-300 font-bold">{protection.iLvReferredA} A</strong>
                 </div>
               </div>
@@ -378,7 +400,7 @@ export default function TransformerRightPanel() {
                   <span className="text-slate-400 text-[9.5px] block">Idiff = |I_HV - I_LV*ratio|:</span>
                   <strong className="text-amber-300 font-bold text-sm">{protection.iDiffA} A</strong>
                   <span className="text-[10px] block mt-0.5">
-                    {protection.iDiffPct}% of In ({protection.isExceedingDiffThreshold ? '> 20% Trip Zone' : 'â‰¤ 20% Safe'})
+                    {protection.iDiffPct}% of In ({protection.isExceedingDiffThreshold ? '> 20% Trip Zone' : '≤ 20% Safe'})
                   </span>
                 </div>
                 <div className={`p-2.5 rounded-xl border ${
@@ -389,7 +411,7 @@ export default function TransformerRightPanel() {
                   <span className="text-slate-400 text-[9.5px] block">2nd Harmonic (100 Hz):</span>
                   <strong className="text-emerald-300 font-bold text-sm">{protection.ratio2ndPercent}%</strong>
                   <span className="text-[10px] block mt-0.5">
-                    {protection.is2ndHarmonicRestrained ? '> 15% (BLOCK TRIP)' : 'â‰¤ 15% (UNBLOCKED)'}
+                    {protection.is2ndHarmonicRestrained ? '> 15% (BLOCK TRIP)' : '≤ 15% (UNBLOCKED)'}
                   </span>
                 </div>
               </div>
@@ -398,7 +420,7 @@ export default function TransformerRightPanel() {
               <div className="p-2.5 rounded-xl bg-[#141A28] border border-[#222C44] space-y-1 text-[10.5px]">
                 <span className="font-bold text-purple-300 block">Dyn11 Digital Matrix Compensation:</span>
                 <p className="text-slate-400 leading-relaxed text-[10px]">
-                  Software phase shift of +30Â° is applied to LV CT currents to align with HV Delta phase angles. Zero-sequence currents are digitally subtracted to prevent false tripping on external earth faults.
+                  Software phase shift of +30° is applied to LV CT currents to align with HV Delta phase angles. Zero-sequence currents are digitally subtracted to prevent false tripping on external earth faults.
                 </p>
               </div>
 
@@ -554,7 +576,7 @@ export default function TransformerRightPanel() {
                 "Why differential trips on fault but not inrush? Inrush has 2nd harmonic"
               </h3>
               <p className="text-slate-200 leading-relaxed">
-                A transformer differential relay (87T) monitors the difference between incoming HV current and referred outgoing LV current: <code className="text-cyan-300 font-bold bg-[#1B243B] px-1 py-0.5 rounded">Idiff = |I_HV - I_LV Ã— turns_ratio|</code>.
+                A transformer differential relay (87T) monitors the difference between incoming HV current and referred outgoing LV current: <code className="text-cyan-300 font-bold bg-[#1B243B] px-1 py-0.5 rounded">Idiff = |I_HV - I_LV × turns_ratio|</code>.
               </p>
               
               {/* Comparative Analysis Cards */}
@@ -566,9 +588,9 @@ export default function TransformerRightPanel() {
                     <span>Internal Fault (Phase-Phase / Earth):</span>
                   </strong>
                   <p className="text-slate-300 text-[10px] leading-relaxed">
-                    â€¢ Huge current enters HV winding with zero or reversed LV output â‡’ <strong className="text-red-300">Idiff &gt; 20%</strong>.<br />
-                    â€¢ Short-circuit current is symmetrical AC at fundamental 50/60 Hz â‡’ <strong className="text-cyan-300">2nd Harmonic is minimal (&lt; 5%)</strong>.<br />
-                    â€¢ Since 2nd harmonic &le; 15%, the restraint is inactive â‡’ <strong className="text-red-400 font-bold">INSTANTANEOUS 87T TRIP (&lt; 20ms)</strong>.
+                    • Huge current enters HV winding with zero or reversed LV output â‡’ <strong className="text-red-300">Idiff &gt; 20%</strong>.<br />
+                    • Short-circuit current is symmetrical AC at fundamental 50/60 Hz â‡’ <strong className="text-cyan-300">2nd Harmonic is minimal (&lt; 5%)</strong>.<br />
+                    • Since 2nd harmonic &le; 15%, the restraint is inactive â‡’ <strong className="text-red-400 font-bold">INSTANTANEOUS 87T TRIP (&lt; 20ms)</strong>.
                   </p>
                 </div>
 
@@ -579,10 +601,10 @@ export default function TransformerRightPanel() {
                     <span>Transformer Energization Inrush:</span>
                   </strong>
                   <p className="text-slate-300 text-[10px] leading-relaxed">
-                    â€¢ Inrush current flows only into HV (LV open) â‡’ <strong className="text-amber-300">Idiff &gt; 20%</strong> (often 800% to 1200% In).<br />
-                    â€¢ Core magnetic saturation occurs <em>only in positive half-cycles</em> (half-wave rectification waveform).<br />
-                    â€¢ Fourier decomposition proves this creates massive <strong className="text-emerald-300">2nd Harmonic (100 Hz = 20% to 65% of fundamental)</strong>.<br />
-                    â€¢ Relay detects <strong className="text-emerald-300">2nd harmonic &gt; 15%</strong> â‡’ <strong className="text-emerald-400 font-bold">TRIP IS BLOCKED (Restrained)</strong>, preventing nuisance blackouts.
+                    • Inrush current flows only into HV (LV open) â‡’ <strong className="text-amber-300">Idiff &gt; 20%</strong> (often 800% to 1200% In).<br />
+                    • Core magnetic saturation occurs <em>only in positive half-cycles</em> (half-wave rectification waveform).<br />
+                    • Fourier decomposition proves this creates massive <strong className="text-emerald-300">2nd Harmonic (100 Hz = 20% to 65% of fundamental)</strong>.<br />
+                    • Relay detects <strong className="text-emerald-300">2nd harmonic &gt; 15%</strong> â‡’ <strong className="text-emerald-400 font-bold">TRIP IS BLOCKED (Restrained)</strong>, preventing nuisance blackouts.
                   </p>
                 </div>
               </div>
@@ -597,7 +619,7 @@ export default function TransformerRightPanel() {
               <ul className="list-disc list-inside space-y-1 text-slate-300">
                 <li><strong>Delta Primary ($\Delta$)</strong>: Circulates and traps 3rd harmonic magnetizing currents, keeping system voltage pure sinusoidal.</li>
                 <li><strong>Star Secondary ($Y_n$)</strong>: Supplies 400V 3-phase and 230V single-phase with solidly grounded neutral for consumer safety.</li>
-                <li><strong>+30Â° Shift</strong>: LV voltage leads HV by 30Â° (11 o'clock).</li>
+                <li><strong>+30° Shift</strong>: LV voltage leads HV by 30° (11 o'clock).</li>
               </ul>
             </div>
 
@@ -605,10 +627,10 @@ export default function TransformerRightPanel() {
             <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
               <span className="font-black text-cyan-300 text-xs flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5" />
-                <span>Buchholz 2Â°-4Â° Pipe Slope:</span>
+                <span>Buchholz 2°-4° Pipe Slope:</span>
               </span>
               <p className="text-slate-300 leading-relaxed">
-                The Buchholz relay is mounted in the connecting pipe inclined at 2Â° to 4Â° towards the conservator. This guarantees that all rising gas bubbles naturally migrate upward through the relay chamber to trigger the alarm float before damage escalates.
+                The Buchholz relay is mounted in the connecting pipe inclined at 2° to 4° towards the conservator. This guarantees that all rising gas bubbles naturally migrate upward through the relay chamber to trigger the alarm float before damage escalates.
               </p>
             </div>
 

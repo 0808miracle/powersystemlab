@@ -4,14 +4,14 @@
  */
 
 import React from 'react';
-import { 
-  Flame, 
-  Zap, 
-  Clock, 
-  ShieldAlert, 
-  Maximize2, 
-  Box, 
-  Sliders, 
+import {
+  Flame,
+  Zap,
+  Clock,
+  ShieldAlert,
+  Maximize2,
+  Box,
+  Sliders,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -86,11 +86,10 @@ export default function ArcFlashLeftPanel() {
         <button
           type="button"
           onClick={() => setSoundEnabled(!soundEnabled)}
-          className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
-            soundEnabled 
-              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' 
-              : 'bg-slate-800 text-slate-500 border-slate-700'
-          }`}
+          className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${soundEnabled
+            ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+            : 'bg-slate-800 text-slate-500 border-slate-700'
+            }`}
           title={soundEnabled ? 'Blast Sound Enabled' : 'Blast Sound Muted'}
         >
           {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -110,11 +109,10 @@ export default function ArcFlashLeftPanel() {
           <button
             type="button"
             onClick={() => applyScenario('mcc_480v')}
-            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${
-              activeScenarioId === 'mcc_480v'
-                ? 'bg-amber-500/20 border-amber-500/60 text-amber-200 font-bold shadow-sm'
-                : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
-            }`}
+            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${activeScenarioId === 'mcc_480v'
+              ? 'bg-amber-500/20 border-amber-500/60 text-amber-200 font-bold shadow-sm'
+              : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
+              }`}
           >
             <div className="font-semibold truncate">MCC Bucket 480V</div>
             <div className="text-[8.5px] text-slate-400">22kA / 0.15s / Cat 2</div>
@@ -123,11 +121,10 @@ export default function ArcFlashLeftPanel() {
           <button
             type="button"
             onClick={() => applyScenario('switchgear_main')}
-            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${
-              activeScenarioId === 'switchgear_main'
-                ? 'bg-red-500/20 border-red-500/60 text-red-200 font-bold shadow-sm'
-                : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
-            }`}
+            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${activeScenarioId === 'switchgear_main'
+              ? 'bg-red-500/20 border-red-500/60 text-red-200 font-bold shadow-sm'
+              : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
+              }`}
           >
             <div className="font-semibold truncate">Main Switchgear</div>
             <div className="text-[8.5px] text-rose-400 font-bold">40kA / 0.5s / &gt;40 cal</div>
@@ -136,11 +133,10 @@ export default function ArcFlashLeftPanel() {
           <button
             type="button"
             onClick={() => applyScenario('panelboard_208v')}
-            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${
-              activeScenarioId === 'panelboard_208v'
-                ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-200 font-bold shadow-sm'
-                : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
-            }`}
+            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${activeScenarioId === 'panelboard_208v'
+              ? 'bg-emerald-500/20 border-emerald-500/60 text-emerald-200 font-bold shadow-sm'
+              : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
+              }`}
           >
             <div className="font-semibold truncate">Panelboard 208V</div>
             <div className="text-[8.5px] text-emerald-400">12kA / 0.08s / Cat 1</div>
@@ -149,11 +145,10 @@ export default function ArcFlashLeftPanel() {
           <button
             type="button"
             onClick={() => applyScenario('optical_relay')}
-            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${
-              activeScenarioId === 'optical_relay'
-                ? 'bg-cyan-500/20 border-cyan-500/60 text-cyan-200 font-bold shadow-sm'
-                : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
-            }`}
+            className={`px-2 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${activeScenarioId === 'optical_relay'
+              ? 'bg-cyan-500/20 border-cyan-500/60 text-cyan-200 font-bold shadow-sm'
+              : 'bg-[#121622] border-[#20293D] text-slate-400 hover:text-slate-200'
+              }`}
           >
             <div className="font-semibold truncate">Optical Arc Relay</div>
             <div className="text-[8.5px] text-cyan-400">35kA / 0.04s / Low Cal</div>
@@ -180,11 +175,10 @@ export default function ArcFlashLeftPanel() {
               key={vp.val}
               type="button"
               onClick={() => setVoltageV(vp.val)}
-              className={`py-1 rounded font-mono font-bold cursor-pointer transition-all ${
-                voltageV === vp.val
-                  ? 'bg-amber-600 text-white shadow-sm'
-                  : 'bg-[#151B28] text-slate-400 hover:text-slate-200'
-              }`}
+              className={`py-1 rounded font-mono font-bold cursor-pointer transition-all ${voltageV === vp.val
+                ? 'bg-amber-600 text-white shadow-sm'
+                : 'bg-[#151B28] text-slate-400 hover:text-slate-200'
+                }`}
             >
               {vp.label}
             </button>
@@ -291,11 +285,10 @@ export default function ArcFlashLeftPanel() {
               key={dp.val}
               type="button"
               onClick={() => setWorkingDistanceMm(dp.val)}
-              className={`py-1 px-1 rounded font-bold cursor-pointer text-center transition-all ${
-                workingDistanceMm === dp.val
-                  ? 'bg-purple-600 text-white shadow-sm'
-                  : 'bg-[#151B28] text-slate-400 hover:text-slate-200'
-              }`}
+              className={`py-1 px-1 rounded font-bold cursor-pointer text-center transition-all ${workingDistanceMm === dp.val
+                ? 'bg-purple-600 text-white shadow-sm'
+                : 'bg-[#151B28] text-slate-400 hover:text-slate-200'
+                }`}
             >
               {dp.label}
             </button>
@@ -365,11 +358,10 @@ export default function ArcFlashLeftPanel() {
           <button
             type="button"
             onClick={() => setConfig('box')}
-            className={`py-1.5 px-2 rounded-xl border text-center font-bold cursor-pointer transition-all ${
-              config === 'box'
-                ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 shadow-sm'
-                : 'bg-[#151B28] border-[#222E46] text-slate-400 hover:text-slate-200'
-            }`}
+            className={`py-1.5 px-2 rounded-xl border text-center font-bold cursor-pointer transition-all ${config === 'box'
+              ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 shadow-sm'
+              : 'bg-[#151B28] border-[#222E46] text-slate-400 hover:text-slate-200'
+              }`}
           >
             <div>Box / Enclosure</div>
             <div className="text-[8.5px] font-normal text-slate-400">(Enclosed Switchgear)</div>
@@ -378,11 +370,10 @@ export default function ArcFlashLeftPanel() {
           <button
             type="button"
             onClick={() => setConfig('open_air')}
-            className={`py-1.5 px-2 rounded-xl border text-center font-bold cursor-pointer transition-all ${
-              config === 'open_air'
-                ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 shadow-sm'
-                : 'bg-[#151B28] border-[#222E46] text-slate-400 hover:text-slate-200'
-            }`}
+            className={`py-1.5 px-2 rounded-xl border text-center font-bold cursor-pointer transition-all ${config === 'open_air'
+              ? 'bg-emerald-600/30 border-emerald-500 text-emerald-200 shadow-sm'
+              : 'bg-[#151B28] border-[#222E46] text-slate-400 hover:text-slate-200'
+              }`}
           >
             <div>Open Air</div>
             <div className="text-[8.5px] font-normal text-slate-400">(VOA / Overhead)</div>
@@ -394,11 +385,10 @@ export default function ArcFlashLeftPanel() {
           <button
             type="button"
             onClick={() => setGrounding(grounding === 'solidly_grounded' ? 'ungrounded' : 'solidly_grounded')}
-            className={`px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition-all ${
-              grounding === 'solidly_grounded'
-                ? 'bg-blue-950 text-blue-300 border-blue-800'
-                : 'bg-amber-950 text-amber-300 border-amber-800'
-            }`}
+            className={`px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition-all ${grounding === 'solidly_grounded'
+              ? 'bg-blue-950 text-blue-300 border-blue-800'
+              : 'bg-amber-950 text-amber-300 border-amber-800'
+              }`}
           >
             {grounding === 'solidly_grounded' ? 'Solidly Grounded (k2=-0.113)' : 'Ungrounded (k2=0)'}
           </button>
@@ -411,13 +401,12 @@ export default function ArcFlashLeftPanel() {
           type="button"
           onClick={triggerArcFlash}
           disabled={isBlasting}
-          className={`w-full py-3 px-4 rounded-2xl font-black text-xs flex items-center justify-center gap-2 uppercase tracking-wider transition-all shadow-lg cursor-pointer ${
-            isBlasting
-              ? 'bg-linear-to-r from-red-600 via-amber-500 to-rose-600 text-white animate-pulse shadow-red-950/80 scale-[0.99]'
-              : result.isDangerous
+          className={`w-full py-3 px-4 rounded-2xl font-black text-xs flex items-center justify-center gap-2 uppercase tracking-wider transition-all shadow-lg cursor-pointer ${isBlasting
+            ? 'bg-linear-to-r from-red-600 via-amber-500 to-rose-600 text-white animate-pulse shadow-red-950/80 scale-[0.99]'
+            : result.isDangerous
               ? 'bg-linear-to-r from-purple-600 via-red-600 to-pink-600 hover:from-purple-500 hover:to-red-500 text-white shadow-purple-950/80'
               : 'bg-linear-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-black shadow-amber-950/80'
-          }`}
+            }`}
         >
           <Flame className={`w-4 h-4 ${isBlasting ? 'animate-bounce' : ''}`} />
           <span>{isBlasting ? 'ARC FLASH DETONATING...' : 'TEST ARC FLASH BLAST'}</span>

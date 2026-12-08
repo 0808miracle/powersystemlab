@@ -1,6 +1,7 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { FileDown, Share2, Check, Loader2 } from 'lucide-react';
 import { exportProtectionReportPdf } from '../../utils/exportReportPdf.js';
+import { trackGaEvent } from '../../utils/analytics.js';
 
 export default function ExportReportButton({ 
   onGetReportData, 
@@ -24,6 +25,7 @@ export default function ExportReportButton({
       }
 
       await exportProtectionReportPdf(data);
+      trackGaEvent('pdf_report_exported', { lab_id: data.labId || 'unknown' });
       setExported(true);
       setTimeout(() => setExported(false), 2500);
     } catch (err) {

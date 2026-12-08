@@ -349,3 +349,29 @@ export function generateMccbWaveforms({
     tripTimeMs: Number((tripTimeSec * 1000).toFixed(1))
   };
 }
+
+/**
+ * IEC 60947-2 Short-Time I²t Ramp (I²t ON vs Definite Time OFF) + ZSI
+ */
+export function calculateMccbShortTimeI2t({
+  currentA,
+  isdA,
+  tsdSec = 0.2,
+  i2tOn = false,
+  zsiActive = false
+}) {
+  if (currentA < isdA) return Infinity;
+  if (zsiActive) return 0.05;
+  if (!i2tOn) return Number(tsdSec);
+  const tI2t = Number(tsdSec) * Math.pow(isdA / Math.max(1, currentA), 2) * 2.5;
+  return Number(Math.max(Number(tsdSec), Math.min(2.0, tI2t)).toFixed(3));
+}
+
+/**
+ * IEC 60947-2 Ground Fault (G) Protection Curve
+ */
+export function calculateMccbGroundFaultTrip(igA, ratingA, igMultiplier = 0.4, tgSec = 0.2) {
+  const Ig = ratingA * igMultiplier;
+  if (igA < Ig) return Infinity;
+  return Number(tgSec);
+}

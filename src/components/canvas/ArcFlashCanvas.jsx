@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -18,6 +18,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { useArcFlashStore } from '../../store/useArcFlashStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 
 export default function ArcFlashCanvas() {
   const svgRef = useRef(null);
@@ -97,9 +98,28 @@ export default function ArcFlashCanvas() {
 
   // Dynamic colors based on energy
   const radiationColor = result.radiationColor;
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   return (
-    <div ref={containerRef} className="w-full h-full relative bg-[#06080E] overflow-hidden select-none flex flex-col">
+    <div
+      ref={containerRef}
+      className={`w-full h-full relative overflow-hidden select-none flex flex-col ${
+        isLight
+          ? 'bg-slate-50'
+          : 'bg-[radial-gradient(ellipse_at_center,_#0E172A_0%,_#070B13_72%,_#05070C_100%)]'
+      }`}
+    >
+      {/* CAD Engineering Grid */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: isLight
+            ? 'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)'
+            : 'linear-gradient(to right, rgba(56,189,248,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.07) 1px, transparent 1px)',
+          backgroundSize: '32px 32px'
+        }}
+      />
       {/* Top Floating Heads-Up Display (HUD) */}
       <div className="absolute top-3 left-3 right-3 flex flex-col gap-2 z-20 pointer-events-none">
         
@@ -119,16 +139,16 @@ export default function ArcFlashCanvas() {
               {result.isDangerous
                 ? 'DANGER: >40 cal/cm2. NFPA 70E prohibits energized work. De-energize required.'
                 : result.incidentEnergyCal > 8.0
-                ? 'WARNING: HIGH INCIDENT ENERGY (> 8 CAL/CMÂ²) - PPE CAT 3/4 REQUIRED'
+                ? 'WARNING: HIGH INCIDENT ENERGY (> 8 CAL/CM²) - PPE CAT 3/4 REQUIRED'
                 : result.incidentEnergyCal >= 1.2
-                ? 'WARNING: ARC FLASH & SHOCK HAZARD (1.2 - 8 CAL/CMÂ²) - PPE CAT 1/2'
-                : 'SAFE ENVELOPE: LOW INCIDENT ENERGY (< 1.2 CAL/CMÂ² - NO 2NDÂ° BURN)'}
+                ? 'WARNING: ARC FLASH & SHOCK HAZARD (1.2 - 8 CAL/CM²) - PPE CAT 1/2'
+                : 'SAFE ENVELOPE: LOW INCIDENT ENERGY (< 1.2 CAL/CM² - NO 2ND° BURN)'}
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="hidden sm:inline text-[9.5px] font-mono px-2 py-0.5 rounded font-bold bg-black/60 border border-current">
-              Min Rating: {result.ppeRatingMinCal} cal/cmÂ²
+              Min Rating: {result.ppeRatingMinCal} cal/cm²
             </span>
             <span className="text-[10px] font-black px-2 py-0.5 rounded bg-black/60 font-mono">
               {result.isDangerous ? 'PROHIBITED' : `PPE Cat ${result.ppeCategory}`}
@@ -149,7 +169,7 @@ export default function ArcFlashCanvas() {
                 Incident Energy @ {workingDistanceMm}mm:
               </div>
               <div className="text-xl font-black font-mono flex items-baseline gap-2" style={{ color: result.energyColor }}>
-                <span>{result.incidentEnergyCal} <span className="text-xs font-semibold text-slate-400">cal/cmÂ²</span></span>
+                <span>{result.incidentEnergyCal} <span className="text-xs font-semibold text-slate-400">cal/cm²</span></span>
                 <span 
                   className="text-[9.5px] px-1.5 py-0.2 rounded border font-mono font-bold"
                   style={{ color: result.energyColor, borderColor: result.energyColor, backgroundColor: `${result.energyColor}20` }}
@@ -319,7 +339,7 @@ export default function ArcFlashCanvas() {
                   AFB: {result.boundaryDistMm} mm ({result.boundaryDistInches}")
                 </text>
                 <text x="56" y="14" fill="#94A3B8" fontSize="7.5" textAnchor="middle">
-                  1.2 cal/cmÂ² Threshold
+                  1.2 cal/cm² Threshold
                 </text>
               </g>
 
@@ -393,7 +413,7 @@ export default function ArcFlashCanvas() {
                     WARNING: ARC FLASH
                   </text>
                   <text x="55" y="24" fill="#000" fontSize="7" fontWeight="bold" textAnchor="middle">
-                    {voltageV}V / {result.incidentEnergyCal} cal/cmÂ²
+                    {voltageV}V / {result.incidentEnergyCal} cal/cm²
                   </text>
                 </g>
               </g>
@@ -595,7 +615,7 @@ export default function ArcFlashCanvas() {
                     strokeWidth="1.5" 
                   />
                   <text x="0" y="3" fill={result.energyColor} fontSize="8.5" fontWeight="black" textAnchor="middle">
-                    {result.incidentEnergyCal} cal/cmÂ²
+                    {result.incidentEnergyCal} cal/cm²
                   </text>
                 </g>
               </g>
@@ -695,11 +715,11 @@ export default function ArcFlashCanvas() {
           <span className="text-[10px] text-slate-400 font-mono">
             {result.isDangerous ? (
               <span className="text-red-400 font-bold flex items-center gap-1">
-                <AlertTriangle className="w-3.5 h-3.5" /> DANGEROUS (&gt;40 cal/cmÂ²)
+                <AlertTriangle className="w-3.5 h-3.5" /> DANGEROUS (&gt;40 cal/cm²)
               </span>
             ) : (
               <span className="text-emerald-400 font-bold">
-                âœ“ {result.ppeRiskLevel}
+                ✓ {result.ppeRiskLevel}
               </span>
             )}
           </span>

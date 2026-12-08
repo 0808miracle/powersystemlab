@@ -5,6 +5,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useTransformerStore } from '../../store/useTransformerStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 import { 
   Zap, 
   ShieldCheck, 
@@ -61,9 +62,25 @@ export default function TransformerCanvas() {
   const isBuchholzAlarm = protection.isBuchholzAlarm;
   const isBuchholzTrip = protection.isBuchholzTrip;
   const is87TRestrained = inrush.is87TRestrained;
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#07090E] relative overflow-hidden select-none font-mono">
+    <div className={`flex-1 flex flex-col h-full relative overflow-hidden select-none font-mono ${
+      isLight
+        ? 'bg-slate-50'
+        : 'bg-[radial-gradient(ellipse_at_center,_#0E172A_0%,_#070B13_72%,_#05070C_100%)]'
+    }`}>
+      {/* CAD Engineering Substation Grid */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: isLight
+            ? 'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)'
+            : 'linear-gradient(to right, rgba(56,189,248,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.07) 1px, transparent 1px)',
+          backgroundSize: '32px 32px'
+        }}
+      />
       
       {/* Top Floating Status & Diagnostic Ribbon */}
       <div className="p-3.5 border-b border-[#1A2234] bg-[#0B0F19]/90 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 z-10">

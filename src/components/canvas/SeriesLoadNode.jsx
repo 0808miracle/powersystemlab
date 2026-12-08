@@ -27,15 +27,20 @@ export default function SeriesLoadNode({ data, isConnectable }) {
       />
 
       <div className="flex items-center gap-2 mb-1.5">
-        <div className={`w-6 h-6 rounded-lg flex items-center justify-center border ${
+        {/* IEC 60617 Feeder Load Symbol */}
+        <div className={`w-8 h-7 rounded-lg flex items-center justify-center border shrink-0 ${
           isPowerLost 
             ? 'bg-slate-800/40 border-slate-700 text-slate-500' 
-            : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+            : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
         }`}>
-          <Power className="w-3.5 h-3.5" />
+          <svg viewBox="0 0 28 20" className="w-6 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="2" y1="10" x2="9" y2="10" />
+            <rect x="9" y="5" width="10" height="10" rx="1.2" />
+            <path d="M 19 10 H 26 M 23 7 L 26 10 L 23 13" />
+          </svg>
         </div>
         <div>
-          <span className="text-[10px] font-mono text-slate-400 block leading-tight">LOAD</span>
+          <span className="text-[10px] font-mono text-slate-400 block leading-tight">IEC 60617 LOAD</span>
           <span className="text-xs font-bold text-slate-100 font-sans">Consumer Circuit</span>
         </div>
       </div>

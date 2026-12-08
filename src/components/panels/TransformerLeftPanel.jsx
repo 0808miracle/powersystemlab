@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -244,7 +244,7 @@ export default function TransformerLeftPanel() {
               <span>Vector Group (IEC 60076):</span>
             </span>
             <span className="text-xs font-black text-purple-300 bg-purple-950/80 px-2 py-0.5 rounded border border-purple-800">
-              {specs.vectorGroup.id} (+30Â° Lead)
+              {specs.vectorGroup.id} (+30° Lead)
             </span>
           </div>
 
@@ -273,7 +273,7 @@ export default function TransformerLeftPanel() {
                       )}
                     </span>
                     <span className="text-[10px] text-purple-300 font-bold">
-                      {vg.clock === 0 ? '0Â° (12 o\'clock)' : vg.clock === 11 ? '+30Â° (11 o\'clock)' : '-150Â° (5 o\'clock)'}
+                      {vg.clock === 0 ? '0° (12 o\'clock)' : vg.clock === 11 ? '+30° (11 o\'clock)' : '-150° (5 o\'clock)'}
                     </span>
                   </div>
                   <div className="text-[9.5px] text-slate-400 mt-1 line-clamp-1">
@@ -285,7 +285,7 @@ export default function TransformerLeftPanel() {
           </div>
 
           <p className="text-[10px] text-slate-400 leading-relaxed pt-1">
-            <strong>Dyn11</strong>: Delta HV blocks triplen (3rd) harmonics; Star LV provides grounded neutral for distribution. LV phase leads HV phase by 30Â° (+30Â°).
+            <strong>Dyn11</strong>: Delta HV blocks triplen (3rd) harmonics; Star LV provides grounded neutral for distribution. LV phase leads HV phase by 30° (+30°).
           </p>
         </div>
 
@@ -326,7 +326,7 @@ export default function TransformerLeftPanel() {
             <div className="space-y-1">
               <label className="text-[10px] text-slate-400 flex justify-between">
                 <span>Switching Î¸sw:</span>
-                <span className="text-amber-400 font-bold">{switchingAngleDeg}Â°</span>
+                <span className="text-amber-400 font-bold">{switchingAngleDeg}°</span>
               </label>
               <input
                 type="range"
@@ -337,12 +337,12 @@ export default function TransformerLeftPanel() {
                 onChange={(e) => setSwitchingAngleDeg(Number(e.target.value))}
                 className="w-full accent-amber-500 cursor-pointer h-1.5 bg-[#1E2538] rounded-lg"
               />
-              <span className="text-[8.5px] text-slate-500 block">0Â° = Worst (Zero Crossing)</span>
+              <span className="text-[8.5px] text-slate-500 block">0° = Worst (Zero Crossing)</span>
             </div>
 
             <div className="space-y-1">
               <label className="text-[10px] text-slate-400 flex justify-between">
-                <span>Remanence Î¦r:</span>
+                <span>Remanence Φr:</span>
                 <span className="text-cyan-400 font-bold">{(remanenceRatio * 100).toFixed(0)}%</span>
               </label>
               <input
@@ -429,7 +429,6 @@ export default function TransformerLeftPanel() {
             </div>
           </div>
         </div>
-        <LabCompactFooter />
       </div>
     </div>
   );

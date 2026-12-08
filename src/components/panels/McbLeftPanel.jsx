@@ -292,7 +292,7 @@ export default function McbLeftPanel() {
           step={1}
           unit=" A"
           onChange={updateLoadCurrent}
-          subtext={`Normal load draw â€¢ In = ${ratingA}A (${(loadCurrentA / ratingA).toFixed(2)}Ã— In)`}
+          subtext={`Normal load draw • In = ${ratingA}A (${(loadCurrentA / ratingA).toFixed(2)}× In)`}
         />
 
         <TouchSlider
@@ -303,7 +303,7 @@ export default function McbLeftPanel() {
           step={5}
           unit=" A"
           onChange={updateFaultCurrent}
-          subtext={`Current multiple: ${faultMultiple}Ã— In (${predictedMechanism === 'MAGNETIC' ? 'âš¡ Instant Magnetic' : 'ðŸ”¥ Thermal Delay'})`}
+          subtext={`Current multiple: ${faultMultiple}× In (${predictedMechanism === 'MAGNETIC' ? 'Instant Magnetic' : 'Thermal Delay'})`}
           colorClass={faultMultiple >= curveInfo.magneticThreshold ? 'accent-red-500 text-red-400' : 'accent-amber-500 text-amber-400'}
         />
       </div>
@@ -326,9 +326,9 @@ export default function McbLeftPanel() {
               : 'bg-emerald-950 text-emerald-300 border-emerald-800'
           }`}>
             {mcbState === 'FAILED_EXPLODED'
-              ? 'ðŸ’¥ ICU EXCEEDED â€” EXPLODES'
+              ? 'ICU EXCEEDED — EXPLODES'
               : predictedMechanism === 'MAGNETIC'
-              ? 'â‰¤10 ms â€” INSTANTANEOUS (solenoid)'
+              ? '≤10 ms — INSTANTANEOUS (solenoid)'
               : faultMultiple >= 1.13
               ? 'THERMAL MELTING'
               : 'SAFE STEADY LOAD'}
@@ -354,7 +354,7 @@ export default function McbLeftPanel() {
         {faultCurrentA > icukA * 1000 && (
           <div className="p-1.5 rounded-lg bg-rose-950/60 border border-rose-800 text-[9.5px] font-mono text-rose-300 font-bold flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0 animate-bounce" />
-            <span>MCB WILL EXPLODE â€” prospective fault exceeds breaking capacity (increase Icu)</span>
+            <span>MCB WILL EXPLODE — prospective fault exceeds breaking capacity (increase Icu)</span>
           </div>
         )}
 
@@ -365,7 +365,7 @@ export default function McbLeftPanel() {
               <Sparkles className="w-3 h-3 text-cyan-400" />
               <span>Cooling down (reclose ready in ~{Math.ceil((bimetalTempC - 30) / 3)}s)</span>
             </span>
-            <span className="text-[8.5px] text-amber-400 font-bold">âš ï¸ Pre-heated</span>
+            <span className="text-[8.5px] text-amber-400 font-bold">Pre-heated</span>
           </div>
         )}
 
@@ -374,7 +374,7 @@ export default function McbLeftPanel() {
           <div className="p-1.5 rounded-lg bg-[#12151E] border border-[#1E2538]">
             <div className="text-slate-400 text-[9px]">Predicted t_trip:</div>
             <div className="text-slate-100 font-bold">
-              {predictedMechanism === 'MAGNETIC' ? 'â‰¤10 ms (solenoid)' : isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(2)} s` : 'Hold (No Trip)'}
+              {predictedMechanism === 'MAGNETIC' ? '≤10 ms (solenoid)' : isFinite(predictedTripSec) ? `${predictedTripSec.toFixed(2)} s` : 'Hold (No Trip)'}
             </div>
           </div>
           <div className="p-1.5 rounded-lg bg-[#12151E] border border-[#1E2538]">
@@ -383,54 +383,10 @@ export default function McbLeftPanel() {
           </div>
         </div>
 
-        {/* MCB Physics Tips */}
-        <div className="pt-1 text-[10.5px] text-slate-300 leading-relaxed font-sans space-y-1 border-t border-[#1C2336]">
-          <div className="font-mono font-bold text-[9.5px] text-blue-400 flex items-center gap-1 uppercase">
-            <Sparkles className="w-3 h-3 text-yellow-400" />
-            MCB Physics Tips:
-          </div>
-          <p className="text-[10px] text-slate-400 leading-tight">
-            â€¢ <strong className="text-slate-200">Bimetal Thermal Memory:</strong> Overload heating causes residual thermal deflection. Cooling time constant Ï„ â‰ˆ 120s.
-          </p>
-          <p className="text-[10px] text-slate-400 leading-tight">
-            â€¢ <strong className="text-slate-200">Band Meaning:</strong> Type C magnetic pickup (5â€“10Ã—In) guarantees non-tripping at 5Ã— and instant trip at 10Ã—.
-          </p>
-          <p className="text-[10px] text-slate-400 leading-tight">
-            â€¢ <strong className="text-slate-200">Nuisance Coordination:</strong> Select Type D for motor starting inrush to prevent nuisance magnetic tripping.
-          </p>
-        </div>
-
-        {/* DOCKED QUIZ BANNER (Dismissible forever via localStorage) */}
-        {!quizDismissed && (
-          <div className="pt-1.5 border-t border-[#1E2538] flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 overflow-hidden">
-              <Award className="w-4 h-4 text-yellow-400 shrink-0" />
-              <div className="text-[10px] font-mono text-slate-200 truncate">
-                Earn MCB Protection Certificate
-              </div>
-            </div>
-            <div className="flex items-center gap-1 shrink-0">
-              <a
-                href="/certificates"
-                className="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-mono text-[9.5px] font-bold"
-              >
-                Quiz
-              </a>
-              <button
-                type="button"
-                onClick={dismissQuiz}
-                className="p-0.5 text-slate-500 hover:text-slate-300 cursor-pointer"
-                title="Dismiss forever"
-              >
-                <X className="w-3.5 h-3.5 text-slate-400 hover:text-white" />
-              </button>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* SECTION 4: STICKY INJECT FAULT BUTTON */}
-      <div className="pt-1 space-y-1.5">
+      <div className="pt-1">
         <button
           type="button"
           onClick={triggerFault}
@@ -446,9 +402,6 @@ export default function McbLeftPanel() {
           <Zap className="w-4 h-4 fill-current" />
           <span>{isSimulating ? 'SIMULATING TRIP...' : isTripped ? 'RE-INJECT FAULT SURGE' : `INJECT ${faultCurrentA}A FAULT SURGE`}</span>
         </button>
-
-        {/* Compact Footer Links */}
-        <LabCompactFooter labId="mcb_lab" />
       </div>
 
       {/* ACTION SHEETS (MODALS FOR PARAMETER SELECTION) */}

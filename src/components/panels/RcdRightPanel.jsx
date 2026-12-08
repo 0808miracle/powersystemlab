@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -61,23 +61,23 @@ export default function RcdRightPanel() {
       faultCurrentA: (leakageCurrentMa / 1000),
       systemParams: [
         { label: 'RCD Model / Type', value: `${status.rcdTypeData.name} (${status.rcdTypeData.label})` },
-        { label: 'Sensitivity (IÎ”n)', value: `${sensitivityMa} mA (${ratingIn}A In)` },
+        { label: 'Sensitivity (IΔn)', value: `${sensitivityMa} mA (${ratingIn}A In)` },
         { label: 'Leakage Current', value: `${leakageCurrentMa} mA (${leakageWaveform})` },
         { label: 'IEC 60479 Zone', value: `Zone ${status.bodyHazard.zone} (${status.bodyHazard.name})` }
       ],
       devices: [
         {
           device: `RCD Type ${rcdType} (${sensitivityMa}mA)`,
-          rating: `In=${ratingIn}A, IÎ”n=${sensitivityMa}mA (${status.rcdTypeData.label})`,
+          rating: `In=${ratingIn}A, IΔn=${sensitivityMa}mA (${status.rcdTypeData.label})`,
           faultCurrent: `${leakageCurrentMa} mA`,
           tripTime: isTripped ? `${tripTimeMs} ms (0.030s)` : 'Hold (No Trip)',
           result: isTripped ? 'TRIPPED (PASS - Safe Shock Limit)' : status.blindnessWarning ? 'BLINDED (DANGEROUS FAIL)' : 'CLOSED (NORMAL)'
         }
       ],
       engineeringNotes: [
-        `â€¢ Detection Suitability: RCD Type ${rcdType} ${status.canDetect ? 'can detect' : 'CANNOT DETECT (BLINDED TO)'} ${leakageWaveform} leakage waveform.`,
-        `â€¢ Physiological Protection: Human shock current ${status.bodyCurrentMa}mA falls in IEC 60479-1 Zone ${status.bodyHazard.zone} (${status.bodyHazard.description}).`,
-        `â€¢ Tripping Performance: Required disconnect time â‰¤ 300ms per IEC 61008-1; actual speed is ${tripTimeMs || 30}ms.`
+        `• Detection Suitability: RCD Type ${rcdType} ${status.canDetect ? 'can detect' : 'CANNOT DETECT (BLINDED TO)'} ${leakageWaveform} leakage waveform.`,
+        `• Physiological Protection: Human shock current ${status.bodyCurrentMa}mA falls in IEC 60479-1 Zone ${status.bodyHazard.zone} (${status.bodyHazard.description}).`,
+        `• Tripping Performance: Required disconnect time ≤ 300ms per IEC 61008-1; actual speed is ${tripTimeMs || 30}ms.`
       ]
     };
   };
@@ -126,10 +126,10 @@ export default function RcdRightPanel() {
   const thresholdYNeg = leakageToY(-sensitivityMa);
 
   return (
-    <div className="h-full bg-[#0E111A] border-l border-[#1E2538] flex flex-col justify-between overflow-hidden select-none">
+    <div className="h-full bg-[#090C14] border-l border-[#1E2538] flex flex-col justify-between overflow-hidden select-none">
       
-      {/* 1. TOP RESULTS SUMMARY CARD (Always Visible) */}
-      <div className="p-3 bg-[#090C13] border-b border-[#1E2538] space-y-2 shrink-0">
+      {/* 1. TOP RESULTS SUMMARY CARD (Recessed Instrument Console) */}
+      <div className="p-2.5 bg-[#060910] border-b border-[#1E273B] space-y-1.5 shrink-0">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-black text-white uppercase tracking-wider flex items-center gap-1.5 font-mono">
             <Zap className="w-3.5 h-3.5 text-yellow-400" />
@@ -162,7 +162,7 @@ export default function RcdRightPanel() {
               </span>
             </div>
             <span className="text-[9px] text-slate-500 truncate">
-              {sensitivityMa === 30 ? '0.03s for 30mA' : 'Limit â‰¤ 300ms'}
+              {sensitivityMa === 30 ? '0.03s for 30mA' : 'Limit ≤ 300ms'}
             </span>
           </div>
 

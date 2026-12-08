@@ -36,6 +36,20 @@ export const electrodeConfigs = {
     k1: -0.410,
     k3: 1.081,
     x: 1.641
+  },
+  VOA: {
+    name: 'VOA (Vertical Conductors in Open Air)',
+    K: -0.153,
+    k1: -0.792,
+    k3: 1.081,
+    x: 2.000
+  },
+  HOA: {
+    name: 'HOA (Horizontal Conductors in Open Air)',
+    K: -0.224,
+    k1: -0.706,
+    k3: 1.081,
+    x: 2.000
   }
 };
 
@@ -378,4 +392,22 @@ export function generateEnergyVsDistanceCurve(baseParams) {
   }
 
   return data;
+}
+
+/**
+ * IEEE 1584-2018 Enclosure Size Correction Factor (CF)
+ * Reference standard enclosure = 508 x 508 x 508 mm (20" x 20" x 20") -> CF = 1.0
+ */
+export function calculateEnclosureCF({ widthMm = 508, heightMm = 508, depthMm = 508, electrodeConfig = 'VCB' }) {
+  if (electrodeConfig === 'VOA' || electrodeConfig === 'HOA') return 1.0;
+  const ees = (Number(widthMm) + Number(heightMm)) / 2;
+  const cf = Math.max(0.75, Math.min(1.35, 508 / Math.max(300, ees)));
+  return +cf.toFixed(3);
+}
+
+/**
+ * IEEE 1584-2018 Minimum Arcing Current (Iarc_min) for Worst-Case Clearing Time Check
+ */
+export function calculateReducedArcingCurrent(arcingCurrentKa, variationFactor = 0.85) {
+  return +(Number(arcingCurrentKa) * Number(variationFactor)).toFixed(3);
 }

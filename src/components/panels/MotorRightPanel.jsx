@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -103,26 +103,26 @@ export default function MotorRightPanel() {
           result: willMcbTripOnStart ? 'TRIP ON START (FAIL - Inrush Overload)' : 'HOLDS DURING START (PASS)'
         },
         {
-          device: `Motor Feeder Cable (${cableSizeMm2} mmÂ² Cu/XLPE)`,
+          device: `Motor Feeder Cable (${cableSizeMm2} mm² Cu/XLPE)`,
           rating: `Iz = ${cable.izA} A, VD = ${cable.vdPercent.toFixed(2)}%`,
           faultCurrent: `${peakInrushA.toFixed(1)} A`,
           tripTime: `Start Duration ${totalStartingDurationSec.toFixed(2)} s`,
-          result: cable.vdPercent <= 5 ? 'COMPLIANT (PASS â‰¤ 5% V-Drop)' : 'WARNING (V-Drop > 5%)'
+          result: cable.vdPercent <= 5 ? 'COMPLIANT (PASS ≤ 5% V-Drop)' : 'WARNING (V-Drop > 5%)'
         }
       ],
       engineeringNotes: [
-        `â€¢ Starting Current vs Breaker Curve: Peak inrush ${peakInrushA.toFixed(1)}A is ${peakInrushMultipleOnBreaker.toFixed(1)}x breaker rating. ${willMcbTripOnStart ? 'EXCEEDS instantaneous magnetic trip â€” recommend upgrading to D-curve or MCCB.' : 'Safely below magnetic trip threshold.'}`,
-        `â€¢ Thermal Overload & Acceleration: Total acceleration duration is ${totalStartingDurationSec.toFixed(2)}s with ${(100 - approximateVoltageDipPercent).toFixed(1)}% terminal voltage during transition.`,
-        `â€¢ Cable Feeder Sizing: Cable continuous ampacity ${cable.izA}A complies with FLA ${motor.fla.toFixed(1)}A with ${cable.vdPercent.toFixed(2)}% running voltage drop.`
+        `• Starting Current vs Breaker Curve: Peak inrush ${peakInrushA.toFixed(1)}A is ${peakInrushMultipleOnBreaker.toFixed(1)}x breaker rating. ${willMcbTripOnStart ? 'EXCEEDS instantaneous magnetic trip — recommend upgrading to D-curve or MCCB.' : 'Safely below magnetic trip threshold.'}`,
+        `• Thermal Overload & Acceleration: Total acceleration duration is ${totalStartingDurationSec.toFixed(2)}s with ${(100 - approximateVoltageDipPercent).toFixed(1)}% terminal voltage during transition.`,
+        `• Cable Feeder Sizing: Cable continuous ampacity ${cable.izA}A complies with FLA ${motor.fla.toFixed(1)}A with ${cable.vdPercent.toFixed(2)}% running voltage drop.`
       ]
     };
   };
 
   return (
-    <div className="w-full h-full bg-[#0D111A] text-slate-200 border-l border-[#1E2538] flex flex-col justify-between overflow-y-auto custom-scrollbar select-none">
+    <div className="w-full h-full bg-[#090C14] text-slate-200 border-l border-[#1E2538] flex flex-col justify-between overflow-y-auto custom-scrollbar select-none">
       
-      {/* Top Header & Navigation Tabs */}
-      <div className="p-3 border-b border-[#1E2538] bg-[#0A0D15] space-y-2">
+      {/* Top Header, 4-KPI Strip & Navigation Tabs */}
+      <div className="p-2.5 border-b border-[#1E2538] bg-[#060910] space-y-2 shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-lg bg-linear-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
@@ -135,6 +135,28 @@ export default function MotorRightPanel() {
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/80 border border-cyan-800 text-cyan-300 font-bold">
             Transient Curves
           </span>
+        </div>
+
+        {/* Always-Visible 4-KPI Telemetry Strip */}
+        <div className="grid grid-cols-4 gap-1 font-mono">
+          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+            <span className="text-[9px] text-slate-400 block uppercase">Inrush</span>
+            <span className="text-[11px] font-bold text-amber-300">{peakInrushMultiple.toFixed(1)}× In</span>
+          </div>
+          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+            <span className="text-[9px] text-slate-400 block uppercase">V-Dip</span>
+            <span className="text-[11px] font-bold text-cyan-300">{approximateVoltageDipPercent.toFixed(1)}%</span>
+          </div>
+          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+            <span className="text-[9px] text-slate-400 block uppercase">Run t</span>
+            <span className="text-[11px] font-bold text-slate-100">{totalStartingDurationSec.toFixed(1)}s</span>
+          </div>
+          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+            <span className="text-[9px] text-slate-400 block uppercase">Breaker</span>
+            <span className={`text-[11px] font-bold ${willMcbTripOnStart ? 'text-red-400' : 'text-emerald-400'}`}>
+              {willMcbTripOnStart ? 'TRIPS' : 'HOLDS'}
+            </span>
+          </div>
         </div>
 
         {/* Tab Selector Buttons */}
@@ -221,7 +243,7 @@ export default function MotorRightPanel() {
                 <span className={`text-base font-black tracking-tight ${
                   willMcbTripOnStart ? 'text-rose-400' : 'text-emerald-400'
                 }`}>
-                  {willMcbTripOnStart ? 'YES â€” NUISANCE TRIP' : 'NO â€” BREAKER HOLDS'}
+                  {willMcbTripOnStart ? 'YES — NUISANCE TRIP' : 'NO — BREAKER HOLDS'}
                 </span>
               </div>
             </div>
@@ -578,7 +600,7 @@ export default function MotorRightPanel() {
               <div className="space-y-1 text-[11px] text-slate-300">
                 <div className="flex justify-between">
                   <span>Selected Cable:</span>
-                  <strong className="text-white">{cable.sizeMm2} mmÂ² Cu (Iz = {cable.izA} A)</strong>
+                  <strong className="text-white">{cable.sizeMm2} mm² Cu (Iz = {cable.izA} A)</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Instantaneous Current:</span>
@@ -586,7 +608,7 @@ export default function MotorRightPanel() {
                 </div>
                 <div className="flex justify-between">
                   <span>Recommended Minimum:</span>
-                  <strong className="text-amber-300">{result.motor.recommendedCable.sizeMm2} mmÂ² (1.25x In = {(motor.fullLoadCurrentA * 1.25).toFixed(1)} A)</strong>
+                  <strong className="text-amber-300">{result.motor.recommendedCable.sizeMm2} mm² (1.25x In = {(motor.fullLoadCurrentA * 1.25).toFixed(1)} A)</strong>
                 </div>
               </div>
             </div>
@@ -703,7 +725,7 @@ export default function MotorRightPanel() {
       <div className="p-3 bg-[#0A0D15] border-t border-[#1E2538] text-[10.5px] font-mono text-slate-400 flex justify-between items-center">
         <span>Instantaneous State:</span>
         <span className="text-cyan-300 font-bold">
-          {currentInstantA} A â€¢ {result.currentRpm} RPM â€¢ {currentMultiple.toFixed(2)}x In
+          {currentInstantA} A • {result.currentRpm} RPM • {currentMultiple.toFixed(2)}x In
         </span>
       </div>
 

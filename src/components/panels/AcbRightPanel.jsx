@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useAcbStore } from '../../store/useAcbStore.js';
 import AcbTccChart from '../charts/AcbTccChart.jsx';
 import AcbWaveformCharts from '../charts/AcbWaveformCharts.jsx';
@@ -85,68 +85,92 @@ export default function AcbRightPanel() {
         }
       ],
       engineeringNotes: [
-        `â€¢ IEC 60947-2 Category B Master Incomer: True short-time withstand Icw = ${icwkA}kA for ${icwDurationSec}s guarantees upstream busbar discrimination.`,
-        `â€¢ Microprocessor Trip Unit: Configured with L-S-I-G protection curves (tsd = ${tsdSec}s delay for downstream substation fault isolation).`,
-        `â€¢ Drawout Safety Interlock: Currently positioned in ${drawoutPosition} mode with control supply healthy (${controlVoltagePercent}% Un).`
+        `• IEC 60947-2 Category B Master Incomer: True short-time withstand Icw = ${icwkA}kA for ${icwDurationSec}s guarantees upstream busbar discrimination.`,
+        `• Microprocessor Trip Unit: Configured with L-S-I-G protection curves (tsd = ${tsdSec}s delay for downstream substation fault isolation).`,
+        `• Drawout Safety Interlock: Currently positioned in ${drawoutPosition} mode with control supply healthy (${controlVoltagePercent}% Un).`
       ]
     };
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#12151E] border-l border-[#1E2538] overflow-hidden select-none">
-      {/* Top 4-Tab Switcher - 48px Height for Mobile */}
-      <div className="flex items-center border-b border-[#1E2538] bg-[#0c0f17] p-1.5 gap-1 shrink-0 overflow-x-auto">
+    <div className="flex flex-col h-full bg-[#090C14] border-l border-[#1E2538] overflow-hidden select-none">
+      {/* Top 4-Tab Switcher */}
+      <div className="flex items-center border-b border-[#1E2538] bg-[#060910] p-1.5 gap-1 shrink-0 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab('tcc')}
-          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-10 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'tcc'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <TrendingUp className="w-4 h-4 text-blue-400" />
-          <span>TCC + Icw Line</span>
+          <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
+          <span>TCC + Icw</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('waveform')}
-          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-10 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'waveform'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Activity className="w-4 h-4 text-emerald-400" />
+          <Activity className="w-3.5 h-3.5 text-emerald-400" />
           <span>Waveform</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('results')}
-          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-10 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'results'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <CheckCircle2 className="w-4 h-4 text-purple-400" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />
           <span>Results</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('learn')}
-          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-10 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'learn'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <BookOpen className="w-4 h-4 text-amber-400" />
+          <BookOpen className="w-3.5 h-3.5 text-amber-400" />
           <span>Learn</span>
         </button>
+      </div>
+
+      {/* Always-Visible 4-KPI Telemetry Strip (Recessed Instrument Console) */}
+      <div className="grid grid-cols-4 gap-1 px-2 py-1.5 bg-[#060910] border-b border-[#1E273B] shrink-0 font-mono">
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Frame</span>
+          <span className="text-[11px] font-bold text-slate-100">{ratingA}A Cat B</span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">Drawout</span>
+          <span className="text-[11px] font-bold text-cyan-300 truncate block">{drawoutPosition}</span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">I²t Energy</span>
+          <span className="text-[11px] font-bold text-amber-300">
+            {totalI2t > 0 ? totalI2t.toLocaleString() : '0'}
+          </span>
+        </div>
+        <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
+          <span className="text-[9px] text-slate-400 block uppercase">State</span>
+          <span className={`text-[11px] font-bold ${acbState === 'TRIPPED' ? 'text-red-400' : 'text-emerald-400'}`}>
+            {acbState}
+          </span>
+        </div>
       </div>
 
       {/* Main Tab Content Area */}
@@ -301,11 +325,11 @@ export default function AcbRightPanel() {
                   <span className="text-[9px] text-slate-500 block">Ii = {Ii} A (Sub-cycle)</span>
                 </div>
 
-                {/* Let-Through IÂ²t */}
+                {/* Let-Through I²t */}
                 <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
-                  <span className="text-[10px] text-slate-400 block">Let-Through IÂ²t</span>
+                  <span className="text-[10px] text-slate-400 block">Let-Through I²t</span>
                   <span className="text-sm font-bold text-amber-400">
-                    {totalI2t > 0 ? `${(totalI2t / 1e6).toFixed(2)} MAÂ²s` : '0 AÂ²s'}
+                    {totalI2t > 0 ? `${(totalI2t / 1e6).toFixed(2)} MA²s` : '0 A²s'}
                   </span>
                   <span className="text-[9px] text-slate-500 block">Thermal Stress Energy</span>
                 </div>
@@ -382,7 +406,7 @@ export default function AcbRightPanel() {
                       Overload (L) - cable heating & transformer thermal protection
                     </span>
                     <p className="text-[11px] text-slate-300 leading-relaxed">
-                      Fault current lies between <strong>Ir ({Ir}A)</strong> and <strong>Isd ({Isd}A)</strong>. Follows an inverse-time curve (IÂ²t = constant) to prevent cable insulation degradation and transformer winding overheat while allowing motor starting inrushes.
+                      Fault current lies between <strong>Ir ({Ir}A)</strong> and <strong>Isd ({Isd}A)</strong>. Follows an inverse-time curve (I²t = constant) to prevent cable insulation degradation and transformer winding overheat while allowing motor starting inrushes.
                     </p>
                   </div>
                 )}

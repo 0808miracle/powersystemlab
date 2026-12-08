@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Handle, Position } from '@xyflow/react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -70,8 +70,16 @@ export default function RelayNode({ isConnectable }) {
         {/* Top Bay Header: Substation Feeder Bay Tag */}
         <div className="flex items-center justify-between pb-2 border-b border-[#232B40]">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-linear-to-br from-blue-600 to-cyan-700 text-white shadow-md">
-              <Cpu className="w-5 h-5" />
+            {/* IEC 60617 Toroidal CT + ANSI 50/51 I> Overcurrent Relay Symbol */}
+            <div className="px-1.5 py-1.5 rounded-xl bg-blue-950/70 border border-blue-700/50 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 38 22" className="w-9 h-5" fill="none" stroke={isTripped ? '#EF4444' : '#38BDF8'} strokeWidth="1.6" strokeLinecap="round">
+                <line x1="2" y1="6" x2="36" y2="6" />
+                <ellipse cx="12" cy="6" rx="3" ry="4.5" />
+                <line x1="12" y1="10.5" x2="12" y2="15" />
+                <line x1="12" y1="15" x2="17" y2="15" />
+                <rect x="17" y="10" width="16" height="10" rx="1.5" />
+                <text x="25" y="17.5" textAnchor="middle" fill={isTripped ? '#EF4444' : '#38BDF8'} stroke="none" fontSize="7.5" fontWeight="bold" fontFamily="monospace">I&gt;</text>
+              </svg>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
@@ -83,7 +91,7 @@ export default function RelayNode({ isConnectable }) {
                 </span>
               </div>
               <span className="text-[10px] text-slate-400 font-mono">
-                Feeder Bay #01 â€¢ CT {ctRatioId} â€¢ TMS {tms.toFixed(2)}
+                Feeder Bay #01 • CT {ctRatioId} • TMS {tms.toFixed(2)}
               </span>
             </div>
           </div>

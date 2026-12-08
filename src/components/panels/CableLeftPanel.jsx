@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useCableStore } from '../../store/useCableStore.js';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { IEC_CABLE_SIZES, getIz, STANDARD_DEVICE_RATINGS } from '../../core/cable/sizing.js';
@@ -148,11 +148,11 @@ export default function CableLeftPanel() {
           {autoData.isCurrentSizeValid ? (
             <span className="text-emerald-400 font-medium flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-              Current {areaSqmm} mmÂ² satisfies Iz ({izCurrent}A), Vd (â‰¤3%), and adiabatic kÂ²SÂ².
+              Current {areaSqmm} mm² satisfies Iz ({izCurrent}A), Vd (≤3%), and adiabatic k²S².
             </span>
           ) : (
             <span className="text-amber-300 font-medium">
-              Recommend: <strong className="text-white underline">{autoData.recommendedSize} mmÂ²</strong> to pass Vd &le;3% &amp; Iz &ge; {Math.max(currentA, deviceIn)}A.
+              Recommend: <strong className="text-white underline">{autoData.recommendedSize} mm²</strong> to pass Vd &le;3% &amp; Iz &ge; {Math.max(currentA, deviceIn)}A.
             </span>
           )}
         </p>
@@ -169,7 +169,7 @@ export default function CableLeftPanel() {
           }`}
         >
           <Sparkles className="w-4 h-4" />
-          <span>{justAutoSized ? 'Applied Optimal Size!' : `Auto Size Cable (${autoData.recommendedSize} mmÂ²)`}</span>
+          <span>{justAutoSized ? 'Applied Optimal Size!' : `Auto Size Cable (${autoData.recommendedSize} mm²)`}</span>
         </button>
       </div>
 
@@ -216,7 +216,7 @@ export default function CableLeftPanel() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-300 font-medium">Device Rating (In):</span>
-            <span className="font-mono text-purple-300 font-bold">{deviceIn} A (Let-through IÂ²t: {protection.i2tDevice.toLocaleString()} AÂ²s)</span>
+            <span className="font-mono text-purple-300 font-bold">{deviceIn} A (Let-through I²t: {protection.i2tDevice.toLocaleString()} A²s)</span>
           </div>
 
           <div className="grid grid-cols-5 sm:grid-cols-9 gap-1">
@@ -274,7 +274,7 @@ export default function CableLeftPanel() {
         </div>
       </div>
 
-      {/* 2. Conductor Cross-Section (A in mmÂ²) */}
+      {/* 2. Conductor Cross-Section (A in mm²) */}
       <div className="space-y-2 p-3.5 rounded-2xl bg-[#0a0d14] border border-[#1E2538]">
         <div className="flex items-center justify-between">
           <label className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
@@ -282,7 +282,7 @@ export default function CableLeftPanel() {
             Cable Cross-Section (A)
           </label>
           <span className="text-xs font-mono font-bold text-cyan-400">
-            {areaSqmm} mmÂ² (Iz = {izCurrent}A)
+            {areaSqmm} mm² (Iz = {izCurrent}A)
           </span>
         </div>
 
@@ -476,10 +476,10 @@ export default function CableLeftPanel() {
           </button>
         </div>
 
-        {/* Power Factor cosÏ† */}
+        {/* Power Factor cosφ */}
         <div className="space-y-1.5 pt-2 border-t border-[#1e2538]">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-300 font-bold">Power Factor (cosÏ†):</span>
+            <span className="text-slate-300 font-bold">Power Factor (cosφ):</span>
             <span className="font-mono text-cyan-400 font-bold">{powerFactor.toFixed(2)}</span>
           </div>
           <input
@@ -510,7 +510,7 @@ export default function CableLeftPanel() {
           </label>
         </div>
 
-        {/* Temperature selection 20Â°C vs 70Â°C */}
+        {/* Temperature selection 20°C vs 70°C */}
         <div className="flex items-center justify-between pt-1 text-xs">
           <span className="text-slate-300 font-bold">Conductor Temp:</span>
           <div className="flex gap-1">
@@ -521,7 +521,7 @@ export default function CableLeftPanel() {
                 tempC === 20 ? 'bg-blue-600 text-white border-blue-400' : 'bg-[#121622] text-slate-400 border-[#1e2538]'
               }`}
             >
-              20Â°C (Ï=0.0175)
+              20°C (ρ=0.0175)
             </button>
             <button
               type="button"
@@ -530,11 +530,10 @@ export default function CableLeftPanel() {
                 tempC === 70 ? 'bg-amber-600 text-white border-amber-400' : 'bg-[#121622] text-slate-400 border-[#1e2538]'
               }`}
             >
-              70Â°C (Ï=0.0225)
+              70°C (ρ=0.0225)
             </button>
           </div>
         </div>
-        <LabCompactFooter />
       </div>
     </div>
   );

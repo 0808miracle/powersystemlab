@@ -13,11 +13,16 @@ export default function SeriesSourceNode({ data, isConnectable }) {
   return (
     <div className="relative px-3.5 py-3 rounded-2xl border transition-all duration-300 shadow-xl bg-[#12151E] border-[#1E2538] min-w-[150px] select-none">
       <div className="flex items-center gap-2 mb-1.5">
-        <div className="w-6 h-6 rounded-lg bg-blue-500/20 border border-blue-500/40 flex items-center justify-center">
-          <Zap className="w-3.5 h-3.5 text-[#5B8DEF]" />
+        {/* IEC 60617 S00208 AC Grid Source Symbol */}
+        <div className="w-8 h-7 rounded-lg bg-blue-500/15 border border-blue-500/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 28 20" className="w-6 h-4 text-[#5B8DEF]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <circle cx="11" cy="10" r="7.5" />
+            <path d="M 7 10 C 9 6.5, 11 6.5, 11 10 C 11 13.5, 13 13.5, 15 10" />
+            <line x1="18.5" y1="10" x2="26" y2="10" />
+          </svg>
         </div>
         <div>
-          <span className="text-[10px] font-mono text-slate-400 block leading-tight">SOURCE</span>
+          <span className="text-[10px] font-mono text-slate-400 block leading-tight">IEC 60617 SOURCE</span>
           <span className="text-xs font-bold text-slate-100 font-sans">Main Grid Supply</span>
         </div>
       </div>

@@ -440,3 +440,32 @@ export function evaluateTransformerProtection({
     buchholzMessage
   };
 }
+
+/**
+ * IEC 60076 / IEEE C37.91 87T Differential 2nd-Harmonic Restraint Check
+ */
+export function evaluate87THarmonicRestraint(iDiffPu = 0.5, i2OverI1Percent = 25, restraintThresholdPct = 15) {
+  const diffExceedsPickup = Number(iDiffPu) >= 0.3;
+  const blockedByHarmonic = Number(i2OverI1Percent) >= Number(restraintThresholdPct);
+  const shouldTrip = diffExceedsPickup && !blockedByHarmonic;
+  return {
+    diffExceedsPickup,
+    blockedByHarmonic,
+    shouldTrip,
+    status: !diffExceedsPickup ? 'NORMAL' : blockedByHarmonic ? 'BLOCKED (INRUSH 2nd HARM)' : '87T TRIP'
+  };
+}
+
+/**
+ * IEC 60076-7 Winding Hot-Spot Temperature Rise (theta_h)
+ */
+export function calculateIec60076HotSpotTemp(loadPu = 1.0, ambientTempC = 30, topOilRiseK = 55, hotSpotGradientK = 23) {
+  const k = Math.max(0, Number(loadPu));
+  const deltaOil = Number(topOilRiseK) * Math.pow((1 + 6 * k * k) / 7, 0.8);
+  const deltaH = Number(hotSpotGradientK) * Math.pow(k, 1.6);
+  const hotSpotC = Number(ambientTempC) + deltaOil + deltaH;
+  return {
+    hotSpotC: +hotSpotC.toFixed(1),
+    isThermalOverload: hotSpotC > 118.0
+  };
+}

@@ -28,7 +28,7 @@ const buildMcbLabNodes = (systemVoltageV = 230, ratingA = 16, loadCurrentA = 10,
   {
     id: 'source-1',
     type: 'sourceNode',
-    position: { x: 60, y: 150 },
+    position: { x: 20, y: 120 },
     data: { 
       label: `AC Supply (${systemVoltageV}V)`, 
       voltageKV: systemVoltageV / 1000, 
@@ -39,7 +39,7 @@ const buildMcbLabNodes = (systemVoltageV = 230, ratingA = 16, loadCurrentA = 10,
   {
     id: 'mcb-1',
     type: 'mcbNode',
-    position: { x: 360, y: 150 },
+    position: { x: 480, y: 95 },
     data: { 
       label: `MCB Q-1 (Type ${curve})`, 
       ratingA, 
@@ -51,7 +51,7 @@ const buildMcbLabNodes = (systemVoltageV = 230, ratingA = 16, loadCurrentA = 10,
   {
     id: 'load-1',
     type: 'loadNode',
-    position: { x: 700, y: 150 },
+    position: { x: 1080, y: 120 },
     data: { 
       label: curve === 'D' ? 'Motor / Inrush Load' : curve === 'B' ? 'Electronic Sensitive Feeder' : 'General Sub-Circuit Load', 
       currentA: loadCurrentA,
@@ -66,10 +66,16 @@ const buildMcbLabEdges = (loadCurrentA = 10, isFault = false, faultCurrentA = 12
   const isOverload = multiple >= 1.13;
 
   const edgeLabel = isTripped 
-    ? '0 A (MCB Tripped / Open)' 
+    ? 'Cu Busbar: 0 A (MCB Open)' 
     : isFault 
-    ? `⚡ FAULT: ${faultCurrentA} A` 
-    : `${loadCurrentA}A → ${faultCurrentA}A`;
+    ? `Cu Busbar: ⚡ ${faultCurrentA} A` 
+    : `Cu Busbar: ${loadCurrentA} A`;
+
+  const loadEdgeLabel = isTripped
+    ? 'XLPE Feeder: 0 A'
+    : isFault
+    ? `XLPE Feeder: ⚡ ${faultCurrentA} A`
+    : `XLPE Feeder: ${loadCurrentA} A`;
 
   const isGlowing = !isTripped && (isFault || isOverload || loadCurrentA > 0);
   
@@ -92,13 +98,15 @@ const buildMcbLabEdges = (loadCurrentA = 10, isFault = false, faultCurrentA = 12
       source: 'source-1',
       target: 'mcb-1',
       animated: isGlowing && !isTripped,
+      className: 'cu-conductor-edge',
       label: edgeLabel,
-      labelStyle: { fill: labelTextColor, fontWeight: 700, fontSize: 11, fontFamily: 'JetBrains Mono' },
-      labelBgStyle: { fill: '#080A0F', fillOpacity: 0.9, stroke: strokeColor, strokeWidth: 1, rx: 6, ry: 6 },
+      labelStyle: { fill: labelTextColor, fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
+      labelBgPadding: [8, 5],
+      labelBgBorderRadius: 6,
+      labelBgStyle: { fill: '#0D1322', stroke: strokeColor, strokeWidth: 1 },
       style: {
         stroke: strokeColor,
-        strokeWidth: isFault || isSevere ? 4 : isOverload ? 3.5 : 3,
-        filter: isGlowing ? `drop-shadow(0 0 ${isFault || isSevere ? '8px rgba(239, 68, 68, 0.7)' : isOverload ? '6px rgba(245, 158, 11, 0.6)' : '5px rgba(91, 141, 239, 0.5)'})` : 'none'
+        strokeWidth: isFault || isSevere ? 6 : 5
       }
     },
     {
@@ -106,13 +114,15 @@ const buildMcbLabEdges = (loadCurrentA = 10, isFault = false, faultCurrentA = 12
       source: 'mcb-1',
       target: 'load-1',
       animated: isGlowing && !isTripped,
-      label: edgeLabel,
-      labelStyle: { fill: labelTextColor, fontWeight: 700, fontSize: 11, fontFamily: 'JetBrains Mono' },
-      labelBgStyle: { fill: '#080A0F', fillOpacity: 0.9, stroke: strokeColor, strokeWidth: 1, rx: 6, ry: 6 },
+      className: 'cu-conductor-edge',
+      label: loadEdgeLabel,
+      labelStyle: { fill: labelTextColor, fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
+      labelBgPadding: [8, 5],
+      labelBgBorderRadius: 6,
+      labelBgStyle: { fill: '#0D1322', stroke: strokeColor, strokeWidth: 1 },
       style: {
         stroke: strokeColor,
-        strokeWidth: isFault || isSevere ? 4 : isOverload ? 3.5 : 3,
-        filter: isGlowing ? `drop-shadow(0 0 ${isFault || isSevere ? '8px rgba(239, 68, 68, 0.7)' : isOverload ? '6px rgba(245, 158, 11, 0.6)' : '5px rgba(91, 141, 239, 0.5)'})` : 'none'
+        strokeWidth: isFault || isSevere ? 6 : 5
       }
     }
   ];
@@ -158,6 +168,7 @@ export const useMcbStore = create((set, get) => {
     elapsedTimeSec: 0,
     bimetalTempC: 30, // 25°C to 150°C
     totalI2t: 0,
+    timeLapseSpeed: 1, // 0.1 | 0.25 | 0.5 | 1
 
     // Live TCC marker point
     liveOperatingPoint: { i: defaultFaultCurrentA, t: 0.01 },
@@ -172,6 +183,7 @@ export const useMcbStore = create((set, get) => {
 
     // Setters
     setActiveRightTab: (tab) => set({ activeRightTab: tab }),
+    setTimeLapseSpeed: (speed) => set({ timeLapseSpeed: speed }),
 
     // React Flow handlers
     onNodesChange: (changes) => set((state) => ({
@@ -464,7 +476,8 @@ export const useMcbStore = create((set, get) => {
 
       activeMcbSimInterval = setInterval(() => {
         const elapsedRealMs = performance.now() - startTime;
-        const simTimeSec = (elapsedRealMs / 1000) * simSpeedMultiplier;
+        const speed = get().timeLapseSpeed || 1;
+        const simTimeSec = (elapsedRealMs / 1000) * simSpeedMultiplier * speed;
 
         const currentT = Math.max(0.01, +simTimeSec.toFixed(3));
         const currentTemp = 30 + (simTimeSec / Math.max(1, expectedTripSec)) * 95;

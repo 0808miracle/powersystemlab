@@ -7,22 +7,22 @@ import React from 'react';
 import { useRcdStore } from '../../store/useRcdStore.js';
 import WhyButton from '../ui/WhyButton.jsx';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
-import { 
-  RCD_TYPES, 
-  RCD_RATINGS_IN, 
-  RCD_SENSITIVITIES, 
-  FAULT_WAVEFORMS 
+import {
+  RCD_TYPES,
+  RCD_RATINGS_IN,
+  RCD_SENSITIVITIES,
+  FAULT_WAVEFORMS
 } from '../../core/rcd/rcdPhysics.js';
-import { 
-  Zap, 
-  ShieldAlert, 
-  RotateCcw, 
-  Activity, 
-  Sparkles, 
-  Sliders, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Layers, 
+import {
+  Zap,
+  ShieldAlert,
+  RotateCcw,
+  Activity,
+  Sparkles,
+  Sliders,
+  AlertTriangle,
+  CheckCircle2,
+  Layers,
   Info,
   Flame,
   Radio,
@@ -76,7 +76,7 @@ export default function RcdLeftPanel() {
 
   return (
     <div className="h-full bg-[#0E111A] border-r border-[#1E2538] flex flex-col justify-between overflow-y-auto p-4 space-y-4 select-none scrollbar-thin">
-      
+
       {/* 1. TOP HEADER & RCD TYPE BADGE */}
       <div className="space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-[#1E2538]">
@@ -124,11 +124,10 @@ export default function RcdLeftPanel() {
                   key={typeKey}
                   type="button"
                   onClick={() => setRcdType(typeKey)}
-                  className={`min-h-12 p-2 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${
-                    isSelected
-                      ? 'bg-linear-to-b from-[#1C2538] to-[#141C2C] border-emerald-400 text-emerald-300 font-bold shadow-lg ring-1 ring-emerald-500/50'
-                      : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-300'
-                  }`}
+                  className={`min-h-12 p-2 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${isSelected
+                    ? 'bg-linear-to-b from-[#1C2538] to-[#141C2C] border-emerald-400 text-emerald-300 font-bold shadow-lg ring-1 ring-emerald-500/50'
+                    : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-300'
+                    }`}
                 >
                   <span className="text-xs font-black">Type {item.id}</span>
                   <span className="text-[10px] opacity-80">{item.symbol}</span>
@@ -162,11 +161,10 @@ export default function RcdLeftPanel() {
                     key={rating}
                     type="button"
                     onClick={() => setRatingIn(rating)}
-                    className={`min-h-11 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer border ${
-                      isSelected
-                        ? 'bg-blue-600/30 border-blue-400 text-blue-200 ring-1 ring-blue-500/40'
-                        : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
-                    }`}
+                    className={`min-h-11 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer border ${isSelected
+                      ? 'bg-blue-600/30 border-blue-400 text-blue-200 ring-1 ring-blue-500/40'
+                      : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
+                      }`}
                   >
                     {rating} A
                   </button>
@@ -196,11 +194,10 @@ export default function RcdLeftPanel() {
                     key={s.valueMa}
                     type="button"
                     onClick={() => setSensitivityMa(s.valueMa)}
-                    className={`min-h-12.5 p-1.5 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${
-                      isSelected
-                        ? 'bg-linear-to-b from-emerald-950/90 to-teal-950/80 border-emerald-400 text-emerald-300 font-bold shadow-md ring-1 ring-emerald-400/40'
-                        : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
-                    }`}
+                    className={`min-h-12.5 p-1.5 rounded-xl font-mono text-center flex flex-col items-center justify-center transition-all cursor-pointer border ${isSelected
+                      ? 'bg-linear-to-b from-emerald-950/90 to-teal-950/80 border-emerald-400 text-emerald-300 font-bold shadow-md ring-1 ring-emerald-400/40'
+                      : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
+                      }`}
                   >
                     <span className="text-xs font-black">{s.label}</span>
                     <span className="text-[9px] opacity-75">{s.valueMa === 30 ? 'Shock â‰¤40ms' : s.valueMa === 100 ? 'Feeder' : 'Fire'}</span>
@@ -221,15 +218,14 @@ export default function RcdLeftPanel() {
                 <WhyButton topic="faultCurrent" />
               </label>
             </div>
-            
+
             {/* Live Value Bubble */}
-            <div className={`px-2.5 py-1 rounded-xl font-mono text-xs font-black border shadow-inner ${
-              leakageCurrentMa >= sensitivityMa
-                ? 'bg-red-950 text-red-300 border-red-500 animate-pulse'
-                : leakageCurrentMa > 0
+            <div className={`px-2.5 py-1 rounded-xl font-mono text-xs font-black border shadow-inner ${leakageCurrentMa >= sensitivityMa
+              ? 'bg-red-950 text-red-300 border-red-500 animate-pulse'
+              : leakageCurrentMa > 0
                 ? 'bg-amber-950 text-amber-300 border-amber-600'
                 : 'bg-[#121622] text-slate-400 border-[#1E2538]'
-            }`}>
+              }`}>
               {leakageCurrentMa} mA
             </div>
           </div>
@@ -272,13 +268,12 @@ export default function RcdLeftPanel() {
                     key={wfKey}
                     type="button"
                     onClick={() => setLeakageWaveform(wfKey)}
-                    className={`min-h-11 p-2 rounded-xl text-left flex flex-col justify-between transition-all cursor-pointer border ${
-                      isSelected
-                        ? isCompatible
-                          ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500/50 font-bold'
-                          : 'bg-red-950/80 border-red-500 text-red-200 ring-1 ring-red-500/50 font-bold'
-                        : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
-                    }`}
+                    className={`min-h-11 p-2 rounded-xl text-left flex flex-col justify-between transition-all cursor-pointer border ${isSelected
+                      ? isCompatible
+                        ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500/50 font-bold'
+                        : 'bg-red-950/80 border-red-500 text-red-200 ring-1 ring-red-500/50 font-bold'
+                      : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
+                      }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-mono font-bold truncate">{wf.label}</span>
@@ -300,11 +295,10 @@ export default function RcdLeftPanel() {
             type="button"
             onClick={() => injectLeakage()}
             disabled={isInjecting}
-            className={`w-full min-h-[54px] rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xl transition-all active:scale-95 ${
-              isInjecting
-                ? 'bg-amber-600 text-white animate-pulse'
-                : 'bg-linear-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
-            }`}
+            className={`w-full min-h-[54px] rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xl transition-all active:scale-95 ${isInjecting
+              ? 'bg-amber-600 text-white animate-pulse'
+              : 'bg-linear-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-600 text-white shadow-red-950/80 border border-red-400/50'
+              }`}
           >
             <Zap className="w-5 h-5 text-yellow-300 fill-yellow-300 animate-bounce" />
             <span>{isInjecting ? 'Injecting Current...' : 'INJECT LEAKAGE'}</span>
@@ -325,11 +319,10 @@ export default function RcdLeftPanel() {
             <button
               type="button"
               onClick={resetRcd}
-              className={`min-h-11 px-3 py-2 rounded-xl border font-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all ${
-                isTripped
-                  ? 'bg-emerald-600 hover:bg-emerald-500 border-emerald-400 text-white shadow-lg animate-pulse'
-                  : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
-              }`}
+              className={`min-h-11 px-3 py-2 rounded-xl border font-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all ${isTripped
+                ? 'bg-emerald-600 hover:bg-emerald-500 border-emerald-400 text-white shadow-lg animate-pulse'
+                : 'bg-[#121622] hover:bg-[#181D2C] border-[#1E2538] text-slate-400'
+                }`}
             >
               <RotateCcw className="w-4 h-4 text-emerald-300" />
               <span>RESET LEVER (I)</span>
@@ -347,36 +340,28 @@ export default function RcdLeftPanel() {
             <span className="text-[9px] font-mono text-slate-400">Click to inject</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5">
             {presets.map((item, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => loadPreset(item.preset)}
-                className="p-2.5 rounded-xl bg-[#121622] hover:bg-[#1b2234] border border-[#1E2538] hover:border-cyan-500/50 text-left transition-all cursor-pointer flex flex-col gap-0.5 group active:scale-95"
+                className="p-2 rounded-xl bg-[#121622] hover:bg-[#1b2234] border border-[#1E2538] hover:border-cyan-500/50 text-left transition-all cursor-pointer flex flex-col gap-0.5 group active:scale-95"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-100 group-hover:text-cyan-300 font-mono">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[11px] font-bold text-slate-100 group-hover:text-cyan-300 font-mono truncate">
                     {item.title}
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-cyan-400">
+                  <span className="text-[10px] font-mono font-bold text-cyan-400 shrink-0">
                     {item.preset.leakageCurrentMa}mA
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-400 line-clamp-1">{item.desc}</span>
+                <span className="text-[9.5px] text-slate-400 line-clamp-1">{item.desc}</span>
               </button>
             ))}
           </div>
         </div>
-
       </div>
-
-      {/* FOOTER INFO */}
-      <div className="pt-2 border-t border-[#1E2538] flex items-center justify-between text-[10px] font-mono text-slate-400">
-        <span>IEC 61008-1 / EN 61008</span>
-        <span className="text-emerald-400 font-bold">Touch-Safe Engine</span>
-      </div>
-      <LabCompactFooter />
     </div>
   );
 }

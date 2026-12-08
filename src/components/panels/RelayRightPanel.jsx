@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useRelayStore } from '../../store/useRelayStore.js';
 import { RELAY_CURVES } from '../../core/relay/relayPhysics.js';
 import RelayTccChart from '../charts/RelayTccChart.jsx';
@@ -84,59 +84,59 @@ export default function RelayRightPanel() {
         }
       ],
       engineeringNotes: [
-        `â€¢ IEC 60255-151 Formula: t = TMS Ã— [ ${currentCurve.alpha} / ( (I/Is)^${currentCurve.beta} - 1 ) + ${currentCurve.c || 0} ].`,
-        `â€¢ Total Fault Clearing Time: Relay Disconnection (${tripTimeSec ? tripTimeSec.toFixed(3) : 'â€”'}s) + Vacuum CB opening time (0.050s) = ${totalClearingTimeSec || 'â€”'}s.`,
-        `â€¢ CT Linearity Check: Fault current is ${ctMultiple}x CT primary rating (Linear limit: 20x). ${isCtSaturated ? 'CT SATURATION WARNING - Saturated core distorts secondary waveform.' : 'CT linear region verified.'}`
+        `• IEC 60255-151 Formula: t = TMS × [ ${currentCurve.alpha} / ( (I/Is)^${currentCurve.beta} - 1 ) + ${currentCurve.c || 0} ].`,
+        `• Total Fault Clearing Time: Relay Disconnection (${tripTimeSec ? tripTimeSec.toFixed(3) : 'â€”'}s) + Vacuum CB opening time (0.050s) = ${totalClearingTimeSec || 'â€”'}s.`,
+        `• CT Linearity Check: Fault current is ${ctMultiple}x CT primary rating (Linear limit: 20x). ${isCtSaturated ? 'CT SATURATION WARNING - Saturated core distorts secondary waveform.' : 'CT linear region verified.'}`
       ]
     };
   };
 
   // Curve equation string
   const getCurveEquation = () => {
-    if (curveId === 'SI') return `t = ${tms.toFixed(2)} Ã— [ 0.14 / ( PSM^0.02 - 1 ) ] + 0.03s`;
-    if (curveId === 'VI') return `t = ${tms.toFixed(2)} Ã— [ 13.5 / ( PSM^1.00 - 1 ) ] + 0.03s`;
-    if (curveId === 'EI') return `t = ${tms.toFixed(2)} Ã— [ 80.0 / ( PSM^2.00 - 1 ) ] + 0.03s`;
-    if (curveId === 'LTI') return `t = ${tms.toFixed(2)} Ã— [ 120.0 / ( PSM^1.00 - 1 ) ] + 0.03s`;
-    if (curveId === 'IEEE_MI') return `t = ${tms.toFixed(2)} Ã— [ 0.0515 / ( PSM^0.02 - 1 ) + 0.114 ] + 0.03s`;
-    if (curveId === 'IEEE_VI') return `t = ${tms.toFixed(2)} Ã— [ 19.61 / ( PSM^2.00 - 1 ) + 0.491 ] + 0.03s`;
-    if (curveId === 'IEEE_EI') return `t = ${tms.toFixed(2)} Ã— [ 28.2 / ( PSM^2.00 - 1 ) + 0.1217 ] + 0.03s`;
-    return `t = ${tms.toFixed(2)} Ã— [ k / ( PSM^Î± - 1 ) ] + 0.03s`;
+    if (curveId === 'SI') return `t = ${tms.toFixed(2)} × [ 0.14 / ( PSM^0.02 - 1 ) ] + 0.03s`;
+    if (curveId === 'VI') return `t = ${tms.toFixed(2)} × [ 13.5 / ( PSM^1.00 - 1 ) ] + 0.03s`;
+    if (curveId === 'EI') return `t = ${tms.toFixed(2)} × [ 80.0 / ( PSM^2.00 - 1 ) ] + 0.03s`;
+    if (curveId === 'LTI') return `t = ${tms.toFixed(2)} × [ 120.0 / ( PSM^1.00 - 1 ) ] + 0.03s`;
+    if (curveId === 'IEEE_MI') return `t = ${tms.toFixed(2)} × [ 0.0515 / ( PSM^0.02 - 1 ) + 0.114 ] + 0.03s`;
+    if (curveId === 'IEEE_VI') return `t = ${tms.toFixed(2)} × [ 19.61 / ( PSM^2.00 - 1 ) + 0.491 ] + 0.03s`;
+    if (curveId === 'IEEE_EI') return `t = ${tms.toFixed(2)} × [ 28.2 / ( PSM^2.00 - 1 ) + 0.1217 ] + 0.03s`;
+    return `t = ${tms.toFixed(2)} × [ k / ( PSM^α - 1 ) ] + 0.03s`;
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#12151E] border-l border-[#1E2538] overflow-hidden select-none">
-      {/* Top 4-Tab Switcher - 48px Height for Mobile Touch Targets */}
-      <div className="flex items-center border-b border-[#1E2538] bg-[#0c0f17] p-1.5 gap-1 shrink-0 overflow-x-auto">
+    <div className="flex flex-col h-full bg-[#090C14] border-l border-[#1E2538] overflow-hidden select-none">
+      {/* Top 4-Tab Switcher */}
+      <div className="flex items-center border-b border-[#1E2538] bg-[#060910] p-1.5 gap-1 shrink-0 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab('tcc')}
-          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-10 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'tcc'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <TrendingUp className="w-4 h-4 text-blue-400" />
+          <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
           <span>TCC Curve</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('waveform')}
-          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-10 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'waveform'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Activity className="w-4 h-4 text-emerald-400" />
+          <Activity className="w-3.5 h-3.5 text-emerald-400" />
           <span>Waveform</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('results')}
-          className={`flex-1 min-h-12 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+          className={`flex-1 min-h-10 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
             activeTab === 'results'
               ? 'bg-[#1E2538] text-white shadow-md border border-[#2B354F]'
               : 'text-slate-400 hover:text-slate-200'
@@ -234,7 +234,7 @@ export default function RelayRightPanel() {
                   <span>CT saturates - relay under-reaches</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-black/60 border border-red-500/40 text-xs font-mono text-red-200 leading-relaxed">
-                  Fault current <strong className="text-amber-300">{faultCurrentA}A</strong> exceeds <strong>20Ã— CT rating</strong> ({20 * ctPrimaryA}A for CT {ctRatioId}) &rarr; <span className="text-red-300 font-bold">{ctMultiple}Ã— In</span>.
+                  Fault current <strong className="text-amber-300">{faultCurrentA}A</strong> exceeds <strong>20× CT rating</strong> ({20 * ctPrimaryA}A for CT {ctRatioId}) &rarr; <span className="text-red-300 font-bold">{ctMultiple}× In</span>.
                 </div>
                 <p className="text-[11px] text-red-200/90 leading-relaxed">
                   <strong>Physics:</strong> Secondary current waveform severely clips due to core saturation, lowering the relay&apos;s calculated RMS current and delaying trip time.
@@ -247,7 +247,7 @@ export default function RelayRightPanel() {
                   CT Rating Check
                 </span>
                 <span className="text-emerald-400 font-bold">
-                  {ctMultiple}Ã— &le; 20Ã— CT Rating (Linear Operation)
+                  {ctMultiple}× &le; 20× CT Rating (Linear Operation)
                 </span>
               </div>
             )}
@@ -273,7 +273,7 @@ export default function RelayRightPanel() {
                 {/* 1. PSM */}
                 <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] flex flex-col justify-between">
                   <span className="text-[10px] text-slate-400 block font-bold">Plug Setting Multiplier</span>
-                  <span className="text-lg font-black text-amber-400 my-1">{psm.toFixed(2)} Ã—</span>
+                  <span className="text-lg font-black text-amber-400 my-1">{psm.toFixed(2)} ×</span>
                   <span className="text-[9px] text-slate-500">PSM = I_fault / Is</span>
                 </div>
 
@@ -281,14 +281,14 @@ export default function RelayRightPanel() {
                 <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] flex flex-col justify-between">
                   <span className="text-[10px] text-slate-400 block font-bold">Is Actual Primary</span>
                   <span className="text-lg font-black text-emerald-400 my-1">{pickupPrimaryA} A</span>
-                  <span className="text-[9px] text-slate-500">{pickupMultiplier.toFixed(2)} Ã— {ctPrimaryA}A CT</span>
+                  <span className="text-[9px] text-slate-500">{pickupMultiplier.toFixed(2)} × {ctPrimaryA}A CT</span>
                 </div>
 
                 {/* 3. Trip Time */}
                 <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] flex flex-col justify-between">
                   <span className="text-[10px] text-slate-400 block font-bold">Relay Trip Time</span>
                   <span className={`text-lg font-black my-1 ${tripTimeSec ? 'text-cyan-400' : 'text-slate-500'}`}>
-                    {tripTimeSec ? `${tripTimeSec.toFixed(3)} s` : 'âˆž (No Trip)'}
+                    {tripTimeSec ? `${tripTimeSec.toFixed(3)} s` : '∞ (No Trip)'}
                   </span>
                   <span className="text-[9px] text-slate-500">TDS = {tms.toFixed(2)}</span>
                 </div>
@@ -316,7 +316,7 @@ export default function RelayRightPanel() {
                   isCtSaturated
                     ? `The primary fault current (${faultCurrentA}A) is ${ctMultiple}x the CT primary rating (${ctPrimaryA}A), exceeding the 20x linear accuracy limit. The CT core saturates, severely clipping secondary AC waveform peaks and distorting RMS relay timing.`
                     : psm < 1.0
-                    ? `The primary current (${faultCurrentA}A) is below the relay pickup threshold Is (${pickupPrimaryA}A = ${pickupMultiplier.toFixed(2)}Ã— In). The induction disc / microprocessor timer remains restrained.`
+                    ? `The primary current (${faultCurrentA}A) is below the relay pickup threshold Is (${pickupPrimaryA}A = ${pickupMultiplier.toFixed(2)}× In). The induction disc / microprocessor timer remains restrained.`
                     : `The current exceeds pickup (PSM = ${psm.toFixed(2)}x > 1.0). Under the ${currentCurve.name} inverse equation, higher PSM spins the timing accumulator faster. Time Dial TMS (${tms.toFixed(2)}) scales the overall trip curve vertically.`
                 }
               />
@@ -339,7 +339,7 @@ export default function RelayRightPanel() {
                 <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <span className="text-[10px] text-slate-400 block">Secondary Pickup (Is_sec)</span>
                   <span className="text-sm font-bold text-cyan-400">{pickupSecA} A</span>
-                  <span className="text-[9px] text-slate-500 block">{pickupMultiplier.toFixed(2)} Ã— 5A CT Sec</span>
+                  <span className="text-[9px] text-slate-500 block">{pickupMultiplier.toFixed(2)} × 5A CT Sec</span>
                 </div>
 
                 {/* Secondary Fault Current */}
@@ -353,7 +353,7 @@ export default function RelayRightPanel() {
                 <div className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <span className="text-[10px] text-slate-400 block">Total Fault Clearing Time</span>
                   <span className="text-sm font-bold text-rose-400">
-                    {totalClearingTimeSec ? `${totalClearingTimeSec} s` : 'âˆž'}
+                    {totalClearingTimeSec ? `${totalClearingTimeSec} s` : '∞'}
                   </span>
                   <span className="text-[9px] text-slate-500 block">top + 50ms Breaker Time</span>
                 </div>
@@ -369,13 +369,13 @@ export default function RelayRightPanel() {
               </div>
             </div>
 
-            {/* Total Thermal Stress Let-Through IÂ²t */}
+            {/* Total Thermal Stress Let-Through I²t */}
             <div className="p-3.5 rounded-2xl bg-[#0a0d14] border border-[#1E2538] space-y-2 text-xs font-mono">
               <div className="text-slate-300 font-bold text-[11px]">System Interruption & Let-Through Energy</div>
               <div className="flex justify-between items-center py-1 border-b border-[#1e2538]">
-                <span className="text-slate-400">Thermal Joule Integral (IÂ²t):</span>
+                <span className="text-slate-400">Thermal Joule Integral (I²t):</span>
                 <span className="text-amber-400 font-bold">
-                  {totalI2t > 0 ? `${(totalI2t / 1e6).toFixed(2)} MAÂ²s` : '0 AÂ²s'}
+                  {totalI2t > 0 ? `${(totalI2t / 1e6).toFixed(2)} MA²s` : '0 A²s'}
                 </span>
               </div>
               <div className="flex justify-between items-center py-1">
@@ -479,7 +479,7 @@ export default function RelayRightPanel() {
                 IEC 60255-151 Curve Equations
               </div>
               <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] font-mono text-xs text-cyan-300">
-                t = TMS Ã— [ k / ( PSM^Î± - 1 ) ] + 0.03
+                t = TMS × [ k / ( PSM^α - 1 ) ] + 0.03
               </div>
               <ul className="text-[11px] text-slate-300 space-y-2 pl-4 list-disc marker:text-cyan-400">
                 <li>
@@ -501,10 +501,10 @@ export default function RelayRightPanel() {
             <div className="p-4 rounded-2xl bg-[#0a0d14] border border-[#1E2538] space-y-2">
               <div className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
                 <AlertTriangle className="w-4 h-4 text-amber-400" />
-                CT Saturation & Relay Under-Reaching (&gt; 20Ã— CT Rating)
+                CT Saturation & Relay Under-Reaching (&gt; 20× CT Rating)
               </div>
               <p className="text-[11px] text-slate-300 leading-relaxed">
-                When fault currents exceed 20Ã— the CT rating, magnetic core saturation occurs. Secondary output current clips, resulting in lower apparent RMS current measured by the relay. Consequently, the relay trips slower than designed, causing the protection to <strong>under-reach</strong>.
+                When fault currents exceed 20× the CT rating, magnetic core saturation occurs. Secondary output current clips, resulting in lower apparent RMS current measured by the relay. Consequently, the relay trips slower than designed, causing the protection to <strong>under-reach</strong>.
               </p>
             </div>
           </div>

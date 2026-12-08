@@ -262,3 +262,35 @@ export function getAutoCoordinatedSettings(currentBranchMcb = { ratingA: 16, cur
     reason: `Configured MCB ${optimalMcbCurve}${mcbRating} -> MCCB ${optimalMccbRating}A (tsd=0.25s) -> Main Fuse ${optimalFuseRating}A gG (Ratio ${+(optimalFuseRating/optimalMccbRating).toFixed(1)}:1 > 1.6, CTI > 0.35s).`
   };
 }
+
+/**
+ * IEC 60947-2 Annex A Sub-Cycle Energy Selectivity Check
+ * Downstream total clearing I²t must be strictly less than upstream pre-arcing I²t.
+ */
+export function evaluateEnergySelectivity(i2tDownstreamTotal, i2tUpstreamPreArc) {
+  const down = Number(i2tDownstreamTotal) || 0;
+  const up = Number(i2tUpstreamPreArc) || 0;
+  const isEnergySelective = up > 0 && down < up;
+  const marginPct = up > 0 ? +(((up - down) / up) * 100).toFixed(1) : 0;
+  return {
+    isEnergySelective,
+    marginPct,
+    status: isEnergySelective ? `PASS (${marginPct}% I²t margin)` : 'FAIL (Energy Overlap)'
+  };
+}
+
+/**
+ * IEC 60947-2 Backup / Cascading Protection Check
+ */
+export function evaluateBackupCascading(faultkA, downstreamIcuKa, upstreamBackupIcuKa) {
+  const f = Number(faultkA) || 0;
+  const dIcu = Number(downstreamIcuKa) || 6;
+  const uIcu = Number(upstreamBackupIcuKa) || 50;
+  const needsBackup = f > dIcu;
+  const isBackedUp = f <= uIcu;
+  return {
+    needsBackup,
+    isBackedUp,
+    status: !needsBackup ? 'Standalone Icu OK' : isBackedUp ? 'Cascaded Backup OK' : 'FAIL: Exceeds Upstream Icu'
+  };
+}

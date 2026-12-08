@@ -279,3 +279,42 @@ export function getMcbComparisonMatrix(I, In) {
     };
   });
 }
+
+/**
+ * IEC 60898-1 Ambient Temperature Derating (Reference calibration = 30°C)
+ * Typical thermal bimetal derating ~0.55% per °C above 30°C, +0.4% below 30°C.
+ */
+export function getAmbientDeratedIn(In, ambientTempC = 30) {
+  const delta = Number(ambientTempC) - 30;
+  const factor = delta >= 0
+    ? Math.max(0.70, 1 - 0.0055 * delta)
+    : Math.min(1.12, 1 - 0.004 * delta);
+  return +(In * factor).toFixed(2);
+}
+
+/**
+ * IEC 60898-1 Energy Limiting Class 3 maximum permissible I²t (A²s) for B/C curves
+ */
+export function getMcbClass3I2tLimit(In, icukA = 6) {
+  const table6kA = { 6: 29000, 10: 36000, 16: 45000, 32: 65000, 63: 110000 };
+  const table10kA = { 6: 35000, 10: 44000, 16: 55000, 32: 85000, 63: 150000 };
+  const tbl = Number(icukA) >= 10 ? table10kA : table6kA;
+  return tbl[Number(In)] || Math.round(2800 * Number(In));
+}
+
+/**
+ * Generates IEC 60898-1 upper & lower tolerance envelope bands for TCC shading
+ */
+export function getMcbToleranceBandPoints(In, curve = 'C') {
+  const base = getMcbCurvePoints(In, curve);
+  const curveData = MCB_CURVES.find(c => c.id === curve) || MCB_CURVES[1];
+  const minBand = base.map((p) => ({
+    I: +(p.zone === 'MAGNETIC' ? Math.max(p.I * 0.92, curveData.magneticThreshold * In) : p.I * 0.92).toFixed(1),
+    t: +(p.zone === 'MAGNETIC' ? 0.005 : Math.max(0.012, p.t * 0.72)).toFixed(3)
+  }));
+  const maxBand = base.map((p) => ({
+    I: +(p.zone === 'MAGNETIC' ? Math.max(p.I, curveData.magneticMax * In) : p.I * 1.08).toFixed(1),
+    t: +(p.zone === 'MAGNETIC' ? 0.02 : p.t * 1.35).toFixed(3)
+  }));
+  return { minBand, maxBand };
+}

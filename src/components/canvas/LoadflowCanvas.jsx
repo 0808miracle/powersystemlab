@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLoadflowStore } from '../../store/useLoadflowStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 import { solve2BusLoadFlow, solve3BusLoadFlow } from '../../core/loadflow/loadflowPhysics.js';
 import { 
   Zap, 
@@ -137,21 +138,26 @@ export default function LoadflowCanvas() {
   const v1Style = getBusVoltageStyle(result.V1);
   const v2Style = getBusVoltageStyle(result.V2);
   const v3Style = busCount === 3 && result.V3 !== undefined ? getBusVoltageStyle(result.V3) : null;
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   // Arrow marker offset generator for continuous flow
   const arrowPositions = [0.15, 0.32, 0.50, 0.68, 0.85];
 
   return (
-    <div className="w-full h-full bg-[#080B11] relative overflow-hidden flex flex-col justify-between select-none">
+    <div className={`w-full h-full relative overflow-hidden flex flex-col justify-between select-none ${
+      isLight
+        ? 'bg-slate-50'
+        : 'bg-[radial-gradient(ellipse_at_center,_#0E172A_0%,_#070B13_72%,_#05070C_100%)]'
+    }`}>
       
-      {/* Engineering Substation Background Grid */}
+      {/* CAD Engineering Substation Grid */}
       <div 
-        className="absolute inset-0 opacity-[0.06] pointer-events-none" 
+        className="absolute inset-0 pointer-events-none" 
         style={{
-          backgroundImage: `
-            linear-gradient(to right, #4F46E5 1px, transparent 1px),
-            linear-gradient(to bottom, #4F46E5 1px, transparent 1px)
-          `,
+          backgroundImage: isLight
+            ? 'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)'
+            : 'linear-gradient(to right, rgba(56,189,248,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.07) 1px, transparent 1px)',
           backgroundSize: '32px 32px'
         }}
       />

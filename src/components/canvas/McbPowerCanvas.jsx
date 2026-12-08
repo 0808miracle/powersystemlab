@@ -13,65 +13,93 @@ import { Zap, RotateCcw, Activity, Server } from 'lucide-react';
 import McbNode from './McbNode.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useMcbStore } from '../../store/useMcbStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 
 function McbSourceNode({ data, isConnectable }) {
   const systemVoltageV = useMcbStore((s) => s.systemVoltageV);
 
   return (
-    <div className="px-4 py-3 rounded-xl border border-[#1E2538] bg-[#12151E] hover:border-[#5B8DEF]/60 min-w-[170px] shadow-lg">
-      <div className="flex items-center gap-2 mb-2">
-        <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400">
-          <Server className="w-4 h-4" />
-        </div>
+    <div className="px-4 py-3 rounded-2xl border border-[#24304A] bg-linear-to-b from-[#151A28] to-[#0E121D] hover:border-[#5B8DEF]/70 min-w-[245px] shadow-2xl">
+      <div className="flex items-center justify-between gap-2 mb-2">
         <div>
-          <div className="text-xs font-bold text-slate-200">AC Supply</div>
-          <div className="text-[10px] text-slate-400">Distribution Substation</div>
+          <div className="text-sm font-bold text-slate-100 tracking-tight">Distribution Incomer</div>
+          <div className="text-[11px] font-mono text-slate-400">IEC 60617 • {systemVoltageV === 400 ? '3-Ph 400V' : '1-Ph 230V'}</div>
         </div>
+        <span className="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-500/30 text-[11px] font-mono font-bold text-blue-300">
+          50 Hz
+        </span>
       </div>
-      <div className="flex justify-between items-center text-xs font-mono bg-[#0a0d14] p-2 rounded border border-[#1e2538]">
-        <span className="text-slate-400">{systemVoltageV} V</span>
-        <span className="text-blue-400 font-semibold">50 Hz</span>
+
+      <div className="my-2 p-2 rounded-xl bg-[#070A11] border border-[#1E273B] shadow-inner">
+        <svg viewBox="0 0 220 72" className="w-full h-18 select-none" fill="none">
+          <rect x="4" y="4" width="212" height="64" rx="6" fill="#0B101B" stroke="#1E293B" strokeWidth="1" />
+          <circle cx="36" cy="34" r="16" fill="#0F172A" stroke="#38BDF8" strokeWidth="2.2" />
+          <path d="M 26 34 C 30 27, 33 27, 36 34 C 39 41, 42 41, 46 34" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <line x1="52" y1="34" x2="80" y2="34" stroke="#60A5FA" strokeWidth="2.2" />
+          <circle cx="94" cy="34" r="13" stroke="#60A5FA" strokeWidth="2" fill="#0B1324" />
+          <circle cx="122" cy="34" r="13" stroke="#F59E0B" strokeWidth="2" fill="#171209" />
+          <line x1="122" y1="47" x2="122" y2="56" stroke="#10B981" strokeWidth="1.5" />
+          <line x1="115" y1="56" x2="129" y2="56" stroke="#10B981" strokeWidth="1.5" />
+          <line x1="118" y1="59.5" x2="126" y2="59.5" stroke="#10B981" strokeWidth="1.3" />
+          <line x1="135" y1="34" x2="192" y2="34" stroke="#F59E0B" strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="188" y="25" width="20" height="18" rx="3" fill="#D97706" stroke="#FBBF24" strokeWidth="1" />
+        </svg>
       </div>
-      <Handle type="source" position={Position.Right} isConnectable={isConnectable} className="w-3 h-3 bg-[#5B8DEF] border-2 border-[#080A0F]" />
+
+      <div className="flex justify-between items-center text-sm font-mono bg-[#070A11] px-3 py-1.5 rounded-lg border border-[#1E273B]">
+        <span className="text-slate-200 font-bold">{systemVoltageV} V RMS</span>
+        <span className="text-emerald-400 font-bold">TN-S Earth</span>
+      </div>
+      <Handle type="source" position={Position.Right} isConnectable={isConnectable} className="w-3.5 h-3.5 bg-[#F59E0B] border-2 border-[#080A0F]" />
     </div>
   );
 }
 
 function McbLoadNode({ data, isConnectable }) {
   const loadCurrentA = useMcbStore((s) => s.loadCurrentA);
-  const triggerFault = useMcbStore((s) => s.triggerFault);
+  const systemVoltageV = useMcbStore((s) => s.systemVoltageV);
   const mcbState = useMcbStore((s) => s.mcbState);
 
   const isDeEnergized = mcbState === 'TRIPPED';
 
   return (
-    <div className={`px-4 py-3 rounded-xl border transition-all min-w-[170px] shadow-lg ${
-      isDeEnergized ? 'border-slate-800 bg-[#0d0f15] opacity-60' : 'border-[#1E2538] bg-[#12151E]'
-    }`}>
-      <Handle type="target" position={Position.Left} isConnectable={isConnectable} className="w-3 h-3 bg-[#5B8DEF] border-2 border-[#080A0F]" />
-      
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-1.5">
-          <Activity className={`w-4 h-4 ${isDeEnergized ? 'text-slate-500' : 'text-blue-400'}`} />
-          <span className="text-xs font-bold text-slate-200">{data.label || 'Feeder Load'}</span>
-        </div>
-        <span className="text-[10px] font-mono text-slate-400">230V</span>
-      </div>
+    <div className={`px-4 py-3 rounded-2xl border transition-all min-w-[245px] shadow-2xl ${isDeEnergized ? 'border-slate-800 bg-[#0d0f15] opacity-75' : 'border-[#24304A] bg-linear-to-b from-[#151A28] to-[#0E121D]'
+      }`}>
+      <Handle type="target" position={Position.Left} isConnectable={isConnectable} className="w-3.5 h-3.5 bg-[#3B82F6] border-2 border-[#080A0F]" />
 
-      <div className="flex justify-between items-center text-xs font-mono bg-[#0a0d14] p-1.5 rounded mb-2 border border-[#1e2538]">
-        <span className="text-slate-400">Current:</span>
-        <span className={isDeEnergized ? 'text-slate-500' : 'text-emerald-400'}>
-          {isDeEnergized ? '0.0 A' : `${loadCurrentA} A`}
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <div>
+          <div className="text-sm font-bold text-slate-100 tracking-tight">{data.label || 'Feeder Load'}</div>
+          <div className="text-[11px] font-mono text-slate-400">IEC 60617 • {systemVoltageV}V Branch</div>
+        </div>
+        <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${isDeEnergized ? 'bg-slate-900 text-slate-400 border-slate-700' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          }`}>
+          {isDeEnergized ? '0V OFF' : 'LIVE'}
         </span>
       </div>
 
-      <button
-        type="button"
-        onClick={triggerFault}
-        className="w-full py-1.5 px-2 bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-medium rounded border border-red-800/40 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all min-h-9.5"
-      >
-        <Zap className="w-3.5 h-3.5 text-red-400" /> Apply Feeder Fault
-      </button>
+      <div className="my-2 p-2 rounded-xl bg-[#070A11] border border-[#1E273B] shadow-inner">
+        <svg viewBox="0 0 220 72" className="w-full h-18 select-none" fill="none">
+          <rect x="4" y="4" width="212" height="64" rx="6" fill="#0B101B" stroke="#1E293B" strokeWidth="1" />
+          <rect x="12" y="25" width="20" height="18" rx="3" fill={isDeEnergized ? '#334155' : '#D97706'} stroke={isDeEnergized ? '#475569' : '#FBBF24'} strokeWidth="1" />
+          <line x1="32" y1="34" x2="72" y2="34" stroke={isDeEnergized ? '#475569' : '#3B82F6'} strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="72" y="14" width="76" height="40" rx="7" fill="#0F172A" stroke={isDeEnergized ? '#334155' : '#3B82F6'} strokeWidth="2" />
+          <circle cx="110" cy="34" r="13" fill="#090D16" stroke={isDeEnergized ? '#475569' : '#38BDF8'} strokeWidth="2" />
+          <text x="110" y="38" textAnchor="middle" fill={isDeEnergized ? '#64748B' : '#38BDF8'} fontSize="10" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">Z_L</text>
+          <line x1="148" y1="34" x2="174" y2="34" stroke="#10B981" strokeWidth="1.6" />
+          <line x1="174" y1="34" x2="174" y2="52" stroke="#10B981" strokeWidth="1.6" />
+          <line x1="167" y1="52" x2="181" y2="52" stroke="#10B981" strokeWidth="1.5" />
+          <line x1="170" y1="55.5" x2="178" y2="55.5" stroke="#10B981" strokeWidth="1.3" />
+          <circle cx="198" cy="34" r="5" fill={isDeEnergized ? '#1E293B' : '#10B981'} />
+        </svg>
+      </div>
+
+      <div className="flex justify-between items-center text-sm font-mono bg-[#070A11] px-3 py-1.5 rounded-lg border border-[#1E273B]">
+        <span className="text-slate-400">Load I:</span>
+        <span className={isDeEnergized ? 'text-slate-500 font-bold' : 'text-emerald-400 font-bold'}>
+          {isDeEnergized ? '0.0 A (Isolated)' : `${loadCurrentA} A RMS`}
+        </span>
+      </div>
     </div>
   );
 }
@@ -95,6 +123,10 @@ function McbPowerCanvasInner() {
   const curve = useMcbStore((s) => s.curve);
   const ratingA = useMcbStore((s) => s.ratingA);
   const icukA = useMcbStore((s) => s.icukA);
+  const timeLapseSpeed = useMcbStore((s) => s.timeLapseSpeed ?? 1);
+  const setTimeLapseSpeed = useMcbStore((s) => s.setTimeLapseSpeed);
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   const { fitView } = useReactFlow();
   const lastTapRef = useRef(0);
@@ -104,15 +136,15 @@ function McbPowerCanvasInner() {
   const handleCanvasTouchEnd = () => {
     const now = Date.now();
     if (now - lastTapRef.current < 300) {
-      fitView({ duration: 350, padding: 0.25 });
+      fitView({ duration: 350, padding: 0.12 });
     }
     lastTapRef.current = now;
   };
 
   return (
-    <div 
+    <div
       onTouchEnd={handleCanvasTouchEnd}
-      className="relative w-full h-full bg-[#080A0F] overflow-hidden select-none overscroll-contain touch-none"
+      className="relative w-full h-full bg-transparent overflow-hidden select-none overscroll-contain touch-none"
     >
       {/* Top Floating SLD Overlay Bar */}
       <div className="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
@@ -121,7 +153,7 @@ function McbPowerCanvasInner() {
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="text-[11px] font-semibold text-slate-400">MCB:</span>
             <span className="text-xs font-mono font-bold text-blue-400">
-              IEC 60898 ({curve}{ratingA} â€¢ {icukA}kA)
+              IEC 60898 ({curve}{ratingA} • {icukA}kA)
             </span>
           </div>
 
@@ -141,8 +173,25 @@ function McbPowerCanvasInner() {
           )}
         </div>
 
-        {/* Quick Action Buttons */}
+        {/* Quick Action Buttons + Slow-Motion Controls */}
         <div className="hidden sm:flex items-center gap-2 pointer-events-auto">
+          <div className="flex items-center gap-0.5 bg-[#12151E]/95 p-1 rounded-xl border border-[#1E2538] shadow-lg font-mono text-[11px]" title="Slow-Motion Speed">
+            <span className="text-slate-400 px-1.5 font-semibold">Speed:</span>
+            {[0.1, 0.25, 0.5, 1].map((spd) => (
+              <button
+                key={spd}
+                type="button"
+                onClick={() => setTimeLapseSpeed(spd)}
+                className={`px-2 py-1 rounded-lg font-bold cursor-pointer transition-all ${timeLapseSpeed === spd
+                  ? 'bg-cyan-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                  }`}
+              >
+                {spd}×
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={resetMcb}
@@ -157,11 +206,10 @@ function McbPowerCanvasInner() {
             type="button"
             onClick={triggerFault}
             disabled={isFaultActive || isTripped}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-10 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
-              isTripped
-                ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-                : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
-            }`}
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-10 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${isTripped
+              ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+              : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
+              }`}
           >
             <Zap className="w-3.5 h-3.5 text-yellow-300" />
             <span>{isFaultActive ? 'Testing...' : 'Inject Fault'}</span>
@@ -177,7 +225,7 @@ function McbPowerCanvasInner() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         fitView
-        fitViewOptions={{ padding: 0.25 }}
+        fitViewOptions={{ padding: 0.1 }}
         minZoom={0.25}
         maxZoom={2.5}
         panOnScroll={false}
@@ -187,16 +235,16 @@ function McbPowerCanvasInner() {
         preventScrolling={true}
         proOptions={{ hideAttribution: true }}
       >
-        <Background 
-          variant={BackgroundVariant.Dots} 
-          gap={24} 
-          size={1.5} 
-          color="#1e2538" 
+        <Background
+          variant={BackgroundVariant.Lines}
+          gap={32}
+          lineWidth={1}
+          color={isLight ? 'rgba(148, 163, 184, 0.25)' : 'rgba(56, 189, 248, 0.07)'}
         />
-        <MiniMap 
+        <MiniMap
           nodeStrokeWidth={3}
-          nodeColor="#1e2538"
-          maskColor="rgba(8, 10, 15, 0.75)"
+          nodeColor={isLight ? '#cbd5e1' : '#1e2538'}
+          maskColor={isLight ? 'rgba(241, 245, 249, 0.78)' : 'rgba(8, 10, 15, 0.75)'}
           position="bottom-left"
           className="hidden lg:block m-4 !w-36 !h-24"
         />
