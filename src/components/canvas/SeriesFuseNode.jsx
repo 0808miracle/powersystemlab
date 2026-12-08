@@ -34,7 +34,7 @@ export default function SeriesFuseNode({ data, isConnectable }) {
         type="target" 
         position={Position.Left} 
         isConnectable={isConnectable} 
-        className="w-3 h-3 bg-[#10B981] border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
 
       <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -42,12 +42,12 @@ export default function SeriesFuseNode({ data, isConnectable }) {
           <div className={`w-2.5 h-2.5 rounded-full ${
             isBlown ? 'bg-red-400' : isSimulating ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'
           }`} />
-          <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
+          <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
             MAIN FUSE (NH)
           </span>
         </div>
 
-        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-bold">
+        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-bold">
           {mainFuse.ratingA}A {mainFuse.type}
         </span>
       </div>
@@ -60,7 +60,7 @@ export default function SeriesFuseNode({ data, isConnectable }) {
           {!isBlown && <line x1="9" y1="8" x2="27" y2="8" />}
         </svg>
         <span>IEC 60269-2</span>
-        <span className={`text-[10px] font-mono font-bold ${
+        <span className={`text-xs font-mono font-bold ${
           isBlown ? 'text-red-400' : 'text-slate-400'
         }`}>
           {isBlown ? 'BLOWN' : 'CLOSED'}
@@ -68,7 +68,7 @@ export default function SeriesFuseNode({ data, isConnectable }) {
       </div>
 
       {/* Trip speed if calculated */}
-      <div className="flex items-center justify-between text-[10px] font-mono pt-1.5 border-t border-[#1E2538]">
+      <div className="flex items-center justify-between text-xs font-mono pt-1.5 border-t border-[#1E2538]">
         <span className="text-slate-400">Pre-Arc Time:</span>
         <span className={`font-bold ${isFinite(fuseEval?.tripTimeSec) ? 'text-emerald-300' : 'text-slate-500'}`}>
           {isFinite(fuseEval?.tripTimeSec) ? `${fuseEval.tripTimeSec.toFixed(3)}s` : '∞ (Hold)'}
@@ -79,7 +79,7 @@ export default function SeriesFuseNode({ data, isConnectable }) {
         type="source" 
         position={Position.Right} 
         isConnectable={isConnectable} 
-        className="w-3 h-3 bg-[#10B981] border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
     </div>
   );

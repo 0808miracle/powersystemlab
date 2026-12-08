@@ -144,11 +144,11 @@ export default function MotorCanvas() {
               <span className="font-extrabold text-sm sm:text-base text-white">
                 3-Phase Motor ({motorKw} kW)
               </span>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800">
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800">
                 {startMethod === 'dol' ? 'DOL (Direct On Line)' : startMethod === 'star_delta' ? 'Star-Delta (Y-Δ)' : startMethod === 'soft_starter' ? 'Soft Starter (SCR)' : 'VFD / Inverter'}
               </span>
               {/* Slow Motion Speed Selector */}
-              <div className="hidden sm:flex items-center gap-0.5 bg-[#12151E] p-0.5 rounded-lg border border-[#1E2538] font-mono text-[10px]">
+              <div className="hidden sm:flex items-center gap-0.5 bg-[#12151E] p-0.5 rounded-lg border border-[#1E2538] font-mono text-xs">
                 {[0.1, 0.25, 0.5, 1].map((spd) => (
                   <button
                     key={spd}
@@ -163,7 +163,7 @@ export default function MotorCanvas() {
                 ))}
               </div>
             </div>
-            <p className="text-[11px] text-slate-400 font-mono">
+            <p className="text-xs text-slate-400 font-mono">
               Un = 400V • In = <strong className="text-amber-300">{motor.fullLoadCurrentA} A</strong> • Ns = 1500 RPM • Stage: <strong className="text-white">{currentStage}</strong>
             </p>
           </div>
@@ -179,7 +179,7 @@ export default function MotorCanvas() {
               ? 'bg-amber-950/80 border-amber-700 text-amber-300 shadow-md'
               : 'bg-emerald-950/80 border-emerald-700 text-emerald-300'
           }`}>
-            <div className="text-[9px] uppercase tracking-wider text-slate-400">Current Multiplier</div>
+            <div className="text-xs uppercase tracking-wider text-slate-400">Current Multiplier</div>
             <div className="text-base sm:text-lg font-black leading-tight">
               {currentMultiple.toFixed(2)}x In
             </div>
@@ -187,7 +187,7 @@ export default function MotorCanvas() {
 
           {/* Grid Voltage Dip */}
           <div className="hidden sm:block px-3 py-1.5 rounded-xl bg-[#121622] border border-[#20293D] font-mono text-center">
-            <div className="text-[9px] uppercase tracking-wider text-slate-400">Line ΔV Dip</div>
+            <div className="text-xs uppercase tracking-wider text-slate-400">Line ΔV Dip</div>
             <div className="text-sm font-extrabold text-cyan-300">
               ~{approximateVoltageDipPercent}%
             </div>
@@ -215,7 +215,7 @@ export default function MotorCanvas() {
                 <div className="w-12 h-1.5 bg-rose-500 rounded-full" title="L3 Phase" />
               </div>
               <div>
-                <div className="text-[10px] text-slate-400 font-bold">400V 50Hz Grid Bus</div>
+                <div className="text-xs text-slate-400 font-bold">400V 50Hz Grid Bus</div>
                 <div className="text-xs font-black text-amber-300">V_line = 400 V</div>
               </div>
             </div>
@@ -233,11 +233,11 @@ export default function MotorCanvas() {
                     {result.selectedCurve?.name || `${mcbCurve}-Curve`} ({result.breakerA}A)
                   </span>
                   {result.willMcbTripOnStart ? (
-                    <span className="text-[9px] px-1.5 py-0.2 bg-red-600 text-white font-bold rounded animate-pulse">
+                    <span className="text-xs px-1.5 py-0.2 bg-red-600 text-white font-bold rounded animate-pulse">
                       TRIP: YES
                     </span>
                   ) : (
-                    <span className="text-[9px] px-1.5 py-0.2 bg-emerald-700 text-white font-bold rounded">
+                    <span className="text-xs px-1.5 py-0.2 bg-emerald-700 text-white font-bold rounded">
                       HOLDS
                     </span>
                   )}
@@ -292,7 +292,7 @@ export default function MotorCanvas() {
                 </div>
 
                 {/* Cable Info Badge */}
-                <div className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] flex items-center gap-1.5 border transition-all ${
+                <div className={`px-2.5 py-0.5 rounded-full font-mono text-xs flex items-center gap-1.5 border transition-all ${
                   isCableOverloaded 
                     ? 'bg-red-950 text-red-300 border-red-700 shadow-md animate-pulse' 
                     : 'bg-[#101420] text-slate-400 border-[#232C42]'
@@ -313,11 +313,11 @@ export default function MotorCanvas() {
             {/* 3A. STARTER TOPOLOGY MODULE */}
             <div className="p-3 rounded-2xl bg-[#0F131D] border border-[#20293D] font-mono flex flex-col justify-between h-[180px] shadow-lg">
               <div className="flex items-center justify-between border-b border-[#1E2538] pb-1.5">
-                <span className="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-cyan-400" />
                   <span>Starter Enclosure</span>
                 </span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 uppercase font-bold">
+                <span className="text-xs px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 uppercase font-bold">
                   {startMethod}
                 </span>
               </div>
@@ -329,7 +329,7 @@ export default function MotorCanvas() {
                     <div className="p-2 rounded-xl bg-amber-950/60 border border-amber-700 text-amber-300 text-xs font-bold">
                       [KM1 Main Contactor: CLOSED]
                     </div>
-                    <p className="text-[10px] text-slate-400">100% Line Voltage applied directly</p>
+                    <p className="text-xs text-slate-400">100% Line Voltage applied directly</p>
                   </div>
                 ) : startMethod === 'star_delta' ? (
                   <div className="space-y-1">
@@ -342,23 +342,23 @@ export default function MotorCanvas() {
                         KM3 (Delta Δ)
                       </span>
                     </div>
-                    <p className="text-[10px] text-slate-400">
+                    <p className="text-xs text-slate-400">
                       {currentStage.includes('Star') ? 'Step 1: Star 58% voltage' : currentStage.includes('Delta') ? 'Step 2: Delta 100% full run' : 'Transition Timer (4.0s)'}
                     </p>
                   </div>
                 ) : startMethod === 'soft_starter' ? (
                   <div className="space-y-1">
-                    <div className="p-1.5 rounded-xl bg-emerald-950/70 border border-emerald-700 text-emerald-300 text-[11px] font-bold">
+                    <div className="p-1.5 rounded-xl bg-emerald-950/70 border border-emerald-700 text-emerald-300 text-xs font-bold">
                       ⚡ 6x SCR Thyristor Ramp (40%→100%)
                     </div>
-                    <p className="text-[10px] text-slate-400">Phase angle firing Î± control</p>
+                    <p className="text-xs text-slate-400">Phase angle firing Î± control</p>
                   </div>
                 ) : (
                   <div className="space-y-1">
-                    <div className="p-1.5 rounded-xl bg-purple-950/70 border border-purple-700 text-purple-300 text-[11px] font-bold">
+                    <div className="p-1.5 rounded-xl bg-purple-950/70 border border-purple-700 text-purple-300 text-xs font-bold">
                       ⚡ IGBT PWM Inverter (V/f Const)
                     </div>
-                    <p className="text-[10px] text-slate-400">Frequency 0Hz → 50Hz linear ramp</p>
+                    <p className="text-xs text-slate-400">Frequency 0Hz → 50Hz linear ramp</p>
                   </div>
                 )}
               </div>
@@ -375,7 +375,7 @@ export default function MotorCanvas() {
             <div className="p-3 rounded-2xl bg-[#0B0E17] border-2 border-[#222B3F] font-mono flex flex-col items-center justify-between h-[190px] shadow-2xl relative">
               
               {/* Meter Header */}
-              <div className="w-full flex justify-between items-center text-[10px] text-slate-400">
+              <div className="w-full flex justify-between items-center text-xs text-slate-400">
                 <span className="font-bold text-slate-300 flex items-center gap-1">
                   <Gauge className="w-3.5 h-3.5 text-amber-400" />
                   <span>Amperemeter</span>
@@ -458,7 +458,7 @@ export default function MotorCanvas() {
                 }`}>
                   {currentMultiple.toFixed(2)}x In
                 </strong>
-                <span className="text-[10px] text-slate-400 ml-1">
+                <span className="text-xs text-slate-400 ml-1">
                   ({startMethod === 'dol' ? '6-8x DOL' : startMethod === 'star_delta' ? '2-3x Y-Δ' : 'Controlled'})
                 </span>
               </div>
@@ -468,7 +468,7 @@ export default function MotorCanvas() {
             {/* 3C. MOTOR SYMBOL & ROTATING ROTOR */}
             <div className="p-3 rounded-2xl bg-[#0F131D] border border-[#20293D] font-mono flex flex-col items-center justify-between h-[180px] shadow-lg relative overflow-hidden">
               
-              <div className="w-full flex justify-between items-center text-[10px] text-slate-400 border-b border-[#1E2538] pb-1">
+              <div className="w-full flex justify-between items-center text-xs text-slate-400 border-b border-[#1E2538] pb-1">
                 <span className="font-bold text-slate-300 flex items-center gap-1">
                   <Activity className="w-3.5 h-3.5 text-rose-400" />
                   <span>Induction Motor</span>
@@ -508,13 +508,13 @@ export default function MotorCanvas() {
                 </div>
 
                 {/* Center "M 3~" IEC Symbol Badge */}
-                <div className="absolute -bottom-1 bg-[#18233C] px-2 py-0.2 rounded-full border border-[#2B354F] text-[9px] font-black text-amber-300 shadow">
+                <div className="absolute -bottom-1 bg-[#18233C] px-2 py-0.2 rounded-full border border-[#2B354F] text-xs font-black text-amber-300 shadow">
                   M 3~
                 </div>
               </div>
 
               {/* Bottom Motor Torque & Slip */}
-              <div className="w-full flex justify-between items-center text-[10px] text-slate-300 pt-1 border-t border-[#1E2538]">
+              <div className="w-full flex justify-between items-center text-xs text-slate-300 pt-1 border-t border-[#1E2538]">
                 <span>Torque: <strong className="text-purple-300">{currentTorqueNm} Nm</strong></span>
                 <span>Slip: <strong className="text-slate-300">{(((motor.syncRpm - currentRpm) / motor.syncRpm) * 100).toFixed(1)}%</strong></span>
               </div>
@@ -574,14 +574,14 @@ export default function MotorCanvas() {
 
         {/* Center: Timeline Progress Bar */}
         <div className="flex-1 max-w-md mx-2 flex items-center gap-2">
-          <span className="text-[10px] font-mono text-slate-400">0s</span>
+          <span className="text-xs font-mono text-slate-400">0s</span>
           <div className="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden relative">
             <div 
               className="h-full bg-linear-to-r from-cyan-500 to-amber-500 transition-all duration-75"
               style={{ width: `${(simTimeSec / 10.0) * 100}%` }}
             />
           </div>
-          <span className="text-[10px] font-mono text-slate-400">10s</span>
+          <span className="text-xs font-mono text-slate-400">10s</span>
         </div>
 
         {/* Right: Quick Method Selector Buttons */}
@@ -591,7 +591,7 @@ export default function MotorCanvas() {
               key={m}
               type="button"
               onClick={() => setStartMethod(m)}
-              className={`px-2 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                 startMethod === m
                   ? 'bg-amber-500 text-slate-950 shadow'
                   : 'text-slate-400 hover:text-slate-200'

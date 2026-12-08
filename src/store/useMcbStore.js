@@ -95,15 +95,11 @@ const buildMcbLabEdges = (loadCurrentA = 10, isFault = false, faultCurrentA = 12
   return [
     {
       id: 'e-source-mcb',
+      type: 'busbar',
       source: 'source-1',
       target: 'mcb-1',
       animated: isGlowing && !isTripped,
       className: 'cu-conductor-edge',
-      label: edgeLabel,
-      labelStyle: { fill: labelTextColor, fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
-      labelBgPadding: [8, 5],
-      labelBgBorderRadius: 6,
-      labelBgStyle: { fill: '#0D1322', stroke: strokeColor, strokeWidth: 1 },
       style: {
         stroke: strokeColor,
         strokeWidth: isFault || isSevere ? 6 : 5
@@ -111,15 +107,11 @@ const buildMcbLabEdges = (loadCurrentA = 10, isFault = false, faultCurrentA = 12
     },
     {
       id: 'e-mcb-load',
+      type: 'busbar',
       source: 'mcb-1',
       target: 'load-1',
       animated: isGlowing && !isTripped,
       className: 'cu-conductor-edge',
-      label: loadEdgeLabel,
-      labelStyle: { fill: labelTextColor, fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
-      labelBgPadding: [8, 5],
-      labelBgBorderRadius: 6,
-      labelBgStyle: { fill: '#0D1322', stroke: strokeColor, strokeWidth: 1 },
       style: {
         stroke: strokeColor,
         strokeWidth: isFault || isSevere ? 6 : 5

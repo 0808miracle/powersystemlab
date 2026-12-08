@@ -169,18 +169,18 @@ export default function LoadflowCanvas() {
           <span className="font-black text-white uppercase tracking-wider">
             {busCount}-Bus Single Line Diagram (SLD)
           </span>
-          <span className="text-[10px] text-slate-400 px-2 py-0.5 rounded bg-[#141A28] border border-[#1E2538]">
+          <span className="text-xs text-slate-400 px-2 py-0.5 rounded bg-[#141A28] border border-[#1E2538]">
             Base: {baseVoltageKv} kV • {sBaseMva} MVA
           </span>
         </div>
 
         {/* Live Voltage Badges */}
         <div className="flex items-center gap-2 text-xs font-mono">
-          <div className={`px-3 py-1 rounded-xl border text-[11px] font-black flex items-center gap-1.5 ${v1Style.badgeBg}`}>
+          <div className={`px-3 py-1 rounded-xl border text-xs font-black flex items-center gap-1.5 ${v1Style.badgeBg}`}>
             <span>Bus 1: {result.V1.toFixed(2)} pu</span>
           </div>
 
-          <div className={`px-3 py-1 rounded-xl border text-[11px] font-black flex items-center gap-1.5 ${v2Style.badgeBg}`}>
+          <div className={`px-3 py-1 rounded-xl border text-xs font-black flex items-center gap-1.5 ${v2Style.badgeBg}`}>
             {v2Style.isGreen ? (
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             ) : (
@@ -190,7 +190,7 @@ export default function LoadflowCanvas() {
           </div>
 
           {busCount === 3 && v3Style && (
-            <div className={`px-3 py-1 rounded-xl border text-[11px] font-black flex items-center gap-1.5 ${v3Style.badgeBg}`}>
+            <div className={`px-3 py-1 rounded-xl border text-xs font-black flex items-center gap-1.5 ${v3Style.badgeBg}`}>
               <span>Bus 3: {result.V3.toFixed(2)} pu</span>
             </div>
           )}
@@ -233,7 +233,7 @@ export default function LoadflowCanvas() {
               <circle cx="0" cy="0" r="32" fill="#0E1424" stroke="#38BDF8" strokeWidth="2.5" />
               <circle cx="0" cy="0" r="26" fill="#141E34" />
               <path d="M -16 0 Q -8 -14 0 0 T 16 0" fill="none" stroke="#38BDF8" strokeWidth="2.5" strokeLinecap="round" />
-              <text x="0" y="46" fill="#94A3B8" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="46" fill="#94A3B8" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 GRID SOURCE (Slack)
               </text>
               <text x="0" y="58" fill="#38BDF8" fontSize="9.5" textAnchor="middle" fontFamily="monospace">
@@ -318,7 +318,7 @@ export default function LoadflowCanvas() {
               <text x="0" y="-2" fill="#94A3B8" fontSize="10.5" textAnchor="middle" fontFamily="monospace">
                 Length: {lengthKm} km • Rating: {lineRatingMva} MVA • I = {result.currentA.toFixed(0)} A
               </text>
-              <text x="0" y="16" fill="#F43F5E" fontSize="10" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="16" fill="#F43F5E" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 Ploss = {result.PlossMw.toFixed(2)} MW • Qloss = {result.QlossMvar.toFixed(2)} Mvar
               </text>
             </g>
@@ -326,7 +326,7 @@ export default function LoadflowCanvas() {
             {/* Line Loading Progress Bar On Line */}
             <g transform="translate(450, 275)">
               <rect x="-140" y="-30" width="280" height="60" rx="14" fill="#090D17" stroke="#1E2538" strokeWidth="1.5" />
-              <text x="-125" y="-12" fill="#94A3B8" fontSize="10" fontWeight="bold" fontFamily="monospace">
+              <text x="-125" y="-12" fill="#94A3B8" fontSize="12" fontWeight="bold" fontFamily="monospace">
                 LINE LOADING
               </text>
               <text 
@@ -403,10 +403,10 @@ export default function LoadflowCanvas() {
               <path d="M -12 0 L 8 0" stroke="#C084FC" strokeWidth="2.5" strokeLinecap="round" />
               <path d="M 2 -5 L 8 0 L 2 5" fill="none" stroke="#C084FC" strokeWidth="2.5" strokeLinecap="round" />
 
-              <text x="0" y="44" fill="#F8FAFC" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="44" fill="#F8FAFC" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 PQ LOAD
               </text>
-              <text x="0" y="58" fill="#C084FC" fontSize="10" fontWeight="black" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="58" fill="#C084FC" fontSize="12" fontWeight="black" textAnchor="middle" fontFamily="monospace">
                 P = {loadActiveMw} MW • Q = {loadReactiveMvar} Mvar
               </text>
             </g>
@@ -424,7 +424,7 @@ export default function LoadflowCanvas() {
               </text>
               <g transform="translate(0, 78)">
                 <rect x="-38" y="-12" width="76" height="24" rx="6" fill="#090E1A" stroke={v1Style.barColor} strokeWidth="1" />
-                <text x="0" y="4" fill={v1Style.textColor} fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                <text x="0" y="4" fill={v1Style.textColor} fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                   {result.V1.toFixed(2)} pu
                 </text>
               </g>
@@ -438,7 +438,7 @@ export default function LoadflowCanvas() {
               </text>
               <g transform="translate(0, 78)">
                 <rect x="-38" y="-12" width="76" height="24" rx="6" fill="#090E1A" stroke={v2Style.barColor} strokeWidth="1" />
-                <text x="0" y="4" fill={v2Style.textColor} fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                <text x="0" y="4" fill={v2Style.textColor} fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                   {result.V2.toFixed(2)} pu
                 </text>
               </g>
@@ -452,7 +452,7 @@ export default function LoadflowCanvas() {
               </text>
               <g transform="translate(0, 42)">
                 <rect x="-38" y="-12" width="76" height="24" rx="6" fill="#090E1A" stroke={v3Style?.barColor || '#818CF8'} strokeWidth="1" />
-                <text x="0" y="4" fill={v3Style?.textColor || '#818CF8'} fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                <text x="0" y="4" fill={v3Style?.textColor || '#818CF8'} fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                   {result.V3?.toFixed(2)} pu
                 </text>
               </g>
@@ -510,10 +510,10 @@ export default function LoadflowCanvas() {
             {/* Center HUD Info Card */}
             <g transform="translate(450, 100)">
               <rect x="-90" y="-24" width="180" height="48" rx="10" fill="#0E131F" stroke="#334155" />
-              <text x="0" y="-6" fill="#F8FAFC" fontSize="10" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="-6" fill="#F8FAFC" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 LINE 1-2
               </text>
-              <text x="0" y="12" fill="#38BDF8" fontSize="10" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="12" fill="#38BDF8" fontSize="12" textAnchor="middle" fontFamily="monospace">
                 I = {result.I12_A?.toFixed(0) || result.currentA?.toFixed(0)} A
               </text>
             </g>

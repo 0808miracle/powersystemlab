@@ -269,10 +269,6 @@ export default function LandscapeLabView({
       <main className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} flex-1 min-w-0 min-h-0 h-full relative overflow-hidden flex-col bg-[radial-gradient(ellipse_at_center,_#0E172A_0%,_#070B13_72%,_#05070C_100%)]`}>
         <div className="flex-1 relative overflow-hidden overscroll-contain">
           {canvas}
-          {/* Floating Live Teaching Badge */}
-          <div className="absolute top-3 left-3 z-20 pointer-events-none">
-            <LiveTeachingBadge />
-          </div>
         </div>
       </main>
 

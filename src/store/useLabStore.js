@@ -163,6 +163,7 @@ const buildFuseLabEdges = (loadCurrentA = 20, isFault = false, faultCurrentA = 3
   return [
     {
       id: 'e-source-fuse',
+      type: 'busbar',
       source: 'source-1',
       target: 'fuse-1',
       animated: isAnimated,
@@ -170,24 +171,15 @@ const buildFuseLabEdges = (loadCurrentA = 20, isFault = false, faultCurrentA = 3
       style: { 
         stroke: edgeStroke, 
         strokeWidth: isFault || isExploded ? 6 : 5 
-      },
-      label: edgeLabel,
-      labelStyle: { fill: '#E2E8F0', fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
-      labelBgPadding: [8, 5],
-      labelBgBorderRadius: 6,
-      labelBgStyle: { fill: '#0D1322', stroke: '#334155', strokeWidth: 1 }
+      }
     },
     {
       id: 'e-fuse-load',
+      type: 'busbar',
       source: 'fuse-1',
       target: 'load-1',
       animated: !isBlown && !isExploded && loadCurrentA > 0,
       className: 'cu-conductor-edge',
-      label: isBlown || isExploded ? 'XLPE Feeder: 0A' : `XLPE Feeder: ${loadCurrentA}A`,
-      labelStyle: { fill: '#E2E8F0', fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' },
-      labelBgPadding: [8, 5],
-      labelBgBorderRadius: 6,
-      labelBgStyle: { fill: '#0D1322', stroke: '#334155', strokeWidth: 1 },
       style: { 
         stroke: isBlown || isExploded ? '#475569' : loadCurrentA > 0 ? '#3B82F6' : '#475569', 
         strokeWidth: 5 

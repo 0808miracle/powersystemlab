@@ -22,12 +22,12 @@ export default function SeriesSourceNode({ data, isConnectable }) {
           </svg>
         </div>
         <div>
-          <span className="text-[10px] font-mono text-slate-400 block leading-tight">IEC 60617 SOURCE</span>
+          <span className="text-xs font-mono text-slate-400 block leading-tight">IEC 60617 SOURCE</span>
           <span className="text-xs font-bold text-slate-100 font-sans">Main Grid Supply</span>
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono mt-2 pt-1.5 border-t border-[#1E2538]">
+      <div className="flex items-center justify-between text-xs font-mono mt-2 pt-1.5 border-t border-[#1E2538]">
         <span className="text-slate-400">Voltage:</span>
         <span className="text-blue-400 font-bold">{systemVoltageV} V 3~</span>
       </div>
@@ -36,7 +36,7 @@ export default function SeriesSourceNode({ data, isConnectable }) {
         type="source" 
         position={Position.Right} 
         isConnectable={isConnectable} 
-        className="w-3 h-3 bg-[#5B8DEF] border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
     </div>
   );

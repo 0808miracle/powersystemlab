@@ -22,7 +22,7 @@ const buildSelectivityNodes = ({
   {
     id: 'source-1',
     type: 'seriesSourceNode',
-    position: { x: 30, y: 140 },
+    position: { x: 20, y: 120 },
     data: { 
       label: `Source (${systemVoltageV}V)`,
       voltageV: systemVoltageV,
@@ -32,7 +32,7 @@ const buildSelectivityNodes = ({
   {
     id: 'fuse-1',
     type: 'seriesFuseNode',
-    position: { x: 240, y: 140 },
+    position: { x: 430, y: 120 },
     data: { 
       label: `Main: Fuse ${mainFuse.ratingA}A ${mainFuse.type}`,
       ratingA: mainFuse.ratingA,
@@ -44,7 +44,7 @@ const buildSelectivityNodes = ({
   {
     id: 'mccb-1',
     type: 'seriesMccbNode',
-    position: { x: 480, y: 140 },
+    position: { x: 860, y: 120 },
     data: { 
       label: `MCCB ${mccb.ratingA}A ${mccb.curve || 'C'}`,
       ratingA: mccb.ratingA,
@@ -57,7 +57,7 @@ const buildSelectivityNodes = ({
   {
     id: 'mcb-1',
     type: 'seriesMcbNode',
-    position: { x: 720, y: 140 },
+    position: { x: 1290, y: 120 },
     data: { 
       label: `Branch: MCB ${branchMcb.ratingA}A ${branchMcb.curve}`,
       ratingA: branchMcb.ratingA,
@@ -68,7 +68,7 @@ const buildSelectivityNodes = ({
   {
     id: 'load-1',
     type: 'seriesLoadNode',
-    position: { x: 960, y: 140 },
+    position: { x: 1720, y: 120 },
     data: { 
       label: `Load ${loadCurrentA}A`,
       ratingA: loadCurrentA,
@@ -109,20 +109,17 @@ const buildSelectivityEdges = ({
 
   const makeEdge = (id, source, target, energized, isFault, currentVal) => {
     const strokeColor = isFault ? '#EF4444' : energized ? '#5B8DEF' : '#334155';
-    const labelText = isFault ? `⚡ Fault: ${currentVal} A` : energized ? `${currentVal} A` : '0 A (De-energized)';
-    const labelColor = isFault ? '#F87171' : energized ? '#93C5FD' : '#64748B';
 
     return {
       id,
+      type: 'busbar',
       source,
       target,
       animated: energized && currentVal > 0,
-      label: labelText,
-      labelStyle: { fill: labelColor, fontWeight: 700, fontSize: 10, fontFamily: 'JetBrains Mono' },
-      labelBgStyle: { fill: '#080A0F', fillOpacity: 0.9, stroke: strokeColor, strokeWidth: 1, rx: 6, ry: 6 },
+      className: 'cu-conductor-edge',
       style: {
         stroke: strokeColor,
-        strokeWidth: isFault ? 4 : 3,
+        strokeWidth: isFault ? 6 : 5,
         filter: (energized && currentVal > 0) ? `drop-shadow(0 0 ${isFault ? '8px rgba(239, 68, 68, 0.7)' : '5px rgba(91, 141, 239, 0.5)'})` : 'none'
       }
     };

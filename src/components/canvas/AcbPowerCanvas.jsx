@@ -11,6 +11,7 @@ import {
 } from '@xyflow/react';
 import { Zap, RotateCcw, Activity, Server, AlertTriangle, ShieldCheck, Power } from 'lucide-react';
 import AcbNode from './AcbNode.jsx';
+import BusbarEdge from './BusbarEdge.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useAcbStore } from '../../store/useAcbStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
@@ -23,9 +24,9 @@ function AcbSourceNode({ data, isConnectable }) {
       <div className="flex items-center justify-between gap-2 mb-2">
         <div>
           <div className="text-sm font-bold text-slate-100 tracking-tight">Substation Transformer</div>
-          <div className="text-[11px] font-mono text-slate-400">IEC 60617 • 11kV / 400V 3Φ</div>
+          <div className="text-xs font-mono text-slate-400">IEC 60617 • 11kV / 400V 3Φ</div>
         </div>
-        <span className="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-500/30 text-[11px] font-mono font-bold text-blue-300">
+        <span className="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-500/30 text-xs font-mono font-bold text-blue-300">
           2000 kVA
         </span>
       </div>
@@ -40,8 +41,11 @@ function AcbSourceNode({ data, isConnectable }) {
           <circle cx="122" cy="34" r="13" stroke="#F59E0B" strokeWidth="2" fill="#171209" />
           <line x1="122" y1="47" x2="122" y2="56" stroke="#10B981" strokeWidth="1.5" />
           <line x1="115" y1="56" x2="129" y2="56" stroke="#10B981" strokeWidth="1.5" />
-          <line x1="135" y1="34" x2="192" y2="34" stroke="#F59E0B" strokeWidth="4.5" strokeLinecap="round" />
-          <rect x="188" y="25" width="20" height="18" rx="3" fill="#D97706" stroke="#FBBF24" strokeWidth="1" />
+          {/* Insulated Epoxy Output Bushing + Copper Busbar */}
+          <line x1="135" y1="34" x2="216" y2="34" stroke="#F59E0B" strokeWidth="5" />
+          <rect x="196" y="21" width="12" height="26" rx="2" fill="#1E293B" stroke="#64748B" strokeWidth="1.2" />
+          <line x1="196" y1="28" x2="208" y2="28" stroke="#64748B" strokeWidth="1" />
+          <line x1="196" y1="40" x2="208" y2="40" stroke="#64748B" strokeWidth="1" />
         </svg>
       </div>
 
@@ -53,7 +57,7 @@ function AcbSourceNode({ data, isConnectable }) {
         type="source" 
         position={Position.Right} 
         isConnectable={isConnectable} 
-        className="w-3.5 h-3.5 bg-blue-500 border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
     </div>
   );
@@ -74,15 +78,15 @@ function AcbLoadNode({ data, isConnectable }) {
         type="target" 
         position={Position.Left} 
         isConnectable={isConnectable} 
-        className="w-3.5 h-3.5 bg-emerald-500 border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
       
       <div className="flex items-center justify-between gap-2 mb-2">
         <div>
           <div className="text-sm font-bold text-slate-100 tracking-tight">Main Switchboard</div>
-          <div className="text-[11px] font-mono text-slate-400">IEC 60617 • 400V 50Hz</div>
+          <div className="text-xs font-mono text-slate-400">IEC 60617 • 400V 50Hz</div>
         </div>
-        <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${
+        <span className={`px-2 py-0.5 rounded-md text-xs font-mono font-bold border ${
           isDeEnergized ? 'bg-slate-900 text-slate-400 border-slate-700' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
         }`}>
           {isDeEnergized ? 'ISOLATED' : 'LIVE BUS'}
@@ -92,15 +96,25 @@ function AcbLoadNode({ data, isConnectable }) {
       <div className="my-2 p-2 rounded-xl bg-[#070A11] border border-[#1E273B] shadow-inner">
         <svg viewBox="0 0 220 72" className="w-full h-18 select-none" fill="none">
           <rect x="4" y="4" width="212" height="64" rx="6" fill="#0B101B" stroke="#1E293B" strokeWidth="1" />
-          <rect x="12" y="25" width="20" height="18" rx="3" fill={isDeEnergized ? '#334155' : '#D97706'} stroke={isDeEnergized ? '#475569' : '#FBBF24'} strokeWidth="1" />
-          <line x1="32" y1="34" x2="72" y2="34" stroke={isDeEnergized ? '#475569' : '#10B981'} strokeWidth="4.5" strokeLinecap="round" />
-          <rect x="72" y="14" width="76" height="40" rx="7" fill="#0F172A" stroke={isDeEnergized ? '#334155' : '#10B981'} strokeWidth="2" />
-          <circle cx="110" cy="34" r="13" fill="#090D16" stroke={isDeEnergized ? '#475569' : '#34D399'} strokeWidth="2" />
-          <text x="110" y="38" textAnchor="middle" fill={isDeEnergized ? '#64748B' : '#34D399'} fontSize="10" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">BUS</text>
-          <line x1="148" y1="34" x2="174" y2="34" stroke="#10B981" strokeWidth="1.6" />
-          <line x1="174" y1="34" x2="174" y2="52" stroke="#10B981" strokeWidth="1.6" />
-          <line x1="167" y1="52" x2="181" y2="52" stroke="#10B981" strokeWidth="1.5" />
-          <circle cx="198" cy="34" r="5" fill={isDeEnergized ? '#1E293B' : '#10B981'} />
+          {/* Left Epoxy Bushing + Continuous Copper Bus into Switchboard */}
+          <line x1="4" y1="34" x2="72" y2="34" stroke={isDeEnergized ? '#475569' : '#10B981'} strokeWidth="5" />
+          <rect x="10" y="21" width="12" height="26" rx="2" fill="#1E293B" stroke="#64748B" strokeWidth="1.2" />
+          <line x1="10" y1="28" x2="22" y2="28" stroke="#64748B" strokeWidth="1" />
+          <line x1="10" y1="40" x2="22" y2="40" stroke="#64748B" strokeWidth="1" />
+          {/* Insulated Switchboard Bus Compartment */}
+          <rect x="72" y="14" width="84" height="36" rx="6" fill="#0F172A" stroke={isDeEnergized ? '#334155' : '#10B981'} strokeWidth="2" />
+          <circle cx="114" cy="32" r="13" fill="#090D16" stroke={isDeEnergized ? '#475569' : '#34D399'} strokeWidth="2" />
+          <text x="114" y="36" textAnchor="middle" fill={isDeEnergized ? '#64748B' : '#34D399'} fontSize="12" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">BUS</text>
+          {/* Separate Chassis PE Earth Ground from bottom frame (isolated from live bus) */}
+          <line x1="114" y1="50" x2="114" y2="57" stroke="#10B981" strokeWidth="1.6" />
+          <line x1="105" y1="57" x2="123" y2="57" stroke="#10B981" strokeWidth="1.6" />
+          <line x1="108" y1="60.5" x2="120" y2="60.5" stroke="#10B981" strokeWidth="1.4" />
+          <line x1="111" y1="64" x2="117" y2="64" stroke="#10B981" strokeWidth="1.2" />
+          {/* Live Indicator Lamp */}
+          <circle cx="188" cy="28" r="6" fill={isDeEnergized ? '#1E293B' : '#10B981'} stroke="#334155" strokeWidth="1.2" />
+          <text x="188" y="48" textAnchor="middle" fill={isDeEnergized ? '#64748B' : '#34D399'} fontSize="11" fontFamily="IBM Plex Mono, monospace" fontWeight="bold">
+            {isDeEnergized ? 'OFF' : 'LIVE'}
+          </text>
         </svg>
       </div>
 
@@ -157,16 +171,16 @@ function AcbPowerCanvasInner() {
   return (
     <div 
       onTouchEnd={handleCanvasTouchEnd}
-      className="relative w-full h-full bg-[#080A0F] overflow-hidden select-none overscroll-contain touch-none"
+      className="relative w-full h-full bg-transparent overflow-hidden select-none overscroll-contain touch-none"
     >
-      {/* Top Floating SLD Overlay Bar */}
-      <div className="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+      {/* Top Floating SLD Overlay Bar (Single-Row Non-Wrapping) */}
+      <div className="absolute top-2.5 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
         {/* Left Status Badges */}
-        <div className="flex items-center gap-2 pointer-events-auto bg-[#12151E]/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-[#1E2538] shadow-xl max-w-full overflow-hidden">
+        <div className="flex items-center gap-2 pointer-events-auto bg-[#12151E]/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#1E2538] shadow-xl min-w-0 overflow-hidden">
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="text-[11px] font-semibold text-slate-400">ACB:</span>
             <span className="text-xs font-mono font-bold text-blue-400">
-              IEC 60947-2 Cat B ({ratingA}A â€¢ Icu {icukA}kA â€¢ Icw 50kA {icwDurationSec}s)
+              IEC 60947-2 Cat B ({ratingA}A • Icu {icukA}kA • Icw 50kA {icwDurationSec}s)
             </span>
           </div>
 
@@ -229,33 +243,23 @@ function AcbPowerCanvasInner() {
         </div>
       )}
 
-      {/* Floating Warning for UV Coil Drop */}
-      {!uvCoilEnergized && (
-        <div className="absolute top-16 left-3 right-3 z-30 pointer-events-none flex justify-center">
-          <div className="bg-amber-600 text-black font-black text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-yellow-200 shadow-2xl flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-black shrink-0" />
-            <span>UV Release Trip: 230V Coil De-energized!</span>
-          </div>
-        </div>
-      )}
-
       {/* Main React Flow Touch-friendly SLD Canvas */}
       <ReactFlow
         nodes={nodes}
         edges={edges}
+        edgeTypes={{ busbar: BusbarEdge }}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         fitView
-        fitViewOptions={{ padding: 0.35, maxZoom: 1.1 }}
-        minZoom={0.35}
-        maxZoom={1.8}
+        fitViewOptions={{ padding: 0.1 }}
+        onInit={(inst) => setTimeout(() => inst.fitView({ padding: 0.1 }), 60)}
+        minZoom={0.15}
+        maxZoom={2.5}
         zoomOnPinch
-        zoomOnScroll
+        zoomOnScroll={false}
         panOnDrag
         preventScrolling
-        nodesDraggable={false}
-        elementsSelectable={false}
         proOptions={{ hideAttribution: true }}
       >
         <Background

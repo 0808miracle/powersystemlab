@@ -99,29 +99,27 @@ const buildMccbLabEdges = (loadCurrentA = 60, isFault = false, faultCurrentA = 1
   return [
     {
       id: 'e-source-mccb',
+      type: 'busbar',
       source: 'source-1',
       target: 'mccb-1',
       animated: isGlowing,
-      label: edgeLabel,
-      labelStyle: { fill: isFault ? '#F87171' : '#6EE7B7', fontWeight: 700, fontSize: 11, fontFamily: 'JetBrains Mono' },
-      labelBgStyle: { fill: '#080A0F', fillOpacity: 0.9, stroke: strokeColor, strokeWidth: 1, rx: 6, ry: 6 },
+      className: 'cu-conductor-edge',
       style: {
         stroke: strokeColor,
-        strokeWidth: isFault ? 4 : 3,
+        strokeWidth: isFault ? 6 : 5,
         filter: isGlowing ? `drop-shadow(0 0 ${isFault ? '8px rgba(239, 68, 68, 0.7)' : '5px rgba(16, 185, 129, 0.5)'})` : 'none'
       }
     },
     {
       id: 'e-mccb-load',
+      type: 'busbar',
       source: 'mccb-1',
       target: 'load-1',
       animated: isGlowing && !isTripped,
-      label: edgeLabel,
-      labelStyle: { fill: isFault ? '#F87171' : '#6EE7B7', fontWeight: 700, fontSize: 11, fontFamily: 'JetBrains Mono' },
-      labelBgStyle: { fill: '#080A0F', fillOpacity: 0.9, stroke: strokeColor, strokeWidth: 1, rx: 6, ry: 6 },
+      className: 'cu-conductor-edge',
       style: {
         stroke: strokeColor,
-        strokeWidth: isFault ? 4 : 3,
+        strokeWidth: isFault ? 6 : 5,
         filter: isGlowing ? `drop-shadow(0 0 ${isFault ? '8px rgba(239, 68, 68, 0.7)' : '5px rgba(16, 185, 129, 0.5)'})` : 'none'
       }
     }

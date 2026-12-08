@@ -91,7 +91,7 @@ export default function TransformerCanvas() {
             <span className="font-black text-xs text-white">
               T-1: {mva} MVA | {vHvKv}kV / {vLvV}V | {specs.vectorGroup.id}
             </span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-bold">
+            <span className="text-xs px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-bold">
               %Z: {percentZ}%
             </span>
           </div>
@@ -237,7 +237,7 @@ export default function TransformerCanvas() {
                 />
                 {/* Zone Label Tag */}
                 <rect x="155" y="78" width="220" height="22" rx="6" fill="#78350F" fillOpacity="0.8" stroke="#B45309" />
-                <text x="165" y="93" fill="#FDE68A" fontSize="11" fontWeight="bold" fontFamily="monospace">
+                <text x="165" y="93" fill="#FDE68A" fontSize="12" fontWeight="bold" fontFamily="monospace">
                   🛡️ ANSI 87T DIFFERENTIAL ZONE
                 </text>
               </g>
@@ -249,13 +249,13 @@ export default function TransformerCanvas() {
             <g id="hvSideFeeder">
               {/* HV 3-Phase Busbar line */}
               <path d="M 40 180 L 190 180" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
-              <text x="45" y="165" fill="#FCA5A5" fontSize="11" fontWeight="bold" fontFamily="monospace">
+              <text x="45" y="165" fill="#FCA5A5" fontSize="12" fontWeight="bold" fontFamily="monospace">
                 HV Incomer: {vHvKv} kV ({specs.iFullLoadHvA} A)
               </text>
 
               {/* HV Circuit Breaker (52-1) */}
               <rect x="75" y="165" width="30" height="30" rx="4" fill="#1E293B" stroke={isTrip ? '#EF4444' : '#10B981'} strokeWidth="2" />
-              <text x="82" y="184" fill={isTrip ? '#EF4444' : '#10B981'} fontSize="10" fontWeight="black">
+              <text x="82" y="184" fill={isTrip ? '#EF4444' : '#10B981'} fontSize="12" fontWeight="black">
                 {isTrip ? 'TRIP' : 'CB'}
               </text>
 
@@ -266,10 +266,10 @@ export default function TransformerCanvas() {
               >
                 <circle cx="160" cy="180" r="16" fill="#1E293B" stroke="#F59E0B" strokeWidth="2.5" />
                 <circle cx="160" cy="180" r="11" fill="none" stroke="#F59E0B" strokeWidth="1.5" strokeDasharray="3 2" />
-                <text x="142" y="212" fill="#FCD34D" fontSize="10" fontWeight="bold" fontFamily="monospace">
+                <text x="142" y="212" fill="#FCD34D" fontSize="12" fontWeight="bold" fontFamily="monospace">
                   CT-HV ({protection.ctPrimaryHv}/1A)
                 </text>
-                <text x="142" y="224" fill="#94A3B8" fontSize="9" fontFamily="monospace">
+                <text x="142" y="224" fill="#94A3B8" fontSize="12" fontFamily="monospace">
                   I_pri: {protection.iHvPriA} A
                 </text>
               </g>
@@ -281,7 +281,7 @@ export default function TransformerCanvas() {
             <g id="lvSideFeeder">
               {/* LV 3-Phase Busbar line */}
               <path d="M 710 180 L 860 180" stroke="#10B981" strokeWidth="5" strokeLinecap="round" />
-              <text x="730" y="165" fill="#6EE7B7" fontSize="11" fontWeight="bold" fontFamily="monospace">
+              <text x="730" y="165" fill="#6EE7B7" fontSize="12" fontWeight="bold" fontFamily="monospace">
                 LV Outgoing: {vLvV} V ({specs.iFullLoadLvA} A)
               </text>
 
@@ -292,17 +292,17 @@ export default function TransformerCanvas() {
               >
                 <circle cx="740" cy="180" r="16" fill="#1E293B" stroke="#F59E0B" strokeWidth="2.5" />
                 <circle cx="740" cy="180" r="11" fill="none" stroke="#F59E0B" strokeWidth="1.5" strokeDasharray="3 2" />
-                <text x="715" y="212" fill="#FCD34D" fontSize="10" fontWeight="bold" fontFamily="monospace">
+                <text x="715" y="212" fill="#FCD34D" fontSize="12" fontWeight="bold" fontFamily="monospace">
                   CT-LV ({protection.ctPrimaryLv}/1A)
                 </text>
-                <text x="715" y="224" fill="#94A3B8" fontSize="9" fontFamily="monospace">
+                <text x="715" y="224" fill="#94A3B8" fontSize="12" fontFamily="monospace">
                   I_pri: {protection.iLvPriA} A
                 </text>
               </g>
 
               {/* LV Main Breaker (52-2) */}
               <rect x="800" y="165" width="30" height="30" rx="4" fill="#1E293B" stroke={isTrip ? '#EF4444' : '#10B981'} strokeWidth="2" />
-              <text x="807" y="184" fill={isTrip ? '#EF4444' : '#10B981'} fontSize="10" fontWeight="black">
+              <text x="807" y="184" fill={isTrip ? '#EF4444' : '#10B981'} fontSize="12" fontWeight="black">
                 {isTrip ? 'TRIP' : 'CB'}
               </text>
             </g>
@@ -355,7 +355,7 @@ export default function TransformerCanvas() {
               {/* Tank Base / Skid & Grounding */}
               <rect x="250" y="410" width="400" height="16" rx="3" fill="#0F172A" stroke="#334155" strokeWidth="2" />
               <path d="M 260 426 L 260 445 M 250 445 L 270 445 M 254 449 L 266 449 M 257 453 L 263 453" stroke="#10B981" strokeWidth="2" />
-              <text x="275" y="445" fill="#10B981" fontSize="9" fontWeight="bold">Main Tank Earth</text>
+              <text x="275" y="445" fill="#10B981" fontSize="12" fontWeight="bold">Main Tank Earth</text>
             </g>
 
             {/* ========================================================================= */}
@@ -398,7 +398,7 @@ export default function TransformerCanvas() {
 
                 {/* Vector Group Badge inside tank */}
                 <rect x="385" y="300" width="130" height="24" rx="6" fill="#0F172A" fillOpacity="0.9" stroke="#38BDF8" strokeWidth="1.5" />
-                <text x="450" y="316" fill="#38BDF8" fontSize="11" fontWeight="black" textAnchor="middle" fontFamily="monospace">
+                <text x="450" y="316" fill="#38BDF8" fontSize="12" fontWeight="black" textAnchor="middle" fontFamily="monospace">
                   {specs.vectorGroup.id} (+30° Phase)
                 </text>
               </g>
@@ -431,7 +431,7 @@ export default function TransformerCanvas() {
                 <ellipse cx="385" cy="170" rx="14" ry="5" fill="#D97706" />
                 <circle cx="385" cy="125" r="4" fill="#FCD34D" />
 
-                <text x="310" y="112" fill="#F59E0B" fontSize="10" fontWeight="bold">HV (Δ) 11kV</text>
+                <text x="310" y="112" fill="#F59E0B" fontSize="12" fontWeight="bold">HV (Δ) 11kV</text>
               </g>
 
               {/* Connection link from HV Bushing to HV CT */}
@@ -461,7 +461,7 @@ export default function TransformerCanvas() {
                 <ellipse cx="610" cy="180" rx="8.5" ry="3.5" fill="#3B82F6" />
                 <circle cx="610" cy="145" r="3.5" fill="#93C5FD" />
 
-                <text x="530" y="132" fill="#10B981" fontSize="10" fontWeight="bold">LV (Yn) 400V</text>
+                <text x="530" y="132" fill="#10B981" fontSize="12" fontWeight="bold">LV (Yn) 400V</text>
               </g>
 
               {/* Connection link from LV Bushing to LV CT */}
@@ -478,13 +478,13 @@ export default function TransformerCanvas() {
                 <rect x="420" y="60" width="160" height="42" rx="18" fill="#1E293B" stroke="#475569" strokeWidth="2.5" />
                 {/* Oil Level Indicator */}
                 <line x1="435" y1="82" x2="565" y2="82" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="3 2" />
-                <text x="500" y="86" fill="#93C5FD" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                <text x="500" y="86" fill="#93C5FD" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                   Oil Conservator (75% Oil)
                 </text>
                 {/* Silica Gel Breather Tube & Pot */}
                 <path d="M 570 81 H 595 V 140" fill="none" stroke="#64748B" strokeWidth="3" />
                 <rect x="585" y="140" width="20" height="30" rx="4" fill="#1E3A8A" stroke="#3B82F6" strokeWidth="1.5" />
-                <text x="610" y="160" fill="#60A5FA" fontSize="8" fontWeight="bold">Silica Gel (Dry Blue)</text>
+                <text x="610" y="160" fill="#60A5FA" fontSize="12" fontWeight="bold">Silica Gel (Dry Blue)</text>
               </g>
 
               {/* 2° to 4° Inclined Connecting Pipe from Main Tank to Conservator */}
@@ -563,7 +563,7 @@ export default function TransformerCanvas() {
 
                 {/* Buchholz Text Label */}
                 <rect x="390" y="190" width="115" height="18" rx="4" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" />
-                <text x="448" y="203" fill="#38BDF8" fontSize="9" fontWeight="black" textAnchor="middle" fontFamily="monospace">
+                <text x="448" y="203" fill="#38BDF8" fontSize="12" fontWeight="black" textAnchor="middle" fontFamily="monospace">
                   BUCHHOLZ RELAY
                 </text>
               </g>
@@ -590,21 +590,21 @@ export default function TransformerCanvas() {
               />
 
               <rect x="405" y="418" width="170" height="20" rx="4" fill="#1E293B" />
-              <text x="490" y="432" fill="#F8FAFC" fontSize="10" fontWeight="black" textAnchor="middle">
+              <text x="490" y="432" fill="#F8FAFC" fontSize="12" fontWeight="black" textAnchor="middle">
                 87T DIFFERENTIAL RELAY
               </text>
 
               {/* Live Differential Diagnostics */}
-              <text x="408" y="452" fill="#CBD5E1" fontSize="8.5" fontFamily="monospace">
+              <text x="408" y="452" fill="#CBD5E1" fontSize="12" fontFamily="monospace">
                 Idiff = |I_HV - I_LV*ratio|: <tspan fill="#F59E0B" fontWeight="bold">{protection.iDiffA} A</tspan> ({protection.iDiffPct}%)
               </text>
-              <text x="408" y="466" fill="#CBD5E1" fontSize="8.5" fontFamily="monospace">
+              <text x="408" y="466" fill="#CBD5E1" fontSize="12" fontFamily="monospace">
                 2nd Harm: <tspan fill={is87TRestrained ? '#34D399' : '#CBD5E1'} fontWeight="bold">{protection.ratio2ndPercent}%</tspan> (Block &gt;15%)
               </text>
-              <text x="408" y="482" fill="#CBD5E1" fontSize="8.5" fontFamily="monospace">
+              <text x="408" y="482" fill="#CBD5E1" fontSize="12" fontFamily="monospace">
                 Trip Threshold: <tspan fill="#F87171" fontWeight="bold">&gt;20% In</tspan> ({protection.isExceedingDiffThreshold ? 'EXCEEDED' : 'OK'})
               </text>
-              <text x="408" y="496" fill={is87TRestrained && faultMode === 'inrush' ? '#FCD34D' : protection.diffTrip ? '#F87171' : '#6EE7B7'} fontSize="9" fontWeight="black">
+              <text x="408" y="496" fill={is87TRestrained && faultMode === 'inrush' ? '#FCD34D' : protection.diffTrip ? '#F87171' : '#6EE7B7'} fontSize="12" fontWeight="black">
                 {is87TRestrained && faultMode === 'inrush' ? 'STATUS: INRUSH BLOCKED' : protection.diffTrip ? 'STATUS: 87T TRIPPED!' : 'STATUS: STABLE'}
               </text>
             </g>

@@ -13,6 +13,7 @@ import SeriesFuseNode from './SeriesFuseNode.jsx';
 import SeriesMccbNode from './SeriesMccbNode.jsx';
 import SeriesMcbNode from './SeriesMcbNode.jsx';
 import SeriesLoadNode from './SeriesLoadNode.jsx';
+import BusbarEdge from './BusbarEdge.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useSelectivityStore } from '../../store/useSelectivityStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
@@ -138,41 +139,18 @@ function SelectivityFlowInner() {
         </div>
       </div>
 
-      {/* Main Warning / Success Banner overlay on SLD */}
-      {hasInjected && (
-        <div className={`absolute bottom-4 left-3 right-16 z-20 p-2.5 sm:p-3 rounded-2xl border backdrop-blur-md shadow-2xl transition-all flex items-center justify-between ${
-          isSelective
-            ? 'bg-emerald-950/85 border-emerald-700/80 text-emerald-100'
-            : 'bg-red-950/90 border-red-700/80 text-red-100'
-        }`}>
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
-              isSelective ? 'bg-emerald-800 text-emerald-200' : 'bg-red-800 text-red-200 shadow-md shadow-red-900/60'
-            }`}>
-              {isSelective ? <CheckCircle2 className="w-4 h-4" /> : <ShieldAlert className="w-4 h-4" />}
-            </div>
-            <div className="overflow-hidden">
-              <span className="text-[11px] sm:text-xs font-bold block uppercase tracking-wider font-mono truncate">
-                {evaluation.verdictTitle}
-              </span>
-              <p className="text-[10px] sm:text-xs text-slate-200 font-sans leading-tight line-clamp-1 max-w-2xl">
-                {evaluation.verdictMessage}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* React Flow Component with touch handlers */}
       <ReactFlow
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={{ busbar: BusbarEdge }}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         fitView
-        fitViewOptions={{ padding: 0.12 }}
-        minZoom={0.25}
+        fitViewOptions={{ padding: 0.1 }}
+        onInit={(inst) => setTimeout(() => inst.fitView({ padding: 0.1 }), 60)}
+        minZoom={0.15}
         maxZoom={2.5}
         panOnScroll={false}
         panOnDrag={true}

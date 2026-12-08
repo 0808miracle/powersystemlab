@@ -45,7 +45,7 @@ export default function McbNode({ data, isConnectable }) {
         type="target" 
         position={Position.Left} 
         isConnectable={isConnectable} 
-        className="w-3.5 h-3.5 bg-[#5B8DEF] border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
 
       {/* Header Info: IEC 60898 + Curve + Rating */}
@@ -66,10 +66,10 @@ export default function McbNode({ data, isConnectable }) {
         </div>
 
         <div className="flex items-center gap-1">
-          <span className={`text-[11px] font-mono px-2 py-0.5 rounded-md font-bold border ${curveColors[curve] || curveColors.C}`}>
+          <span className={`text-sm font-mono px-2 py-0.5 rounded-md font-bold border ${curveColors[curve] || curveColors.C}`}>
             {curve}{ratingA} • {icukA}kA
           </span>
-          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+          <span className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
             bimetalTempC >= 90 ? 'text-red-400 bg-red-950 border-red-800' : 'text-slate-400 bg-[#080A0F] border-[#1E2538]'
           }`}>
             {bimetalTempC}°C
@@ -82,49 +82,81 @@ export default function McbNode({ data, isConnectable }) {
         
         {/* DIN Rail Enclosure Markings */}
         <div className="flex flex-col space-y-0.5">
-          <div className="text-[10px] font-mono font-bold text-slate-300">{curve}{ratingA}</div>
-          <div className="text-[9px] font-mono text-slate-500">{systemVoltageV}V ~</div>
-          <div className="text-[9px] font-mono text-slate-400 px-1 py-0.2 rounded border border-slate-700 bg-slate-900 inline-block w-fit">
+          <div className="text-xs font-mono font-bold text-slate-300">{curve}{ratingA}</div>
+          <div className="text-xs font-mono text-slate-500">{systemVoltageV}V ~</div>
+          <div className="text-xs font-mono text-slate-400 px-1 py-0.2 rounded border border-slate-700 bg-slate-900 inline-block w-fit">
             {icukA * 1000}
           </div>
         </div>
 
-        {/* Center Circuit Symbol with Contacts */}
-        <svg viewBox="0 0 70 40" className="w-16 h-10 select-none">
-          {/* Left Incoming Line */}
-          <line x1="4" y1="20" x2="22" y2="20" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
-          
-          {/* Bimetal Thermal Curve Symbol */}
-          <path d="M 22 20 C 26 14, 30 26, 34 20" fill="none" stroke={isThermalTrip ? '#EF4444' : '#64748B'} strokeWidth="2" />
-          
-          {/* Electromagnetic Coil Symbol */}
-          <path d="M 34 20 L 40 20" fill="none" stroke={isMagneticTrip ? '#EF4444' : '#64748B'} strokeWidth="2" />
-          <rect x="36" y="15" width="8" height="10" rx="1.5" fill="none" stroke={isMagneticTrip ? '#EF4444' : '#64748B'} strokeWidth="1.5" />
+        {/* OEM DIN-Rail MCB Internal Cutaway: Bimetal Strip + Magnetic Solenoid + De-Ion Arc Chute */}
+        <svg viewBox="0 0 180 68" className="w-44 h-18 select-none">
+          <defs>
+            <linearGradient id="mcbCuTerm" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#B45309" />
+              <stop offset="50%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#D97706" />
+            </linearGradient>
+          </defs>
+          {/* Left & Right Copper Cage-Clamp Terminals */}
+          <rect x="2" y="26" width="16" height="16" rx="2" fill="url(#mcbCuTerm)" stroke="#FDE68A" strokeWidth="0.8" />
+          <circle cx="10" cy="34" r="3" fill="#0F172A" stroke="#FDE68A" strokeWidth="0.7" />
+          <rect x="162" y="26" width="16" height="16" rx="2" fill="url(#mcbCuTerm)" stroke="#FDE68A" strokeWidth="0.8" />
+          <circle cx="170" cy="34" r="3" fill="#0F172A" stroke="#FDE68A" strokeWidth="0.7" />
 
-          {/* Switch Contact Blade that Snaps */}
-          {isTripped ? (
-            <motion.line
-              initial={{ x1: 44, y1: 20, x2: 60, y2: 20 }}
-              animate={{ x1: 44, y1: 20, x2: 56, y2: 8 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-              stroke="#EF4444"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          ) : (
-            <motion.line
-              initial={{ x1: 44, y1: 20, x2: 56, y2: 8 }}
-              animate={{ x1: 44, y1: 20, x2: 60, y2: 20 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-              stroke="#22C55E"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          )}
+          {/* Incoming Copper Bus */}
+          <line x1="18" y1="34" x2="34" y2="34" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
 
-          {/* Right Outgoing Line */}
-          <line x1="60" y1="20" x2="66" y2="20" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="60" cy="20" r="2" fill="#94A3B8" />
+          {/* Bimetallic Thermal Strip (Bends dynamically with bimetalTempC) */}
+          <motion.path
+            d={`M 34 34 Q 50 ${34 - Math.min(10, Math.max(0, ((bimetalTempC - 30) / 100) * 10))} 66 34`}
+            fill="none"
+            stroke={bimetalTempC >= 85 ? '#EF4444' : isSimulating ? '#F59E0B' : '#94A3B8'}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <text x="50" y="54" textAnchor="middle" fill="#64748B" fontSize="6.5" fontFamily="monospace">BIMETAL</text>
+
+          {/* Copper Magnetic Solenoid Coil + Sliding Plunger */}
+          <line x1="66" y1="34" x2="74" y2="34" stroke="#94A3B8" strokeWidth="2.5" />
+          <rect x="74" y="23" width="26" height="22" rx="3" fill="#0F172A" stroke={isMagneticTrip ? '#EF4444' : '#38BDF8'} strokeWidth="1.5" />
+          {[79, 84, 89, 94].map((cx) => (
+            <line key={cx} x1={cx} y1="25" x2={cx} y2="43" stroke={isMagneticTrip ? '#F87171' : '#D97706'} strokeWidth="2" />
+          ))}
+          <motion.rect
+            x={isMagneticTrip ? 102 : 96}
+            y="31"
+            width="8"
+            height="6"
+            rx="1"
+            fill={isMagneticTrip ? '#EF4444' : '#E2E8F0'}
+            animate={{ x: isMagneticTrip ? 103 : 96 }}
+            transition={{ type: 'spring', stiffness: 700, damping: 20 }}
+          />
+          <text x="87" y="54" textAnchor="middle" fill="#64748B" fontSize="6.5" fontFamily="monospace">COIL</text>
+
+          {/* De-Ion Arc Chute Splitter Plates (Top Right) */}
+          <g opacity={isTripped || isSimulating ? 1 : 0.45}>
+            {[8, 13, 18, 23].map((py) => (
+              <line key={py} x1="126" y1={py} x2="152" y2={py} stroke={isMagneticTrip ? '#FACC15' : '#475569'} strokeWidth="1.6" strokeLinecap="round" />
+            ))}
+          </g>
+
+          {/* Moving Contact Blade that Snaps Open on Trip */}
+          <motion.line
+            x1="112"
+            y1="34"
+            x2={isTripped ? 142 : 150}
+            y2={isTripped ? 16 : 34}
+            animate={{ x2: isTripped ? 142 : 150, y2: isTripped ? 16 : 34 }}
+            transition={{ type: 'spring', stiffness: 550, damping: 18 }}
+            stroke={isTripped ? '#EF4444' : '#22C55E'}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <circle cx="112" cy="34" r="2.5" fill="#94A3B8" />
+          <circle cx="150" cy="34" r="2.5" fill="#F59E0B" />
+          <line x1="150" y1="34" x2="162" y2="34" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
         </svg>
 
         {/* Mechanical Toggle Lever with Spring Snap Animation */}
@@ -136,7 +168,7 @@ export default function McbNode({ data, isConnectable }) {
             title={isTripped ? 'Click to reset MCB lever' : 'Click to manually trip MCB'}
           >
             <div className="w-12 h-14 bg-[#151926] rounded-lg border border-[#2B354F] p-1 flex flex-col items-center justify-between shadow-md relative overflow-hidden">
-              <span className="text-[8px] font-bold text-slate-500 uppercase tracking-tighter">I (ON)</span>
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-tighter">I (ON)</span>
               
               {/* Dynamic Snapping Lever Handle */}
               <motion.div
@@ -153,7 +185,7 @@ export default function McbNode({ data, isConnectable }) {
                 <div className="w-4 h-1 bg-white/40 rounded-full" />
               </motion.div>
 
-              <span className="text-[8px] font-bold text-slate-500 uppercase tracking-tighter">O (OFF)</span>
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-tighter">O (OFF)</span>
             </div>
           </button>
         </div>
@@ -163,21 +195,21 @@ export default function McbNode({ data, isConnectable }) {
       <div className="flex items-center justify-between text-xs pt-1">
         <div>
           {isExploded ? (
-            <span className="text-rose-400 font-bold flex items-center gap-1 text-[11px]">
+            <span className="text-rose-400 font-bold flex items-center gap-1 text-sm">
               <AlertTriangle className="w-3.5 h-3.5 text-rose-500 animate-bounce" />
               💥 ICU EXCEEDED (EXPLODED)
             </span>
           ) : isTripped ? (
-            <span className="text-red-400 font-bold flex items-center gap-1 text-[11px]">
+            <span className="text-red-400 font-bold flex items-center gap-1 text-sm">
               <AlertTriangle className="w-3.5 h-3.5 text-red-500" />
               {isMagneticTrip ? 'TRIPPED (Magnetic)' : isThermalTrip ? 'TRIPPED (Thermal)' : 'OPEN (Manual)'}
             </span>
           ) : isSimulating ? (
-            <span className="text-amber-400 font-bold flex items-center gap-1 text-[11px] animate-pulse">
+            <span className="text-amber-400 font-bold flex items-center gap-1 text-sm animate-pulse">
               <Zap className="w-3.5 h-3.5" /> Overload Heating...
             </span>
           ) : (
-            <span className="text-emerald-400 font-semibold flex items-center gap-1 text-[11px]">
+            <span className="text-emerald-400 font-semibold flex items-center gap-1 text-sm">
               <CheckCircle2 className="w-3.5 h-3.5" /> Closed (I)
             </span>
           )}
@@ -186,7 +218,7 @@ export default function McbNode({ data, isConnectable }) {
         {isTripped && (
           <button
             onClick={resetMcb}
-            className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-emerald-950 hover:bg-emerald-900 text-emerald-200 rounded-lg border border-emerald-700/60 cursor-pointer shadow-md active:scale-95 transition-all"
+            className="flex items-center gap-1 px-2.5 py-1 text-sm font-bold bg-emerald-950 hover:bg-emerald-900 text-emerald-200 rounded-lg border border-emerald-700/60 cursor-pointer shadow-md active:scale-95 transition-all"
             title="Reset MCB lever to ON"
           >
             <RotateCcw className="w-3 h-3" /> Reset MCB
@@ -198,7 +230,7 @@ export default function McbNode({ data, isConnectable }) {
         type="source" 
         position={Position.Right} 
         isConnectable={isConnectable} 
-        className="w-3.5 h-3.5 bg-[#5B8DEF] border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
     </div>
   );

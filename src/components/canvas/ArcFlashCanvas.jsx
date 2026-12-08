@@ -135,7 +135,7 @@ export default function ArcFlashCanvas() {
         }`}>
           <div className="flex items-center gap-2">
             <AlertTriangle className={`w-4 h-4 shrink-0 ${result.isDangerous ? 'text-white animate-bounce' : result.incidentEnergyCal > 8.0 ? 'text-red-400 animate-bounce' : result.incidentEnergyCal >= 1.2 ? 'text-yellow-400' : 'text-emerald-400'}`} />
-            <span className="font-black uppercase tracking-wider text-[11px]">
+            <span className="font-black uppercase tracking-wider text-xs">
               {result.isDangerous
                 ? 'DANGER: >40 cal/cm2. NFPA 70E prohibits energized work. De-energize required.'
                 : result.incidentEnergyCal > 8.0
@@ -150,7 +150,7 @@ export default function ArcFlashCanvas() {
             <span className="hidden sm:inline text-[9.5px] font-mono px-2 py-0.5 rounded font-bold bg-black/60 border border-current">
               Min Rating: {result.ppeRatingMinCal} cal/cm²
             </span>
-            <span className="text-[10px] font-black px-2 py-0.5 rounded bg-black/60 font-mono">
+            <span className="text-xs font-black px-2 py-0.5 rounded bg-black/60 font-mono">
               {result.isDangerous ? 'PROHIBITED' : `PPE Cat ${result.ppeCategory}`}
             </span>
           </div>
@@ -182,7 +182,7 @@ export default function ArcFlashCanvas() {
 
           {/* Right HUD: View Toggle & Arc Trigger */}
           <div className="pointer-events-auto flex items-center gap-2">
-            <div className="p-1 rounded-xl bg-[#0B0F19]/90 border border-[#1E2738] backdrop-blur-md flex items-center gap-1 text-[10px]">
+            <div className="p-1 rounded-xl bg-[#0B0F19]/90 border border-[#1E2738] backdrop-blur-md flex items-center gap-1 text-xs">
               <button
                 type="button"
                 onClick={() => setViewMode('elevation')}
@@ -295,7 +295,7 @@ export default function ArcFlashCanvas() {
                       x="0" 
                       y="22" 
                       fill={isWorkingDist ? '#C084FC' : '#64748B'} 
-                      fontSize="9" 
+                      fontSize="12" 
                       fontFamily="monospace" 
                       fontWeight={isWorkingDist ? 'bold' : 'normal'}
                       textAnchor="middle"
@@ -338,7 +338,7 @@ export default function ArcFlashCanvas() {
                 <text x="56" y="2" fill={radiationColor} fontSize="9.5" fontWeight="bold" textAnchor="middle">
                   AFB: {result.boundaryDistMm} mm ({result.boundaryDistInches}")
                 </text>
-                <text x="56" y="14" fill="#94A3B8" fontSize="7.5" textAnchor="middle">
+                <text x="56" y="14" fill="#94A3B8" fontSize="12" textAnchor="middle">
                   1.2 cal/cm² Threshold
                 </text>
               </g>
@@ -354,7 +354,7 @@ export default function ArcFlashCanvas() {
                 strokeDasharray="4 4" 
                 opacity="0.6"
               />
-              <text x={originX + limitedApproachPx} y="110" fill="#38BDF8" fontSize="8" fontWeight="bold" textAnchor="middle">
+              <text x={originX + limitedApproachPx} y="110" fill="#38BDF8" fontSize="12" fontWeight="bold" textAnchor="middle">
                 Limited Shock (1.0m)
               </text>
 
@@ -369,7 +369,7 @@ export default function ArcFlashCanvas() {
                 strokeDasharray="3 3" 
                 opacity="0.6"
               />
-              <text x={originX + restrictedApproachPx} y="160" fill="#F43F5E" fontSize="8" fontWeight="bold" textAnchor="middle">
+              <text x={originX + restrictedApproachPx} y="160" fill="#F43F5E" fontSize="12" fontWeight="bold" textAnchor="middle">
                 Restricted (0.3m)
               </text>
 
@@ -394,9 +394,9 @@ export default function ArcFlashCanvas() {
                 <rect x="108" y="50" width="12" height="260" rx="2" fill="#B45309" stroke="#D97706" strokeWidth="1" />
 
                 {/* Busbar Labels */}
-                <text x="46" y="42" fill="#F59E0B" fontSize="9" fontWeight="bold" textAnchor="middle">L1</text>
-                <text x="80" y="42" fill="#F59E0B" fontSize="9" fontWeight="bold" textAnchor="middle">L2</text>
-                <text x="114" y="42" fill="#F59E0B" fontSize="9" fontWeight="bold" textAnchor="middle">L3</text>
+                <text x="46" y="42" fill="#F59E0B" fontSize="12" fontWeight="bold" textAnchor="middle">L1</text>
+                <text x="80" y="42" fill="#F59E0B" fontSize="12" fontWeight="bold" textAnchor="middle">L2</text>
+                <text x="114" y="42" fill="#F59E0B" fontSize="12" fontWeight="bold" textAnchor="middle">L3</text>
 
                 {/* Insulator Supports */}
                 <rect x="30" y="90" width="100" height="12" rx="3" fill="#DC2626" />
@@ -409,10 +409,10 @@ export default function ArcFlashCanvas() {
                 <g transform="translate(25, 305)">
                   <rect x="0" y="0" width="110" height="32" rx="3" fill="#F59E0B" stroke="#000" strokeWidth="1" />
                   <rect x="2" y="2" width="106" height="10" fill="#000" />
-                  <text x="55" y="10" fill="#FFF" fontSize="7" fontWeight="black" textAnchor="middle">
+                  <text x="55" y="10" fill="#FFF" fontSize="12" fontWeight="black" textAnchor="middle">
                     WARNING: ARC FLASH
                   </text>
-                  <text x="55" y="24" fill="#000" fontSize="7" fontWeight="bold" textAnchor="middle">
+                  <text x="55" y="24" fill="#000" fontSize="12" fontWeight="bold" textAnchor="middle">
                     {voltageV}V / {result.incidentEnergyCal} cal/cm²
                   </text>
                 </g>
@@ -529,7 +529,7 @@ export default function ArcFlashCanvas() {
                 {/* Drag Hint Tooltip */}
                 <g transform="translate(0, -32)">
                   <rect x="-42" y="-12" width="84" height="22" rx="6" fill="#1E293B" stroke="#475569" strokeWidth="1" />
-                  <text x="0" y="3" fill="#E2E8F0" fontSize="8" fontWeight="bold" textAnchor="middle">
+                  <text x="0" y="3" fill="#E2E8F0" fontSize="12" fontWeight="bold" textAnchor="middle">
                     Drag to move (D)
                   </text>
                 </g>
@@ -614,7 +614,7 @@ export default function ArcFlashCanvas() {
                     stroke={result.energyColor} 
                     strokeWidth="1.5" 
                   />
-                  <text x="0" y="3" fill={result.energyColor} fontSize="8.5" fontWeight="black" textAnchor="middle">
+                  <text x="0" y="3" fill={result.energyColor} fontSize="12" fontWeight="black" textAnchor="middle">
                     {result.incidentEnergyCal} cal/cm²
                   </text>
                 </g>
@@ -642,7 +642,7 @@ export default function ArcFlashCanvas() {
                 strokeWidth="2.5" 
                 strokeDasharray="6 3" 
               />
-              <text x="0" y={-boundaryRadiusPx * 0.7 - 8} fill={radiationColor} fontSize="9" fontWeight="bold" textAnchor="middle">
+              <text x="0" y={-boundaryRadiusPx * 0.7 - 8} fill={radiationColor} fontSize="12" fontWeight="bold" textAnchor="middle">
                 Arc Flash Boundary ({result.boundaryDistMm} mm)
               </text>
 
@@ -656,7 +656,7 @@ export default function ArcFlashCanvas() {
                 strokeWidth="1.5" 
                 strokeDasharray="4 4" 
               />
-              <text x="0" y={-limitedApproachPx * 0.7 - 8} fill="#38BDF8" fontSize="8" textAnchor="middle">
+              <text x="0" y={-limitedApproachPx * 0.7 - 8} fill="#38BDF8" fontSize="12" textAnchor="middle">
                 Limited Shock Boundary (1000 mm)
               </text>
 
@@ -673,14 +673,14 @@ export default function ArcFlashCanvas() {
 
               {/* Switchgear Cabinet Outline at Top-Down Origin */}
               <rect x="-40" y="-25" width="80" height="50" rx="4" fill="#1E293B" stroke="#475569" strokeWidth="2" />
-              <text x="0" y="4" fill="#F59E0B" fontSize="8" fontWeight="bold" textAnchor="middle">
+              <text x="0" y="4" fill="#F59E0B" fontSize="12" fontWeight="bold" textAnchor="middle">
                 PANEL
               </text>
 
               {/* Worker Marker at Distance D */}
               <g transform={`translate(${workingDistanceMm * mmToPx * 0.7}, 0)`}>
                 <circle cx="0" cy="0" r="14" fill={result.ppeColor} stroke="#FFF" strokeWidth="2" />
-                <text x="0" y="24" fill="#E2E8F0" fontSize="9" fontWeight="bold" textAnchor="middle">
+                <text x="0" y="24" fill="#E2E8F0" fontSize="12" fontWeight="bold" textAnchor="middle">
                   Worker (D = {workingDistanceMm} mm)
                 </text>
               </g>
@@ -691,7 +691,7 @@ export default function ArcFlashCanvas() {
 
       {/* Bottom Information Legend & Interactive Inspector */}
       <div className="p-3 bg-[#0B0F19]/90 border-t border-[#1E2538] flex flex-wrap items-center justify-between gap-2 text-xs z-10">
-        <div className="flex items-center gap-4 flex-wrap text-[11px]">
+        <div className="flex items-center gap-4 flex-wrap text-xs">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: radiationColor }} />
             <span className="text-slate-300">AFB Boundary:</span>
@@ -712,7 +712,7 @@ export default function ArcFlashCanvas() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-slate-400 font-mono">
+          <span className="text-xs text-slate-400 font-mono">
             {result.isDangerous ? (
               <span className="text-red-400 font-bold flex items-center gap-1">
                 <AlertTriangle className="w-3.5 h-3.5" /> DANGEROUS (&gt;40 cal/cm²)

@@ -32,7 +32,7 @@ export default function SeriesMcbNode({ data, isConnectable }) {
         type="target" 
         position={Position.Left} 
         isConnectable={isConnectable} 
-        className="w-3 h-3 bg-[#3B82F6] border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
 
       <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -40,12 +40,12 @@ export default function SeriesMcbNode({ data, isConnectable }) {
           <div className={`w-2.5 h-2.5 rounded-full ${
             isTripped ? 'bg-red-400' : isSimulating ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'
           }`} />
-          <span className="text-[10px] font-mono text-blue-400 font-bold uppercase tracking-wider">
+          <span className="text-xs font-mono text-blue-400 font-bold uppercase tracking-wider">
             BRANCH MCB
           </span>
         </div>
 
-        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-950/80 text-blue-300 border border-blue-800/60 font-bold">
+        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-blue-950/80 text-blue-300 border border-blue-800/60 font-bold">
           Type {branchMcb.curve}{branchMcb.ratingA}
         </span>
       </div>
@@ -60,7 +60,7 @@ export default function SeriesMcbNode({ data, isConnectable }) {
           <line x1="25" y1="9" x2="34" y2="9" />
         </svg>
         <span>IEC 60898-1</span>
-        <span className={`text-[10px] font-mono font-bold ${
+        <span className={`text-xs font-mono font-bold ${
           isTripped ? 'text-blue-400' : 'text-slate-400'
         }`}>
           {isTripped ? 'TRIPPED' : 'CLOSED'}
@@ -68,7 +68,7 @@ export default function SeriesMcbNode({ data, isConnectable }) {
       </div>
 
       {/* Tripping Time */}
-      <div className="flex items-center justify-between text-[10px] font-mono pt-1.5 border-t border-[#1E2538]">
+      <div className="flex items-center justify-between text-xs font-mono pt-1.5 border-t border-[#1E2538]">
         <span className="text-slate-400">Trip Speed:</span>
         <span className={`font-bold ${isFinite(mcbEval?.tripTimeSec) ? 'text-blue-300' : 'text-slate-500'}`}>
           {isFinite(mcbEval?.tripTimeSec) ? `${(mcbEval.tripTimeSec * 1000).toFixed(0)} ms` : '∞ (Hold)'}
@@ -79,7 +79,7 @@ export default function SeriesMcbNode({ data, isConnectable }) {
         type="source" 
         position={Position.Right} 
         isConnectable={isConnectable} 
-        className="w-3 h-3 bg-[#3B82F6] border-2 border-[#080A0F]" 
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400" 
       />
     </div>
   );

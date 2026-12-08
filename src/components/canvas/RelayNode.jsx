@@ -55,7 +55,7 @@ export default function RelayNode({ isConnectable }) {
         type="target"
         position={Position.Left}
         isConnectable={isConnectable}
-        className="w-4 h-4 bg-amber-400 border-2 border-[#080A0F] z-30"
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400 z-30"
       />
 
       {/* Main Container: Complete Feeder Bay with CT + Numerical Relay + Circuit Breaker */}
@@ -78,7 +78,7 @@ export default function RelayNode({ isConnectable }) {
                 <line x1="12" y1="10.5" x2="12" y2="15" />
                 <line x1="12" y1="15" x2="17" y2="15" />
                 <rect x="17" y="10" width="16" height="10" rx="1.5" />
-                <text x="25" y="17.5" textAnchor="middle" fill={isTripped ? '#EF4444' : '#38BDF8'} stroke="none" fontSize="7.5" fontWeight="bold" fontFamily="monospace">I&gt;</text>
+                <text x="25" y="17.5" textAnchor="middle" fill={isTripped ? '#EF4444' : '#38BDF8'} stroke="none" fontSize="13" fontWeight="bold" fontFamily="monospace">I&gt;</text>
               </svg>
             </div>
             <div>
@@ -86,11 +86,11 @@ export default function RelayNode({ isConnectable }) {
                 <span className="font-extrabold text-sm text-slate-100 font-mono tracking-tight">
                   SEL-751 / MiCOM P122
                 </span>
-                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-950/90 text-blue-300 border border-blue-700/60">
+                <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-950/90 text-blue-300 border border-blue-700/60">
                   ANSI 50/51
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 Feeder Bay #01 • CT {ctRatioId} • TMS {tms.toFixed(2)}
               </span>
             </div>
@@ -98,14 +98,14 @@ export default function RelayNode({ isConnectable }) {
 
           {/* Breaker & Relay Overall Status */}
           <div className="flex flex-col items-end">
-            <span className={`px-2.5 py-0.5 rounded-lg text-[10px] font-bold font-mono uppercase tracking-wider border ${
+            <span className={`px-2.5 py-0.5 rounded-lg text-xs font-bold font-mono uppercase tracking-wider border ${
               isCbOpen 
                 ? 'bg-red-950 text-red-300 border-red-700' 
                 : 'bg-emerald-950/90 text-emerald-300 border-emerald-700 ring-1 ring-emerald-500/30'
             }`}>
               CB 52: {isCbOpen ? 'TRIPPED OPEN' : 'CLOSED (SERVICE)'}
             </span>
-            <span className="text-[9px] font-mono text-slate-400 mt-0.5">
+            <span className="text-xs font-mono text-slate-400 mt-0.5">
               Trip Relay: {isTripped ? 'ANSI 86 FIRED' : 'ARMED'}
             </span>
           </div>
@@ -117,7 +117,7 @@ export default function RelayNode({ isConnectable }) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm shadow-blue-400" />
-              <span className="text-[10px] font-mono font-bold text-slate-300 tracking-wider">
+              <span className="text-xs font-mono font-bold text-slate-300 tracking-wider">
                 DIGITAL OVERCURRENT IED
               </span>
             </div>
@@ -126,7 +126,7 @@ export default function RelayNode({ isConnectable }) {
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1" title="Relay Powered & Healthy">
                 <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_#10b981]" />
-                <span className="text-[8px] font-mono text-slate-400">RUN</span>
+                <span className="text-xs font-mono text-slate-400">RUN</span>
               </div>
 
               <div className="flex items-center gap-1" title="Current Exceeds Pickup (PSM > 1.0)">
@@ -135,7 +135,7 @@ export default function RelayNode({ isConnectable }) {
                     ? 'bg-amber-400 shadow-[0_0_8px_#f59e0b] animate-ping' 
                     : 'bg-slate-800'
                 }`} />
-                <span className="text-[8px] font-mono text-slate-400">PICKUP</span>
+                <span className="text-xs font-mono text-slate-400">PICKUP</span>
               </div>
 
               <div className="flex items-center gap-1" title="Trip Contact Output Energized">
@@ -144,7 +144,7 @@ export default function RelayNode({ isConnectable }) {
                     ? 'bg-red-500 shadow-[0_0_10px_#ef4444] animate-pulse' 
                     : 'bg-slate-800'
                 }`} />
-                <span className="text-[8px] font-mono text-slate-400">TRIP</span>
+                <span className="text-xs font-mono text-slate-400">TRIP</span>
               </div>
             </div>
           </div>
@@ -157,16 +157,16 @@ export default function RelayNode({ isConnectable }) {
             {/* Row 1: Primary & Secondary Current */}
             <div className="flex items-center justify-between text-xs font-bold border-b border-emerald-900/60 pb-1.5">
               <div>
-                <span className="text-[9px] text-emerald-500 block font-normal">PHASE CURRENT (I_pri)</span>
+                <span className="text-xs text-emerald-500 block font-normal">PHASE CURRENT (I_pri)</span>
                 <span className="text-base text-emerald-200 font-extrabold tracking-tight">
-                  {primaryCurrent} A <span className="text-[10px] text-emerald-400 font-normal">RMS</span>
+                  {primaryCurrent} A <span className="text-xs text-emerald-400 font-normal">RMS</span>
                 </span>
               </div>
 
               <div className="text-right">
-                <span className="text-[9px] text-emerald-500 block font-normal">SECONDARY (I_sec)</span>
+                <span className="text-xs text-emerald-500 block font-normal">SECONDARY (I_sec)</span>
                 <span className="text-sm text-emerald-300 font-bold">
-                  {secondaryCurrent} A <span className="text-[10px] text-emerald-400 font-normal">/ 5A</span>
+                  {secondaryCurrent} A <span className="text-xs text-emerald-400 font-normal">/ 5A</span>
                 </span>
               </div>
             </div>
@@ -174,14 +174,14 @@ export default function RelayNode({ isConnectable }) {
             {/* Row 2: PSM Ratio & Curve Setting */}
             <div className="grid grid-cols-2 gap-2 text-xs pt-0.5 border-b border-emerald-900/60 pb-1.5">
               <div>
-                <span className="text-[9px] text-emerald-500 block">PLUG MULTIPLIER (PSM)</span>
+                <span className="text-xs text-emerald-500 block">PLUG MULTIPLIER (PSM)</span>
                 <span className={`font-extrabold text-sm ${psm > 1.0 ? 'text-amber-300' : 'text-emerald-300'}`}>
                   {psm.toFixed(2)} Ã— Is
                 </span>
               </div>
 
               <div>
-                <span className="text-[9px] text-emerald-500 block">CURVE & TMS</span>
+                <span className="text-xs text-emerald-500 block">CURVE & TMS</span>
                 <span className="text-xs text-emerald-200 font-bold">
                   {curveId} (TMS: {tms.toFixed(2)})
                 </span>
@@ -191,7 +191,7 @@ export default function RelayNode({ isConnectable }) {
             {/* Row 3: Trip Countdown & Accumulator Disk Travel */}
             <div className="flex items-center justify-between pt-1">
               <div>
-                <span className="text-[9px] text-emerald-500 block">TRIP COUNTDOWN</span>
+                <span className="text-xs text-emerald-500 block">TRIP COUNTDOWN</span>
                 <span className="text-sm font-extrabold text-white">
                   {isSimulating 
                     ? `${countdownRemainingSec.toFixed(3)} s` 
@@ -203,7 +203,7 @@ export default function RelayNode({ isConnectable }) {
 
               {/* Induction Disk Travel Bar (Accumulator 0 - 100%) */}
               <div className="w-32 text-right">
-                <div className="flex justify-between text-[9px] text-emerald-400 mb-0.5">
+                <div className="flex justify-between text-xs text-emerald-400 mb-0.5">
                   <span>DISC TRAVEL</span>
                   <span>{discTravelPercent.toFixed(0)}%</span>
                 </div>
@@ -221,7 +221,7 @@ export default function RelayNode({ isConnectable }) {
 
         {/* SECTION 2: SINGLE-LINE DIAGRAM (CURRENT TRANSFORMER + CIRCUIT BREAKER CONTACTS) */}
         <div className="p-3.5 rounded-2xl bg-[#07090e] border border-[#1E2538] space-y-2.5 relative overflow-hidden">
-          <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-400">
             <span className="text-slate-200 font-bold flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-cyan-400" />
               Single-Line Diagram: CT &amp; Circuit Breaker (52)
@@ -240,7 +240,7 @@ export default function RelayNode({ isConnectable }) {
 
             {/* Left: Source Incomer Terminals */}
             <div className="z-10 flex flex-col items-center bg-[#121622] p-1.5 rounded-lg border border-slate-700 text-center shadow-md">
-              <span className="text-[8px] font-mono text-slate-400 font-bold">SOURCE</span>
+              <span className="text-xs font-mono text-slate-400 font-bold">SOURCE</span>
               <div className="w-3 h-3 rounded-full bg-amber-400 mt-1" />
             </div>
 
@@ -252,11 +252,11 @@ export default function RelayNode({ isConnectable }) {
                   <div className="w-2 h-2 rounded-full bg-cyan-300" />
                 </div>
                 <div className="text-left">
-                  <span className="text-[9px] font-bold font-mono text-cyan-300 block">CT {ctRatioId}</span>
-                  <span className="text-[8px] font-mono text-slate-400">P1-P2 / S1-S2</span>
+                  <span className="text-xs font-bold font-mono text-cyan-300 block">CT {ctRatioId}</span>
+                  <span className="text-xs font-mono text-slate-400">P1-P2 / S1-S2</span>
                 </div>
               </div>
-              <div className="text-[8px] text-cyan-400 font-mono mt-0.5">
+              <div className="text-xs text-cyan-400 font-mono mt-0.5">
                 I_sec = {secondaryCurrent}A
               </div>
             </div>
@@ -294,18 +294,18 @@ export default function RelayNode({ isConnectable }) {
                   <div className="absolute right-1 w-2 h-2 bg-emerald-400 rounded-sm" />
                 </div>
                 <div className="text-left">
-                  <span className="text-[9px] font-bold font-mono text-purple-300 block">CB 52</span>
-                  <span className={`text-[8px] font-mono font-bold ${isCbOpen ? 'text-red-400' : 'text-emerald-400'}`}>
+                  <span className="text-xs font-bold font-mono text-purple-300 block">CB 52</span>
+                  <span className={`text-xs font-mono font-bold ${isCbOpen ? 'text-red-400' : 'text-emerald-400'}`}>
                     {isCbOpen ? 'OPEN (TRIPPED)' : 'CLOSED (ON)'}
                   </span>
                 </div>
               </div>
-              <span className="text-[8px] font-mono text-slate-400 mt-0.5">52TC Trip Coil</span>
+              <span className="text-xs font-mono text-slate-400 mt-0.5">52TC Trip Coil</span>
             </div>
 
             {/* Right: Load Outgoing Terminals */}
             <div className="z-10 flex flex-col items-center bg-[#121622] p-1.5 rounded-lg border border-slate-700 text-center shadow-md">
-              <span className="text-[8px] font-mono text-slate-400 font-bold">LOAD</span>
+              <span className="text-xs font-mono text-slate-400 font-bold">LOAD</span>
               <div className={`w-3 h-3 rounded-full mt-1 ${isCbOpen ? 'bg-slate-600' : 'bg-emerald-400'}`} />
             </div>
           </div>
@@ -363,7 +363,7 @@ export default function RelayNode({ isConnectable }) {
         type="source"
         position={Position.Right}
         isConnectable={isConnectable}
-        className="w-4 h-4 bg-emerald-400 border-2 border-[#080A0F] z-30"
+        className="!w-3.5 !h-6 !rounded-sm !bg-amber-600 !border-2 !border-slate-400 z-30"
       />
     </div>
   );

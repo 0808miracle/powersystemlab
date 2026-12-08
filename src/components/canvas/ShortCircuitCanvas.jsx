@@ -110,10 +110,10 @@ export default function ShortCircuitCanvas() {
           <span className="font-black text-white uppercase tracking-wider">
             Short-Circuit Analysis SLD
           </span>
-          <span className="text-[10px] text-amber-400 font-bold px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800/60">
+          <span className="text-xs text-amber-400 font-bold px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800/60">
             {result.faultTypeLabel}
           </span>
-          <span className="text-[10px] text-slate-400 px-2 py-0.5 rounded bg-[#141A28] border border-[#1E2538] hidden sm:inline-block">
+          <span className="text-xs text-slate-400 px-2 py-0.5 rounded bg-[#141A28] border border-[#1E2538] hidden sm:inline-block">
             {baseVoltageKv} kV • Grid Ssc: {gridMvaSc} MVA (X/R = {xrRatio})
           </span>
         </div>
@@ -123,7 +123,7 @@ export default function ShortCircuitCanvas() {
           <button
             type="button"
             onClick={toggleArcActive}
-            className={`px-3 py-1 rounded-xl border text-[11px] font-black flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3 py-1 rounded-xl border text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all ${
               isArcActive 
                 ? 'bg-rose-950/90 border-rose-500 text-rose-300 shadow-lg shadow-rose-950/50' 
                 : 'bg-slate-900 border-slate-700 text-slate-400'
@@ -177,7 +177,7 @@ export default function ShortCircuitCanvas() {
             {/* Sine Wave Inside Generator */}
             <path d="M -16 0 Q -8 -14 0 0 T 16 0" fill="none" stroke="#F59E0B" strokeWidth="2.5" strokeLinecap="round" />
             
-            <text x="0" y="48" fill="#F8FAFC" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+            <text x="0" y="48" fill="#F8FAFC" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
               HV GRID SOURCE
             </text>
             <text x="0" y="62" fill="#F59E0B" fontSize="9.5" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
@@ -224,7 +224,7 @@ export default function ShortCircuitCanvas() {
             
             <g transform="translate(220, 360)">
               <rect x="-44" y="-12" width="88" height="24" rx="6" fill="#090E1A" stroke="#F59E0B" strokeWidth="1" />
-              <text x="0" y="4" fill="#F59E0B" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="4" fill="#F59E0B" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 {baseVoltageKv} kV
               </text>
             </g>
@@ -240,7 +240,7 @@ export default function ShortCircuitCanvas() {
             <text x="0" y="-12" fill="#F8FAFC" fontSize="11.5" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
               OVERHEAD LINE: {lineLengthKm} km
             </text>
-            <text x="0" y="6" fill="#94A3B8" fontSize="10" textAnchor="middle" fontFamily="monospace">
+            <text x="0" y="6" fill="#94A3B8" fontSize="12" textAnchor="middle" fontFamily="monospace">
               Z₁ = {result.rLine1.toFixed(3)} + j{result.xLine1.toFixed(3)} Ω • Z₀ = {result.rLine0?.toFixed(3) || '0.36'} + j{result.xLine0?.toFixed(3) || '1.20'} Ω
             </text>
             <text x="0" y="18" fill="#38BDF8" fontSize="9.5" textAnchor="middle" fontFamily="monospace">
@@ -276,7 +276,7 @@ export default function ShortCircuitCanvas() {
 
             <g transform="translate(700, 360)">
               <rect x="-44" y="-12" width="88" height="24" rx="6" fill="#090E1A" stroke="#38BDF8" strokeWidth="1" />
-              <text x="0" y="4" fill="#38BDF8" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="4" fill="#38BDF8" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 Receiving
               </text>
             </g>
@@ -286,7 +286,7 @@ export default function ShortCircuitCanvas() {
           <line x1="706" y1="220" x2="780" y2="220" stroke="#38BDF8" strokeWidth="3" />
           <g transform="translate(805, 220)">
             <polygon points="-16,-16 16,-16 22,0 16,16 -16,16 -10,0" fill="#111827" stroke="#38BDF8" strokeWidth="2" />
-            <text x="0" y="32" fill="#94A3B8" fontSize="10" textAnchor="middle" fontFamily="monospace">
+            <text x="0" y="32" fill="#94A3B8" fontSize="12" textAnchor="middle" fontFamily="monospace">
               FEEDER / LOAD
             </text>
           </g>
@@ -333,7 +333,7 @@ export default function ShortCircuitCanvas() {
                   <line x1="-14" y1="10" x2="14" y2="10" stroke="#F59E0B" strokeWidth="3" />
                   <line x1="-9" y1="15" x2="9" y2="15" stroke="#F59E0B" strokeWidth="2" />
                   <line x1="-4" y1="20" x2="4" y2="20" stroke="#F59E0B" strokeWidth="1.5" />
-                  <text x="0" y="32" fill="#F59E0B" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                  <text x="0" y="32" fill="#F59E0B" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                     GROUND RETURN
                   </text>
                 </g>
@@ -380,10 +380,10 @@ export default function ShortCircuitCanvas() {
 
             {/* Sub-Metric Row: Ip Peak & Amperes RMS */}
             <g transform="translate(0, 26)">
-              <text x="-120" y="0" fill="#FCA5A5" fontSize="11" fontWeight="bold" textAnchor="start" fontFamily="monospace">
+              <text x="-120" y="0" fill="#FCA5A5" fontSize="12" fontWeight="bold" textAnchor="start" fontFamily="monospace">
                 Ip = {result.ipPeakkA.toFixed(2)} kA peak
               </text>
-              <text x="120" y="0" fill="#38BDF8" fontSize="11" fontWeight="bold" textAnchor="end" fontFamily="monospace">
+              <text x="120" y="0" fill="#38BDF8" fontSize="12" fontWeight="bold" textAnchor="end" fontFamily="monospace">
                 ({result.ikInitialRmsA.toLocaleString()} A RMS)
               </text>
             </g>

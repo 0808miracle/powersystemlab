@@ -72,7 +72,7 @@ export default function CablePowerCanvas() {
           <div>
             <div className="text-xs font-mono font-bold text-slate-200 flex items-center gap-2">
               <span>Feeder Circuit: {systemType === '3ph' ? '3-Phase 400V' : '1-Phase 230V'}</span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+              <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                 results.isOverloaded 
                   ? 'bg-red-950 text-red-300 border-red-700' 
                   : 'bg-emerald-950 text-emerald-300 border-emerald-700'
@@ -80,7 +80,7 @@ export default function CablePowerCanvas() {
                 {results.isOverloaded ? 'CABLE OVERLOADED' : 'CAPACITY OK'}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-mono">
+            <p className="text-xs text-slate-400 font-mono">
               Route: {lengthM}m Cu/PVC ({areaSqmm} mm²) | Iz = {results.iz}A | Load = {currentA}A
             </p>
           </div>
@@ -107,17 +107,17 @@ export default function CablePowerCanvas() {
             {/* 1. Supply Substation / Distribution Board */}
             <div className="flex flex-col items-center gap-2 z-10">
               <div className="w-20 sm:w-24 p-3 rounded-2xl bg-[#121829] border-2 border-blue-500 shadow-lg text-center font-mono">
-                <span className="text-[10px] text-slate-400 block font-bold">SOURCE</span>
+                <span className="text-xs text-slate-400 block font-bold">SOURCE</span>
                 <span className="text-sm font-black text-cyan-300 block">{voltageV} V</span>
-                <span className="text-[9px] text-slate-500 block">50 Hz AC</span>
+                <span className="text-xs text-slate-500 block">50 Hz AC</span>
               </div>
-              <span className="text-[11px] font-mono text-slate-300 font-bold">Main Busbar</span>
+              <span className="text-xs font-mono text-slate-300 font-bold">Main Busbar</span>
             </div>
 
             {/* 2. Physical Animated Cable Run with Conductor Core */}
             <div className="flex-1 flex flex-col items-center justify-center px-2 relative">
               {/* Cable Info Label above the line */}
-              <div className="flex items-center justify-between w-full text-[10px] font-mono text-slate-400 mb-2 px-2">
+              <div className="flex items-center justify-between w-full text-xs font-mono text-slate-400 mb-2 px-2">
                 <span className="text-emerald-400 font-bold flex items-center gap-1">
                   <ArrowRight className="w-3 h-3" /> {lengthM} Meters Length
                 </span>
@@ -148,7 +148,7 @@ export default function CablePowerCanvas() {
               </div>
 
               {/* Cable Electrical Parameters below line */}
-              <div className="flex items-center justify-between w-full text-[9px] font-mono text-slate-400 mt-2 px-2">
+              <div className="flex items-center justify-between w-full text-xs font-mono text-slate-400 mt-2 px-2">
                 <span>R: {(results.R * 1000).toFixed(1)} mΩ</span>
                 <span>X: {(results.X * 1000).toFixed(1)} mΩ</span>
                 <span>Losses: {results.lossesWatts.toFixed(0)} W</span>
@@ -162,17 +162,17 @@ export default function CablePowerCanvas() {
                   ? 'bg-red-950/60 border-red-500 shadow-red-950'
                   : 'bg-[#121829] border-emerald-500 shadow-emerald-950'
               }`}>
-                <span className="text-[10px] text-slate-400 block font-bold">LOAD BUS</span>
+                <span className="text-xs text-slate-400 block font-bold">LOAD BUS</span>
                 <span className={`text-sm font-black block ${
                   results.isVdExceeded3Percent ? 'text-red-300' : 'text-emerald-300'
                 }`}>
                   {results.receivingEndVoltageV.toFixed(1)} V
                 </span>
-                <span className="text-[9px] text-amber-400 block font-bold">
+                <span className="text-xs text-amber-400 block font-bold">
                   -{results.vdVolts.toFixed(1)}V ({results.percentVd.toFixed(2)}%)
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-slate-300 font-bold">Consumer Terminals</span>
+              <span className="text-xs font-mono text-slate-300 font-bold">Consumer Terminals</span>
             </div>
 
           </div>
@@ -194,9 +194,9 @@ export default function CablePowerCanvas() {
                 />
               </div>
               <div className="text-xs font-mono">
-                <span className="text-[10px] text-slate-400 block">Conductor Core</span>
+                <span className="text-xs text-slate-400 block">Conductor Core</span>
                 <span className="font-bold text-white text-sm">{areaSqmm} mm²</span>
-                <span className="text-[9px] text-slate-500 block">J = {currentDensity} A/mm²</span>
+                <span className="text-xs text-slate-500 block">J = {currentDensity} A/mm²</span>
               </div>
             </div>
 
@@ -210,11 +210,11 @@ export default function CablePowerCanvas() {
                 {results.isOverloaded ? <Flame className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
               </div>
               <div className="text-xs font-mono">
-                <span className="text-[10px] text-slate-400 block">Thermal Check (Iz)</span>
+                <span className="text-xs text-slate-400 block">Thermal Check (Iz)</span>
                 <span className={`font-bold text-sm ${results.isOverloaded ? 'text-red-400' : 'text-emerald-400'}`}>
                   {results.isOverloaded ? 'OVERLOAD' : 'SAFE'}
                 </span>
-                <span className="text-[9px] text-slate-500 block">{currentA}A / {results.iz}A max</span>
+                <span className="text-xs text-slate-500 block">{currentA}A / {results.iz}A max</span>
               </div>
             </div>
 
@@ -228,11 +228,11 @@ export default function CablePowerCanvas() {
                 <Gauge className="w-5 h-5" />
               </div>
               <div className="text-xs font-mono">
-                <span className="text-[10px] text-slate-400 block">IEC 60364-5-52</span>
+                <span className="text-xs text-slate-400 block">IEC 60364-5-52</span>
                 <span className={`font-bold text-sm ${results.isVdExceeded3Percent ? 'text-red-400' : 'text-cyan-400'}`}>
                   {results.isVdExceeded3Percent ? 'EXCEEDED (>3%)' : 'COMPLIANT (≤3%)'}
                 </span>
-                <span className="text-[9px] text-slate-500 block">Drop: {results.percentVd.toFixed(2)}%</span>
+                <span className="text-xs text-slate-500 block">Drop: {results.percentVd.toFixed(2)}%</span>
               </div>
             </div>
           </div>
@@ -241,7 +241,7 @@ export default function CablePowerCanvas() {
       </div>
 
       {/* Footer Info Banner */}
-      <div className="z-10 flex items-center justify-between text-[11px] font-mono text-slate-500 border-t border-[#1e2538] pt-2">
+      <div className="z-10 flex items-center justify-between text-xs font-mono text-slate-500 border-t border-[#1e2538] pt-2">
         <span>Method B1 (Conduit in Wall) &bull; Copper ρ = {results.R ? (results.R * areaSqmm / lengthM).toFixed(4) : '0.0175'} ΩÂ·mm²/m</span>
         <span>X = 0.08 mΩ/m &bull; IEC 60364-5-52 Sec 525</span>
       </div>

@@ -852,14 +852,18 @@ export default function AppShell() {
             <span>Home</span>
           </button>
 
-          {/* Mega Dropdown: Labs ▾ (3-Column Tiered Grid with Per-Lab Icons) */}
-          <div className="relative" ref={dropdownRef}>
+          {/* Mega Dropdown: Labs ▾ (Hover-Only 3-Column Tiered Grid) */}
+          <div
+            className="relative"
+            ref={dropdownRef}
+            onMouseEnter={() => {
+              setDesktopDropdownOpen(true);
+              setSuitesDropdownOpen(false);
+            }}
+            onMouseLeave={() => setDesktopDropdownOpen(false)}
+          >
             <button
               type="button"
-              onClick={() => {
-                setDesktopDropdownOpen(!desktopDropdownOpen);
-                setSuitesDropdownOpen(false);
-              }}
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${!isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView
                   ? 'bg-white/[0.09] text-cyan-300 font-semibold border border-cyan-500/30'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
@@ -955,14 +959,18 @@ export default function AppShell() {
             )}
           </div>
 
-          {/* All Simulators / LiveSimulators Ecosystem Dropdown */}
-          <div className="relative" ref={suitesDropdownRef}>
+          {/* All Simulators / LiveSimulators Ecosystem Dropdown (Hover-Only) */}
+          <div
+            className="relative"
+            ref={suitesDropdownRef}
+            onMouseEnter={() => {
+              setSuitesDropdownOpen(true);
+              setDesktopDropdownOpen(false);
+            }}
+            onMouseLeave={() => setSuitesDropdownOpen(false)}
+          >
             <button
               type="button"
-              onClick={() => {
-                setSuitesDropdownOpen(!suitesDropdownOpen);
-                setDesktopDropdownOpen(false);
-              }}
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${suitesDropdownOpen
                   ? 'bg-white/[0.09] text-white font-semibold'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'

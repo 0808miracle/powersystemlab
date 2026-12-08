@@ -10,6 +10,7 @@ import {
 import { Zap, RotateCcw, AlertTriangle, ShieldCheck, HelpCircle } from 'lucide-react';
 import FuseNode from './FuseNode.jsx';
 import { SourceNode, BreakerNode, BusNode, LoadNode } from './CustomNodes.jsx';
+import BusbarEdge from './BusbarEdge.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useLabStore } from '../../store/useLabStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
@@ -62,7 +63,7 @@ function PowerCanvasInner() {
   };
 
   return (
-    <div 
+    <div
       onTouchEnd={handleCanvasTouchEnd}
       className="relative w-full h-full bg-transparent overflow-hidden select-none overscroll-contain touch-none"
     >
@@ -120,11 +121,10 @@ function PowerCanvasInner() {
                 key={spd}
                 type="button"
                 onClick={() => setTimeLapseSpeed(spd)}
-                className={`px-2 py-1 rounded-lg font-bold cursor-pointer transition-all ${
-                  timeLapseSpeed === spd
-                    ? 'bg-cyan-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
-                }`}
+                className={`px-2 py-1 rounded-lg font-bold cursor-pointer transition-all ${timeLapseSpeed === spd
+                  ? 'bg-cyan-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                  }`}
               >
                 {spd}×
               </button>
@@ -157,11 +157,10 @@ function PowerCanvasInner() {
                 type="button"
                 onClick={triggerFault}
                 disabled={fuseState === 'CLEARED' || fuseState === 'FAILED_EXPLODED'}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-10 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${
-                  fuseState === 'CLEARED' || fuseState === 'FAILED_EXPLODED'
-                    ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-                    : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
-                }`}
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-10 text-xs font-bold rounded-xl shadow-lg transition-all cursor-pointer ${fuseState === 'CLEARED' || fuseState === 'FAILED_EXPLODED'
+                  ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+                  : 'bg-linear-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-900/40 active:scale-95 border border-red-400/40'
+                  }`}
               >
                 <Zap className="w-3.5 h-3.5 text-yellow-300" />
                 <span>Inject Fault</span>
@@ -176,11 +175,13 @@ function PowerCanvasInner() {
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={{ busbar: BusbarEdge }}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         fitView
-        fitViewOptions={{ padding: 0.08 }}
-        minZoom={0.25}
+        fitViewOptions={{ padding: 0.1 }}
+        onInit={(inst) => setTimeout(() => inst.fitView({ padding: 0.1 }), 60)}
+        minZoom={0.15}
         maxZoom={2.5}
         panOnScroll={false}
         panOnDrag={true} // single finger drag to pan
@@ -189,13 +190,13 @@ function PowerCanvasInner() {
         preventScrolling={true}
         proOptions={{ hideAttribution: true }}
       >
-        <Background 
-          variant={BackgroundVariant.Lines} 
-          gap={32} 
+        <Background
+          variant={BackgroundVariant.Lines}
+          gap={32}
           lineWidth={1}
-          color={isLight ? 'rgba(148, 163, 184, 0.25)' : 'rgba(56, 189, 248, 0.07)'} 
+          color={isLight ? 'rgba(148, 163, 184, 0.25)' : 'rgba(56, 189, 248, 0.07)'}
         />
-        <MiniMap 
+        <MiniMap
           nodeStrokeWidth={3}
           nodeColor={isLight ? '#cbd5e1' : '#1e2538'}
           maskColor={isLight ? 'rgba(241, 245, 249, 0.78)' : 'rgba(8, 10, 15, 0.75)'}

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { applyNodeChanges, applyEdgeChanges } from '@xyflow/react';
 import { 
   calculateAcbTripTime, 
   checkAcbCanClose,
@@ -51,19 +52,19 @@ export const useAcbStore = create((set, get) => {
     {
       id: 'source-1',
       type: 'sourceNode',
-      position: { x: 40, y: 160 },
+      position: { x: 20, y: 120 },
       data: { label: '11kV/400V Substation Tx (2000kVA)', voltageV: 400 }
     },
     {
       id: 'acb-main',
       type: 'acbNode',
-      position: { x: 340, y: 80 },
+      position: { x: 380, y: 75 },
       data: { label: 'Main Incomer ACB (Category B)' }
     },
     {
       id: 'load-1',
       type: 'loadNode',
-      position: { x: 740, y: 160 },
+      position: { x: 960, y: 120 },
       data: { label: 'Main Switchboard Busway' }
     }
   ];
@@ -72,26 +73,32 @@ export const useAcbStore = create((set, get) => {
     const isDisconnected = drawoutPosition === 'DISCONNECTED';
     const isTest = drawoutPosition === 'TEST';
     const isDeEnergized = isTripped || isDisconnected || isTest;
+    const busColor = isFaultActive ? '#EF4444' : isDisconnected ? '#475569' : '#10B981';
+    const loadColor = isFaultActive ? '#EF4444' : isDeEnergized ? '#475569' : '#10B981';
 
     return [
       {
         id: 'e1-acb',
+        type: 'busbar',
         source: 'source-1',
         target: 'acb-main',
         animated: !isDisconnected,
+        className: 'cu-conductor-edge',
         style: { 
-          stroke: isFaultActive ? '#EF4444' : isDisconnected ? '#475569' : '#10B981', 
-          strokeWidth: isFaultActive ? 5 : 3.5 
+          stroke: busColor, 
+          strokeWidth: isFaultActive ? 6 : 5 
         }
       },
       {
         id: 'e-acb-load',
+        type: 'busbar',
         source: 'acb-main',
         target: 'load-1',
         animated: !isDeEnergized,
+        className: 'cu-conductor-edge',
         style: { 
-          stroke: isFaultActive ? '#EF4444' : isDeEnergized ? '#334155' : '#10B981', 
-          strokeWidth: isFaultActive ? 5 : 3.5 
+          stroke: loadColor, 
+          strokeWidth: isFaultActive ? 6 : 5 
         }
       }
     ];
@@ -714,7 +721,11 @@ export const useAcbStore = create((set, get) => {
     },
 
     // React Flow Node / Edge Change Handlers
-    onNodesChange: () => {},
-    onEdgesChange: () => {}
+    onNodesChange: (changes) => set((state) => ({
+      nodes: applyNodeChanges(changes, state.nodes)
+    })),
+    onEdgesChange: (changes) => set((state) => ({
+      edges: applyEdgeChanges(changes, state.edges)
+    }))
   };
 });

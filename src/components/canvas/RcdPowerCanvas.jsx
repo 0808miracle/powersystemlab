@@ -78,7 +78,7 @@ export default function RcdPowerCanvas() {
           <div>
             <div className="text-xs font-mono font-black text-slate-100 flex items-center gap-2">
               <span>RCD / RCCB: Type {rcdType} ({ratingIn}A / {sensitivityMa}mA)</span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+              <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${
                 isTripped
                   ? 'bg-red-950 text-red-300 border-red-700'
                   : hasLeakage
@@ -94,7 +94,7 @@ export default function RcdPowerCanvas() {
                   : 'NORMAL BALANCED STATE (IL = IN)'}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-mono line-clamp-1">
+            <p className="text-xs text-slate-400 font-mono line-clamp-1">
               {isTripped
                 ? tripReason || 'RCD contacts opened. Shock current extinguished instantly.'
                 : hasLeakage
@@ -172,7 +172,7 @@ export default function RcdPowerCanvas() {
           {/* ========================================================= */}
           <g transform="translate(30, 80)">
             <rect x="0" y="0" width="110" height="240" rx="16" fill="#101524" stroke="#25304C" strokeWidth="2" />
-            <text x="55" y="32" fill="#94A3B8" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">230V MAINS</text>
+            <text x="55" y="32" fill="#94A3B8" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">230V MAINS</text>
             <text x="55" y="48" fill="#38BDF8" fontSize="13" fontWeight="900" textAnchor="middle" fontFamily="monospace">50 Hz AC</text>
             
             {/* Source Terminals */}
@@ -191,7 +191,7 @@ export default function RcdPowerCanvas() {
             <line x1="40" y1="235" x2="70" y2="235" stroke="#10B981" strokeWidth="3" />
             <line x1="46" y1="241" x2="64" y2="241" stroke="#10B981" strokeWidth="2.5" />
             <line x1="51" y1="247" x2="59" y2="247" stroke="#10B981" strokeWidth="2" />
-            <text x="55" y="260" fill="#34D399" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">SOURCE PE</text>
+            <text x="55" y="260" fill="#34D399" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">SOURCE PE</text>
           </g>
 
           {/* ========================================================= */}
@@ -216,7 +216,7 @@ export default function RcdPowerCanvas() {
             <text x="24" y="34" fill="#F8FAFC" fontSize="13" fontWeight="900" fontFamily="sans-serif">
               RCD Type {rcdType}
             </text>
-            <text x="206" y="34" fill="#10B981" fontSize="11" fontWeight="bold" textAnchor="end" fontFamily="monospace">
+            <text x="206" y="34" fill="#10B981" fontSize="12" fontWeight="bold" textAnchor="end" fontFamily="monospace">
               {ratingIn}A / {sensitivityMa}mA
             </text>
 
@@ -227,7 +227,7 @@ export default function RcdPowerCanvas() {
               onClick={pressTestButton}
             >
               <rect x="0" y="0" width="46" height="26" rx="6" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.5" />
-              <text x="23" y="17" fill="#38BDF8" fontSize="11" fontWeight="900" textAnchor="middle" fontFamily="sans-serif">TEST</text>
+              <text x="23" y="17" fill="#38BDF8" fontSize="12" fontWeight="900" textAnchor="middle" fontFamily="sans-serif">TEST</text>
             </g>
 
             {/* Test Circuit Bypass Resistor Diagram */}
@@ -292,7 +292,7 @@ export default function RcdPowerCanvas() {
               {/* Electromagnetic Polarized Trip Solenoid Relay */}
               <g transform="translate(-80, -60)">
                 <rect x="0" y="0" width="30" height="24" rx="4" fill="#2A3854" stroke="#F59E0B" strokeWidth="1.5" />
-                <text x="15" y="16" fill="#FDE047" fontSize="9" fontWeight="bold" textAnchor="middle" fontFamily="monospace">TRIP</text>
+                <text x="15" y="16" fill="#FDE047" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">TRIP</text>
                 {/* Mechanical trip linkage line to contact switches */}
                 <line 
                   x1="15" 
@@ -306,7 +306,7 @@ export default function RcdPowerCanvas() {
               </g>
 
               {/* Flux Balance Equation text */}
-              <text x="0" y="-76" fill={hasLeakage ? '#F87171' : '#94A3B8'} fontSize="10" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="-76" fill={hasLeakage ? '#F87171' : '#94A3B8'} fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 {hasLeakage ? `Î”Î¦ = ${status.fluxImbalance.toFixed(1)} p.u.` : 'Net Flux Î¦ = 0'}
               </text>
             </g>
@@ -325,7 +325,7 @@ export default function RcdPowerCanvas() {
                 <line x1="0" y1="0" x2="40" y2="0" stroke="#EF4444" strokeWidth="3.5" strokeLinecap="round" />
               )}
               {isTripped && (
-                <text x="20" y="-24" fill="#EF4444" fontSize="10" fontWeight="900" fontFamily="sans-serif">OPEN</text>
+                <text x="20" y="-24" fill="#EF4444" fontSize="12" fontWeight="900" fontFamily="sans-serif">OPEN</text>
               )}
             </g>
 
@@ -385,7 +385,7 @@ export default function RcdPowerCanvas() {
 
           {/* Current Flow Direction Arrow Annotations */}
           {!isTripped && (
-            <g fill="#FCA5A5" fontSize="10" fontWeight="bold" fontFamily="monospace">
+            <g fill="#FCA5A5" fontSize="12" fontWeight="bold" fontFamily="monospace">
               <text x="155" y="162">IL â†’ (10A)</text>
               <text x="155" y="242">â† IN</text>
             </g>
@@ -410,7 +410,7 @@ export default function RcdPowerCanvas() {
             <text x="75" y="28" fill="#F3F4F6" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">
               LOAD APPLIANCE
             </text>
-            <text x="75" y="44" fill="#9CA3AF" fontSize="10" textAnchor="middle" fontFamily="monospace">
+            <text x="75" y="44" fill="#9CA3AF" fontSize="12" textAnchor="middle" fontFamily="monospace">
               Metal Chassis
             </text>
 
@@ -422,7 +422,7 @@ export default function RcdPowerCanvas() {
               stroke={isTripped ? '#4B5563' : '#F59E0B'} 
               strokeWidth="2.5" 
             />
-            <text x="75" y="125" fill="#9CA3AF" fontSize="9" textAnchor="middle" fontFamily="monospace">Internal Load (10A)</text>
+            <text x="75" y="125" fill="#9CA3AF" fontSize="12" textAnchor="middle" fontFamily="monospace">Internal Load (10A)</text>
 
             {/* Live & Neutral connections to Load Element */}
             <line x1="0" y1="90" x2="25" y2="90" stroke={isTripped ? '#4B5563' : '#EF4444'} strokeWidth="3" />
@@ -445,13 +445,13 @@ export default function RcdPowerCanvas() {
                 />
               )}
             </g>
-            <text x="32" y="62" fill="#F87171" fontSize="9" fontWeight="bold" fontFamily="monospace">
+            <text x="32" y="62" fill="#F87171" fontSize="12" fontWeight="bold" fontFamily="monospace">
               INSULATION FAULT
             </text>
 
             {/* Appliance Protective Earth (PE) Connection Point */}
             <circle cx="75" cy="225" r="5" fill="#10B981" />
-            <text x="95" y="229" fill="#34D399" fontSize="10" fontWeight="bold" fontFamily="monospace">PE</text>
+            <text x="95" y="229" fill="#34D399" fontSize="12" fontWeight="bold" fontFamily="monospace">PE</text>
           </g>
 
           {/* ========================================================= */}
@@ -534,7 +534,7 @@ export default function RcdPowerCanvas() {
             <text x="45" y="10" fill="#F8FAFC" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">
               HUMAN BODY
             </text>
-            <text x="45" y="165" fill="#38BDF8" fontSize="10" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+            <text x="45" y="165" fill="#38BDF8" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
               Rbody â‰ˆ 1000 Î©
             </text>
           </g>
@@ -545,7 +545,7 @@ export default function RcdPowerCanvas() {
           <g transform="translate(0, 420)">
             {/* Ground Soil Line */}
             <line x1="20" y1="0" x2="900" y2="0" stroke="#334155" strokeWidth="3" />
-            <text x="50" y="-10" fill="#64748B" fontSize="11" fontWeight="bold" fontFamily="monospace">
+            <text x="50" y="-10" fill="#64748B" fontSize="12" fontWeight="bold" fontFamily="monospace">
               SOIL / EARTH PLANE
             </text>
 
@@ -556,7 +556,7 @@ export default function RcdPowerCanvas() {
               <line x1="-25" y1="50" x2="25" y2="50" stroke="#10B981" strokeWidth="3.5" />
               <line x1="-16" y1="58" x2="16" y2="58" stroke="#10B981" strokeWidth="2.5" />
               <line x1="-8" y1="66" x2="8" y2="66" stroke="#10B981" strokeWidth="2" />
-              <text x="0" y="82" fill="#34D399" fontSize="10" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+              <text x="0" y="82" fill="#34D399" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                 RE (GROUND ROD)
               </text>
             </g>
@@ -604,7 +604,7 @@ export default function RcdPowerCanvas() {
               {/* Animated Floating Leakage Current Tag */}
               <g transform="translate(620, 220)">
                 <rect x="-10" y="-16" width="130" height="24" rx="6" fill="#7F1D1D" stroke="#EF4444" strokeWidth="1.5" />
-                <text x="55" y="1" fill="#FEE2E2" fontSize="11" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
+                <text x="55" y="1" fill="#FEE2E2" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
                   âš¡ Id = {leakageCurrentMa} mA
                 </text>
               </g>

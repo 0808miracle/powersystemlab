@@ -7,10 +7,12 @@ import {
   Handle,
   Position,
   useReactFlow,
+  useNodesState,
   ReactFlowProvider
 } from '@xyflow/react';
 import { Zap, Server, Activity } from 'lucide-react';
 import RelayNode from './RelayNode.jsx';
+import BusbarEdge from './BusbarEdge.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useRelayStore } from '../../store/useRelayStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
@@ -24,7 +26,7 @@ function RelaySourceNode({ data, isConnectable }) {
         </div>
         <div>
           <div className="text-xs font-bold text-slate-200">Substation Grid (11kV)</div>
-          <div className="text-[10px] text-slate-400">11kV / 400V 3Î¦ MV Incomer</div>
+          <div className="text-xs text-slate-400">11kV / 400V 3Î¦ MV Incomer</div>
         </div>
       </div>
       <div className="flex justify-between items-center text-xs font-mono bg-[#0a0d14] p-2 rounded-lg border border-[#1e2538]">
@@ -66,7 +68,7 @@ function RelayLoadNode({ data, isConnectable }) {
           <Activity className={`w-4 h-4 ${isDeEnergized ? 'text-slate-500' : 'text-emerald-400'}`} />
           <span className="text-xs font-bold text-slate-200">Feeder Load Center</span>
         </div>
-        <span className="text-[10px] font-mono text-slate-400">Distribution</span>
+        <span className="text-xs font-mono text-slate-400">Distribution</span>
       </div>
 
       <div className="flex justify-between items-center text-xs font-mono bg-[#0a0d14] p-2 rounded-lg mb-2 border border-[#1e2538]">
@@ -103,46 +105,50 @@ function RelayCanvasInternal() {
   const cbState = useRelayStore((s) => s.cbState);
   const isCbOpen = cbState === 'OPEN';
 
-  const nodes = useMemo(() => [
+  const [nodes, , onNodesChange] = useNodesState([
     {
       id: 'src-1',
       type: 'sourceNode',
-      position: { x: 30, y: 150 },
+      position: { x: 20, y: 150 },
       data: {}
     },
     {
       id: 'relay-1',
       type: 'relayNode',
-      position: { x: 260, y: 50 },
+      position: { x: 360, y: 50 },
       data: {}
     },
     {
       id: 'load-1',
       type: 'loadNode',
-      position: { x: 740, y: 150 },
+      position: { x: 840, y: 150 },
       data: {}
     }
-  ], []);
+  ]);
 
   const edges = useMemo(() => [
     {
       id: 'e-src-relay',
+      type: 'busbar',
       source: 'src-1',
       target: 'relay-1',
       animated: !isCbOpen,
+      className: !isCbOpen ? 'cu-conductor-edge' : '',
       style: {
         stroke: isFaultActive ? '#F59E0B' : isCbOpen ? '#475569' : '#3B82F6',
-        strokeWidth: isFaultActive ? 4 : 2
+        strokeWidth: isFaultActive ? 6 : 5
       }
     },
     {
       id: 'e-relay-load',
+      type: 'busbar',
       source: 'relay-1',
       target: 'load-1',
       animated: !isCbOpen,
+      className: !isCbOpen ? 'cu-conductor-edge' : '',
       style: {
         stroke: isCbOpen ? '#334155' : isFaultActive ? '#EF4444' : '#10B981',
-        strokeWidth: isFaultActive ? 4 : 2
+        strokeWidth: isFaultActive ? 6 : 5
       }
     }
   ], [isFaultActive, isCbOpen]);
@@ -156,10 +162,13 @@ function RelayCanvasInternal() {
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={{ busbar: BusbarEdge }}
+        onNodesChange={onNodesChange}
         fitView
-        fitViewOptions={{ padding: 0.12 }}
-        minZoom={0.3}
-        maxZoom={2.0}
+        fitViewOptions={{ padding: 0.1 }}
+        onInit={(inst) => setTimeout(() => inst.fitView({ padding: 0.1 }), 60)}
+        minZoom={0.15}
+        maxZoom={2.5}
         proOptions={{ hideAttribution: true }}
       >
         <Background
