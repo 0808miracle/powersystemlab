@@ -176,14 +176,17 @@ export default function AcbTccChart() {
 
     const chartLayout = {
       title: {
-        text: `ACB TCC: LSI + Icw 50kA (${icwDurationSec}s) Withstand [${ratingA}A Frame]`,
-        font: { size: 13, color: '#E2E8F0', family: 'monospace' }
+        text: `ACB TCC: LSI + Icw (${ratingA}A Frame)`,
+        font: { size: 12, color: '#E2E8F0', family: 'monospace' },
+        x: 0.03,
+        xanchor: 'left'
       },
+      showlegend: false,
       paper_bgcolor: 'transparent',
       plot_bgcolor: '#0A0D14',
       xaxis: {
         type: 'log',
-        title: { text: 'Current (Amperes, Log Scale)', font: { size: 11, color: '#94A3B8' } },
+        title: { text: 'Current (A, Log Scale)', font: { size: 11, color: '#94A3B8' }, standoff: 8 },
         range: [Math.log10(100), Math.log10(150000)],
         gridcolor: '#1E2538',
         tickcolor: '#334155',
@@ -192,20 +195,14 @@ export default function AcbTccChart() {
       },
       yaxis: {
         type: 'log',
-        title: { text: 'Trip Time (Seconds, Log Scale)', font: { size: 11, color: '#94A3B8' } },
+        title: { text: 'Trip Time (s)', font: { size: 11, color: '#94A3B8' }, standoff: 6 },
         range: [Math.log10(0.01), Math.log10(1000)],
         gridcolor: '#1E2538',
         tickcolor: '#334155',
         tickfont: { color: '#94A3B8', size: 10 },
         dtick: 1
       },
-      legend: {
-        orientation: 'h',
-        x: 0,
-        y: -0.22,
-        font: { color: '#94A3B8', size: 10 }
-      },
-      margin: { l: 55, r: 25, t: 35, b: 65 },
+      margin: { l: 56, r: 18, t: 38, b: 48 },
       autosize: true
     };
 

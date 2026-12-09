@@ -264,7 +264,7 @@ export default function McbRightPanel() {
               >
                 <div className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-purple-200" />
-                  <span>Next: Learn Selectivity â†’</span>
+                  <span>Next: Learn Selectivity →</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-white" />
               </button>

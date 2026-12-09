@@ -109,10 +109,10 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       labId: 'relay_lab',
       summary: 'IEC 60255 and IEEE C37 inverse definite minimum time (IDMT) mathematical curves with time multiplier setting (TMS) and CT ratio scaling.',
       details: [
-        { label: 'Standard Inverse (SI)', value: 't = TMS Â· [ 0.14 / ( (I/Is)^0.02 - 1 ) ] (Î± = 0.02, Î² = 0.14) â€” Sourced from ABB REF610 / Schneider MiCOM' },
-        { label: 'Very Inverse (VI)', value: 't = TMS Â· [ 13.5 / ( (I/Is)^1.0 - 1 ) ] (Î± = 1.00, Î² = 13.5) â€” Recommended for long feeders with steep fault drop' },
-        { label: 'Extremely Inverse (EI)', value: 't = TMS Â· [ 80.0 / ( (I/Is)^2.0 - 1 ) ] (Î± = 2.00, Î² = 80.0) â€” Optimal for grading with power fuses and transformer inrush' },
-        { label: 'Long-Time Inverse (LTI)', value: 't = TMS Â· [ 120.0 / ( (I/Is)^1.0 - 1 ) ] (Î± = 1.00, Î² = 120.0) â€” Transformer neutral grounding protection' }
+        { label: 'Standard Inverse (SI)', value: 't = TMS Â· [ 0.14 / ( (I/Is)^0.02 - 1 ) ] (Î± = 0.02, Î² = 0.14) — Sourced from ABB REF610 / Schneider MiCOM' },
+        { label: 'Very Inverse (VI)', value: 't = TMS Â· [ 13.5 / ( (I/Is)^1.0 - 1 ) ] (Î± = 1.00, Î² = 13.5) — Recommended for long feeders with steep fault drop' },
+        { label: 'Extremely Inverse (EI)', value: 't = TMS Â· [ 80.0 / ( (I/Is)^2.0 - 1 ) ] (Î± = 2.00, Î² = 80.0) — Optimal for grading with power fuses and transformer inrush' },
+        { label: 'Long-Time Inverse (LTI)', value: 't = TMS Â· [ 120.0 / ( (I/Is)^1.0 - 1 ) ] (Î± = 1.00, Î² = 120.0) — Transformer neutral grounding protection' }
       ],
       equations: [
         't(I) = \\text{TMS} \\cdot \\left[ \\frac{\\beta}{\\left(\\frac{I}{I_s}\\right)^\\alpha - 1} + L \\right]',
@@ -220,8 +220,8 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       summary: 'Continuous current carrying capacity Iz, installation methods (conduit, ladder, direct buried), copper/aluminum conductors, XLPE/PVC insulation.',
       details: [
         { label: 'Installation Methods', value: 'Method A1 (in insulated wall), B1/B2 (in conduit), C (clipped direct), E (free air ladder), D1/D2 (buried)' },
-        { label: 'Correction Factors', value: 'k_total = k_temp Â· k_group Â· k_soil Â· k_depth. Continuous capacity Iz = Iz_table Â· k_total â‰¥ Ib' },
-        { label: 'Voltage Drop Limit', value: 'Lighting circuits: â‰¤ 3.0%; Power & general socket circuits: â‰¤ 5.0% of nominal voltage Un' },
+        { label: 'Correction Factors', value: 'k_total = k_temp Â· k_group Â· k_soil Â· k_depth. Continuous capacity Iz = Iz_table Â· k_total ≥ Ib' },
+        { label: 'Voltage Drop Limit', value: 'Lighting circuits: ≤ 3.0%; Power & general socket circuits: ≤ 5.0% of nominal voltage Un' },
         { label: 'Thermal Resistance', value: 'R_ac = R_20 Â· [1 + Î±_20 (Î¸_max - 20)] Â· (1 + y_s + y_p) considering skin and proximity effects' }
       ],
       equations: [
@@ -244,7 +244,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
         { label: 'RCD Types', value: 'Type AC (sinusoidal AC only), Type A (pulsating DC), Type F (composite frequencies), Type B (smooth DC & high frequency)' },
         { label: 'DC Blindness Risk', value: 'Pure DC leakage saturates Type AC ferromagnetic toroid cores, disabling shock protection completely' },
         { label: 'IEC 60479-1 Zones', value: 'Zone 1 (< 0.5mA imperceptible), Zone 2 (0.5-10mA perceptible), Zone 3 (10-30mA muscle contraction), Zone 4 (> 30mA VF risk)' },
-        { label: 'Operating Speed', value: 'Standard trip: â‰¤ 300 ms at 1x IÎ”n; â‰¤ 150 ms at 2x IÎ”n; â‰¤ 40 ms at 5x IÎ”n for human life protection' }
+        { label: 'Operating Speed', value: 'Standard trip: ≤ 300 ms at 1x IÎ”n; ≤ 150 ms at 2x IÎ”n; ≤ 40 ms at 5x IÎ”n for human life protection' }
       ],
       equations: [
         '\\vec{i}_{residual}(t) = \\vec{i}_{L1}(t) + \\vec{i}_{L2}(t) + \\vec{i}_{L3}(t) + \\vec{i}_{N}(t) = i_{earth\\text{-}leakage}(t)',
@@ -266,7 +266,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
         { label: 'Voltage Band Limits', value: 'Un Â± 10% (0.90 pu to 1.10 pu) for 95% of weekly 10-minute rms measurements per EN 50160' },
         { label: 'Power Flow Engine', value: 'Exact Newton-Raphson analytical Jacobian formulation with active (P) and reactive (Q) power balance' },
         { label: 'Voltage Stability', value: 'P-V and Q-V nose curve bifurcation point determining maximum power transfer limit before voltage collapse' },
-        { label: 'Reactive Shunt Impact', value: 'Capacitor bank injection Q_cap reduces line reactive current, boosting terminal voltage by Î”V â‰ˆ (QÂ·X) / V' }
+        { label: 'Reactive Shunt Impact', value: 'Capacitor bank injection Q_cap reduces line reactive current, boosting terminal voltage by Î”V ≈ (QÂ·X) / V' }
       ],
       equations: [
         'P_i = \\sum_{j=1}^n |V_i| |V_j| (G_{ij} \\cos(\\delta_i - \\delta_j) + B_{ij} \\sin(\\delta_i - \\delta_j))',
@@ -357,7 +357,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
     {
       id: 'test_8',
       parameter: '2-Bus AC Load Flow Receiving Bus Voltage (V2)',
-      system: '33 kV Feeder (10 km, R=0.2Î©/km, X=0.35Î©/km), Load P=25MW, Q=10Mvar',
+      system: '33 kV Feeder (10 km, R=0.2Ω/km, X=0.35Ω/km), Load P=25MW, Q=10Mvar',
       standard: 'EN 50160 / IEEE 1547',
       etapValue: '0.942 pu (31.09 kV)',
       ourValue: '0.943 pu (31.12 kV)',
@@ -374,7 +374,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
       ourValue: '1.47%',
       error: '-0.68%',
       status: 'VERIFIED',
-      note: 'Complies with IEC 60364 R=ÏL/A and reactive reactance X=0.08mÎ©/m parameters.'
+      note: 'Complies with IEC 60364 R=ÏL/A and reactive reactance X=0.08mΩ/m parameters.'
     }
   ];
 
@@ -420,7 +420,7 @@ export default function StandardsPage({ onSelectLab, onBackHome }) {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-xs font-mono text-[#5B8DEF] uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4 text-[#5B8DEF]" />
-            <span>Power Systems Simulation Core â€¢ Standards &amp; Validation</span>
+            <span>Power Systems Simulation Core • Standards &amp; Validation</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">

@@ -52,7 +52,7 @@ export default function LoadflowTheoryCard({
               <span>Voltage Drop Equation:</span>
             </div>
             <div className="text-sm font-black text-amber-300">
-              Î”V = Vâ‚ - Vâ‚‚ â‰ˆ I Â· R + I Â· X = (PÂ·R + QÂ·X) / Vâ‚
+              Î”V = Vâ‚ - Vâ‚‚ ≈ I Â· R + I Â· X = (PÂ·R + QÂ·X) / Vâ‚
             </div>
             <div className="text-[10px] text-slate-400 font-sans">
               As I surges from higher MW demand, the I Â· R series resistance drop burns watts as heat, while I Â· X inductive drop collapses voltage magnitude.

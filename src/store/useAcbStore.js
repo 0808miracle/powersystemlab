@@ -134,7 +134,11 @@ export const useAcbStore = create((set, get) => {
     totalI2t: 0,
     isFaultActive: false,
     isSimulating: false,
+    timeLapseSpeed: 1,
+    simProgressPercent: 0,
+    elapsedTimeSec: 0,
     hasInjectedFault: false,
+    setTimeLapseSpeed: (speed) => set({ timeLapseSpeed: speed }),
 
     // Breaking & Withstand Analysis Flags
     isIcuExceeded: initialTrip.isIcuExceeded,
@@ -631,12 +635,30 @@ export const useAcbStore = create((set, get) => {
         edges: buildAcbEdges(state.loadCurrentA, true, state.faultCurrentA, false, state.drawoutPosition)
       });
 
-      // Animated trip visual delay (compressed for smooth UX)
-      const visualDelayMs = tripResult.isTripped 
-        ? Math.min(3000, Math.max(150, tripResult.tripTimeSec * 1000))
+      // Animated trip visual delay scaled by timeLapseSpeed (0.1x..1x)
+      const totalVisualMs = tripResult.isTripped 
+        ? Math.min(3000, Math.max(250, tripResult.tripTimeSec * 1000))
         : 2000;
+      let elapsedVisualMs = 0;
 
-      activeAcbSimInterval = setTimeout(() => {
+      set({ simProgressPercent: 0, elapsedTimeSec: 0 });
+
+      activeAcbSimInterval = setInterval(() => {
+        const speed = get().timeLapseSpeed || 1;
+        elapsedVisualMs += 50 * speed;
+        const pct = Math.min(100, Math.round((elapsedVisualMs / totalVisualMs) * 100));
+
+        if (elapsedVisualMs < totalVisualMs) {
+          set({
+            simProgressPercent: pct,
+            elapsedTimeSec: +(elapsedVisualMs / 1000).toFixed(2)
+          });
+          return;
+        }
+
+        clearInterval(activeAcbSimInterval);
+        activeAcbSimInterval = null;
+
         if (tripResult.isTripped) {
           set({
             acbState: 'TRIPPED',
@@ -646,6 +668,7 @@ export const useAcbStore = create((set, get) => {
             tripTimeSec: tripResult.tripTimeSec,
             isFaultActive: false,
             isSimulating: false,
+            simProgressPercent: 100,
             totalI2t: waveforms.totalI2t,
             edges: buildAcbEdges(state.loadCurrentA, false, state.faultCurrentA, true, state.drawoutPosition)
           });
@@ -669,12 +692,13 @@ export const useAcbStore = create((set, get) => {
           set({
             isFaultActive: false,
             isSimulating: false,
+            simProgressPercent: 0,
             tripMechanism: 'NONE',
             tripZone: 'Circuit Withstood (I \u2264 1.05 Ir)',
             edges: buildAcbEdges(state.loadCurrentA, false, state.faultCurrentA, false, state.drawoutPosition)
           });
         }
-      }, visualDelayMs);
+      }, 50);
     },
 
     // Reset ACB to ON / Latched
@@ -708,6 +732,8 @@ export const useAcbStore = create((set, get) => {
         tripTimeSec: null,
         isFaultActive: false,
         isSimulating: false,
+        simProgressPercent: 0,
+        elapsedTimeSec: 0,
         hasInjectedFault: false,
         lockoutAlert: null,
         isIcuExceeded: tripCalc.isIcuExceeded,

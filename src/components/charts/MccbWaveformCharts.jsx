@@ -1,10 +1,18 @@
 import React, { useMemo } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
+import LiveOscilloscope from './LiveOscilloscope.jsx';
 import { useMccbStore } from '../../store/useMccbStore.js';
 import { Activity, Zap } from 'lucide-react';
 
 export default function MccbWaveformCharts() {
   const waveformSeries = useMccbStore((s) => s.waveformSeries);
+  const systemVoltageV = useMccbStore((s) => s.systemVoltageV);
+  const loadCurrentA = useMccbStore((s) => s.loadCurrentA);
+  const faultCurrentA = useMccbStore((s) => s.faultCurrentA);
+  const mccbState = useMccbStore((s) => s.mccbState);
+  const isSimulating = useMccbStore((s) => s.isSimulating);
+  const tripTimeSec = useMccbStore((s) => s.tripTimeSec);
+  const timeLapseSpeed = useMccbStore((s) => s.timeLapseSpeed ?? 1);
 
   // 1. Current vs Time Chart
   const currentChart = useMemo(() => {
@@ -153,50 +161,56 @@ export default function MccbWaveformCharts() {
     return { data, layout };
   }, [waveformSeries]);
 
-  if (!waveformSeries) {
-    return (
-      <div className="h-full flex flex-col items-center justify-center p-6 text-center bg-[#0a0d14] rounded-2xl border border-[#1E2538] space-y-3">
-        <div className="w-12 h-12 rounded-full bg-emerald-950/60 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
-          <Activity className="w-6 h-6" />
-        </div>
-        <div>
-          <h4 className="text-sm font-bold text-slate-200">Oscilloscope Standby</h4>
-          <p className="text-xs text-slate-400 max-w-xs mt-1">
-            Tap <strong>INJECT FAULT</strong> in the control panel to capture multi-channel transient clearing waveforms.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-3 pb-4">
-      {/* 1. Current Channel */}
-      <div className="h-44 sm:h-52 bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 overflow-hidden shadow-lg">
-        <PlotWrapper
-          data={currentChart.data}
-          layout={currentChart.layout}
-          className="w-full h-full"
-        />
-      </div>
+      <LiveOscilloscope
+        title="MCCB LSI 60FPS Oscilloscope"
+        systemVoltageV={systemVoltageV}
+        loadCurrentA={loadCurrentA}
+        faultCurrentA={faultCurrentA}
+        isTripped={mccbState === 'TRIPPED'}
+        isSimulating={isSimulating}
+        tripTimeSec={tripTimeSec}
+        arcDurationMs={10}
+        timeLapseSpeed={timeLapseSpeed}
+      />
 
-      {/* 2. Voltage Channel */}
-      <div className="h-44 sm:h-52 bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 overflow-hidden shadow-lg">
-        <PlotWrapper
-          data={voltageChart.data}
-          layout={voltageChart.layout}
-          className="w-full h-full"
-        />
-      </div>
+      {!waveformSeries ? (
+        <div className="p-4 rounded-2xl bg-[#0a0d14] border border-[#1E2538] text-center">
+          <p className="text-xs text-slate-400">
+            Tap <strong className="text-red-400">Inject Fault</strong> to capture multi-channel transient clearing & I²t plots below.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* 1. Current Channel */}
+          <div className="h-44 sm:h-52 bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 overflow-hidden shadow-lg">
+            <PlotWrapper
+              data={currentChart.data}
+              layout={currentChart.layout}
+              className="w-full h-full"
+            />
+          </div>
 
-      {/* 3. Energy Channel */}
-      <div className="h-44 sm:h-52 bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 overflow-hidden shadow-lg">
-        <PlotWrapper
-          data={energyChart.data}
-          layout={energyChart.layout}
-          className="w-full h-full"
-        />
-      </div>
+          {/* 2. Voltage Channel */}
+          <div className="h-44 sm:h-52 bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 overflow-hidden shadow-lg">
+            <PlotWrapper
+              data={voltageChart.data}
+              layout={voltageChart.layout}
+              className="w-full h-full"
+            />
+          </div>
+
+          {/* 3. Energy Channel */}
+          <div className="h-44 sm:h-52 bg-[#0a0d14] rounded-2xl border border-[#1E2538] p-2 overflow-hidden shadow-lg">
+            <PlotWrapper
+              data={energyChart.data}
+              layout={energyChart.layout}
+              className="w-full h-full"
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 }

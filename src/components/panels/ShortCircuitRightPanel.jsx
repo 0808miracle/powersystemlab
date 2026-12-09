@@ -11,6 +11,7 @@ import {
   STANDARD_CIRCUIT_BREAKERS 
 } from '../../core/physics/shortcircuit.js';
 import ExportReportButton from '../ui/ExportReportButton.jsx';
+import LiveOscilloscope from '../charts/LiveOscilloscope.jsx';
 import { WhyLink } from '../ui/WhyButton.jsx';
 import { 
   Zap, 
@@ -250,7 +251,7 @@ export default function ShortCircuitRightPanel() {
                     <span>Ip (PEAK)</span>
                   </span>
                   <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-bold">
-                    t â‰ˆ 10ms
+                    t ≈ 10ms
                   </span>
                 </div>
 
@@ -341,7 +342,7 @@ export default function ShortCircuitRightPanel() {
                   onClick={() => setActiveTab('breaker')}
                   className="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-[10.5px] font-bold text-slate-200 hover:text-white cursor-pointer"
                 >
-                  Details â†’
+                  Details →
                 </button>
               </div>
             </div>
@@ -385,7 +386,7 @@ export default function ShortCircuitRightPanel() {
               />
               <WhyLink 
                 question="Why is Peak Current Ip larger than Ik'' (Ip = κ · √2 · Ik'')?"
-                explanation={`At the moment of fault inception, the DC offset transient shifts the AC sinusoidal waveform. Depending on X/R ratio (${result.netXr}), factor κ (${result.kappa}) amplifies the first peak at t â‰ˆ 10ms.`}
+                explanation={`At the moment of fault inception, the DC offset transient shifts the AC sinusoidal waveform. Depending on X/R ratio (${result.netXr}), factor κ (${result.kappa}) amplifies the first peak at t ≈ 10ms.`}
                 iecRef="IEC 60909-0 Clause 4.3 (Calculation of Peak Short-Circuit Current)"
               />
             </div>
@@ -507,6 +508,16 @@ export default function ShortCircuitRightPanel() {
         {/* ========================================================================= */}
         {activeTab === 'waveform' && (
           <div className="space-y-3 font-mono">
+            <LiveOscilloscope
+              title="IEC 60909 Ik'' Asymmetrical 60FPS Scope"
+              systemVoltageV={Math.round((baseVoltageKv || 11) * 1000)}
+              loadCurrentA={400}
+              faultCurrentA={Math.round((result?.ikInitialRmskA || 25) * 1000)}
+              isTripped={false}
+              isSimulating={true}
+              tripTimeSec={faultDurationSec || 0.5}
+              defaultXr={xrRatio || 7}
+            />
             <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
               <div className="flex justify-between items-center text-xs">
                 <span className="font-bold text-slate-200 flex items-center gap-1.5">

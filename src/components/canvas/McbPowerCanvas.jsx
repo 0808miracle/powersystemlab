@@ -14,10 +14,12 @@ import McbNode from './McbNode.jsx';
 import BusbarEdge from './BusbarEdge.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useMcbStore } from '../../store/useMcbStore.js';
+import { useLabStore } from '../../store/useLabStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
 
 function McbSourceNode({ data, isConnectable }) {
   const systemVoltageV = useMcbStore((s) => s.systemVoltageV);
+  const gridFreqHz = useLabStore((s) => s.gridFreqHz) || 50;
 
   return (
     <div className="px-4 py-3 rounded-2xl border border-[#24304A] bg-linear-to-b from-[#151A28] to-[#0E121D] hover:border-[#5B8DEF]/70 min-w-[245px] shadow-2xl">
@@ -27,7 +29,7 @@ function McbSourceNode({ data, isConnectable }) {
           <div className="text-xs font-mono text-slate-400">IEC 60617 • {systemVoltageV === 400 ? '3-Ph 400V' : '1-Ph 230V'}</div>
         </div>
         <span className="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-500/30 text-xs font-mono font-bold text-blue-300">
-          50 Hz
+          {gridFreqHz} Hz
         </span>
       </div>
 

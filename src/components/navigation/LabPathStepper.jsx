@@ -10,7 +10,7 @@ import { getNextPrevLab, LABS_CONFIG } from '../../config/labs.config.js';
 import { useLabStore } from '../../store/useLabStore.js';
 import { ChevronLeft, ChevronRight, CheckCircle2, Sparkles } from 'lucide-react';
 
-export default function LabPathStepper({ activeLabId }) {
+export default function LabPathStepper({ activeLabId, inline = false }) {
   const completedLabs = useLabStore((s) => s.completedLabs) || [];
   
   // Find current lab details
@@ -45,6 +45,53 @@ export default function LabPathStepper({ activeLabId }) {
       }
     ]
   };
+
+  if (inline) {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <nav
+          aria-label="Guided Learning Path Stepper"
+          className="hidden xl:flex items-center gap-1 bg-white/[0.04] border border-white/[0.08] rounded-xl px-1.5 py-0.5 font-mono text-[11px] select-none shrink-0"
+        >
+          {prev ? (
+            <a
+              href={prev.route}
+              className="flex items-center gap-0.5 text-slate-400 hover:text-slate-100 px-1.5 py-1 rounded-lg hover:bg-white/[0.06] transition-colors"
+              title={`Previous: ${prev.num} ${prev.name}`}
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>{prev.num}</span>
+            </a>
+          ) : (
+            <span className="w-5" />
+          )}
+
+          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-[#121622] border border-[#232B40]" aria-current="page">
+            <span className={`w-2 h-2 rounded-full ${current.dotColor}`} />
+            <span className="font-bold text-slate-300">{current.num}/{total}</span>
+            <span className="text-slate-100 font-semibold max-w-[125px] truncate">{current.shortName}</span>
+          </div>
+
+          {next ? (
+            <a
+              href={next.route}
+              className="flex items-center gap-0.5 text-blue-400 hover:text-blue-200 font-bold px-1.5 py-1 rounded-lg hover:bg-blue-500/15 transition-colors"
+              title={`Next: ${next.num} ${next.name}`}
+            >
+              <span>{next.num}</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            <span className="w-5" />
+          )}
+        </nav>
+      </>
+    );
+  }
 
   return (
     <>

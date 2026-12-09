@@ -327,7 +327,7 @@ export default function TemplatesPage({ onSelectLab, onBackHome }) {
                               {c.name}
                             </span>
                             <span className="text-[10px] text-slate-400 block truncate">
-                              {c.device} â€¢ {c.wireSize}
+                              {c.device} • {c.wireSize}
                             </span>
                           </div>
                         </div>

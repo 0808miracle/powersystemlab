@@ -359,8 +359,8 @@ export default function AppShell() {
     window.addEventListener('offline', handleOffline);
 
     const checkLandscape = () => {
-      // Landscape when width > height and max height <= 600 (phone / compact tablet landscape)
-      const isLand = window.innerWidth > window.innerHeight && window.innerHeight <= 620;
+      // Only use compact drawer mode on small mobile landscape screens (< 1024px wide and <= 520px tall)
+      const isLand = window.innerWidth < 1024 && window.innerWidth > window.innerHeight && window.innerHeight <= 520;
       setIsLandscape(isLand);
     };
     checkLandscape();
@@ -1137,6 +1137,28 @@ export default function AppShell() {
           )}
         </div>
 
+        {/* Integrated Compact Lab Stepper inside Header (saves full sub-header row height) */}
+        {!isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView && (
+          <LabPathStepper
+            inline
+            activeLabId={
+              isFuseLab ? 'fuse' :
+                isMcbLab ? 'mcb' :
+                  isRcdLab ? 'rcd' :
+                    isCableLab ? 'cable' :
+                      isMccbLab ? 'mccb' :
+                        isMotorLab ? 'motor' :
+                          isSelectivityLab ? 'selectivity' :
+                            isAcbLab ? 'acb' :
+                              isShortcircuitLab ? 'short-circuit' :
+                                isLoadflowLab ? 'load-flow' :
+                                  isRelayLab ? 'relay' :
+                                    isTransformerLab ? 'transformer' :
+                                      isArcflashLab ? 'arc-flash' : null
+            }
+          />
+        )}
+
         {/* Desktop Header Badges & Actions (Clean SaaS Spacing, Zero Clipping) */}
         <div className="hidden md:flex items-center gap-1.5 shrink-0">
           {/* Quick Lab Switcher (Ctrl+K) */}
@@ -1465,25 +1487,6 @@ export default function AppShell() {
           )}
         </div>
       </header>
-
-      {/* Guided Path Stepper Bar (Lab Pages Only) */}
-      {!isHomeView && !isStandardsView && !isBlogView && !isTemplatesView && !isCertificatesView && (
-        <LabPathStepper activeLabId={
-          isFuseLab ? 'fuse' :
-            isMcbLab ? 'mcb' :
-              isRcdLab ? 'rcd' :
-                isCableLab ? 'cable' :
-                  isMccbLab ? 'mccb' :
-                    isMotorLab ? 'motor' :
-                      isSelectivityLab ? 'selectivity' :
-                        isAcbLab ? 'acb' :
-                          isShortcircuitLab ? 'short-circuit' :
-                            isLoadflowLab ? 'load-flow' :
-                              isRelayLab ? 'relay' :
-                                isTransformerLab ? 'transformer' :
-                                  isArcflashLab ? 'arc-flash' : null
-        } />
-      )}
 
       {/* PWA 2nd-Visit / beforeinstallprompt Banner */}
       {showInstallBanner && (

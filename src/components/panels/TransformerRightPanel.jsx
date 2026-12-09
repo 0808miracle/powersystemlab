@@ -80,7 +80,7 @@ export default function TransformerRightPanel() {
         }
       ],
       engineeringNotes: [
-        `• 87T Dual Slope Characteristic: Configured with 2nd harmonic restraint at ${harmonicBlockThresholdPct}% threshold. Current 2nd harmonic is ${inrush.harmonic2ndRatioPercent}% â€” ${inrush.is87TRestrained ? 'RESTRAINT APPLIED (No nuisance trip)' : 'INSTANTANEOUS TRIP ALLOWED'}.`,
+        `• 87T Dual Slope Characteristic: Configured with 2nd harmonic restraint at ${harmonicBlockThresholdPct}% threshold. Current 2nd harmonic is ${inrush.harmonic2ndRatioPercent}% — ${inrush.is87TRestrained ? 'RESTRAINT APPLIED (No nuisance trip)' : 'INSTANTANEOUS TRIP ALLOWED'}.`,
         `• Vector Group Matrix Compensation: Software phase rotation (+30° for ${vectorGroup}) and zero-sequence elimination applied to prevent false differential current on external earth faults.`,
         `• Buchholz & Mechanical Tank Protection: Oil surge velocity ${protection.oilVelocityMs} m/s and gas accumulation ${protection.gasVolumeMl} ml.`
       ]

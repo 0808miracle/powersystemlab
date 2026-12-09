@@ -129,7 +129,7 @@ export default function CableVdBarChart() {
         <span className={`px-2 py-0.5 rounded-md font-bold text-[10px] ${
           currentResult.isVdExceeded3Percent ? 'bg-red-600 text-white' : 'bg-emerald-600 text-white'
         }`}>
-          {currentResult.isVdExceeded3Percent ? 'FAIL (> 3%)' : 'PASS (â‰¤ 3%)'}
+          {currentResult.isVdExceeded3Percent ? 'FAIL (> 3%)' : 'PASS (≤ 3%)'}
         </span>
       </div>
 

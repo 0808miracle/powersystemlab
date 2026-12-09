@@ -1,3 +1,4 @@
+import { preserveNodePositions } from '../utils/preserveNodePositions.js';
 import { create } from 'zustand';
 import { applyNodeChanges, applyEdgeChanges } from '../utils/flowUtils.js';
 import {
@@ -160,6 +161,9 @@ export const useMccbStore = create((set, get) => {
     activeRightTab: 'waveform', // 'waveform' | 'tcc' | 'results' | 'learn'
     tccSourceMode: 'generic', // 'generic' | 'manufacturer'
     timeLapseSpeed: 1,
+    simProgressPercent: 0,
+    elapsedTimeSec: 0,
+    predictedTripSec: null,
     setTccSourceMode: (mode) => set({ tccSourceMode: mode }),
     setTimeLapseSpeed: (speed) => set({ timeLapseSpeed: speed }),
 
@@ -242,7 +246,7 @@ export const useMccbStore = create((set, get) => {
 
         return {
           ...nextState,
-          nodes: buildMccbLabNodes(nextState),
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState)),
           edges: buildMccbLabEdges(loadCurrentA, state.isFaultActive, faultCurrentA, state.mccbState === 'TRIPPED')
         };
       });
@@ -254,7 +258,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           tripUnitType: type,
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -265,7 +269,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           ratingA: Number(rating),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -276,7 +280,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           irMultiplier: Number(val),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -287,7 +291,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           isdMultiplier: Number(val),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -298,7 +302,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           tsdSec: Number(val),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -309,7 +313,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           iiMultiplier: Number(val),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -320,7 +324,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           icukA: Number(val),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -331,7 +335,7 @@ export const useMccbStore = create((set, get) => {
         syncMccbUrl(nextState);
         return {
           icsPercent: Number(val),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -344,7 +348,7 @@ export const useMccbStore = create((set, get) => {
         return {
           loadCurrentA: load,
           edges: buildMccbLabEdges(load, state.isFaultActive, state.faultCurrentA, state.mccbState === 'TRIPPED'),
-          nodes: buildMccbLabNodes(nextState)
+          nodes: preserveNodePositions(get().nodes, buildMccbLabNodes(nextState))
         };
       });
     },
@@ -453,15 +457,37 @@ export const useMccbStore = create((set, get) => {
         IcwA: tripResult.IcwA,
         waveformSeries: waveforms,
         edges: buildMccbLabEdges(state.loadCurrentA, true, state.faultCurrentA, false),
-        nodes: buildMccbLabNodes({ ...state, mccbState: 'ON' })
+        nodes: preserveNodePositions(get().nodes, buildMccbLabNodes({ ...state, mccbState: 'ON' }))
       });
 
-      // Animate trip delay (compressed for simulation UX: scale long times to <= 3000ms)
-      const visualDelayMs = tripResult.isTripped
-        ? Math.min(3000, Math.max(120, tripResult.tripTimeSec * 1000))
+      // Animate trip delay with live slow-motion progress ticks (timeLapseSpeed: 0.1..1)
+      const totalVisualMs = tripResult.isTripped
+        ? Math.min(3000, Math.max(250, tripResult.tripTimeSec * 1000))
         : 2000;
+      let elapsedVisualMs = 0;
 
-      activeMccbSimInterval = setTimeout(() => {
+      set({
+        simProgressPercent: 0,
+        elapsedTimeSec: 0,
+        predictedTripSec: tripResult.isTripped ? tripResult.tripTimeSec : null
+      });
+
+      activeMccbSimInterval = setInterval(() => {
+        const speed = get().timeLapseSpeed || 1;
+        elapsedVisualMs += 50 * speed;
+        const pct = Math.min(100, Math.round((elapsedVisualMs / totalVisualMs) * 100));
+
+        if (elapsedVisualMs < totalVisualMs) {
+          set({
+            simProgressPercent: pct,
+            elapsedTimeSec: +(elapsedVisualMs / 1000).toFixed(2)
+          });
+          return;
+        }
+
+        clearInterval(activeMccbSimInterval);
+        activeMccbSimInterval = null;
+
         if (tripResult.isTripped) {
           set({
             mccbState: 'TRIPPED',
@@ -471,9 +497,10 @@ export const useMccbStore = create((set, get) => {
             tripTimeSec: tripResult.tripTimeSec,
             isFaultActive: false,
             isSimulating: false,
+            simProgressPercent: 100,
             totalI2t: waveforms.totalI2t,
             edges: buildMccbLabEdges(state.loadCurrentA, false, state.faultCurrentA, true),
-            nodes: buildMccbLabNodes({ ...state, mccbState: 'TRIPPED' })
+            nodes: preserveNodePositions(get().nodes, buildMccbLabNodes({ ...state, mccbState: 'TRIPPED' }))
           });
 
           if (tripResult.isIcuExceeded) {
@@ -497,13 +524,14 @@ export const useMccbStore = create((set, get) => {
           set({
             isFaultActive: false,
             isSimulating: false,
+            simProgressPercent: 0,
             tripMechanism: 'NONE',
             tripZone: 'Circuit Withstood (I < 1.05 Ir)',
             edges: buildMccbLabEdges(state.loadCurrentA, false, state.faultCurrentA, false),
-            nodes: buildMccbLabNodes({ ...state, mccbState: 'ON' })
+            nodes: preserveNodePositions(get().nodes, buildMccbLabNodes({ ...state, mccbState: 'ON' }))
           });
         }
-      }, visualDelayMs);
+      }, 50);
     },
 
     // Reset MCCB
@@ -531,6 +559,9 @@ export const useMccbStore = create((set, get) => {
         tripTimeSec: null,
         isFaultActive: false,
         isSimulating: false,
+        simProgressPercent: 0,
+        elapsedTimeSec: 0,
+        predictedTripSec: null,
         hasInjectedFault: false,
         isIcuExceeded: tripCalc.isIcuExceeded,
         isIcwExceeded: tripCalc.isIcwExceeded,
@@ -540,7 +571,7 @@ export const useMccbStore = create((set, get) => {
         iTripSec: tripCalc.iTripSec,
         IcwA: tripCalc.IcwA,
         edges: buildMccbLabEdges(state.loadCurrentA, false, state.faultCurrentA, false),
-        nodes: buildMccbLabNodes({ ...state, mccbState: 'ON' })
+        nodes: preserveNodePositions(get().nodes, buildMccbLabNodes({ ...state, mccbState: 'ON' }))
       });
     }
   };

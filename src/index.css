@@ -604,3 +604,102 @@ html[data-theme="light"] .bg-scope-screen * {
   background-color: #030712 !important;
   color: #e2e8f0 !important;
 }
+
+/* Light-mode crisp card styling for SLD ReactFlow nodes */
+html[data-theme="light"] .react-flow__node > div,
+html[data-theme="light"] .react-flow__node > div > div.rounded-2xl {
+  background: linear-gradient(to bottom, #ffffff, #f8fafc) !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .react-flow__node .text-slate-100,
+html[data-theme="light"] .react-flow__node .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .react-flow__node .text-slate-400 {
+  color: #475569 !important;
+}
+
+/* Light-mode semantic callout backgrounds (prevent dark-on-dark in Day Mode) */
+html[data-theme="light"] [class*="bg-amber-950"],
+html[data-theme="light"] [class*="bg-amber-900"],
+html[data-theme="light"] [class*="from-amber-950"],
+html[data-theme="light"] [class*="from-amber-900"] {
+  background: #fef3c7 !important;
+  background-image: none !important;
+  border-color: #f59e0b !important;
+}
+
+html[data-theme="light"] [class*="bg-red-950"],
+html[data-theme="light"] [class*="bg-rose-950"],
+html[data-theme="light"] [class*="from-red-950"],
+html[data-theme="light"] [class*="from-rose-950"] {
+  background: #fee2e2 !important;
+  background-image: none !important;
+  border-color: #f87171 !important;
+}
+
+html[data-theme="light"] [class*="bg-blue-950"],
+html[data-theme="light"] [class*="bg-indigo-950"],
+html[data-theme="light"] [class*="from-blue-950"],
+html[data-theme="light"] [class*="from-indigo-950"] {
+  background: #eff6ff !important;
+  background-image: none !important;
+  border-color: #93c5fd !important;
+}
+
+html[data-theme="light"] [class*="bg-emerald-950"],
+html[data-theme="light"] [class*="bg-teal-950"],
+html[data-theme="light"] [class*="from-emerald-950"] {
+  background: #ecfdf5 !important;
+  background-image: none !important;
+  border-color: #6ee7b7 !important;
+}
+
+html[data-theme="light"] [class*="bg-purple-950"],
+html[data-theme="light"] [class*="from-purple-950"] {
+  background: #f5f3ff !important;
+  background-image: none !important;
+  border-color: #c4b5fd !important;
+}
+
+html[data-theme="light"] [class*="bg-cyan-950"],
+html[data-theme="light"] [class*="from-cyan-950"] {
+  background: #ecfeff !important;
+  background-image: none !important;
+  border-color: #67e8f9 !important;
+}
+
+/* ==========================================================================
+   DESKTOP FIT-TO-SCREEN DENSITY FOR ALL 13 SIMULATOR SIDE PANELS
+   Ensures parameters, controls, KPIs, and results fit on screen cleanly.
+   ========================================================================== */
+@media (min-width: 768px) {
+  .psl-fit-panel .p-4 {
+    padding: 0.625rem !important;
+  }
+  .psl-fit-panel .p-3\.5 {
+    padding: 0.55rem !important;
+  }
+  .psl-fit-panel .p-3 {
+    padding: 0.5rem !important;
+  }
+  .psl-fit-panel .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem !important;
+  }
+  .psl-fit-panel .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.375rem !important;
+  }
+  .psl-fit-panel .gap-3 {
+    gap: 0.45rem !important;
+  }
+  .psl-fit-panel .min-h-11 {
+    min-height: 2.25rem !important;
+  }
+  .psl-fit-panel [role="tablist"] button,
+  .psl-fit-panel .grid > button {
+    white-space: nowrap;
+  }
+}

@@ -42,7 +42,11 @@ export default function LandscapeLabView({
   const dismissFocus = useFocusModeStore((s) => s.dismissFocus);
   const replay = useFocusModeStore((s) => s.replay);
 
-  // Landscape Drawer States (keep both desktop panels open by default so inputs, SLD, scope & results are all visible)
+  // Desktop 3-panel open/minimize states (both Parameters & Results visible by default; user can minimize either)
+  const [desktopLeftOpen, setDesktopLeftOpen] = useState(true);
+  const [desktopRightOpen, setDesktopRightOpen] = useState(true);
+
+  // Landscape Drawer States (compact mobile landscape)
   const [leftOpen, setLeftOpen] = useState(false);
   const [rightOpen, setRightOpen] = useState(false);
   const [panelCompactState, setPanelCompactState] = useState({ left: false, right: false });
@@ -179,7 +183,7 @@ export default function LandscapeLabView({
     // On Desktop (!mobileOnly), render the panel directly at full height with zero redundant shell chrome so all inputs/scope/results fit on one screen
     if (!mobileOnly) {
       return (
-        <div className="h-full min-h-0 flex flex-col bg-[#0E111A] overflow-hidden">
+        <div className="psl-fit-panel h-full min-h-0 flex flex-col bg-[#0E111A] overflow-hidden">
           {panel}
         </div>
       );
@@ -253,18 +257,44 @@ export default function LandscapeLabView({
   return (
     <div className="flex-1 min-h-0 flex overflow-hidden relative w-full h-full">
       {/* ========================================================================= */}
-      {/* 1. DESKTOP / TABLET 3-PANEL VIEW (Balanced fit-to-screen allocation)      */}
+      {/* 1. DESKTOP / TABLET 3-PANEL VIEW (Parameters + Simulator + Results)       */}
       {/* ========================================================================= */}
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-64 lg:w-72 xl:w-[19.5rem] 2xl:w-[21.5rem] shrink-0 h-full min-h-0 z-20 bg-[#0F1420] border-r border-[#26324A]`}>
-        {renderPanelShell({
-          panel: leftPanel,
-          title: leftTitle,
-          accent: 'blue',
-          compactLabel: shortLeftTitle,
-          actionSlot: bottomMobileAction,
-          compactKey: 'left'
-        })}
-      </aside>
+      {desktopLeftOpen ? (
+        <aside className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} relative w-64 lg:w-72 xl:w-[19.5rem] 2xl:w-[21.5rem] shrink-0 h-full min-h-0 z-20 bg-[#0F1420] border-r border-[#26324A] flex-col`}>
+          <button
+            type="button"
+            onClick={() => setDesktopLeftOpen(false)}
+            title="Minimize Parameters Panel"
+            aria-label="Minimize Parameters Panel"
+            className="absolute -right-3 top-3 z-30 w-6 h-8 rounded-lg bg-[#161C2C] hover:bg-blue-600 text-slate-300 hover:text-white border border-[#2B354F] shadow-lg flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <div className="flex-1 min-h-0 w-full">
+            {renderPanelShell({
+              panel: leftPanel,
+              title: leftTitle,
+              accent: 'blue',
+              compactLabel: shortLeftTitle,
+              actionSlot: bottomMobileAction,
+              compactKey: 'left'
+            })}
+          </div>
+        </aside>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setDesktopLeftOpen(true)}
+          title="Show Parameters Panel"
+          className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} shrink-0 z-20 w-9 h-full bg-[#0F1420] hover:bg-[#161E31] border-r border-[#26324A] flex-col items-center justify-center gap-2 text-blue-300 cursor-pointer transition-colors`}
+        >
+          <ChevronRight className="w-4 h-4" />
+          <Sliders className="w-4 h-4 text-blue-400" />
+          <span className="text-[11px] font-mono font-bold [writing-mode:vertical-rl] rotate-180 tracking-wider uppercase">
+            Parameters
+          </span>
+        </button>
+      )}
 
       <main className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} flex-1 min-w-0 min-h-0 h-full relative overflow-hidden flex-col bg-[radial-gradient(ellipse_at_center,_#0E172A_0%,_#070B13_72%,_#05070C_100%)]`}>
         <div className="flex-1 relative overflow-hidden overscroll-contain">
@@ -272,16 +302,42 @@ export default function LandscapeLabView({
         </div>
       </main>
 
-      <aside className={`hidden ${isLandscape ? 'hidden' : 'md:block'} w-72 lg:w-[20.5rem] xl:w-[23rem] 2xl:w-[26rem] shrink-0 h-full min-h-0 z-20 bg-[#090C14] border-l border-[#26324A]`}>
-        {renderPanelShell({
-          panel: rightPanel,
-          title: rightTitle,
-          accent: 'purple',
-          compactLabel: shortRightTitle,
-          actionSlot: bottomMobileAction,
-          compactKey: 'right'
-        })}
-      </aside>
+      {desktopRightOpen ? (
+        <aside className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} relative w-72 lg:w-[20.5rem] xl:w-[23rem] 2xl:w-[26rem] shrink-0 h-full min-h-0 z-20 bg-[#090C14] border-l border-[#26324A] flex-col`}>
+          <button
+            type="button"
+            onClick={() => setDesktopRightOpen(false)}
+            title="Minimize Results Panel"
+            aria-label="Minimize Results Panel"
+            className="absolute -left-3 top-3 z-30 w-6 h-8 rounded-lg bg-[#161C2C] hover:bg-purple-600 text-slate-300 hover:text-white border border-[#2B354F] shadow-lg flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+          <div className="flex-1 min-h-0 w-full">
+            {renderPanelShell({
+              panel: rightPanel,
+              title: rightTitle,
+              accent: 'purple',
+              compactLabel: shortRightTitle,
+              actionSlot: bottomMobileAction,
+              compactKey: 'right'
+            })}
+          </div>
+        </aside>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setDesktopRightOpen(true)}
+          title="Show Results & Scope Panel"
+          className={`hidden ${isLandscape ? 'hidden' : 'md:flex'} shrink-0 z-20 w-9 h-full bg-[#090C14] hover:bg-[#141928] border-l border-[#26324A] flex-col items-center justify-center gap-2 text-purple-300 cursor-pointer transition-colors`}
+        >
+          <ChevronLeft className="w-4 h-4" />
+          <Activity className="w-4 h-4 text-purple-400" />
+          <span className="text-[11px] font-mono font-bold [writing-mode:vertical-rl] tracking-wider uppercase">
+            Results
+          </span>
+        </button>
+      )}
 
       {/* ========================================================================= */}
       {/* 2. LANDSCAPE TABLET/MOBILE VIEW (Full-Screen Canvas + Slide-Out Drawers)  */}
@@ -290,9 +346,6 @@ export default function LandscapeLabView({
         <div className="flex-1 h-full relative overflow-hidden flex flex-col bg-[#080A0F]">
           <div className="flex-1 relative overflow-hidden overscroll-contain">
             {canvas}
-            <div className="absolute top-3 left-28 z-20 pointer-events-none">
-              <LiveTeachingBadge />
-            </div>
             <FocusModeOverlay onExpandResults={handleExpandResults} />
 
             {/* Left Drawer Trigger Tab */}

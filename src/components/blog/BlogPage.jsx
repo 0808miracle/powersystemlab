@@ -41,13 +41,13 @@ function renderInlineFormatted(text) {
     .replace(/\$(.*?)\$/g, '$1')
     .replace(/\\text\{([^}]+)\}/g, '$1')
     .replace(/\\times/g, 'Ã—')
-    .replace(/\\ge/g, 'â‰¥')
-    .replace(/\\le/g, 'â‰¤')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\le/g, '≤')
     .replace(/\\mu/g, 'Âµ')
     .replace(/\\Delta/g, 'Î”')
     .replace(/\\Phi/g, 'Î¦')
     .replace(/\\int/g, 'âˆ«')
-    .replace(/\\approx/g, 'â‰ˆ')
+    .replace(/\\approx/g, '≈')
     .replace(/\\mathbf\{([^}]+)\}/g, '$1');
 
   // Split text by markdown patterns: [link](url), **bold**, `code`
@@ -335,12 +335,12 @@ export default function BlogPage({ initialSlug = null, onSelectLab, onSelectArti
               <span className="px-2.5 py-1 rounded-lg bg-blue-950 text-blue-300 border border-blue-800 text-xs font-mono font-bold">
                 {activeArticle.category}
               </span>
-              <span className="text-slate-500 text-xs">â€¢</span>
+              <span className="text-slate-500 text-xs">•</span>
               <span className="text-slate-400 text-xs font-mono flex items-center gap-1">
                 <Clock className="w-3 h-3 text-slate-500" />
                 {activeArticle.readTime}
               </span>
-              <span className="text-slate-500 text-xs">â€¢</span>
+              <span className="text-slate-500 text-xs">•</span>
               <span className="text-slate-400 text-xs font-mono">{activeArticle.date}</span>
             </div>
 

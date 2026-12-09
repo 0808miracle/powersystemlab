@@ -54,7 +54,7 @@ export default function RcdLeftPanel() {
   const presets = [
     {
       title: 'Accidental Contact (30mA)',
-      desc: '230V human body touch (1000Î©). 30mA RCD trips in ~24ms.',
+      desc: '230V human body touch (1000Ω). 30mA RCD trips in ~24ms.',
       preset: { rcdType: 'A', ratingIn: 40, sensitivityMa: 30, leakageCurrentMa: 230, leakageWaveform: 'ac' }
     },
     {
@@ -139,7 +139,7 @@ export default function RcdLeftPanel() {
           {/* Active Type Description Pill */}
           <div className="p-2.5 rounded-xl bg-[#090C13] border border-[#1E2538] text-[11px] text-slate-300 leading-snug space-y-1">
             <div className="flex items-center justify-between font-bold text-emerald-400">
-              <span>{activeTypeInfo.name} â€” {activeTypeInfo.label}</span>
+              <span>{activeTypeInfo.name} — {activeTypeInfo.label}</span>
             </div>
             <p className="text-slate-400 text-[10px]">{activeTypeInfo.description}</p>
           </div>
@@ -200,7 +200,7 @@ export default function RcdLeftPanel() {
                       }`}
                   >
                     <span className="text-xs font-black">{s.label}</span>
-                    <span className="text-[9px] opacity-75">{s.valueMa === 30 ? 'Shock â‰¤40ms' : s.valueMa === 100 ? 'Feeder' : 'Fire'}</span>
+                    <span className="text-[9px] opacity-75">{s.valueMa === 30 ? 'Shock ≤40ms' : s.valueMa === 100 ? 'Feeder' : 'Fire'}</span>
                   </button>
                 );
               })}

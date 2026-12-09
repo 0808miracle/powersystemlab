@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { usePerformanceStore } from '../../store/usePerformanceStore.js';
+import { useThemeStore } from '../../store/useThemeStore.js';
 
 let plotlyModulePromise = null;
 function getPlotly() {
@@ -15,6 +16,8 @@ export default function PlotWrapper({ data = [], layout = {}, config = {}, style
   const [isMobile, setIsMobile] = useState(false);
   const [plotlyLoaded, setPlotlyLoaded] = useState(false);
   const lowDataMode = usePerformanceStore((s) => s.lowDataMode);
+  const theme = useThemeStore((s) => s.theme);
+  const isLight = theme === 'light';
 
   useEffect(() => {
     const checkMobile = () => {
@@ -47,14 +50,42 @@ export default function PlotWrapper({ data = [], layout = {}, config = {}, style
       if (!containerRef.current) return;
       PlotlyInstance = Plotly;
 
-      // Mobile & Low-Data specific chart adaptations
+      // Mobile, Low-Data & Light/Dark Theme chart adaptations
+      const themeOverrides = isLight
+        ? {
+            paper_bgcolor: '#FFFFFF',
+            plot_bgcolor: '#F8FAFC',
+            font: { ...(layout.font || {}), color: '#0F172A' },
+            title: layout.title
+              ? { ...layout.title, font: { ...(layout.title.font || {}), color: '#0F172A' } }
+              : undefined,
+            xaxis: layout.xaxis
+              ? {
+                  ...layout.xaxis,
+                  gridcolor: '#E2E8F0',
+                  zerolinecolor: '#CBD5E1',
+                  tickfont: { ...(layout.xaxis.tickfont || {}), color: '#475569' }
+                }
+              : undefined,
+            yaxis: layout.yaxis
+              ? {
+                  ...layout.yaxis,
+                  gridcolor: '#E2E8F0',
+                  zerolinecolor: '#CBD5E1',
+                  tickfont: { ...(layout.yaxis.tickfont || {}), color: '#475569' }
+                }
+              : undefined
+          }
+        : {};
+
       const adaptedLayout = {
         margin: { t: 30, r: 20, l: 45, b: 35, pad: 2 },
         dragmode: isMobile ? false : (layout.dragmode || 'zoom'),
         hovermode: lowDataMode ? false : 'closest',
         transition: lowDataMode ? { duration: 0 } : (layout.transition || { duration: 250 }),
         frame: lowDataMode ? { duration: 0, redraw: false } : undefined,
-        ...layout
+        ...layout,
+        ...themeOverrides
       };
 
       const defaultConfig = {
@@ -102,7 +133,7 @@ export default function PlotWrapper({ data = [], layout = {}, config = {}, style
         }
       }
     };
-  }, [data, layout, config, isMobile, plotlyLoaded, lowDataMode]);
+  }, [data, layout, config, isMobile, plotlyLoaded, lowDataMode, isLight]);
 
   return (
     <div className="relative w-full h-full min-h-[200px] flex items-center justify-center">

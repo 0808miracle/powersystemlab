@@ -104,7 +104,7 @@ export default function ShareModal({ isOpen, onClose, currentLab = 'fuse' }) {
     ctx.fillRect(width - 290, 45, 240, 40);
     ctx.fillStyle = '#38BDF8';
     ctx.font = 'bold 14px "JetBrains Mono", monospace';
-    ctx.fillText(new Date().toISOString().split('T')[0] + ' â€¢ IEC 60269', width - 275, 70);
+    ctx.fillText(new Date().toISOString().split('T')[0] + ' • IEC 60269', width - 275, 70);
 
     // Divider line
     ctx.strokeStyle = '#1E2538';

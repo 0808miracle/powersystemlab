@@ -115,7 +115,7 @@ export default function MccbLeftPanel() {
           </span>
           <span
             className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-teal-950/80 text-teal-300 border border-teal-800/50 cursor-help"
-            title="Model reference: methods of IEC 60947-2. Independent educational implementation â€” not affiliated with or approved by IEC."
+            title="Model reference: methods of IEC 60947-2. Independent educational implementation — not affiliated with or approved by IEC."
           >
             IEC 60947-2
           </span>
@@ -202,7 +202,7 @@ export default function MccbLeftPanel() {
             <WhyButton topic="mccbIr" />
           </span>
           <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-800">
-            Ir = {Ir}A â€¢ Ii = {Ii}A
+            Ir = {Ir}A • Ii = {Ii}A
           </span>
         </div>
 

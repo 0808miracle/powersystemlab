@@ -1,11 +1,13 @@
 import React, { useMemo } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
+import LiveOscilloscope from './LiveOscilloscope.jsx';
 import { useRelayStore } from '../../store/useRelayStore.js';
 import { generateRelayWaveformData } from '../../core/relay/relayPhysics.js';
 import { Activity, Zap, Layers, Cpu } from 'lucide-react';
 
 export default function RelayWaveformCharts() {
   const faultCurrentA = useRelayStore((s) => s.faultCurrentA);
+  const normalLoadA = useRelayStore((s) => s.normalLoadA || 180);
   const ctPrimaryA = useRelayStore((s) => s.ctPrimaryA);
   const pickupMultiplier = useRelayStore((s) => s.pickupMultiplier);
   const tms = useRelayStore((s) => s.tms);
@@ -152,6 +154,17 @@ export default function RelayWaveformCharts() {
 
   return (
     <div className="space-y-4">
+      <LiveOscilloscope
+        title="IDMT Relay 11kV 60FPS Scope"
+        systemVoltageV={11000}
+        loadCurrentA={normalLoadA}
+        faultCurrentA={faultCurrentA}
+        isTripped={isTripped}
+        isSimulating={false}
+        tripTimeSec={tripTimeSec}
+        arcDurationMs={45}
+      />
+
       {/* Primary/Secondary Waveform */}
       <div className="rounded-2xl bg-[#0c0f17] border border-[#1E2538] p-3 overflow-hidden shadow-lg">
         <div className="h-[210px] w-full">

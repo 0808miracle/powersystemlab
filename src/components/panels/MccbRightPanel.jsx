@@ -293,7 +293,7 @@ export default function MccbRightPanel() {
                 <div className="p-3 rounded-xl bg-[#121622] border border-[#1e2538] flex flex-col justify-between min-h-[58px]">
                   <span className="text-[10px] text-slate-400 block font-medium">L Trip Time</span>
                   <span className="text-xs font-mono font-bold text-amber-400">
-                    {tLOnlySec !== null ? `${tLOnlySec.toFixed(2)} s` : 'â€” (I &le; Ir)'}
+                    {tLOnlySec !== null ? `${tLOnlySec.toFixed(2)} s` : '— (I &le; Ir)'}
                   </span>
                   <span className="text-[9px] font-mono text-slate-500">Ir = {Ir}A</span>
                 </div>
@@ -491,7 +491,7 @@ export default function MccbRightPanel() {
                   Why Isd delay 0.2s? To let downstream MCB clear first - CTI 0.3s
                 </strong>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
-                  A standard downstream MCB takes <strong>10â€“20 ms</strong> to extinguish a branch short-circuit arc. By setting the upstream MCCB's short-time delay to <strong>tsd = 0.2s (200 ms)</strong>, we establish a safe <strong>Coordination Time Interval (CTI &asymp; 0.2sâ€“0.3s)</strong>.
+                  A standard downstream MCB takes <strong>10–20 ms</strong> to extinguish a branch short-circuit arc. By setting the upstream MCCB's short-time delay to <strong>tsd = 0.2s (200 ms)</strong>, we establish a safe <strong>Coordination Time Interval (CTI &asymp; 0.2s–0.3s)</strong>.
                 </p>
                 <p className="text-[11px] text-slate-400">
                   This margin accounts for MCB total clearing time + MCCB unlatching inertia + safety buffer, ensuring <em>only the faulted branch trips</em> while critical loads on healthy feeders stay powered.
@@ -508,15 +508,15 @@ export default function MccbRightPanel() {
               <ul className="space-y-2 text-[11px] text-slate-400">
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-amber-400 block font-mono">L - Long-Time Overload (Ir, tr):</strong>
-                  Inverse-time (I²t = const) overload protection. Adjustable pickup from 0.4â€“1.0 &times; In. Protects feeder cables from thermal degradation.
+                  Inverse-time (I²t = const) overload protection. Adjustable pickup from 0.4–1.0 &times; In. Protects feeder cables from thermal degradation.
                 </li>
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-blue-400 block font-mono">S - Short-Time Delay (Isd, tsd):</strong>
-                  Definite-time delay (2â€“10 &times; Ir, delay 0.1â€“0.5s). Allows downstream breakers to clear faults first without tripping the main upstream supply.
+                  Definite-time delay (2–10 &times; Ir, delay 0.1–0.5s). Allows downstream breakers to clear faults first without tripping the main upstream supply.
                 </li>
                 <li className="p-2.5 rounded-xl bg-[#121622] border border-[#1e2538]">
                   <strong className="text-purple-400 block font-mono">I - Instantaneous Protection (Ii):</strong>
-                  Un-delayed ultra-fast trip (2â€“12 &times; In, clearing in &le; 10ms). Operates on massive short-circuits to minimize arc flash energy.
+                  Un-delayed ultra-fast trip (2–12 &times; In, clearing in &le; 10ms). Operates on massive short-circuits to minimize arc flash energy.
                 </li>
               </ul>
             </div>

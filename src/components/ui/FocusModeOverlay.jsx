@@ -146,7 +146,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
         >
           {phase === 'injecting' ? (
             /* ========================================================================= */
-            /* 1. INJECTING PHASE â€” LIVE TRIP PREDICTOR & HERO PROGRESS BAR               */
+            /* 1. INJECTING PHASE — LIVE TRIP PREDICTOR & HERO PROGRESS BAR               */
             /* ========================================================================= */
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -172,7 +172,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                       {isEquilibrium ? 'Thermal Balance' : 'Live Trip Predictor'}
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-100 block truncate">
-                      {isEquilibrium ? 'âˆž No Trip (Holding)' : `Predicted â‰ˆ ${predictedTripSec < 1 ? (predictedTripSec * 1000).toFixed(0) + 'ms' : predictedTripSec.toFixed(1) + 's'}`}
+                      {isEquilibrium ? 'âˆž No Trip (Holding)' : `Predicted ≈ ${predictedTripSec < 1 ? (predictedTripSec * 1000).toFixed(0) + 'ms' : predictedTripSec.toFixed(1) + 's'}`}
                     </span>
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export default function FocusModeOverlay({ onExpandResults }) {
                     Accumulated Melt IÂ²t
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-amber-300 font-bold">Element â‰ˆ {elementTempC}Â°C</span>
+                    <span className="text-amber-300 font-bold">Element ≈ {elementTempC}Â°C</span>
                     <span className="text-slate-200 font-extrabold">{simProgressPercent}%</span>
                   </div>
                 </div>
@@ -235,17 +235,17 @@ export default function FocusModeOverlay({ onExpandResults }) {
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 1 ? 'bg-amber-400 animate-ping' : currentStepperPhase > 1 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Heating
                 </span>
-                <span className="text-slate-600">â†’</span>
+                <span className="text-slate-600">→</span>
                 <span className={`flex items-center gap-1 ${currentStepperPhase >= 2 ? 'text-amber-300 font-bold' : 'text-slate-500'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 2 ? 'bg-amber-400 animate-ping' : currentStepperPhase > 2 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Melting
                 </span>
-                <span className="text-slate-600">â†’</span>
+                <span className="text-slate-600">→</span>
                 <span className={`flex items-center gap-1 ${currentStepperPhase >= 3 ? 'text-yellow-300 font-bold' : 'text-slate-500'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 3 ? 'bg-yellow-300 animate-pulse' : currentStepperPhase > 3 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Arcing
                 </span>
-                <span className="text-slate-600">â†’</span>
+                <span className="text-slate-600">→</span>
                 <span className={`flex items-center gap-1 ${currentStepperPhase === 4 ? 'text-emerald-400 font-bold' : 'text-slate-500'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${currentStepperPhase === 4 ? 'bg-emerald-400' : 'bg-slate-700'}`} />
                   Cleared

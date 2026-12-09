@@ -7,6 +7,7 @@
 
 import React, { useRef, useEffect, useState, useMemo } from 'react';
 import { useMcbStore } from '../../store/useMcbStore.js';
+import { useLabStore } from '../../store/useLabStore.js';
 import { mcbTripTime, getMcbTripMechanism, MCB_CURVES } from '../../core/mcb/mcbPhysics.js';
 import { 
   Activity, 
@@ -40,6 +41,8 @@ export default function McbScopePro({ className = '' }) {
   const tripMechanism = useMcbStore((s) => s.tripMechanism);
   const tripTimeSec = useMcbStore((s) => s.tripTimeSec);
   const totalI2t = useMcbStore((s) => s.totalI2t);
+  const timeLapseSpeed = useMcbStore((s) => s.timeLapseSpeed ?? 1);
+  const gridFreqHz = useLabStore((s) => s.gridFreqHz) || 50;
 
   // Scope Controls
   const [scopeView, setScopeView] = useState('A'); // 'A' (Canvas) | 'B' (DFR Envelope) | 'DUAL'
@@ -84,7 +87,7 @@ export default function McbScopePro({ className = '' }) {
 
     const renderScope = (now) => {
       if (!freezeScope) {
-        const dt = now - lastTimestamp;
+        const dt = (now - lastTimestamp) * timeLapseSpeed;
         animationTimeMs += dt;
       }
       lastTimestamp = now;
@@ -130,7 +133,7 @@ export default function McbScopePro({ className = '' }) {
 
       // Analytical Waveform Evaluation
       const windowMs = zoomWindow ? 50 : 200; // 50ms arc window [tClear-30ms, tClear+20ms] or 200ms
-      const freqHz = 50;
+      const freqHz = gridFreqHz === 60 ? 60 : 50;
       const omega = 2 * Math.PI * (freqHz / 1000); // rad/ms
       const thetaRad = (powDeg * Math.PI) / 180;
       const phiRad = Math.atan(xrVal);
@@ -267,7 +270,7 @@ export default function McbScopePro({ className = '' }) {
         ? `POST-TRIP — RECOVERY VOLTAGE ACROSS MCB (${systemVoltageV}V RMS SINE)`
         : isSimulating
         ? `SIMULATING FAULT SURGE (${faultCurrentA}A RMS)...`
-        : `LIVE — healthy load (${loadCurrentA}A RMS • ${Math.round(IloadPk)}A pk @ 50Hz)`;
+        : `LIVE — healthy load (${loadCurrentA}A RMS • ${Math.round(IloadPk)}A pk @ ${freqHz}Hz)`;
 
       ctx.fillText(statusMsg, 24, height - 14);
 
@@ -278,7 +281,7 @@ export default function McbScopePro({ className = '' }) {
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };
-  }, [scopeView, isTripped, isSimulating, faultCurrentA, loadCurrentA, ratingA, systemVoltageV, calcTripMs, calcClearMs, powDeg, xrVal, activeTrace, freezeScope, zoomWindow, tripMechanism]);
+  }, [scopeView, isTripped, isSimulating, faultCurrentA, loadCurrentA, ratingA, systemVoltageV, calcTripMs, calcClearMs, powDeg, xrVal, activeTrace, freezeScope, zoomWindow, tripMechanism, timeLapseSpeed, gridFreqHz]);
 
   // 2. DFR RMS ENVELOPE CHART & EVENT TABLE (View B)
   const dfrChartData = useMemo(() => {

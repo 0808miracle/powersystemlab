@@ -14,10 +14,12 @@ import MccbNode from './MccbNode.jsx';
 import BusbarEdge from './BusbarEdge.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useMccbStore } from '../../store/useMccbStore.js';
+import { useLabStore } from '../../store/useLabStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
 
 function MccbSourceNode({ data, isConnectable }) {
   const systemVoltageV = useMccbStore((s) => s.systemVoltageV);
+  const gridFreqHz = useLabStore((s) => s.gridFreqHz) || 50;
 
   return (
     <div className="px-4 py-3 rounded-2xl border border-[#24304A] bg-linear-to-b from-[#151A28] to-[#0E121D] hover:border-[#10B981]/70 min-w-[245px] shadow-2xl">
@@ -27,7 +29,7 @@ function MccbSourceNode({ data, isConnectable }) {
           <div className="text-xs font-mono text-slate-400">IEC 60617 • LV Switchboard</div>
         </div>
         <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-xs font-mono font-bold text-emerald-300">
-          50 Hz
+          {gridFreqHz} Hz
         </span>
       </div>
 
@@ -166,7 +168,7 @@ function MccbPowerCanvasInner() {
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="text-[11px] font-semibold text-slate-400">MCCB:</span>
             <span className="text-xs font-mono font-bold text-emerald-400">
-              IEC 60947-2 (NSX{ratingA} â€¢ {icukA}kA)
+              IEC 60947-2 (NSX{ratingA} • {icukA}kA)
             </span>
           </div>
 

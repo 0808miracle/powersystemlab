@@ -197,7 +197,7 @@ export default function RelayNode({ isConnectable }) {
                     ? `${countdownRemainingSec.toFixed(3)} s` 
                     : tripTimeSec 
                     ? `${tripTimeSec.toFixed(3)} s` 
-                    : 'STANDBY (PSMâ‰¤1)'}
+                    : 'STANDBY (PSM≤1)'}
                 </span>
               </div>
 

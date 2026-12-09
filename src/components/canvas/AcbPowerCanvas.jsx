@@ -14,6 +14,7 @@ import AcbNode from './AcbNode.jsx';
 import BusbarEdge from './BusbarEdge.jsx';
 import CanvasZoomControls from './CanvasZoomControls.jsx';
 import { useAcbStore } from '../../store/useAcbStore.js';
+import { useLabStore } from '../../store/useLabStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
 
 function AcbSourceNode({ data, isConnectable }) {
@@ -67,6 +68,7 @@ function AcbLoadNode({ data, isConnectable }) {
   const loadCurrentA = useAcbStore((s) => s.loadCurrentA);
   const acbState = useAcbStore((s) => s.acbState);
   const drawoutPosition = useAcbStore((s) => s.drawoutPosition);
+  const gridFreqHz = useLabStore((s) => s.gridFreqHz) || 50;
 
   const isDeEnergized = acbState === 'TRIPPED' || drawoutPosition !== 'CONNECTED';
 
@@ -84,7 +86,7 @@ function AcbLoadNode({ data, isConnectable }) {
       <div className="flex items-center justify-between gap-2 mb-2">
         <div>
           <div className="text-sm font-bold text-slate-100 tracking-tight">Main Switchboard</div>
-          <div className="text-xs font-mono text-slate-400">IEC 60617 • 400V 50Hz</div>
+          <div className="text-xs font-mono text-slate-400">IEC 60617 • 400V {gridFreqHz}Hz</div>
         </div>
         <span className={`px-2 py-0.5 rounded-md text-xs font-mono font-bold border ${
           isDeEnergized ? 'bg-slate-900 text-slate-400 border-slate-700' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
@@ -153,6 +155,8 @@ function AcbPowerCanvasInner() {
   const drawoutPosition = useAcbStore((s) => s.drawoutPosition);
   const isIcuExceeded = useAcbStore((s) => s.isIcuExceeded);
   const isIcwExceeded = useAcbStore((s) => s.isIcwExceeded);
+  const timeLapseSpeed = useAcbStore((s) => s.timeLapseSpeed ?? 1);
+  const setTimeLapseSpeed = useAcbStore((s) => s.setTimeLapseSpeed);
 
   const { fitView } = useReactFlow();
   const lastTapRef = useRef(0);
@@ -205,8 +209,25 @@ function AcbPowerCanvasInner() {
           )}
         </div>
 
-        {/* Quick Action Buttons */}
-        <div className="hidden sm:flex items-center gap-2 pointer-events-auto">
+        {/* Quick Action Buttons + Slow-Motion Speed */}
+        <div className="hidden sm:flex items-center gap-2 pointer-events-auto shrink-0">
+          <div className="flex items-center gap-0.5 bg-[#12151E]/95 p-1 rounded-xl border border-[#1E2538] shadow-lg font-mono text-[11px]" title="Simulation Speed">
+            <span className="text-slate-400 px-1.5 font-semibold">Speed:</span>
+            {[0.1, 0.25, 0.5, 1].map((spd) => (
+              <button
+                key={spd}
+                type="button"
+                onClick={() => setTimeLapseSpeed(spd)}
+                className={`px-2 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                  timeLapseSpeed === spd
+                    ? 'bg-cyan-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                }`}
+              >
+                {spd}×
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={resetAcb}

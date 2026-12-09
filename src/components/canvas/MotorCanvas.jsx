@@ -6,6 +6,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useMotorStore } from '../../store/useMotorStore.js';
 import { useThemeStore } from '../../store/useThemeStore.js';
+import { MotorStarterSchematic, MotorCutawaySvg } from './MotorCutaway.jsx';
+import Motor3DScene from './Motor3DScene.jsx';
 import { 
   Zap, 
   Play, 
@@ -42,6 +44,7 @@ export default function MotorCanvas() {
   const mcbCurve = useMotorStore((s) => s.mcbCurve);
   const getMotorResult = useMotorStore((s) => s.getMotorResult);
   const [simSpeed, setSimSpeed] = useState(1);
+  const [viewMode, setViewMode] = useState('3d'); // '3d' | '2d'
   const theme = useThemeStore((s) => s.theme);
   const isLight = theme === 'light';
 
@@ -185,6 +188,28 @@ export default function MotorCanvas() {
             </div>
           </div>
 
+          {/* 3D / 2D View Switcher */}
+          <div className="flex items-center bg-[#121622] p-0.5 rounded-xl border border-[#20293D] font-mono text-[11px]">
+            <button
+              type="button"
+              onClick={() => setViewMode('3d')}
+              className={`px-2 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                viewMode === '3d' ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              3D Live
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('2d')}
+              className={`px-2 py-1 rounded-lg font-bold cursor-pointer transition-all ${
+                viewMode === '2d' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              2D Meters
+            </button>
+          </div>
+
           {/* Grid Voltage Dip */}
           <div className="hidden sm:block px-3 py-1.5 rounded-xl bg-[#121622] border border-[#20293D] font-mono text-center">
             <div className="text-xs uppercase tracking-wider text-slate-400">Line ΔV Dip</div>
@@ -306,88 +331,65 @@ export default function MotorCanvas() {
           </div>
 
           {/* ========================================================================= */}
-          {/* 3. STARTER ENCLOSURE & HIGH-PRECISION CURRENT METER & MOTOR SYMBOL */}
+          {/* 3. INTERACTIVE 3D WEBGL MOTOR & STAR-DELTA WINDINGS (OR 2D METERS VIEW)   */}
           {/* ========================================================================= */}
-          <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-3 items-center z-10 px-2 sm:px-6">
+          {viewMode === '3d' ? (
+            <div className="w-full z-10 px-2 sm:px-4">
+              <Motor3DScene
+                startMethod={startMethod}
+                currentStage={currentStage}
+                currentRpm={currentRpm}
+                syncRpm={motor.syncRpm}
+                currentMultiple={currentMultiple}
+                currentInstantA={currentInstantA}
+                simSpeed={simSpeed}
+                isLight={isLight}
+              />
+            </div>
+          ) : (
+          <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-2.5 items-stretch z-10 px-2 sm:px-4">
             
-            {/* 3A. STARTER TOPOLOGY MODULE */}
-            <div className="p-3 rounded-2xl bg-[#0F131D] border border-[#20293D] font-mono flex flex-col justify-between h-[180px] shadow-lg">
-              <div className="flex items-center justify-between border-b border-[#1E2538] pb-1.5">
+            {/* 3A. REAL 3-PHASE STARTER POWER CIRCUIT SCHEMATIC */}
+            <div className="p-2.5 rounded-2xl bg-[#0F131D] border border-[#20293D] font-mono flex flex-col justify-between h-full shadow-lg">
+              <div className="flex items-center justify-between border-b border-[#1E2538] pb-1">
                 <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Starter Enclosure</span>
+                  <span>Power Contactor Schematic</span>
                 </span>
-                <span className="text-xs px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 uppercase font-bold">
-                  {startMethod}
+                <span className="text-[11px] px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 uppercase font-bold">
+                  {startMethod === 'star_delta' ? 'Y-Δ' : startMethod}
                 </span>
               </div>
 
-              {/* Schematic visual based on starter method */}
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-1">
-                {startMethod === 'dol' ? (
-                  <div className="space-y-1">
-                    <div className="p-2 rounded-xl bg-amber-950/60 border border-amber-700 text-amber-300 text-xs font-bold">
-                      [KM1 Main Contactor: CLOSED]
-                    </div>
-                    <p className="text-xs text-slate-400">100% Line Voltage applied directly</p>
-                  </div>
-                ) : startMethod === 'star_delta' ? (
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-center gap-1 text-[10.5px]">
-                      <span className={`px-2 py-1 rounded font-bold border ${currentStage.includes('Star') ? 'bg-cyan-600 text-white border-cyan-400' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
-                        KM2 (Star Y)
-                      </span>
-                      <span className="text-slate-500">→</span>
-                      <span className={`px-2 py-1 rounded font-bold border ${currentStage.includes('Delta') ? 'bg-amber-600 text-white border-amber-400' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
-                        KM3 (Delta Δ)
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-400">
-                      {currentStage.includes('Star') ? 'Step 1: Star 58% voltage' : currentStage.includes('Delta') ? 'Step 2: Delta 100% full run' : 'Transition Timer (4.0s)'}
-                    </p>
-                  </div>
-                ) : startMethod === 'soft_starter' ? (
-                  <div className="space-y-1">
-                    <div className="p-1.5 rounded-xl bg-emerald-950/70 border border-emerald-700 text-emerald-300 text-xs font-bold">
-                      ⚡ 6x SCR Thyristor Ramp (40%→100%)
-                    </div>
-                    <p className="text-xs text-slate-400">Phase angle firing Î± control</p>
-                  </div>
-                ) : (
-                  <div className="space-y-1">
-                    <div className="p-1.5 rounded-xl bg-purple-950/70 border border-purple-700 text-purple-300 text-xs font-bold">
-                      ⚡ IGBT PWM Inverter (V/f Const)
-                    </div>
-                    <p className="text-xs text-slate-400">Frequency 0Hz → 50Hz linear ramp</p>
-                  </div>
-                )}
+              <div className="my-1">
+                <MotorStarterSchematic startMethod={startMethod} currentStage={currentStage} isLight={isLight} />
               </div>
 
-              <div className="text-[9.5px] text-slate-400 border-t border-[#1E2538] pt-1 flex justify-between">
-                <span>Terminal V:</span>
+              <div className="text-[11px] text-slate-400 border-t border-[#1E2538] pt-1 flex justify-between">
+                <span>Stator V:</span>
                 <strong className="text-slate-200">
-                  {startMethod === 'star_delta' && currentStage.includes('Star') ? '230 V (58%)' : '400 V (100%)'}
+                  {startMethod === 'star_delta' && currentStage.includes('Star') ? '230 V (Y • 58%)' : '400 V (Δ • 100%)'}
                 </strong>
               </div>
             </div>
 
             {/* 3B. LARGE CURRENT METER (SHOWS 6-8x DURING DOL, 2-3x DURING STAR-DELTA) */}
-            <div className="p-3 rounded-2xl bg-[#0B0E17] border-2 border-[#222B3F] font-mono flex flex-col items-center justify-between h-[190px] shadow-2xl relative">
+            <div className="p-2.5 rounded-2xl bg-[#0B0E17] border-2 border-[#222B3F] font-mono flex flex-col items-center justify-between min-h-[164px] shadow-2xl relative">
               
               {/* Meter Header */}
-              <div className="w-full flex justify-between items-center text-xs text-slate-400">
+              <div className="w-full flex justify-between items-center text-[11px] text-slate-400">
                 <span className="font-bold text-slate-300 flex items-center gap-1">
                   <Gauge className="w-3.5 h-3.5 text-amber-400" />
                   <span>Amperemeter</span>
                 </span>
                 <span className="font-mono text-amber-300 font-black">
-                  Scale: 0 - 8x In
+                  0–8× In
                 </span>
               </div>
 
               {/* Circular Analog Gauge Dial SVG */}
-              <div className="relative w-36 h-24 flex items-center justify-center">
-                <svg className="w-36 h-28" viewBox="0 0 140 90">
+              <div className="relative w-32 h-20 flex items-center justify-center">
+                <svg className="w-32 h-20" viewBox="0 0 140 90">
                   {/* Gauge Background Arc */}
                   <path
                     d="M 20 75 A 50 50 0 0 1 120 75"
@@ -465,56 +467,30 @@ export default function MotorCanvas() {
 
             </div>
 
-            {/* 3C. MOTOR SYMBOL & ROTATING ROTOR */}
-            <div className="p-3 rounded-2xl bg-[#0F131D] border border-[#20293D] font-mono flex flex-col items-center justify-between h-[180px] shadow-lg relative overflow-hidden">
+            {/* 3C. TEFC 3-PHASE INDUCTION MOTOR CAD CUTAWAY */}
+            <div className="p-2.5 rounded-2xl bg-[#0F131D] border border-[#20293D] font-mono flex flex-col justify-between h-full shadow-lg relative overflow-hidden">
               
               <div className="w-full flex justify-between items-center text-xs text-slate-400 border-b border-[#1E2538] pb-1">
                 <span className="font-bold text-slate-300 flex items-center gap-1">
                   <Activity className="w-3.5 h-3.5 text-rose-400" />
-                  <span>Induction Motor</span>
+                  <span>TEFC Motor Cutaway</span>
                 </span>
                 <span className="text-cyan-300 font-bold">
                   {currentRpm} RPM
                 </span>
               </div>
 
-              {/* Spinning Motor Symbol & Stator Windings */}
-              <div className="relative w-24 h-24 flex items-center justify-center my-1">
-                
-                {/* Outer Stator Ring */}
-                <div className="absolute inset-0 rounded-full border-4 border-slate-700 bg-slate-900/80 flex items-center justify-center shadow-inner">
-                  {/* Rotating Flux Lines if Motor Active */}
-                  {currentRpm > 0 && (
-                    <div 
-                      className="absolute inset-1 rounded-full border-2 border-dashed border-amber-500/40 animate-spin"
-                      style={{ animationDuration: '0.8s' }}
-                    />
-                  )}
-                </div>
-
-                {/* Spinning Rotor with Squirrel-Cage Bars */}
-                <div 
-                  className="w-16 h-16 rounded-full bg-linear-to-tr from-slate-800 to-slate-700 border-2 border-slate-500 flex items-center justify-center shadow-md transition-transform"
-                  style={{
-                    animation: currentRpm > 50 ? `spin ${spinDuration} linear infinite` : 'none'
-                  }}
-                >
-                  <div className="w-10 h-10 rounded-full border border-slate-400 flex items-center justify-center relative">
-                    <div className="w-2 h-2 rounded-full bg-amber-400 shadow-md shadow-amber-400" />
-                    {/* 4 Squirrel-cage cross bars */}
-                    <div className="absolute w-12 h-0.5 bg-slate-400/80 rotate-45" />
-                    <div className="absolute w-12 h-0.5 bg-slate-400/80 -rotate-45" />
-                  </div>
-                </div>
-
-                {/* Center "M 3~" IEC Symbol Badge */}
-                <div className="absolute -bottom-1 bg-[#18233C] px-2 py-0.2 rounded-full border border-[#2B354F] text-xs font-black text-amber-300 shadow">
-                  M 3~
-                </div>
+              <div className="my-1">
+                <MotorCutawaySvg
+                  currentRpm={currentRpm}
+                  currentMultiple={currentMultiple}
+                  spinDuration={spinDuration}
+                  isLight={isLight}
+                />
               </div>
 
               {/* Bottom Motor Torque & Slip */}
-              <div className="w-full flex justify-between items-center text-xs text-slate-300 pt-1 border-t border-[#1E2538]">
+              <div className="w-full flex justify-between items-center text-[11px] text-slate-300 pt-1 border-t border-[#1E2538]">
                 <span>Torque: <strong className="text-purple-300">{currentTorqueNm} Nm</strong></span>
                 <span>Slip: <strong className="text-slate-300">{(((motor.syncRpm - currentRpm) / motor.syncRpm) * 100).toFixed(1)}%</strong></span>
               </div>
@@ -522,6 +498,7 @@ export default function MotorCanvas() {
             </div>
 
           </div>
+          )}
 
         </div>
 

@@ -75,9 +75,9 @@ export default function SelectivityLeftPanel() {
   };
 
   const mcbCurves = [
-    { id: 'B', name: 'Type B (3â€“5Ã—)', desc: 'Resistive' },
-    { id: 'C', name: 'Type C (5â€“10Ã—)', desc: 'General' },
-    { id: 'D', name: 'Type D (10â€“20Ã—)', desc: 'Motor Inrush' }
+    { id: 'B', name: 'Type B (3–5Ã—)', desc: 'Resistive' },
+    { id: 'C', name: 'Type C (5–10Ã—)', desc: 'General' },
+    { id: 'D', name: 'Type D (10–20Ã—)', desc: 'Motor Inrush' }
   ];
 
   const mccbCurves = [

@@ -386,7 +386,7 @@ export default function RcdPowerCanvas() {
           {/* Current Flow Direction Arrow Annotations */}
           {!isTripped && (
             <g fill="#FCA5A5" fontSize="12" fontWeight="bold" fontFamily="monospace">
-              <text x="155" y="162">IL â†’ (10A)</text>
+              <text x="155" y="162">IL → (10A)</text>
               <text x="155" y="242">â† IN</text>
             </g>
           )}
@@ -535,7 +535,7 @@ export default function RcdPowerCanvas() {
               HUMAN BODY
             </text>
             <text x="45" y="165" fill="#38BDF8" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="monospace">
-              Rbody â‰ˆ 1000 Î©
+              Rbody ≈ 1000 Ω
             </text>
           </g>
 

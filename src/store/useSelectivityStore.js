@@ -1,3 +1,4 @@
+import { preserveNodePositions } from '../utils/preserveNodePositions.js';
 import { create } from 'zustand';
 import { applyNodeChanges, applyEdgeChanges } from '../utils/flowUtils.js';
 import { 
@@ -321,7 +322,7 @@ export const useSelectivityStore = create((set, get) => {
           mainFuse: newFuse,
           evaluation: evalRes,
           protectionEval: pEval,
-          nodes: buildSelectivityNodes({
+          nodes: preserveNodePositions(get().nodes, buildSelectivityNodes({
             mainFuse: newFuse,
             mccb: state.mccb,
             branchMcb: state.branchMcb,
@@ -329,7 +330,7 @@ export const useSelectivityStore = create((set, get) => {
             faultLocation: state.faultLocation,
             deviceStates: state.deviceStates,
             loadCurrentA: state.loadCurrentA
-          })
+          }))
         };
       });
     },
@@ -356,7 +357,7 @@ export const useSelectivityStore = create((set, get) => {
           mccb: newMccb,
           evaluation: evalRes,
           protectionEval: pEval,
-          nodes: buildSelectivityNodes({
+          nodes: preserveNodePositions(get().nodes, buildSelectivityNodes({
             mainFuse: state.mainFuse,
             mccb: newMccb,
             branchMcb: state.branchMcb,
@@ -364,7 +365,7 @@ export const useSelectivityStore = create((set, get) => {
             faultLocation: state.faultLocation,
             deviceStates: state.deviceStates,
             loadCurrentA: state.loadCurrentA
-          })
+          }))
         };
       });
     },
@@ -392,7 +393,7 @@ export const useSelectivityStore = create((set, get) => {
           evaluation: evalRes,
           protectionEval: pEval,
           suggestedCoordination: getAutoCoordinatedSettings(newMcb),
-          nodes: buildSelectivityNodes({
+          nodes: preserveNodePositions(get().nodes, buildSelectivityNodes({
             mainFuse: state.mainFuse,
             mccb: state.mccb,
             branchMcb: newMcb,
@@ -400,7 +401,7 @@ export const useSelectivityStore = create((set, get) => {
             faultLocation: state.faultLocation,
             deviceStates: state.deviceStates,
             loadCurrentA: state.loadCurrentA
-          })
+          }))
         };
       });
     },
@@ -431,7 +432,7 @@ export const useSelectivityStore = create((set, get) => {
         branchMcb: optimal.branchMcb,
         evaluation: evalRes,
         protectionEval: pEval,
-        nodes: buildSelectivityNodes({
+        nodes: preserveNodePositions(get().nodes, buildSelectivityNodes({
           mainFuse: optimal.mainFuse,
           mccb: optimal.mccb,
           branchMcb: optimal.branchMcb,
@@ -439,7 +440,7 @@ export const useSelectivityStore = create((set, get) => {
           faultLocation: state.faultLocation,
           deviceStates: state.deviceStates,
           loadCurrentA: state.loadCurrentA
-        }),
+        })),
         edges: buildSelectivityEdges({
           faultLocation: state.faultLocation,
           isFaultActive: state.isFaultActive,
@@ -508,7 +509,7 @@ export const useSelectivityStore = create((set, get) => {
           isFaultActive: false,
           deviceStates: newStates,
           protectionEval: pEval,
-          nodes: buildSelectivityNodes({
+          nodes: preserveNodePositions(get().nodes, buildSelectivityNodes({
             mainFuse: s.mainFuse,
             mccb: s.mccb,
             branchMcb: s.branchMcb,
@@ -516,7 +517,7 @@ export const useSelectivityStore = create((set, get) => {
             faultLocation: s.faultLocation,
             deviceStates: newStates,
             loadCurrentA: s.loadCurrentA
-          }),
+          })),
           edges: buildSelectivityEdges({
             faultLocation: s.faultLocation,
             isFaultActive: false,
@@ -539,7 +540,7 @@ export const useSelectivityStore = create((set, get) => {
         isFaultActive: false,
         hasInjected: false,
         deviceStates: initialStates,
-        nodes: buildSelectivityNodes({
+        nodes: preserveNodePositions(get().nodes, buildSelectivityNodes({
           mainFuse: state.mainFuse,
           mccb: state.mccb,
           branchMcb: state.branchMcb,
@@ -547,7 +548,7 @@ export const useSelectivityStore = create((set, get) => {
           faultLocation: state.faultLocation,
           deviceStates: initialStates,
           loadCurrentA: state.loadCurrentA
-        }),
+        })),
         edges: buildSelectivityEdges({
           faultLocation: state.faultLocation,
           isFaultActive: false,
@@ -606,7 +607,7 @@ export const useSelectivityStore = create((set, get) => {
         evaluation: evalRes,
         protectionEval: pEval,
         suggestedCoordination: getAutoCoordinatedSettings(branchMcb),
-        nodes: buildSelectivityNodes({
+        nodes: preserveNodePositions(get().nodes, buildSelectivityNodes({
           mainFuse,
           mccb,
           branchMcb,
@@ -614,7 +615,7 @@ export const useSelectivityStore = create((set, get) => {
           faultLocation,
           deviceStates: initialStates,
           loadCurrentA
-        }),
+        })),
         edges: buildSelectivityEdges({
           faultLocation,
           isFaultActive: false,

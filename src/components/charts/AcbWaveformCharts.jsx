@@ -1,11 +1,18 @@
 import React, { useMemo } from 'react';
 import PlotWrapper from './PlotWrapper.jsx';
+import LiveOscilloscope from './LiveOscilloscope.jsx';
 import { useAcbStore } from '../../store/useAcbStore.js';
 import { Activity, Zap, Layers } from 'lucide-react';
 
 export default function AcbWaveformCharts() {
   const waveformSeries = useAcbStore((s) => s.waveformSeries);
   const faultCurrentA = useAcbStore((s) => s.faultCurrentA);
+  const loadCurrentA = useAcbStore((s) => s.loadCurrentA);
+  const systemVoltageV = useAcbStore((s) => s.systemVoltageV);
+  const acbState = useAcbStore((s) => s.acbState);
+  const isSimulating = useAcbStore((s) => s.isSimulating);
+  const tripTimeSec = useAcbStore((s) => s.tripTimeSec);
+  const timeLapseSpeed = useAcbStore((s) => s.timeLapseSpeed ?? 1);
   const isFaultActive = useAcbStore((s) => s.isFaultActive);
   const totalI2t = useAcbStore((s) => s.totalI2t);
 
@@ -173,36 +180,44 @@ export default function AcbWaveformCharts() {
     displayModeBar: false
   };
 
-  if (!waveformSeries) {
-    return (
-      <div className="w-full h-full min-h-[360px] bg-[#0A0D14] rounded-2xl border border-[#1E2538] p-6 flex flex-col items-center justify-center text-center">
-        <div className="p-4 rounded-2xl bg-[#12151E] border border-[#1E2538] mb-3 text-blue-400 shadow-xl">
-          <Activity className="w-8 h-8 animate-pulse" />
-        </div>
-        <h4 className="text-sm font-bold text-slate-200 mb-1">No Active Waveform Data</h4>
-        <p className="text-xs text-slate-400 max-w-sm">
-          Click <strong className="text-red-400">Inject Fault</strong> to trigger transient short-circuit calculations and view ACB arc extinction dynamics.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="w-full space-y-3 p-1">
-      {/* Current Waveform */}
-      <div className="h-[180px] w-full bg-[#12151E] rounded-xl border border-[#1E2538] p-1 overflow-hidden shadow-lg">
-        <PlotWrapper data={currentChart.data} layout={currentChart.layout} config={config} />
-      </div>
+      <LiveOscilloscope
+        title="ACB MasterPact 60FPS Scope"
+        systemVoltageV={systemVoltageV}
+        loadCurrentA={loadCurrentA}
+        faultCurrentA={faultCurrentA}
+        isTripped={acbState === 'TRIPPED'}
+        isSimulating={isSimulating}
+        tripTimeSec={tripTimeSec}
+        arcDurationMs={12}
+        timeLapseSpeed={timeLapseSpeed}
+      />
 
-      {/* Voltage Waveform */}
-      <div className="h-[180px] w-full bg-[#12151E] rounded-xl border border-[#1E2538] p-1 overflow-hidden shadow-lg">
-        <PlotWrapper data={voltageChart.data} layout={voltageChart.layout} config={config} />
-      </div>
+      {!waveformSeries ? (
+        <div className="w-full bg-[#0A0D14] rounded-2xl border border-[#1E2538] p-4 text-center">
+          <p className="text-xs text-slate-400">
+            Click <strong className="text-red-400">Inject Fault</strong> above to capture post-fault I²t let-through & arc voltage traces below.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Current Waveform */}
+          <div className="h-[180px] w-full bg-[#12151E] rounded-xl border border-[#1E2538] p-1 overflow-hidden shadow-lg">
+            <PlotWrapper data={currentChart.data} layout={currentChart.layout} config={config} />
+          </div>
 
-      {/* Energy Let-Through Waveform */}
-      <div className="h-[180px] w-full bg-[#12151E] rounded-xl border border-[#1E2538] p-1 overflow-hidden shadow-lg">
-        <PlotWrapper data={energyChart.data} layout={energyChart.layout} config={config} />
-      </div>
+          {/* Voltage Waveform */}
+          <div className="h-[180px] w-full bg-[#12151E] rounded-xl border border-[#1E2538] p-1 overflow-hidden shadow-lg">
+            <PlotWrapper data={voltageChart.data} layout={voltageChart.layout} config={config} />
+          </div>
+
+          {/* Energy Let-Through Waveform */}
+          <div className="h-[180px] w-full bg-[#12151E] rounded-xl border border-[#1E2538] p-1 overflow-hidden shadow-lg">
+            <PlotWrapper data={energyChart.data} layout={energyChart.layout} config={config} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

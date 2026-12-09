@@ -1,3 +1,4 @@
+import { preserveNodePositions } from '../utils/preserveNodePositions.js';
 import { create } from 'zustand';
 import { applyNodeChanges, applyEdgeChanges } from '../utils/flowUtils.js';
 import { 
@@ -415,7 +416,7 @@ export const useLabStore = create((set, get) => {
           elementTempC: Math.min(105, Math.round(loadTemp)),
           elapsedTimeSec: 0,
           simProgressPercent: 0,
-          nodes: buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, state.loadCurrentA, 'INTACT', state.fuseType, state.nhSize),
+          nodes: preserveNodePositions(get().nodes, buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, state.loadCurrentA, 'INTACT', state.fuseType, state.nhSize)),
           edges: buildFuseLabEdges(state.loadCurrentA, false, state.faultCurrentA, false, false, state.fuseRatingA)
         };
       });
@@ -492,7 +493,7 @@ export const useLabStore = create((set, get) => {
           canBreakReason: bResult.reason,
           conventionalCheck: conv,
           comparisonMatrix: comp,
-          nodes: buildFuseLabNodes(next.systemVoltageV, next.fuseRatingA, next.loadCurrentA, next.fuseState, type, next.nhSize),
+          nodes: preserveNodePositions(get().nodes, buildFuseLabNodes(next.systemVoltageV, next.fuseRatingA, next.loadCurrentA, next.fuseState, type, next.nhSize)),
           edges: buildFuseLabEdges(next.loadCurrentA, next.isFaultActive, next.faultCurrentA, next.fuseState === 'CLEARED', next.fuseState === 'FAILED_EXPLODED', next.fuseRatingA)
         };
         syncFuseUrl({ ...state, ...nextState });
@@ -530,7 +531,7 @@ export const useLabStore = create((set, get) => {
           canBreakReason: bResult.reason,
           conventionalCheck: conv,
           comparisonMatrix: comp,
-          nodes: buildFuseLabNodes(state.systemVoltageV, ratingA, state.loadCurrentA, state.fuseState, state.fuseType, sizeId),
+          nodes: preserveNodePositions(get().nodes, buildFuseLabNodes(state.systemVoltageV, ratingA, state.loadCurrentA, state.fuseState, state.fuseType, sizeId)),
           edges: buildFuseLabEdges(state.loadCurrentA, state.isFaultActive, state.faultCurrentA, state.fuseState === 'CLEARED', state.fuseState === 'FAILED_EXPLODED', ratingA)
         };
         syncFuseUrl({ ...state, ...nextState });
@@ -584,7 +585,7 @@ export const useLabStore = create((set, get) => {
         const nextState = {
           loadCurrentA: currentA,
           elementTempC: state.fuseState === 'INTACT' ? Math.min(105, Math.round(temp)) : state.elementTempC,
-          nodes: buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, currentA, state.fuseState, state.fuseType, state.nhSize),
+          nodes: preserveNodePositions(get().nodes, buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, currentA, state.fuseState, state.fuseType, state.nhSize)),
           edges: buildFuseLabEdges(currentA, state.isFaultActive, state.faultCurrentA, isBlown, isExploded, state.fuseRatingA)
         };
         syncFuseUrl({ ...state, ...nextState });
@@ -855,7 +856,7 @@ export const useLabStore = create((set, get) => {
                 breakingResult: bResult,
                 canBreak: false,
                 canBreakReason: bResult.reason,
-                nodes: buildFuseLabNodes(s.systemVoltageV, s.fuseRatingA, s.loadCurrentA, 'FAILED_EXPLODED', s.fuseType, s.nhSize),
+                nodes: preserveNodePositions(get().nodes, buildFuseLabNodes(s.systemVoltageV, s.fuseRatingA, s.loadCurrentA, 'FAILED_EXPLODED', s.fuseType, s.nhSize)),
                 edges: buildFuseLabEdges(s.loadCurrentA, true, s.faultCurrentA, false, true, s.fuseRatingA)
               }));
 
@@ -881,7 +882,7 @@ export const useLabStore = create((set, get) => {
                 totalI2t: finalI2t,
                 breakingResult: bResult,
                 canBreak: true,
-                nodes: buildFuseLabNodes(s.systemVoltageV, s.fuseRatingA, s.loadCurrentA, 'CLEARED', s.fuseType, s.nhSize),
+                nodes: preserveNodePositions(get().nodes, buildFuseLabNodes(s.systemVoltageV, s.fuseRatingA, s.loadCurrentA, 'CLEARED', s.fuseType, s.nhSize)),
                 edges: buildFuseLabEdges(s.loadCurrentA, false, s.faultCurrentA, true, false, s.fuseRatingA)
               }));
 
@@ -922,7 +923,7 @@ export const useLabStore = create((set, get) => {
           isEquilibrium: false,
           totalI2t: 0,
           waveformSeries: null,
-          nodes: buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, state.loadCurrentA, 'INTACT', state.fuseType, state.nhSize),
+          nodes: preserveNodePositions(get().nodes, buildFuseLabNodes(state.systemVoltageV, state.fuseRatingA, state.loadCurrentA, 'INTACT', state.fuseType, state.nhSize)),
           edges: buildFuseLabEdges(state.loadCurrentA, false, state.faultCurrentA, false, false, state.fuseRatingA)
         };
       });

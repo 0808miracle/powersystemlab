@@ -1,3 +1,4 @@
+import { preserveNodePositions } from '../utils/preserveNodePositions.js';
 import { create } from 'zustand';
 import { applyNodeChanges, applyEdgeChanges } from '../utils/flowUtils.js';
 import { 
@@ -271,7 +272,7 @@ export const useMcbStore = create((set, get) => {
         const nextState = {
           loadCurrentA: currentA,
           bimetalTempC: isTripped ? 25 : Math.min(65, Math.round(temp)),
-          nodes: buildMcbLabNodes(state.systemVoltageV, state.ratingA, currentA, state.mcbState, state.curve, state.icukA),
+          nodes: preserveNodePositions(get().nodes, buildMcbLabNodes(state.systemVoltageV, state.ratingA, currentA, state.mcbState, state.curve, state.icukA)),
           edges: buildMcbLabEdges(currentA, state.isFaultActive, state.faultCurrentA, isTripped, state.ratingA)
         };
         syncMcbUrl({ ...state, ...nextState });
@@ -305,7 +306,7 @@ export const useMcbStore = create((set, get) => {
           isFaultActive: false,
           isSimulating: false,
           tripMechanism: 'NONE',
-          nodes: buildMcbLabNodes(state.systemVoltageV, state.ratingA, state.loadCurrentA, 'TRIPPED', state.curve, state.icukA),
+          nodes: preserveNodePositions(get().nodes, buildMcbLabNodes(state.systemVoltageV, state.ratingA, state.loadCurrentA, 'TRIPPED', state.curve, state.icukA)),
           edges: buildMcbLabEdges(state.loadCurrentA, false, state.faultCurrentA, true, state.ratingA)
         });
       } else {
@@ -393,7 +394,7 @@ export const useMcbStore = create((set, get) => {
             totalI2t: Math.round(Math.pow(faultI, 2) * 0.005),
             bimetalTempC: 300,
             liveOperatingPoint: { i: faultI, t: 0.005 },
-            nodes: buildMcbLabNodes(s.systemVoltageV, s.ratingA, s.loadCurrentA, 'TRIPPED', s.curve, s.icukA),
+            nodes: preserveNodePositions(get().nodes, buildMcbLabNodes(s.systemVoltageV, s.ratingA, s.loadCurrentA, 'TRIPPED', s.curve, s.icukA)),
             edges: buildMcbLabEdges(s.loadCurrentA, false, s.faultCurrentA, true, s.ratingA)
           }));
           triggerPhysicsFeedback('explosion', 'mcb');
@@ -445,7 +446,7 @@ export const useMcbStore = create((set, get) => {
               currentA: tripWaveI,
               voltageV: tripWaveV
             },
-            nodes: buildMcbLabNodes(s.systemVoltageV, s.ratingA, s.loadCurrentA, 'TRIPPED', s.curve, s.icukA),
+            nodes: preserveNodePositions(get().nodes, buildMcbLabNodes(s.systemVoltageV, s.ratingA, s.loadCurrentA, 'TRIPPED', s.curve, s.icukA)),
             edges: buildMcbLabEdges(s.loadCurrentA, false, s.faultCurrentA, true, s.ratingA)
           }));
           
@@ -527,7 +528,7 @@ export const useMcbStore = create((set, get) => {
             totalI2t: finalI2t,
             bimetalTempC: 125,
             liveOperatingPoint: { i: faultI, t: expectedTripSec },
-            nodes: buildMcbLabNodes(s.systemVoltageV, s.ratingA, s.loadCurrentA, 'TRIPPED', s.curve, s.icukA),
+            nodes: preserveNodePositions(get().nodes, buildMcbLabNodes(s.systemVoltageV, s.ratingA, s.loadCurrentA, 'TRIPPED', s.curve, s.icukA)),
             edges: buildMcbLabEdges(s.loadCurrentA, false, s.faultCurrentA, true, s.ratingA)
           }));
 
@@ -563,7 +564,7 @@ export const useMcbStore = create((set, get) => {
         totalI2t: 0,
         waveformSeries: null,
         liveOperatingPoint: { i: state.faultCurrentA, t: 0.01 },
-        nodes: buildMcbLabNodes(state.systemVoltageV, state.ratingA, state.loadCurrentA, 'ON', state.curve, state.icukA),
+        nodes: preserveNodePositions(get().nodes, buildMcbLabNodes(state.systemVoltageV, state.ratingA, state.loadCurrentA, 'ON', state.curve, state.icukA)),
         edges: buildMcbLabEdges(state.loadCurrentA, false, state.faultCurrentA, false, state.ratingA)
       }));
     }

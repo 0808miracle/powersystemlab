@@ -93,7 +93,7 @@ export default function McbTccChart() {
         mode: 'lines',
         name: 'IEC 60898-1 Magnetic Tolerance Band',
         hoverinfo: 'text',
-        text: `IEC 60898-1 Magnetic Tolerance Band (${activeCurveInfo.multiplierRange}: ${magMinA}A â€“ ${magMaxA}A)`
+        text: `IEC 60898-1 Magnetic Tolerance Band (${activeCurveInfo.multiplierRange}: ${magMinA}A – ${magMaxA}A)`
       });
 
       ['B', 'C', 'D'].forEach((cType) => {

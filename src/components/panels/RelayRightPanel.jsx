@@ -85,7 +85,7 @@ export default function RelayRightPanel() {
       ],
       engineeringNotes: [
         `• IEC 60255-151 Formula: t = TMS × [ ${currentCurve.alpha} / ( (I/Is)^${currentCurve.beta} - 1 ) + ${currentCurve.c || 0} ].`,
-        `• Total Fault Clearing Time: Relay Disconnection (${tripTimeSec ? tripTimeSec.toFixed(3) : 'â€”'}s) + Vacuum CB opening time (0.050s) = ${totalClearingTimeSec || 'â€”'}s.`,
+        `• Total Fault Clearing Time: Relay Disconnection (${tripTimeSec ? tripTimeSec.toFixed(3) : '—'}s) + Vacuum CB opening time (0.050s) = ${totalClearingTimeSec || '—'}s.`,
         `• CT Linearity Check: Fault current is ${ctMultiple}x CT primary rating (Linear limit: 20x). ${isCtSaturated ? 'CT SATURATION WARNING - Saturated core distorts secondary waveform.' : 'CT linear region verified.'}`
       ]
     };

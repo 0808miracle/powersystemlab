@@ -237,7 +237,7 @@ export default function ArcFlashRightPanel() {
               ? 'bg-yellow-950/90 text-yellow-300 border-yellow-500 font-black shadow-sm'
               : 'bg-[#0D121D] text-slate-500 border-[#1E2538]'
           }`}>
-            1.2 â€“ 8 cal (Yellow)
+            1.2 – 8 cal (Yellow)
           </div>
           <div className={`py-1 px-1 rounded border transition-all ${
             result.incidentEnergyCal > 8.0
@@ -332,7 +332,7 @@ export default function ArcFlashRightPanel() {
                 <span>Core Safety Principle:</span>
               </div>
               <p className="text-sm font-black text-white leading-snug">
-                "If clearing time goes from 0.3s to 0.6s, energy doubles from 4 to 8 cal â€” PPE goes from Cat 2 to Cat 4. That's why fast relay matters."
+                "If clearing time goes from 0.3s to 0.6s, energy doubles from 4 to 8 cal — PPE goes from Cat 2 to Cat 4. That's why fast relay matters."
               </p>
               <p className="text-[11px] text-slate-300 leading-relaxed">
                 Incident energy is directly proportional to time (<strong className="text-amber-300">E âˆ t</strong>). A slow clearing protection relay turns a routine maintenance task into a deadly blast hazard.
@@ -440,7 +440,7 @@ export default function ArcFlashRightPanel() {
               </span>
               <ul className="space-y-1.5 text-slate-300 list-disc list-inside">
                 <li><strong className="text-amber-300">Instantaneous Relay Pickups (ANSI 50):</strong> Eliminating intentional time delays at high fault currents cuts arcing time below 0.1s.</li>
-                <li><strong className="text-cyan-300">Optical Arc Flash Relays:</strong> Using point light sensors or fiber optic loops trips breakers in 2â€“4ms, slashing incident energy to &lt; 1.2 cal/cm².</li>
+                <li><strong className="text-cyan-300">Optical Arc Flash Relays:</strong> Using point light sensors or fiber optic loops trips breakers in 2–4ms, slashing incident energy to &lt; 1.2 cal/cm².</li>
                 <li><strong className="text-purple-300">Maintenance Switches (ARMS):</strong> Enable instantaneous trip curves during energized work to guarantee PPE Category 1 protection.</li>
               </ul>
             </div>

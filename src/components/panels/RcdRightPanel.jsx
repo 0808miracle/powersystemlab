@@ -13,6 +13,7 @@ import {
   RCD_LEARN_CORE_LESSONS 
 } from '../../core/rcd/rcdPhysics.js';
 import ExportReportButton from '../ui/ExportReportButton.jsx';
+import LiveOscilloscope from '../charts/LiveOscilloscope.jsx';
 import { WhyLink } from '../ui/WhyButton.jsx';
 import { 
   Activity, 
@@ -193,7 +194,7 @@ export default function RcdRightPanel() {
               </span>
             </div>
             <span className="text-[9px] text-slate-400 truncate">
-              {status.directContact.protected ? 'â‰¤ 30mA Life Safe' : '100/300mA Fire Only'}
+              {status.directContact.protected ? '≤ 30mA Life Safe' : '100/300mA Fire Only'}
             </span>
           </div>
 
@@ -252,6 +253,16 @@ export default function RcdRightPanel() {
         {/* ========================================================================= */}
         {activeTab === 'waveform' && (
           <div className="space-y-3">
+            <LiveOscilloscope
+              title="RCD Residual & Load 60FPS Scope"
+              systemVoltageV={230}
+              loadCurrentA={ratingIn}
+              faultCurrentA={hasLeakage ? Math.max(ratingIn, +(leakageCurrentMa / 1000).toFixed(2)) : ratingIn}
+              isTripped={isTripped}
+              isSimulating={hasLeakage}
+              tripTimeSec={tripTimeMs ? tripTimeMs / 1000 : 0.024}
+              arcDurationMs={8}
+            />
             
             {/* Status Summary Banner */}
             <div className={`p-3 rounded-2xl border font-mono text-xs flex items-center justify-between shadow-lg ${
@@ -272,7 +283,7 @@ export default function RcdRightPanel() {
                       : 'CIRCUIT BALANCED: IL = IN'}
                   </div>
                   <div className="text-[10px] opacity-80">
-                    Threshold IÎ”n = {sensitivityMa} mA â€¢ {status.rcdTypeData.name} ({status.rcdTypeData.label})
+                    Threshold IÎ”n = {sensitivityMa} mA • {status.rcdTypeData.name} ({status.rcdTypeData.label})
                   </div>
                 </div>
               </div>
@@ -444,7 +455,7 @@ export default function RcdRightPanel() {
                 <span className="text-sm font-black text-cyan-300">
                   {tripTimeMs ? (tripTimeMs === 30 ? '0.03s (30ms)' : `${tripTimeMs} ms`) : 'Standby (0.03s)'}
                 </span>
-                <span className="text-[9px] text-slate-500 block">IEC 61008-1 Limit â‰¤ 300ms</span>
+                <span className="text-[9px] text-slate-500 block">IEC 61008-1 Limit ≤ 300ms</span>
               </div>
             </div>
 
@@ -512,8 +523,8 @@ export default function RcdRightPanel() {
               <div className="space-y-2 text-xs font-mono">
                 {[
                   { zone: 'AC-1', range: '< 0.5 mA', desc: 'Imperceptible. No physiological reflex.', color: 'border-emerald-500 bg-emerald-950/40 text-emerald-300', active: status.bodyCurrentMa < 0.5 },
-                  { zone: 'AC-2', range: '0.5 â€“ 10 mA', desc: 'Perception threshold. Involuntary tingling, can let go freely.', color: 'border-blue-500 bg-blue-950/40 text-blue-300', active: status.bodyCurrentMa >= 0.5 && status.bodyCurrentMa <= 10 },
-                  { zone: 'AC-3', range: '10 â€“ 30 mA', desc: 'Muscular contraction ("Can\'t let go" limit). Reversible.', color: 'border-amber-500 bg-amber-950/40 text-amber-300', active: status.bodyCurrentMa > 10 && status.bodyCurrentMa <= 30 },
+                  { zone: 'AC-2', range: '0.5 – 10 mA', desc: 'Perception threshold. Involuntary tingling, can let go freely.', color: 'border-blue-500 bg-blue-950/40 text-blue-300', active: status.bodyCurrentMa >= 0.5 && status.bodyCurrentMa <= 10 },
+                  { zone: 'AC-3', range: '10 – 30 mA', desc: 'Muscular contraction ("Can\'t let go" limit). Reversible.', color: 'border-amber-500 bg-amber-950/40 text-amber-300', active: status.bodyCurrentMa > 10 && status.bodyCurrentMa <= 30 },
                   { zone: 'AC-4', range: '> 30 mA (Fatal)', desc: 'Ventricular fibrillation danger! Lethal without 30mA RCD.', color: 'border-red-500 bg-red-950/50 text-red-300 font-bold', active: status.bodyCurrentMa > 30 }
                 ].map((item, idx) => (
                   <div
@@ -548,7 +559,7 @@ export default function RcdRightPanel() {
                 <span>Why 30 mA is Mandated for Direct Contact Protection</span>
               </div>
               <p className="text-xs text-slate-200 leading-relaxed font-sans">
-                The ventricular fibrillation threshold for 95% of the human population begins around <strong>30â€“50 mA</strong> for shock durations &gt; 500 ms. A <strong>30 mA RCD</strong> disconnects the fault in <strong>0.03s (30 ms)</strong>, cutting off the current long before ventricular fibrillation can trigger!
+                The ventricular fibrillation threshold for 95% of the human population begins around <strong>30–50 mA</strong> for shock durations &gt; 500 ms. A <strong>30 mA RCD</strong> disconnects the fault in <strong>0.03s (30 ms)</strong>, cutting off the current long before ventricular fibrillation can trigger!
               </p>
             </div>
 

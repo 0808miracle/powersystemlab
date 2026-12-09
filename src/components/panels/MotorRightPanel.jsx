@@ -38,6 +38,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import ExportReportButton from '../ui/ExportReportButton.jsx';
+import LiveOscilloscope from '../charts/LiveOscilloscope.jsx';
 import { BREAKER_CURVES } from '../../core/physics/motor.js';
 
 export default function MotorRightPanel() {
@@ -347,6 +348,16 @@ export default function MotorRightPanel() {
         {/* ========================================================================= */}
         {activeTab === 'current_chart' && (
           <div className="space-y-3 font-mono">
+            <LiveOscilloscope
+              title="Motor Starting Inrush 60FPS Scope"
+              systemVoltageV={400}
+              loadCurrentA={Math.round(result?.flcA || 45)}
+              faultCurrentA={Math.round(result?.startCurrentA || 270)}
+              isTripped={false}
+              isSimulating={(simTimeSec || 0) < (result?.accelTimeSec || 3)}
+              tripTimeSec={result?.accelTimeSec || 3}
+              defaultXr={5}
+            />
             
             {/* Chart Card */}
             <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
@@ -552,7 +563,7 @@ export default function MotorRightPanel() {
                 </div>
                 <div className="flex justify-between">
                   <span>Magnetic Trip Pickup Band:</span>
-                  <strong className="text-amber-300">{BREAKER_CURVES[mcbCurve]?.magTripMin}x to {BREAKER_CURVES[mcbCurve]?.magTripMax}x In ({breakerA * BREAKER_CURVES[mcbCurve]?.magTripMin}A â€“ {breakerA * BREAKER_CURVES[mcbCurve]?.magTripMax}A)</strong>
+                  <strong className="text-amber-300">{BREAKER_CURVES[mcbCurve]?.magTripMin}x to {BREAKER_CURVES[mcbCurve]?.magTripMax}x In ({breakerA * BREAKER_CURVES[mcbCurve]?.magTripMin}A – {breakerA * BREAKER_CURVES[mcbCurve]?.magTripMax}A)</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Peak Motor Starting Inrush:</span>
@@ -632,7 +643,7 @@ export default function MotorRightPanel() {
                 "Why motor needs D-curve? To ride through 6x inrush without nuisance tripping."
               </p>
               <p className="text-[10.5px] text-slate-300 leading-relaxed">
-                When an induction motor is energized Direct-On-Line (DOL), the stationary rotor has zero back-EMF (Eb = 0). The stator draws a massive locked-rotor current (I_start â‰ˆ 6 * In) for 1.5 to 3.0 seconds until the rotor accelerates to rated speed.
+                When an induction motor is energized Direct-On-Line (DOL), the stationary rotor has zero back-EMF (Eb = 0). The stator draws a massive locked-rotor current (I_start ≈ 6 * In) for 1.5 to 3.0 seconds until the rotor accelerates to rated speed.
               </p>
             </div>
 
@@ -646,31 +657,31 @@ export default function MotorRightPanel() {
               <div className="space-y-2 text-[10.5px]">
                 <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D] flex flex-col gap-0.5">
                   <div className="flex justify-between font-bold">
-                    <span className="text-rose-400">B-Curve (3â€“5x In):</span>
+                    <span className="text-rose-400">B-Curve (3–5x In):</span>
                     <span className="text-rose-400 bg-rose-950/80 px-1.5 py-0.2 rounded border border-rose-800">TRIPS ON MOTOR START</span>
                   </div>
                   <p className="text-slate-400">
-                    Designed for resistive loads (heaters, incandescent lamps). A 6x motor inrush instantly activates the magnetic trip coil (3-5x threshold), tripping the breaker within 10â€“20 ms.
+                    Designed for resistive loads (heaters, incandescent lamps). A 6x motor inrush instantly activates the magnetic trip coil (3-5x threshold), tripping the breaker within 10–20 ms.
                   </p>
                 </div>
 
                 <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D] flex flex-col gap-0.5">
                   <div className="flex justify-between font-bold">
-                    <span className="text-amber-400">C-Curve (5â€“10x In):</span>
+                    <span className="text-amber-400">C-Curve (5–10x In):</span>
                     <span className="text-amber-400 bg-amber-950/80 px-1.5 py-0.2 rounded border border-amber-800">HIGH NUISANCE TRIP RISK</span>
                   </div>
                   <p className="text-slate-400">
-                    Standard commercial curve for general lighting &amp; small loads. Since 6x inrush falls directly in the 5â€“10x instantaneous band, DOL starting frequently causes nuisance trips during startup.
+                    Standard commercial curve for general lighting &amp; small loads. Since 6x inrush falls directly in the 5–10x instantaneous band, DOL starting frequently causes nuisance trips during startup.
                   </p>
                 </div>
 
                 <div className="p-2 rounded-xl bg-[#121622] border border-emerald-800/80 flex flex-col gap-0.5 bg-emerald-950/20">
                   <div className="flex justify-between font-bold">
-                    <span className="text-emerald-300">D-Curve (10â€“20x In):</span>
+                    <span className="text-emerald-300">D-Curve (10–20x In):</span>
                     <span className="text-emerald-300 bg-emerald-950 px-1.5 py-0.2 rounded border border-emerald-600">RECOMMENDED FOR MOTORS</span>
                   </div>
                   <p className="text-slate-300">
-                    Engineered with a heavy magnetic coil requiring 10â€“20x In for instantaneous trip. <strong>It easily rides through the 6x inrush</strong> while thermal bimetallic strip continues to protect against true sustained overload.
+                    Engineered with a heavy magnetic coil requiring 10–20x In for instantaneous trip. <strong>It easily rides through the 6x inrush</strong> while thermal bimetallic strip continues to protect against true sustained overload.
                   </p>
                 </div>
 

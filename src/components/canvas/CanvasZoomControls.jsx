@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useReactFlow } from '@xyflow/react';
 import { Plus, Minus, Maximize, HelpCircle, X } from 'lucide-react';
 
@@ -21,10 +21,10 @@ export default function CanvasZoomControls({ className = '' }) {
               <X className="w-3 h-3" />
             </button>
           </div>
-          <ul className="space-y-1 text-[10px] text-slate-300">
-            <li>â€¢ <b>Pinch:</b> Zoom in / out</li>
-            <li>â€¢ <b>Double-tap:</b> Auto-fit diagram</li>
-            <li>â€¢ <b>Drag:</b> Pan one-line diagram</li>
+          <ul className="space-y-1 text-xs text-slate-300">
+            <li>• <b>Pinch:</b> Zoom in / out</li>
+            <li>• <b>Double-tap:</b> Auto-fit diagram</li>
+            <li>• <b>Drag:</b> Pan or move SLD items</li>
           </ul>
         </div>
       )}
@@ -55,7 +55,7 @@ export default function CanvasZoomControls({ className = '' }) {
         {/* Fit View / Reset View 44px */}
         <button
           type="button"
-          onClick={() => fitView({ duration: 350, padding: 0.25 })}
+          onClick={() => fitView({ duration: 350, padding: 0.1 })}
           className="w-11 h-11 rounded-xl bg-[#161B28] hover:bg-[#20293D] active:scale-95 text-blue-400 hover:text-blue-300 flex items-center justify-center cursor-pointer transition-all min-w-[44px] min-h-11"
           title="Fit SLD View"
           aria-label="Fit SLD View"

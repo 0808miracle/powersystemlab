@@ -339,7 +339,7 @@ export default function SelectivityRightPanel() {
               </h4>
 
               <div className="p-2.5 rounded-xl bg-[#12151E] border border-[#1E2538] space-y-1">
-                <div className="font-bold text-emerald-400">1. Coordination Time Interval (CTI &ge; 0.25â€“0.30s)</div>
+                <div className="font-bold text-emerald-400">1. Coordination Time Interval (CTI &ge; 0.25–0.30s)</div>
                 <p className="text-[11px] text-slate-400 font-sans">
                   The upstream circuit breaker must incorporate a delay buffer ($t_{'{sd}'}$) sufficient to cover downstream opening time, arc extinction, and relay overshoot.
                 </p>
