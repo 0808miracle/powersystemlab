@@ -5,7 +5,7 @@ import { calculateCableSizing, checkProtectionCoordination, getAmbientDeratingFa
 import { calculateMccbTripTime, calculateMccbShortTimeI2t, calculateMccbGroundFaultTrip } from '../src/core/mccb/mccbPhysics.js';
 import { evaluateSeriesSelectivity, getAutoCoordinatedSettings, evaluateEnergySelectivity, evaluateBackupCascading } from '../src/core/selectivity/selectivityPhysics.js';
 import { evaluateAcbIcwThermalWithstand, evaluateAcbMakingCapacity, checkAcbCanClose } from '../src/core/acb/acbPhysics.js';
-import { generateComparisonCurves, evaluateMotorKlossTorque, evaluateMotorThermalStall } from '../src/core/physics/motor.js';
+import { generateComparisonCurves, evaluateMotorKlossTorque, evaluateMotorThermalStall, simulateMotorStarting } from '../src/core/physics/motor.js';
 import { tripTime, resetTime, checkCtSaturation, calculatePSM } from '../src/core/relay/idmt.js';
 import { calculateKappa, calculateIk, calculateThermalFactors, calculateBreakingCurrentIb, calculateThermalFactorN } from '../src/core/physics/shortcircuit.js';
 import { calculateInrushAndHarmonics, evaluate87THarmonicRestraint, calculateIec60076HotSpotTemp } from '../src/core/physics/transformer.js';
@@ -49,6 +49,14 @@ const cmp = generateComparisonCurves(37, 100, 400);
 check('06 Motor', 'DOL > StarDelta > VFD inrush', cmp.summaries.dol.peakMultiple > cmp.summaries.starDelta.peakMultiple && cmp.summaries.vfd.peakMultiple < 2.0);
 check('06 Motor', 'Kloss peak @ s=sMax', Math.abs(evaluateMotorKlossTorque(0.22, 2.4, 0.22) - 2.4) < 0.01);
 check('06 Motor', 'Rotor thermal stall check', !evaluateMotorThermalStall({ startDurationSec: 12.0, peakInrushMultiple: 6.5, lockedRotorLimitSec: 10.0 }).safe);
+const mInit = simulateMotorStarting({ motorKw: 37, startMethod: 'dol', simTimeSec: 0 });
+check('06 Motor', 't=0 clean init (0 RPM, 0 A)', mInit.currentRpm === 0 && mInit.currentInstantA === 0 && mInit.currentStage.includes('Ready'));
+const mDolSteady = simulateMotorStarting({ motorKw: 37, startMethod: 'dol', loadProfile: 'constant_torque', loadTorquePercent: 100, breakerRatingA: 100, mcbCurve: 'MCCB', simTimeSec: 8 });
+check('06 Motor', 'Realistic full-load slip (1450-1488 RPM)', !mDolSteady.isBreakerTripped && mDolSteady.currentRpm >= 1450 && mDolSteady.currentRpm <= 1488);
+const mYdStall = simulateMotorStarting({ motorKw: 37, startMethod: 'star_delta', loadProfile: 'heavy_overload', loadTorquePercent: 140, breakerRatingA: 100, mcbCurve: 'MCCB', simTimeSec: 6 });
+check('06 Motor', 'Star-Delta 0.58xIn OLR & heavy stall', Math.abs(mYdStall.olrPickupA - mYdStall.motor.fullLoadCurrentA / Math.sqrt(3)) < 0.2 && mYdStall.didStall);
+const mCurveCTrip = simulateMotorStarting({ motorKw: 37, startMethod: 'dol', breakerRatingA: 63, mcbCurve: 'C', simTimeSec: 2 });
+check('06 Motor', 'Under-sized C-Curve trips on DOL', mCurveCTrip.isBreakerTripped);
 // 07 Selectivity
 const autoCfg = getAutoCoordinatedSettings({ ratingA: 16, curve: 'C' });
 const evalRes = evaluateSeriesSelectivity({ faultLocation: 'LOAD', faultCurrentA: 500, branchMcb: autoCfg.branchMcb, mccb: autoCfg.mccb, mainFuse: autoCfg.mainFuse });

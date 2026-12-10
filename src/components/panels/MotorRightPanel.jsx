@@ -5,742 +5,441 @@
 
 import React, { useMemo, useState } from 'react';
 import { useMotorStore } from '../../store/useMotorStore.js';
-import { 
-  ResponsiveContainer, 
-  LineChart, 
-  Line, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  Legend, 
+import { useLabStore } from '../../store/useLabStore.js';
+import {
+  ResponsiveContainer,
+  ComposedChart,
+  LineChart,
+  Line,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ReferenceLine,
-  AreaChart,
-  Area
+  ReferenceDot
 } from 'recharts';
-import { 
-  Activity, 
-  Zap, 
-  TrendingUp, 
-  Clock, 
-  ShieldCheck, 
-  BookOpen, 
-  Info, 
-  Flame, 
-  CheckCircle2, 
-  AlertTriangle,
-  Sliders,
-  Layers,
-  Gauge,
-  Sparkles,
-  XCircle,
-  ShieldAlert,
-  ArrowRight
-} from 'lucide-react';
+import { Activity, TrendingUp, ShieldCheck, BookOpen } from 'lucide-react';
 import ExportReportButton from '../ui/ExportReportButton.jsx';
-import LiveOscilloscope from '../charts/LiveOscilloscope.jsx';
-import { BREAKER_CURVES } from '../../core/physics/motor.js';
+import PlotWrapper from '../charts/PlotWrapper.jsx';
 
 export default function MotorRightPanel() {
   const motorKw = useMotorStore((s) => s.motorKw);
   const startMethod = useMotorStore((s) => s.startMethod);
+  const loadProfile = useMotorStore((s) => s.loadProfile);
   const loadTorquePercent = useMotorStore((s) => s.loadTorquePercent);
   const simTimeSec = useMotorStore((s) => s.simTimeSec);
   const cableSizeMm2 = useMotorStore((s) => s.cableSizeMm2);
+  const cableLengthM = useMotorStore((s) => s.cableLengthM);
+  const txKva = useMotorStore((s) => s.txKva);
+  const olrClass = useMotorStore((s) => s.olrClass);
+  const starDeltaTimerSec = useMotorStore((s) => s.starDeltaTimerSec);
+  const singlePhaseLoss = useMotorStore((s) => s.singlePhaseLoss);
   const breakerRatingA = useMotorStore((s) => s.breakerRatingA);
   const mcbCurve = useMotorStore((s) => s.mcbCurve);
-  const setMcbCurve = useMotorStore((s) => s.setMcbCurve);
   const activeTab = useMotorStore((s) => s.activeTab);
   const setActiveTab = useMotorStore((s) => s.setActiveTab);
-  const showComparisonOverlay = useMotorStore((s) => s.showComparisonOverlay);
-  const setShowComparisonOverlay = useMotorStore((s) => s.setShowComparisonOverlay);
   const getMotorResult = useMotorStore((s) => s.getMotorResult);
+  const getTorqueSpeedData = useMotorStore((s) => s.getTorqueSpeedData);
   const getComparisonData = useMotorStore((s) => s.getComparisonData);
 
-  const result = useMemo(() => getMotorResult(), [getMotorResult, motorKw, startMethod, loadTorquePercent, simTimeSec, cableSizeMm2, breakerRatingA, mcbCurve]);
-  const comparison = useMemo(() => getComparisonData(), [getComparisonData, motorKw, loadTorquePercent]);
+  const gridFreqHz = useLabStore((s) => s.gridFreqHz) || 50;
 
-  const {
-    motor,
-    peakInrushA,
-    peakInrushMultiple,
-    startingTorqueNm,
-    startingTorqueMultiple,
-    totalStartingDurationSec,
-    approximateVoltageDipPercent,
-    currentInstantA,
-    currentMultiple,
-    curvePoints,
-    cable,
-    breakerA,
-    willMcbTripOnStart,
-    mcbTripStatus,
-    mcbTripReason,
-    mcbSuggestion,
-    peakInrushMultipleOnBreaker,
-    isCableOverloaded,
-    isBreakerOverloaded
-  } = result;
+  const [scopeMode, setScopeMode] = useState('envelope'); // 'envelope' | 'ac_cycle'
+  const [traces, setTraces] = useState({ current: true, rpm: true, torque: false, dv: false });
 
-  const getMotorReportData = () => {
-    return {
-      labId: 'Motor_Starting_Protection_Lab',
-      labTitle: 'Induction Motor Starting Dynamics & Protection Coordination Report',
-      standard: 'IEC 60947-4-1 (Motor Starters) / IEC 60898-1 / IEC 60364-5-52',
-      isSelectivityLab: false,
-      faultCurrentA: peakInrushA,
-      systemParams: [
-        { label: 'Motor Power & Rating', value: `${motorKw} kW (${motor.fla.toFixed(1)}A FLA, 415V 3Ã˜)` },
-        { label: 'Starter Method', value: `${startMethod.toUpperCase()} (${approximateVoltageDipPercent.toFixed(1)}% V-Drop)` },
-        { label: 'Start Current / Multiple', value: `${peakInrushA.toFixed(1)} A (${peakInrushMultiple.toFixed(1)}x FLA)` },
-        { label: 'Start Time / Breaker', value: `${totalStartingDurationSec.toFixed(2)} s (${BREAKER_CURVES[mcbCurve]?.name || mcbCurve} ${breakerA}A)` }
-      ],
-      devices: [
-        {
-          device: `Feeder Breaker (${BREAKER_CURVES[mcbCurve]?.name || mcbCurve})`,
-          rating: `${breakerA} A (Inrush Ratio: ${peakInrushMultipleOnBreaker.toFixed(1)}x In)`,
-          faultCurrent: `${peakInrushA.toFixed(1)} A`,
-          tripTime: willMcbTripOnStart ? `< 0.05 s (Nuisance Trip)` : `Holds > ${totalStartingDurationSec.toFixed(2)} s`,
-          result: willMcbTripOnStart ? 'TRIP ON START (FAIL - Inrush Overload)' : 'HOLDS DURING START (PASS)'
-        },
-        {
-          device: `Motor Feeder Cable (${cableSizeMm2} mm² Cu/XLPE)`,
-          rating: `Iz = ${cable.izA} A, VD = ${cable.vdPercent.toFixed(2)}%`,
-          faultCurrent: `${peakInrushA.toFixed(1)} A`,
-          tripTime: `Start Duration ${totalStartingDurationSec.toFixed(2)} s`,
-          result: cable.vdPercent <= 5 ? 'COMPLIANT (PASS ≤ 5% V-Drop)' : 'WARNING (V-Drop > 5%)'
-        }
-      ],
-      engineeringNotes: [
-        `• Starting Current vs Breaker Curve: Peak inrush ${peakInrushA.toFixed(1)}A is ${peakInrushMultipleOnBreaker.toFixed(1)}x breaker rating. ${willMcbTripOnStart ? 'EXCEEDS instantaneous magnetic trip — recommend upgrading to D-curve or MCCB.' : 'Safely below magnetic trip threshold.'}`,
-        `• Thermal Overload & Acceleration: Total acceleration duration is ${totalStartingDurationSec.toFixed(2)}s with ${(100 - approximateVoltageDipPercent).toFixed(1)}% terminal voltage during transition.`,
-        `• Cable Feeder Sizing: Cable continuous ampacity ${cable.izA}A complies with FLA ${motor.fla.toFixed(1)}A with ${cable.vdPercent.toFixed(2)}% running voltage drop.`
-      ]
+  const result = useMemo(
+    () => getMotorResult(),
+    [getMotorResult, motorKw, startMethod, loadProfile, loadTorquePercent, simTimeSec, cableSizeMm2, cableLengthM, txKva, breakerRatingA, mcbCurve, olrClass, starDeltaTimerSec, singlePhaseLoss]
+  );
+
+  const torqueSpeedData = useMemo(
+    () => getTorqueSpeedData(),
+    [getTorqueSpeedData, motorKw, startMethod, loadProfile, loadTorquePercent, singlePhaseLoss, gridFreqHz]
+  );
+
+  const comparison = useMemo(
+    () => getComparisonData(),
+    [getComparisonData, motorKw, loadTorquePercent, gridFreqHz]
+  );
+
+  // High-Resolution 0-150ms 3-Phase AC Waveforms (Cycle Zoom)
+  const acCycleData = useMemo(() => {
+    const pts = [];
+    const In = result.motor.fullLoadCurrentA;
+    const iRmsRef = Math.max(In, result.peakInrushA * 0.85);
+    const tauMs = (result.motor.steinmetz?.tauDcSec || 0.025) * 1000;
+    const omegaMs = 2 * Math.PI * (gridFreqHz / 1000);
+    for (let tMs = 0; tMs <= 150; tMs += 1.5) {
+      const dc = startMethod === 'vfd' ? 0 : Math.exp(-tMs / Math.max(8, tauMs)) * 0.72;
+      const env = iRmsRef * Math.SQRT2;
+      const pwmMod = startMethod === 'vfd' ? 1 + 0.14 * Math.sin(tMs * 2.4) : 1;
+      let iA = env * (Math.sin(omegaMs * tMs) + dc) * pwmMod;
+      let iB = env * (Math.sin(omegaMs * tMs - (2 * Math.PI) / 3) - dc * 0.5) * pwmMod;
+      let iC = singlePhaseLoss ? 0 : env * (Math.sin(omegaMs * tMs + (2 * Math.PI) / 3) - dc * 0.5) * pwmMod;
+
+      // SCR Thyristor phase-cut notch for Soft Starter
+      if (startMethod === 'soft_starter') {
+        if (Math.abs(Math.sin(omegaMs * tMs)) < 0.45) iA *= 0.12;
+        if (Math.abs(Math.sin(omegaMs * tMs - (2 * Math.PI) / 3)) < 0.45) iB *= 0.12;
+        if (Math.abs(Math.sin(omegaMs * tMs + (2 * Math.PI) / 3)) < 0.45) iC *= 0.12;
+      }
+      pts.push({ tMs: +tMs.toFixed(1), iA: Math.round(iA), iB: Math.round(iB), iC: Math.round(iC) });
+    }
+    return pts;
+  }, [result.motor, result.peakInrushA, gridFreqHz, startMethod, singlePhaseLoss]);
+
+  // True Log-Log Time-Current Characteristic (TCC) Plotly Data (1x to 20x FLC, 0.01s to 1000s)
+  const tccPlot = useMemo(() => {
+    const mults = [];
+    for (let m = 1.05; m <= 20; m += 0.35) mults.push(+m.toFixed(2));
+
+    const curve = result.selectedCurve;
+    const bMin = mults.map((m) => (m >= curve.magTripMin ? 0.015 : Math.min(1000, 12 / Math.max(0.05, m * m - 1.1))));
+    const bMax = mults.map((m) => (m >= curve.magTripMax ? 0.03 : Math.min(1000, 28 / Math.max(0.05, m * m - 1.05))));
+
+    const olrCold = result.olrMeta.coldTripAt6xSec;
+    const olrY = mults.map((m) => Math.min(1000, Math.max(0.05, (olrCold * 35) / Math.max(0.05, m * m - 1.05))));
+    const motorLimitY = mults.map((m) => Math.min(1000, Math.max(0.1, (10 * 36) / Math.max(0.1, m * m))));
+
+    // Live Motor Starting Trajectory up to simTimeSec
+    const activePts = result.curvePoints.filter((p) => p.tSec <= Math.max(0.05, simTimeSec) && p.currentMultiple >= 1.0);
+    const trajX = activePts.map((p) => p.currentMultiple);
+    const trajY = activePts.map((p) => Math.max(0.02, p.tSec));
+
+    const data = [
+      {
+        x: [...mults, ...[...mults].reverse()],
+        y: [...bMax, ...[...bMin].reverse()],
+        fill: 'toself',
+        fillcolor: 'rgba(59, 130, 246, 0.18)',
+        line: { color: '#3B82F6', width: 1.5 },
+        name: `${curve.name} Band`,
+        type: 'scatter'
+      },
+      {
+        x: mults,
+        y: olrY,
+        type: 'scatter',
+        mode: 'lines',
+        name: `OLR ${result.olrMeta.label}`,
+        line: { color: '#F59E0B', width: 2.5 }
+      },
+      {
+        x: mults,
+        y: motorLimitY,
+        type: 'scatter',
+        mode: 'lines',
+        name: 'Motor Stall Limit',
+        line: { color: '#EF4444', width: 2, dash: 'dash' }
+      }
+    ];
+
+    if (trajX.length > 0) {
+      data.push({
+        x: trajX,
+        y: trajY,
+        type: 'scatter',
+        mode: 'lines+markers',
+        name: 'Motor Start Trajectory',
+        line: { color: '#10B981', width: 3 },
+        marker: { size: 4, color: '#34D399' }
+      });
+    }
+
+    if (result.isBreakerTripped && result.tripTimeSec) {
+      data.push({
+        x: [Math.max(1.1, result.peakInrushMultiple)],
+        y: [Math.max(0.015, result.tripTimeSec)],
+        type: 'scatter',
+        mode: 'markers',
+        name: 'Trip Point',
+        marker: { size: 12, color: '#EF4444', symbol: 'x', line: { color: '#FFF', width: 1.5 } }
+      });
+    }
+
+    const layout = {
+      margin: { t: 24, r: 12, l: 48, b: 42 },
+      paper_bgcolor: '#090C13',
+      plot_bgcolor: '#060911',
+      showlegend: true,
+      legend: { orientation: 'h', x: 0, y: -0.22, font: { size: 9, color: '#94A3B8' } },
+      xaxis: {
+        type: 'log',
+        title: { text: 'Multiple of FLC (× In)', font: { size: 10, color: '#94A3B8' } },
+        range: [0, Math.log10(22)],
+        gridcolor: '#1E2538',
+        tickfont: { size: 9, color: '#94A3B8' }
+      },
+      yaxis: {
+        type: 'log',
+        title: { text: 'Time (s)', font: { size: 10, color: '#94A3B8' } },
+        range: [-2, 3],
+        gridcolor: '#1E2538',
+        tickfont: { size: 9, color: '#94A3B8' }
+      }
     };
-  };
+
+    return { data, layout };
+  }, [result, simTimeSec]);
+
+  const getMotorReportData = () => ({
+    labId: 'Motor_Starting_Protection_Lab',
+    labTitle: '3-Phase Induction Motor Starting & Protection Report (IEC 60034 / 60947)',
+    standard: 'IEC 60034-1, IEC 60947-2, IEC 60947-4-1, IEC 60364-5-52',
+    isSelectivityLab: false,
+    parameters: [
+      { label: 'Motor Power', value: `${motorKw} kW (${result.motor.poles}-Pole, ${gridFreqHz}Hz)` },
+      { label: 'Rated FLC / Speed', value: `${result.motor.fullLoadCurrentA} A • ${result.motor.ratedRpm} RPM` },
+      { label: 'Starting Topology', value: `${startMethod.toUpperCase()}` },
+      { label: 'Feeder Cable', value: `${result.cable.sizeMm2} mm² Cu XLPE (${cableLengthM}m, Iz=${result.cable.izA}A)` },
+      { label: 'Switchgear & OLR', value: `${result.breakerA}A ${result.selectedCurve.name} + OLR ${result.olrMeta.label}` }
+    ],
+    results: [
+      { label: 'Peak RMS Inrush', value: `${result.peakInrushA} A (${result.peakInrushMultiple}× In)` },
+      { label: 'Asymmetrical Cycle-1 Peak', value: `${result.peakAsymA} A` },
+      { label: 'Max Bus Voltage Dip', value: `${result.approximateVoltageDipPercent}%` },
+      { label: 'Acceleration Time', value: `${result.totalStartingDurationSec} s` },
+      { label: 'Protection Verdict', value: result.willMcbTripOnStart ? `TRIPPED (${result.tripReason})` : 'PASS — Coordinated' }
+    ],
+    summaryVerdict: result.willMcbTripOnStart
+      ? `FAIL: ${result.tripReason}`
+      : `PASS: Motor accelerated to ${result.motor.ratedRpm} RPM in ${result.totalStartingDurationSec}s with ${result.approximateVoltageDipPercent}% max bus dip.`,
+    comparisonTable: comparison?.summaries
+  });
+
+  const tabs = [
+    { id: 'current_chart', label: 'Oscilloscope', icon: Activity },
+    { id: 'speed_torque', label: 'Torque-Speed', icon: TrendingUp },
+    { id: 'protection', label: 'TCC Protection', icon: ShieldCheck },
+    { id: 'learn', label: 'Learn', icon: BookOpen }
+  ];
 
   return (
-    <div className="w-full h-full bg-[#090C14] text-slate-200 border-l border-[#1E2538] flex flex-col justify-between overflow-y-auto custom-scrollbar select-none">
-      
-      {/* Top Header, 4-KPI Strip & Navigation Tabs */}
-      <div className="p-2.5 border-b border-[#1E2538] bg-[#060910] space-y-2 shrink-0">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-linear-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
-              <Activity className="w-3.5 h-3.5" />
-            </div>
-            <h2 className="text-sm font-black text-white tracking-tight uppercase font-mono">
+    <div className="w-full h-full bg-[#0D111A] text-slate-200 border-l border-[#1E2538] flex flex-col overflow-hidden select-none">
+      {/* Compact Header + Tabs (Immediately Above the Fold) */}
+      <div className="p-2.5 border-b border-[#1E2538] bg-[#0A0D15] space-y-2 shrink-0">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <Activity className="w-4 h-4 text-cyan-400" />
+            <h2 className="text-xs font-black text-white tracking-tight uppercase font-mono">
               Starting Analysis
             </h2>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/80 border border-cyan-800 text-cyan-300 font-bold">
-            Transient Curves
-          </span>
+          <ExportReportButton getReportData={getMotorReportData} />
         </div>
 
-        {/* Always-Visible 4-KPI Telemetry Strip */}
-        <div className="grid grid-cols-4 gap-1 font-mono">
-          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
-            <span className="text-[9px] text-slate-400 block uppercase">Inrush</span>
-            <span className="text-[11px] font-bold text-amber-300">{peakInrushMultiple.toFixed(1)}× In</span>
-          </div>
-          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
-            <span className="text-[9px] text-slate-400 block uppercase">V-Dip</span>
-            <span className="text-[11px] font-bold text-cyan-300">{approximateVoltageDipPercent.toFixed(1)}%</span>
-          </div>
-          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
-            <span className="text-[9px] text-slate-400 block uppercase">Run t</span>
-            <span className="text-[11px] font-bold text-slate-100">{totalStartingDurationSec.toFixed(1)}s</span>
-          </div>
-          <div className="px-2 py-1 rounded-lg bg-[#101522] border border-[#1E2538]">
-            <span className="text-[9px] text-slate-400 block uppercase">Breaker</span>
-            <span className={`text-[11px] font-bold ${willMcbTripOnStart ? 'text-red-400' : 'text-emerald-400'}`}>
-              {willMcbTripOnStart ? 'TRIPS' : 'HOLDS'}
-            </span>
-          </div>
-        </div>
-
-        {/* Tab Selector Buttons */}
-        <div className="flex items-center gap-1 bg-[#121622] p-1 rounded-xl border border-[#20293D] text-[11px] font-mono font-bold">
-          <button
-            type="button"
-            onClick={() => setActiveTab('current_chart')}
-            className={`flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer ${
-              activeTab === 'current_chart'
-                ? 'bg-[#1E2538] text-white shadow-sm font-extrabold border border-[#2F3C58]'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Current (I-t)
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('speed_torque')}
-            className={`flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer ${
-              activeTab === 'speed_torque'
-                ? 'bg-[#1E2538] text-white shadow-sm font-extrabold border border-[#2F3C58]'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            RPM &amp; Torque
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('protection')}
-            className={`flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer relative ${
-              activeTab === 'protection'
-                ? 'bg-[#1E2538] text-white shadow-sm font-extrabold border border-[#2F3C58]'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <span>Protection</span>
-            {willMcbTripOnStart && (
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('learn')}
-            className={`flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer ${
-              activeTab === 'learn'
-                ? 'bg-amber-600 text-white shadow-sm font-extrabold'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            Learn
-          </button>
+        <div className="grid grid-cols-4 gap-1 text-[10.5px] font-mono">
+          {tabs.map((t) => {
+            const Icon = t.icon;
+            const active = activeTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                className={`py-1.5 px-1 rounded-lg font-bold border flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
+                  active
+                    ? 'bg-cyan-600 text-white border-cyan-400 shadow-sm'
+                    : 'bg-[#131826] text-slate-400 border-[#1E2538] hover:text-slate-200'
+                }`}
+              >
+                <Icon className="w-3 h-3 shrink-0" />
+                <span className="truncate">{t.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <div className="p-3.5 flex-1 overflow-y-auto space-y-3">
-        
-        {/* ========================================================================= */}
-        {/* PROMINENT RESULTS CARD: WILL MCB TRIP ON START? YES / NO */}
-        {/* ========================================================================= */}
-        <div className={`p-3 rounded-2xl border font-mono transition-all shadow-lg ${
-          willMcbTripOnStart
-            ? 'bg-linear-to-br from-[#200A10] to-[#12050A] border-rose-600 shadow-rose-950/40'
-            : 'bg-linear-to-br from-[#061C14] to-[#040F0B] border-emerald-600 shadow-emerald-950/40'
-        }`}>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              {willMcbTripOnStart ? (
-                <div className="w-7 h-7 rounded-xl bg-rose-600/30 border border-rose-500 flex items-center justify-center text-rose-400 animate-pulse">
-                  <XCircle className="w-4 h-4" />
-                </div>
-              ) : (
-                <div className="w-7 h-7 rounded-xl bg-emerald-600/30 border border-emerald-500 flex items-center justify-center text-emerald-400">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-              )}
-              <div>
-                <span className="text-[10.5px] uppercase font-bold text-slate-300 block">
-                  Will MCB Trip on Start?
-                </span>
-                <span className={`text-base font-black tracking-tight ${
-                  willMcbTripOnStart ? 'text-rose-400' : 'text-emerald-400'
-                }`}>
-                  {willMcbTripOnStart ? 'YES — NUISANCE TRIP' : 'NO — BREAKER HOLDS'}
-                </span>
-              </div>
-            </div>
-
-            <div className="text-right">
-              <span className="text-[10px] text-slate-400 block">Curve in Use:</span>
-              <span className={`text-xs font-black px-2 py-0.5 rounded border ${
-                BREAKER_CURVES[mcbCurve]?.color || 'text-white'
-              }`}>
-                {mcbCurve === 'MCCB' ? 'MCCB' : `${mcbCurve}-Curve`} ({breakerA}A)
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-2.5 pt-2 border-t border-white/10 text-[11px] leading-relaxed text-slate-300 space-y-1.5">
-            <p className="text-[10.5px] text-slate-300">
-              {mcbTripReason}
-            </p>
-
-            <div className={`p-2 rounded-xl border flex items-center justify-between gap-2 ${
-              willMcbTripOnStart 
-                ? 'bg-amber-950/70 border-amber-700 text-amber-200' 
-                : 'bg-emerald-950/60 border-emerald-800 text-emerald-200'
-            }`}>
-              <div className="flex items-center gap-1.5 text-[10.5px] font-bold">
-                {willMcbTripOnStart ? (
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                ) : (
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                )}
-                <span>
-                  {willMcbTripOnStart ? (
-                    <>Recommendation: <strong className="text-amber-300 underline underline-offset-2">Suggest D-curve or MCCB</strong></>
-                  ) : (
-                    <>Protection Status: <strong className="text-emerald-300">D-curve / MCCB rides through 6x inrush safely</strong></>
-                  )}
-                </span>
-              </div>
-
-              {willMcbTripOnStart && mcbCurve !== 'D' && (
-                <button
-                  type="button"
-                  onClick={() => setMcbCurve('D')}
-                  className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black text-[10px] flex items-center gap-1 shrink-0 cursor-pointer shadow-md"
-                >
-                  <span>Apply D-Curve</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* HERO KPI CARDS */}
-        {/* ========================================================================= */}
-        <div className="grid grid-cols-2 gap-2 font-mono">
-          
-          {/* Card 1: Peak Starting Inrush */}
-          <div className="p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] flex flex-col justify-between">
-            <span className="text-[10px] text-slate-400 flex items-center gap-1 font-bold">
-              <Zap className="w-3 h-3 text-amber-400" />
-              <span>Peak Inrush (I_start)</span>
-            </span>
-            <div className="flex items-baseline gap-1.5 my-0.5">
-              <span className="text-base sm:text-lg font-black text-amber-400">
-                {peakInrushA} A
-              </span>
-              <span className="text-[11px] font-bold text-slate-400">
-                ({peakInrushMultiple}x In)
-              </span>
-            </div>
-            <div className="text-[9.5px] text-slate-400">
-              Rated FLC: <strong className="text-slate-200">{motor.fullLoadCurrentA} A</strong>
-            </div>
-          </div>
-
-          {/* Card 2: Starting Duration & Torque */}
-          <div className="p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] flex flex-col justify-between">
-            <span className="text-[10px] text-slate-400 flex items-center gap-1 font-bold">
-              <Clock className="w-3 h-3 text-cyan-400" />
-              <span>Accel Duration (t_acc)</span>
-            </span>
-            <div className="flex items-baseline gap-1.5 my-0.5">
-              <span className="text-base sm:text-lg font-black text-cyan-300">
-                {totalStartingDurationSec} s
-              </span>
-              <span className="text-[11px] font-bold text-slate-400">
-                ({startingTorqueMultiple}x Tn)
-              </span>
-            </div>
-            <div className="text-[9.5px] text-slate-400">
-              Starting Torque: <strong className="text-slate-200">{startingTorqueNm} Nm</strong>
-            </div>
-          </div>
-
-        </div>
-
-        {/* ========================================================================= */}
-        {/* TAB 1: CURRENT VS TIME CHART */}
-        {/* ========================================================================= */}
+      {/* Full-Height Tab Workspace */}
+      <div className="flex-1 min-h-0 p-2.5 overflow-y-auto custom-scrollbar space-y-2.5">
+        {/* TAB 1: MULTI-CHANNEL OSCILLOSCOPE */}
         {activeTab === 'current_chart' && (
-          <div className="space-y-3 font-mono">
-            <LiveOscilloscope
-              title="Motor Starting Inrush 60FPS Scope"
-              systemVoltageV={400}
-              loadCurrentA={Math.round(result?.flcA || 45)}
-              faultCurrentA={Math.round(result?.startCurrentA || 270)}
-              isTripped={false}
-              isSimulating={(simTimeSec || 0) < (result?.accelTimeSec || 3)}
-              tripTimeSec={result?.accelTimeSec || 3}
-              defaultXr={5}
-            />
-            
-            {/* Chart Card */}
-            <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
-              <div className="flex justify-between items-center text-xs">
-                <span className="font-bold text-slate-300 flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Current vs. Time (I-t Profile)</span>
-                </span>
-                
-                {/* Overlay all 4 starting methods toggle */}
+          <div className="space-y-2.5 font-mono">
+            {/* Mode & Trace Toggles */}
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10.5px]">
+              <div className="flex items-center gap-1 bg-[#121622] p-0.5 rounded-lg border border-[#1E2538]">
                 <button
                   type="button"
-                  onClick={() => setShowComparisonOverlay(!showComparisonOverlay)}
-                  className={`text-[10px] px-2 py-0.5 rounded-lg border font-bold transition-all cursor-pointer ${
-                    showComparisonOverlay
-                      ? 'bg-indigo-600 text-white border-indigo-400 shadow-sm'
-                      : 'bg-[#141A28] text-slate-400 border-[#222C44] hover:text-slate-200'
+                  onClick={() => setScopeMode('envelope')}
+                  className={`px-2 py-1 rounded font-bold cursor-pointer ${
+                    scopeMode === 'envelope' ? 'bg-blue-600 text-white' : 'text-slate-400'
                   }`}
                 >
-                  {showComparisonOverlay ? 'âœ“ 4-Method Overlay' : '+ Compare All 4'}
+                  Transient Envelope
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScopeMode('ac_cycle')}
+                  className={`px-2 py-1 rounded font-bold cursor-pointer ${
+                    scopeMode === 'ac_cycle' ? 'bg-cyan-600 text-white' : 'text-slate-400'
+                  }`}
+                >
+                  3-Phase AC (150ms)
                 </button>
               </div>
 
-              {/* Recharts Area / Line Chart */}
-              <div className="w-full h-56 text-xs">
-                <ResponsiveContainer width="100%" height="100%">
-                  {showComparisonOverlay ? (
-                    <LineChart data={comparison.combined} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1E2538" />
-                      <XAxis dataKey="tSec" stroke="#64748B" unit="s" />
-                      <YAxis stroke="#64748B" unit="A" />
-                      <Tooltip
-                        contentStyle={{ backgroundColor: '#0A0E1A', borderColor: '#232C42', borderRadius: '10px', fontSize: '11px' }}
-                        formatter={(val, name) => [`${val} A`, name]}
-                        labelFormatter={(t) => `t = ${t} s`}
-                      />
-                      <Legend wrapperStyle={{ fontSize: '10px', paddingTop: '4px' }} />
-                      <ReferenceLine x={simTimeSec} stroke="#F59E0B" strokeDasharray="3 3" strokeWidth={2} label={{ value: 't_sim', fill: '#F59E0B', fontSize: 10 }} />
-                      <ReferenceLine y={motor.fullLoadCurrentA} stroke="#10B981" strokeDasharray="2 2" label={{ value: 'In', fill: '#10B981', fontSize: 10 }} />
-                      <Line type="monotone" dataKey="dolCurrent" name="DOL (6x)" stroke="#EF4444" strokeWidth={2.5} dot={false} />
-                      <Line type="monotone" dataKey="starDeltaCurrent" name="Star-Delta (2x)" stroke="#06B6D4" strokeWidth={2.5} dot={false} />
-                      <Line type="monotone" dataKey="softCurrent" name="Soft Starter (1.5x)" stroke="#10B981" strokeWidth={2} dot={false} />
-                      <Line type="monotone" dataKey="vfdCurrent" name="VFD (1.1x)" stroke="#8B5CF6" strokeWidth={2} dot={false} />
-                    </LineChart>
-                  ) : (
-                    <AreaChart data={curvePoints} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <defs>
-                        <linearGradient id="currentGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor={startMethod === 'dol' ? '#EF4444' : startMethod === 'star_delta' ? '#06B6D4' : '#10B981'} stopOpacity={0.4} />
-                          <stop offset="95%" stopColor={startMethod === 'dol' ? '#EF4444' : startMethod === 'star_delta' ? '#06B6D4' : '#10B981'} stopOpacity={0.0} />
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1E2538" />
-                      <XAxis dataKey="tSec" stroke="#64748B" unit="s" />
-                      <YAxis stroke="#64748B" unit="A" />
-                      <Tooltip
-                        contentStyle={{ backgroundColor: '#0A0E1A', borderColor: '#232C42', borderRadius: '10px', fontSize: '11px' }}
-                        formatter={(val) => [`${val} A (${((val) / motor.fullLoadCurrentA).toFixed(2)}x In)`, 'Current']}
-                        labelFormatter={(t) => `t = ${t} s`}
-                      />
-                      <ReferenceLine x={simTimeSec} stroke="#F59E0B" strokeDasharray="3 3" strokeWidth={2} label={{ value: `${simTimeSec.toFixed(1)}s`, fill: '#F59E0B', fontSize: 10 }} />
-                      <ReferenceLine y={motor.fullLoadCurrentA} stroke="#10B981" strokeDasharray="3 3" label={{ value: `In=${motor.fullLoadCurrentA}A`, fill: '#10B981', fontSize: 10 }} />
-                      <Area 
-                        type="monotone" 
-                        dataKey="currentA" 
-                        name="Motor Current"
-                        stroke={startMethod === 'dol' ? '#EF4444' : startMethod === 'star_delta' ? '#06B6D4' : startMethod === 'soft_starter' ? '#10B981' : '#8B5CF6'} 
-                        strokeWidth={2.5} 
-                        fillOpacity={1} 
-                        fill="url(#currentGradient)" 
-                      />
-                    </AreaChart>
-                  )}
-                </ResponsiveContainer>
-              </div>
-
-              {/* Curve Physics Insight */}
-              <div className="p-2.5 rounded-xl bg-[#121622] border border-[#20293D] text-[11px] text-slate-300 space-y-1">
-                <div className="flex items-center gap-1.5 text-amber-400 font-bold">
-                  <Info className="w-3.5 h-3.5" />
-                  <span>
-                    {startMethod === 'dol' ? 'DOL Profile (I_start = 6*In):' : startMethod === 'star_delta' ? 'Star-Delta Dynamics (I_start = 2*In):' : startMethod === 'soft_starter' ? 'Soft Starter SCR Ramp (1.5*In):' : 'VFD / Inverter Profile (1.1*In):'}
-                  </span>
-                </div>
-                <p className="text-[10.5px] text-slate-400 leading-relaxed">
-                  {startMethod === 'dol' && 'Full line voltage produces 6.0x In locked-rotor inrush. Requires D-curve MCB (10-20x In) or MCCB to avoid nuisance magnetic tripping.'}
-                  {startMethod === 'star_delta' && 'Step 1 (Star): Inrush reduced to 2.0x In (1/3 DOL). Step 2 (Delta): At t=3.8s, transition reconnection spike peaks at 3.0x In before stabilizing at full load current.'}
-                  {startMethod === 'soft_starter' && 'Thyristor phase angle ramps terminal voltage smoothly, holding starting current to a strict 1.5x In ramp ceiling with zero mechanical shock.'}
-                  {startMethod === 'vfd' && 'Variable Frequency Drive maintains constant V/f ratio, strictly limiting current to 1.1x In while delivering 100-150% rated torque at 0 RPM.'}
-                </p>
-              </div>
-
-            </div>
-
-          </div>
-        )}
-
-        {/* ========================================================================= */}
-        {/* TAB 2: SPEED (RPM) & TORQUE (NM) VS TIME */}
-        {/* ========================================================================= */}
-        {activeTab === 'speed_torque' && (
-          <div className="space-y-3 font-mono">
-            <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
-              <div className="flex justify-between items-center text-xs">
-                <span className="font-bold text-slate-300 flex items-center gap-1.5">
-                  <TrendingUp className="w-3.5 h-3.5 text-purple-400" />
-                  <span>Speed (RPM) &amp; Torque Acceleration</span>
-                </span>
-                <span className="text-[10px] text-cyan-300 font-bold">
-                  {result.currentRpm} RPM / {result.currentTorqueNm} Nm
-                </span>
-              </div>
-
-              <div className="w-full h-56 text-xs">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={curvePoints} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E2538" />
-                    <XAxis dataKey="tSec" stroke="#64748B" unit="s" />
-                    <YAxis yAxisId="rpm" orientation="left" stroke="#06B6D4" unit=" RPM" domain={[0, motor.syncRpm]} />
-                    <YAxis yAxisId="torque" orientation="right" stroke="#A855F7" unit=" Nm" />
-                    <Tooltip
-                      contentStyle={{ backgroundColor: '#0A0E1A', borderColor: '#232C42', borderRadius: '10px', fontSize: '11px' }}
-                      formatter={(val, name) => [val, name]}
-                    />
-                    <Legend wrapperStyle={{ fontSize: '10px', paddingTop: '4px' }} />
-                    <ReferenceLine yAxisId="rpm" x={simTimeSec} stroke="#F59E0B" strokeDasharray="3 3" />
-                    <Line yAxisId="rpm" type="monotone" dataKey="rpm" name="Speed (RPM)" stroke="#06B6D4" strokeWidth={2.5} dot={false} />
-                    <Line yAxisId="torque" type="monotone" dataKey="torqueNm" name="Torque (Nm)" stroke="#A855F7" strokeWidth={2} dot={false} />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 text-[10.5px] pt-1">
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D]">
-                  <div className="text-slate-400">Sync Speed (Ns):</div>
-                  <strong className="text-white text-xs">{motor.syncRpm} RPM</strong>
-                </div>
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D]">
-                  <div className="text-slate-400">Rated Torque (Tn):</div>
-                  <strong className="text-purple-300 text-xs">{motor.ratedTorqueNm} Nm</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================================= */}
-        {/* TAB 3: UPSTREAM BREAKER & CABLE PROTECTION AUDIT */}
-        {/* ========================================================================= */}
-        {activeTab === 'protection' && (
-          <div className="space-y-3 font-mono text-xs">
-            {/* Export Report Action */}
-            <div className="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] shadow-md">
-              <div>
-                <span className="text-[11px] font-bold text-slate-200 block font-mono">
-                  1-Page IEC 60947-4-1 Report
-                </span>
-                <span className="text-[9.5px] text-slate-400 font-sans">
-                  Export starting dynamics &amp; breaker curve audit
-                </span>
-              </div>
-              <ExportReportButton onGetReportData={getMotorReportData} className="w-auto shrink-0" />
-            </div>
-
-            {/* Breaker Trip Discrimination Card */}
-            <div className={`p-3 rounded-2xl border transition-all ${
-              willMcbTripOnStart ? 'bg-rose-950/40 border-rose-700' : 'bg-[#090C13] border-[#1E2538]'
-            }`}>
-              <div className="flex justify-between items-center mb-2">
-                <span className="font-bold text-slate-200 flex items-center gap-1.5">
-                  <Flame className="w-4 h-4 text-amber-400" />
-                  <span>MCB / MCCB Curve Coordination Audit</span>
-                </span>
-                <span className={`text-[9.5px] font-bold px-2 py-0.5 rounded border ${
-                  willMcbTripOnStart ? 'bg-rose-600 text-white border-rose-500' : 'bg-emerald-950 text-emerald-300 border-emerald-800'
-                }`}>
-                  {willMcbTripOnStart ? 'TRIP ON START: YES' : 'TRIP ON START: NO'}
-                </span>
-              </div>
-
-              {/* Curve Selection Chips inside Protection Tab */}
-              <div className="grid grid-cols-4 gap-1 mb-3">
-                {Object.values(BREAKER_CURVES).map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setMcbCurve(c.id)}
-                    className={`py-1 px-1 rounded-lg border text-center text-[10px] font-bold transition-all cursor-pointer ${
-                      mcbCurve === c.id
-                        ? 'bg-cyan-600 text-white border-cyan-400 shadow-sm'
-                        : 'bg-[#141A28] text-slate-400 border-[#222C44] hover:text-slate-200'
-                    }`}
-                  >
-                    {c.name}
-                  </button>
-                ))}
-              </div>
-
-              <div className="space-y-1.5 text-[11px] text-slate-300">
-                <div className="flex justify-between">
-                  <span>Selected Breaker Curve:</span>
-                  <strong className="text-white">{BREAKER_CURVES[mcbCurve]?.name} ({breakerA} A)</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>Magnetic Trip Pickup Band:</span>
-                  <strong className="text-amber-300">{BREAKER_CURVES[mcbCurve]?.magTripMin}x to {BREAKER_CURVES[mcbCurve]?.magTripMax}x In ({breakerA * BREAKER_CURVES[mcbCurve]?.magTripMin}A – {breakerA * BREAKER_CURVES[mcbCurve]?.magTripMax}A)</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>Peak Motor Starting Inrush:</span>
-                  <strong className={willMcbTripOnStart ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}>
-                    {peakInrushA} A ({peakInrushMultipleOnBreaker}x Breaker In)
-                  </strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>Audit Result:</span>
-                  <strong className={willMcbTripOnStart ? 'text-rose-400' : 'text-emerald-400'}>
-                    {willMcbTripOnStart ? 'Nuisance Magnetic Trip on Start' : 'Safe Withstand (No Trip)'}
-                  </strong>
-                </div>
-              </div>
-
-              {willMcbTripOnStart && (
-                <div className="mt-3 p-2.5 rounded-xl bg-amber-950/80 border border-amber-700 text-amber-200 text-[10.5px] space-y-1">
-                  <div className="font-bold flex items-center gap-1.5 text-amber-300">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span>Correction Suggestion:</span>
-                  </div>
-                  <p className="leading-relaxed">
-                    Switch to a <strong>Type D-curve MCB</strong> (which withholds up to 10-20x In) or an <strong>industrial MCCB</strong>. Alternatively, switch starting method from DOL to <strong>Star-Delta (2x In)</strong> or <strong>Soft Starter (1.5x In)</strong>.
-                  </p>
+              {scopeMode === 'envelope' && (
+                <div className="flex items-center gap-1 flex-wrap">
+                  {[
+                    { k: 'current', label: 'I (A)', color: 'text-rose-400' },
+                    { k: 'rpm', label: 'RPM', color: 'text-cyan-400' },
+                    { k: 'torque', label: 'Nm', color: 'text-purple-400' },
+                    { k: 'dv', label: 'ΔV%', color: 'text-amber-400' }
+                  ].map((tr) => (
+                    <button
+                      key={tr.k}
+                      type="button"
+                      onClick={() => setTraces((s) => ({ ...s, [tr.k]: !s[tr.k] }))}
+                      className={`px-1.5 py-0.5 rounded border text-[10px] font-bold cursor-pointer ${
+                        traces[tr.k]
+                          ? `bg-[#182136] border-slate-500 ${tr.color}`
+                          : 'bg-[#0B0F18] border-[#1E2538] text-slate-600'
+                      }`}
+                    >
+                      {tr.label}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
 
-            {/* Feeder Cable Card */}
-            <div className={`p-3 rounded-2xl border transition-all ${
-              isCableOverloaded ? 'bg-red-950/40 border-red-700' : 'bg-[#090C13] border-[#1E2538]'
+            {scopeMode === 'envelope' ? (
+              <div className="p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
+                <div className="flex justify-between items-center text-[11px]">
+                  <span className="font-bold text-slate-200">0–10s Electromechanical Transient</span>
+                  <span className="text-cyan-300 tabular-nums font-bold">t = {simTimeSec.toFixed(2)}s</span>
+                </div>
+                <div className="w-full h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart data={result.curvePoints} margin={{ top: 8, right: 8, left: -12, bottom: 4 }}>
+                      <CartesianGrid stroke="#1E2538" strokeDasharray="3 3" />
+                      <XAxis
+                        dataKey="tSec"
+                        type="number"
+                        domain={[0, 10]}
+                        ticks={[0, 2, 4, 6, 8, 10]}
+                        tickFormatter={(v) => `${v.toFixed(0)}s`}
+                        stroke="#64748B"
+                        tick={{ fontSize: 10 }}
+                      />
+                      <YAxis yAxisId="left" stroke="#94A3B8" tick={{ fontSize: 10 }} />
+                      <YAxis yAxisId="right" orientation="right" stroke="#38BDF8" tick={{ fontSize: 10 }} domain={[0, 1800]} hide={!traces.rpm} />
+                      <Tooltip
+                        contentStyle={{ backgroundColor: '#0B101D', borderColor: '#334155', fontSize: '11px' }}
+                        labelFormatter={(v) => `Time: ${Number(v).toFixed(2)}s`}
+                      />
+                      <ReferenceLine yAxisId="left" x={+simTimeSec.toFixed(2)} stroke="#FBBF24" strokeWidth={2} />
+                      {traces.current && <Line yAxisId="left" type="monotone" dataKey="currentA" name="Current (A)" stroke="#EF4444" strokeWidth={2.2} dot={false} />}
+                      {traces.torque && <Line yAxisId="left" type="monotone" dataKey="torqueNm" name="Torque (Nm)" stroke="#A855F7" strokeWidth={1.8} dot={false} />}
+                      {traces.dv && <Line yAxisId="left" type="monotone" dataKey="dvPct" name="Bus Dip (%)" stroke="#F59E0B" strokeWidth={1.8} dot={false} />}
+                      {traces.rpm && <Line yAxisId="right" type="monotone" dataKey="rpm" name="Speed (RPM)" stroke="#38BDF8" strokeWidth={2} dot={false} />}
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            ) : (
+              <div className="p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
+                <div className="flex justify-between items-center text-[11px]">
+                  <span className="font-bold text-slate-200">3-Phase AC Cycle Zoom (0–150ms • {gridFreqHz}Hz)</span>
+                  <span className="text-amber-300 font-bold">
+                    {singlePhaseLoss ? 'PHASE C LOST!' : `Peak ${result.peakAsymA}A`}
+                  </span>
+                </div>
+                <div className="w-full h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={acCycleData} margin={{ top: 8, right: 8, left: -12, bottom: 4 }}>
+                      <CartesianGrid stroke="#1E2538" strokeDasharray="3 3" />
+                      <XAxis dataKey="tMs" tickFormatter={(v) => `${v}ms`} stroke="#64748B" tick={{ fontSize: 10 }} />
+                      <YAxis stroke="#94A3B8" tick={{ fontSize: 10 }} />
+                      <Tooltip contentStyle={{ backgroundColor: '#0B101D', borderColor: '#334155', fontSize: '11px' }} />
+                      <ReferenceLine y={0} stroke="#334155" />
+                      <Line type="monotone" dataKey="iA" name="i_A (A)" stroke="#EF4444" strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="iB" name="i_B (A)" stroke="#F59E0B" strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="iC" name="i_C (A)" stroke="#3B82F6" strokeWidth={2} dot={false} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            )}
+
+            {/* Concise Live Verdict Strip */}
+            <div className={`p-2.5 rounded-xl border text-[11px] flex items-center justify-between ${
+              result.willMcbTripOnStart
+                ? 'bg-red-950/60 border-red-700 text-red-200'
+                : 'bg-emerald-950/50 border-emerald-800 text-emerald-200'
             }`}>
-              <div className="flex justify-between items-center mb-1.5">
-                <span className="font-bold text-slate-200 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-cyan-400" />
-                  <span>Feeder Cable Thermal Status</span>
-                </span>
-                <span className={`text-[9.5px] font-bold px-2 py-0.5 rounded border ${
-                  isCableOverloaded ? 'bg-red-600 text-white border-red-500' : 'bg-emerald-950 text-emerald-300 border-emerald-800'
-                }`}>
-                  {isCableOverloaded ? 'THERMAL OVERLOAD' : 'NORMAL WITHSTAND'}
-                </span>
-              </div>
-
-              <div className="space-y-1 text-[11px] text-slate-300">
-                <div className="flex justify-between">
-                  <span>Selected Cable:</span>
-                  <strong className="text-white">{cable.sizeMm2} mm² Cu (Iz = {cable.izA} A)</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>Instantaneous Current:</span>
-                  <strong className={isCableOverloaded ? 'text-red-400 font-bold' : 'text-slate-200'}>{currentInstantA} A ({result.cableLoadingPercent}%)</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>Recommended Minimum:</span>
-                  <strong className="text-amber-300">{result.motor.recommendedCable.sizeMm2} mm² (1.25x In = {(motor.fullLoadCurrentA * 1.25).toFixed(1)} A)</strong>
-                </div>
-              </div>
+              <span className="font-bold truncate">
+                {result.willMcbTripOnStart ? result.tripReason : `Healthy: Peaks ${result.peakInrushMultiple}× In • Accel ${result.totalStartingDurationSec}s`}
+              </span>
             </div>
-
           </div>
         )}
 
-        {/* ========================================================================= */}
-        {/* TAB 4: LEARN (PHYSICS & ENGINEERING PRINCIPLES) */}
-        {/* ========================================================================= */}
+        {/* TAB 2: TORQUE vs SPEED (T-N) CURVE */}
+        {activeTab === 'speed_torque' && (
+          <div className="p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2 font-mono">
+            <div className="flex justify-between items-center text-[11px]">
+              <span className="font-bold text-slate-200">Torque-Speed (T-N): Motor T_em vs Load T_L</span>
+              <span className="text-purple-300 font-bold tabular-nums">{result.currentTorqueNm} Nm</span>
+            </div>
+            <div className="w-full h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={torqueSpeedData} margin={{ top: 10, right: 10, left: -12, bottom: 5 }}>
+                  <CartesianGrid stroke="#1E2538" strokeDasharray="3 3" />
+                  <XAxis dataKey="rpm" type="number" domain={[0, result.motor.syncRpm]} stroke="#64748B" tick={{ fontSize: 10 }} />
+                  <YAxis stroke="#94A3B8" tick={{ fontSize: 10 }} />
+                  <Tooltip contentStyle={{ backgroundColor: '#0B101D', borderColor: '#334155', fontSize: '11px' }} />
+                  <Area type="monotone" dataKey="motorTorqueNm" name="Motor T_em (Nm)" stroke="#10B981" fill="rgba(16,185,129,0.18)" strokeWidth={2.5} />
+                  <Area type="monotone" dataKey="loadTorqueNm" name="Load T_L (Nm)" stroke="#F59E0B" fill="rgba(239,68,68,0.12)" strokeWidth={2.2} />
+                  <ReferenceDot x={result.currentRpm} y={result.currentTorqueNm} r={6} fill="#38BDF8" stroke="#FFFFFF" strokeWidth={2} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+            <p className="text-[10.5px] text-slate-400">
+              Blue dot = live operating point ({result.currentRpm} RPM, {result.currentTorqueNm} Nm). If Load T_L exceeds Motor T_em (e.g., Star-Delta at 140% load), motor stalls.
+            </p>
+          </div>
+        )}
+
+        {/* TAB 3: LOG-LOG TIME-CURRENT CHARACTERISTIC (TCC) PROTECTION PLOT */}
+        {activeTab === 'protection' && (
+          <div className="p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2 font-mono">
+            <div className="flex justify-between items-center text-[11px]">
+              <span className="font-bold text-slate-200">Log-Log TCC Coordination (IEC 60947-4-1)</span>
+              <span className="text-cyan-300 font-bold">{result.breakerA}A {result.selectedCurve.id}</span>
+            </div>
+            <div className="w-full h-80 rounded-xl overflow-hidden border border-[#1E2538]">
+              <PlotWrapper data={tccPlot.data} layout={tccPlot.layout} className="w-full h-full" />
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: ENGINEERING REFERENCE */}
         {activeTab === 'learn' && (
-          <div className="space-y-3 font-mono text-xs text-slate-300">
-            
-            {/* Primary Question Callout: Why motor needs D-curve? */}
-            <div className="p-3.5 rounded-2xl bg-linear-to-r from-amber-950/90 to-rose-950/70 border-2 border-amber-600 space-y-2 shadow-lg shadow-amber-950/40">
-              <div className="flex items-center gap-2 text-amber-300 font-extrabold text-sm">
-                <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Why does a motor need a D-curve MCB?</span>
+          <div className="space-y-2.5 font-mono text-xs text-slate-300">
+            <div className="p-3 rounded-2xl bg-amber-950/60 border border-amber-700 space-y-1.5">
+              <div className="font-extrabold text-amber-300 text-xs">
+                Why Star-Delta Cuts Torque &amp; Current to 1/3 DOL
               </div>
-              <p className="text-[11.5px] text-amber-100 font-bold leading-relaxed">
-                "Why motor needs D-curve? To ride through 6x inrush without nuisance tripping."
-              </p>
-              <p className="text-[10.5px] text-slate-300 leading-relaxed">
-                When an induction motor is energized Direct-On-Line (DOL), the stationary rotor has zero back-EMF (Eb = 0). The stator draws a massive locked-rotor current (I_start ≈ 6 * In) for 1.5 to 3.0 seconds until the rotor accelerates to rated speed.
+              <p className="text-[11px] leading-relaxed">
+                In Star (Y), phase winding voltage drops to 400V / √3 = 230V. Phase current drops by √3, and line current equals phase current (instead of √3 × I_phase in Delta), yielding I_star = 1/3 I_DOL and T_star = 1/3 T_DOL.
               </p>
             </div>
 
-            {/* MCB Curves Comparison Table */}
-            <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2.5">
-              <h3 className="font-bold text-white text-xs flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-                <span>IEC 60898-1 MCB Tripping Curves Comparison:</span>
-              </h3>
-
-              <div className="space-y-2 text-[10.5px]">
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D] flex flex-col gap-0.5">
-                  <div className="flex justify-between font-bold">
-                    <span className="text-rose-400">B-Curve (3–5x In):</span>
-                    <span className="text-rose-400 bg-rose-950/80 px-1.5 py-0.2 rounded border border-rose-800">TRIPS ON MOTOR START</span>
-                  </div>
-                  <p className="text-slate-400">
-                    Designed for resistive loads (heaters, incandescent lamps). A 6x motor inrush instantly activates the magnetic trip coil (3-5x threshold), tripping the breaker within 10–20 ms.
-                  </p>
-                </div>
-
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D] flex flex-col gap-0.5">
-                  <div className="flex justify-between font-bold">
-                    <span className="text-amber-400">C-Curve (5–10x In):</span>
-                    <span className="text-amber-400 bg-amber-950/80 px-1.5 py-0.2 rounded border border-amber-800">HIGH NUISANCE TRIP RISK</span>
-                  </div>
-                  <p className="text-slate-400">
-                    Standard commercial curve for general lighting &amp; small loads. Since 6x inrush falls directly in the 5–10x instantaneous band, DOL starting frequently causes nuisance trips during startup.
-                  </p>
-                </div>
-
-                <div className="p-2 rounded-xl bg-[#121622] border border-emerald-800/80 flex flex-col gap-0.5 bg-emerald-950/20">
-                  <div className="flex justify-between font-bold">
-                    <span className="text-emerald-300">D-Curve (10–20x In):</span>
-                    <span className="text-emerald-300 bg-emerald-950 px-1.5 py-0.2 rounded border border-emerald-600">RECOMMENDED FOR MOTORS</span>
-                  </div>
-                  <p className="text-slate-300">
-                    Engineered with a heavy magnetic coil requiring 10–20x In for instantaneous trip. <strong>It easily rides through the 6x inrush</strong> while thermal bimetallic strip continues to protect against true sustained overload.
-                  </p>
-                </div>
-
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D] flex flex-col gap-0.5">
-                  <div className="flex justify-between font-bold">
-                    <span className="text-cyan-400">MCCB / MPCB (IEC 60947-2):</span>
-                    <span className="text-cyan-300 bg-cyan-950/80 px-1.5 py-0.2 rounded border border-cyan-800">HEAVY INDUSTRIAL DUTY</span>
-                  </div>
-                  <p className="text-slate-400">
-                    Features adjustable magnetic pickup (Ii = 10 to 14x In) and customizable thermal trip class (Class 10 / 20) matching the motor's locked-rotor thermal withstand curve (tE).
-                  </p>
-                </div>
-              </div>
+            <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-1.5 text-[11px]">
+              <div className="font-bold text-cyan-300">IEC 60898-1 vs IEC 60947-2 Switchgear Rules</div>
+              <p className="text-slate-400">
+                • <strong>MCB (B/C/D):</strong> Standard up to 63A. B-Curve (3–5×) &amp; C-Curve (5–10×) trip magnetically on DOL Cycle-1 asymmetrical inrush.
+              </p>
+              <p className="text-slate-400">
+                • <strong>MCCB / MPCB (&gt;63A):</strong> Mandatory above 63A with 10–14× magnetic pickup + paired OLR Class 10A/10/20/30 I²t protection.
+              </p>
             </div>
-
-            {/* Starting Methods Rules */}
-            <div className="p-3 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2">
-              <h3 className="font-bold text-white text-xs flex items-center gap-1.5">
-                <Sliders className="w-3.5 h-3.5 text-amber-400" />
-                <span>Starting Inrush Current Physics:</span>
-              </h3>
-
-              <div className="grid grid-cols-2 gap-1.5 text-[10.5px]">
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D]">
-                  <strong className="text-rose-400 block">DOL: I_start = 6 * In</strong>
-                  <span className="text-slate-400 text-[10px]">Maximum torque (2.0x Tn), highest grid voltage drop.</span>
-                </div>
-
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D]">
-                  <strong className="text-cyan-400 block">Star-Delta: I_start = 2 * In</strong>
-                  <span className="text-slate-400 text-[10px]">1/3 of DOL inrush (2x In), reduced torque (0.67x Tn).</span>
-                </div>
-
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D]">
-                  <strong className="text-emerald-400 block">Soft Starter: 1.5 * In Ramp</strong>
-                  <span className="text-slate-400 text-[10px]">SCR phase angle voltage ramp with 1.5x In limit.</span>
-                </div>
-
-                <div className="p-2 rounded-xl bg-[#121622] border border-[#20293D]">
-                  <strong className="text-purple-400 block">VFD: 1.1 * In Constant</strong>
-                  <span className="text-slate-400 text-[10px]">Constant V/f magnetic flux, 100-150% torque at 0 RPM.</span>
-                </div>
-              </div>
-            </div>
-
           </div>
         )}
-
       </div>
-
-      {/* Bottom Summary Bar */}
-      <div className="p-3 bg-[#0A0D15] border-t border-[#1E2538] text-[10.5px] font-mono text-slate-400 flex justify-between items-center">
-        <span>Instantaneous State:</span>
-        <span className="text-cyan-300 font-bold">
-          {currentInstantA} A • {result.currentRpm} RPM • {currentMultiple.toFixed(2)}x In
-        </span>
-      </div>
-
     </div>
   );
 }
-

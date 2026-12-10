@@ -4,13 +4,14 @@
  */
 
 import React, { useMemo } from 'react';
-import { useMotorStore } from '../../store/useMotorStore.js';
+import { useMotorStore, MOTOR_TEST_SCENARIOS } from '../../store/useMotorStore.js';
 import LabCompactFooter from '../layout/LabCompactFooter.jsx';
 import { 
   START_METHODS, 
   STANDARD_CABLES, 
   STANDARD_BREAKER_RATINGS,
-  BREAKER_CURVES
+  BREAKER_CURVES,
+  OLR_CLASSES
 } from '../../core/physics/motor.js';
 import { 
   Zap, 
@@ -37,6 +38,8 @@ export default function MotorLeftPanel() {
   const setMotorKw = useMotorStore((s) => s.setMotorKw);
   const startMethod = useMotorStore((s) => s.startMethod);
   const setStartMethod = useMotorStore((s) => s.setStartMethod);
+  const loadProfile = useMotorStore((s) => s.loadProfile);
+  const setLoadProfile = useMotorStore((s) => s.setLoadProfile);
   const loadTorquePercent = useMotorStore((s) => s.loadTorquePercent);
   const setLoadTorquePercent = useMotorStore((s) => s.setLoadTorquePercent);
   const simTimeSec = useMotorStore((s) => s.simTimeSec);
@@ -48,20 +51,32 @@ export default function MotorLeftPanel() {
   const resetSimulation = useMotorStore((s) => s.resetSimulation);
   const cableSizeMm2 = useMotorStore((s) => s.cableSizeMm2);
   const setCableSizeMm2 = useMotorStore((s) => s.setCableSizeMm2);
+  const cableLengthM = useMotorStore((s) => s.cableLengthM);
+  const setCableLengthM = useMotorStore((s) => s.setCableLengthM);
+  const txKva = useMotorStore((s) => s.txKva);
+  const olrClass = useMotorStore((s) => s.olrClass);
+  const setOlrClass = useMotorStore((s) => s.setOlrClass);
+  const starDeltaTimerSec = useMotorStore((s) => s.starDeltaTimerSec);
   const breakerRatingA = useMotorStore((s) => s.breakerRatingA);
   const setBreakerRatingA = useMotorStore((s) => s.setBreakerRatingA);
   const mcbCurve = useMotorStore((s) => s.mcbCurve);
   const setMcbCurve = useMotorStore((s) => s.setMcbCurve);
+  const simSpeed = useMotorStore((s) => s.simSpeed);
+  const activeScenario = useMotorStore((s) => s.activeScenario);
+  const applyScenario = useMotorStore((s) => s.applyScenario);
   const getMotorResult = useMotorStore((s) => s.getMotorResult);
 
-  const result = useMemo(() => getMotorResult(), [getMotorResult, motorKw, startMethod, loadTorquePercent, simTimeSec, cableSizeMm2, breakerRatingA, mcbCurve]);
+  const result = useMemo(
+    () => getMotorResult(),
+    [getMotorResult, motorKw, startMethod, loadProfile, loadTorquePercent, simTimeSec, cableSizeMm2, cableLengthM, txKva, breakerRatingA, mcbCurve, olrClass, starDeltaTimerSec]
+  );
 
   const kwPresets = [7.5, 15, 37, 75, 110, 160];
   const loadPresets = [
-    { label: 'Unloaded (30%)', val: 30 },
-    { label: 'Pump/Fan (80%)', val: 80 },
-    { label: 'Full Load (100%)', val: 100 },
-    { label: 'Heavy Load (140%)', val: 140 }
+    { id: 'unloaded', label: 'Unloaded (10%)', val: 10 },
+    { id: 'pump_fan', label: 'Pump/Fan (85%)', val: 85 },
+    { id: 'constant_torque', label: 'Full Load (100%)', val: 100 },
+    { id: 'heavy_overload', label: 'Heavy Stall (140%)', val: 140 }
   ];
 
   return (
@@ -222,11 +237,11 @@ export default function MotorLeftPanel() {
           <div className="grid grid-cols-2 gap-1 text-[10px]">
             {loadPresets.map((lp) => (
               <button
-                key={lp.val}
+                key={lp.id}
                 type="button"
-                onClick={() => setLoadTorquePercent(lp.val)}
+                onClick={() => setLoadProfile(lp.id, lp.val)}
                 className={`py-1 px-1.5 rounded-lg border font-bold text-center transition-all cursor-pointer ${
-                  loadTorquePercent === lp.val
+                  loadProfile === lp.id
                     ? 'bg-purple-600 text-white border-purple-400 shadow-sm'
                     : 'bg-[#141A28] text-slate-400 border-[#222C44] hover:text-slate-200'
                 }`}
@@ -238,75 +253,31 @@ export default function MotorLeftPanel() {
         </div>
 
         {/* ========================================================================= */}
-        {/* 4. STARTING TIMELINE & SCRUBBER SLIDER */}
+        {/* 4. FAULT INJECTION / PLANT TEST SCENARIOS                                */}
         {/* ========================================================================= */}
-        <div className="p-3 rounded-2xl bg-[#090C13] border-2 border-[#1E2538] space-y-2.5 font-mono">
+        <div className="p-2.5 rounded-2xl bg-[#090C13] border border-[#1E2538] space-y-2 font-mono">
           <div className="flex justify-between items-center text-xs">
             <span className="font-bold text-slate-200 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Starting Timeline:</span>
-            </span>
-            <span className="text-sm font-black text-cyan-300">
-              {simTimeSec.toFixed(2)}s / 10.0s
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span>Fault &amp; Test Scenarios:</span>
             </span>
           </div>
-
-          {/* Timeline Slider */}
-          <input
-            type="range"
-            min="0.0"
-            max="10.0"
-            step="0.05"
-            value={simTimeSec}
-            onChange={(e) => {
-              if (isPlaying) pauseSimulation();
-              setSimTimeSec(Number(e.target.value));
-            }}
-            className="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
-          />
-
-          {/* Simulation Control Buttons */}
-          <div className="flex items-center gap-1.5 pt-1">
-            {isPlaying ? (
+          <div className="grid grid-cols-2 gap-1 text-[10.5px]">
+            {MOTOR_TEST_SCENARIOS.map((sc) => (
               <button
+                key={sc.id}
                 type="button"
-                onClick={pauseSimulation}
-                className="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-950/60 cursor-pointer active:scale-95"
+                onClick={() => applyScenario(sc.id)}
+                title={sc.desc}
+                className={`py-1.5 px-2 rounded-lg border font-bold text-center transition-all cursor-pointer ${
+                  activeScenario === sc.id
+                    ? 'bg-amber-600 text-white border-amber-400 shadow-sm'
+                    : 'bg-[#141A28] text-slate-300 border-[#222C44] hover:border-amber-500/50'
+                }`}
               >
-                <Pause className="w-3.5 h-3.5 fill-current" />
-                <span>Pause</span>
+                {sc.label}
               </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  if (simTimeSec >= 9.8) {
-                    startSimulation();
-                  } else {
-                    resumeSimulation();
-                  }
-                }}
-                className="flex-1 py-2 px-3 rounded-xl bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-950/60 cursor-pointer active:scale-95"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>{simTimeSec > 0.2 && simTimeSec < 9.8 ? 'Resume' : 'Start Motor'}</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={resetSimulation}
-              className="py-2 px-3 rounded-xl bg-[#141A28] hover:bg-[#1E2538] border border-[#222C44] text-slate-300 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer active:scale-95"
-              title="Reset Timeline to t=0.1s"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset</span>
-            </button>
-          </div>
-
-          <div className="flex justify-between items-center text-[10px] text-slate-400 pt-1">
-            <span>Stage: <strong className="text-white">{result.currentStage}</strong></span>
-            <span>Speed: <strong className="text-cyan-300">{result.currentRpm} RPM</strong></span>
+            ))}
           </div>
         </div>
 
@@ -324,33 +295,69 @@ export default function MotorLeftPanel() {
             </span>
           </div>
 
-          {/* MCB Curve Selector (B, C, D, MCCB) */}
+          {/* MCB / MCCB Curve Selector (MCB <= 63A IEC 60898-1, MCCB > 63A IEC 60947-2) */}
           <div className="space-y-1">
             <label className="text-[10px] text-slate-400 flex justify-between">
-              <span>Breaker Characteristic Curve:</span>
+              <span>{result.breakerA > 63 ? 'MCCB (>63A Enforced):' : 'MCB / MCCB Curve:'}</span>
               <span className="text-amber-400 font-bold">
-                {mcbCurve === 'B' ? '3-5x In (Resistive)' : mcbCurve === 'C' ? '5-10x In (General)' : mcbCurve === 'D' ? '10-20x In (Motor)' : '10-14x In (MCCB)'}
+                {result.selectedCurve.name} ({result.selectedCurve.magTripMin}–{result.selectedCurve.magTripMax}× In)
               </span>
             </label>
             <div className="grid grid-cols-4 gap-1">
-              {['B', 'C', 'D', 'MCCB'].map((curveId) => (
-                <button
-                  key={curveId}
-                  type="button"
-                  onClick={() => setMcbCurve(curveId)}
-                  className={`py-1 rounded-lg border font-bold text-center text-xs transition-all cursor-pointer ${
-                    mcbCurve === curveId
-                      ? curveId === 'D'
-                        ? 'bg-emerald-600 text-white border-emerald-400 shadow-sm'
-                        : curveId === 'MCCB'
-                        ? 'bg-cyan-600 text-white border-cyan-400 shadow-sm'
-                        : 'bg-amber-600 text-white border-amber-400 shadow-sm'
-                      : 'bg-[#141A28] text-slate-400 border-[#222C44] hover:text-slate-200'
-                  }`}
-                >
-                  {curveId === 'MCCB' ? 'MCCB' : `${curveId}-Curve`}
-                </button>
-              ))}
+              {['B', 'C', 'D', 'MCCB'].map((curveId) => {
+                const disabledByIec = result.breakerA > 63 && curveId !== 'MCCB';
+                const active = result.selectedCurve.id === curveId;
+                return (
+                  <button
+                    key={curveId}
+                    type="button"
+                    disabled={disabledByIec}
+                    onClick={() => setMcbCurve(curveId)}
+                    title={disabledByIec ? 'IEC 60898-1 MCBs apply only up to 63A; MCCB required above 63A' : ''}
+                    className={`py-1 rounded-lg border font-bold text-center text-xs transition-all ${
+                      disabledByIec
+                        ? 'bg-[#0b0e17] text-slate-600 border-[#1a2030] cursor-not-allowed opacity-50'
+                        : active
+                        ? curveId === 'D'
+                          ? 'bg-emerald-600 text-white border-emerald-400 shadow-sm cursor-pointer'
+                          : curveId === 'MCCB'
+                          ? 'bg-cyan-600 text-white border-cyan-400 shadow-sm cursor-pointer'
+                          : 'bg-amber-600 text-white border-amber-400 shadow-sm cursor-pointer'
+                        : 'bg-[#141A28] text-slate-400 border-[#222C44] hover:text-slate-200 cursor-pointer'
+                    }`}
+                  >
+                    {curveId === 'MCCB' ? 'MCCB' : `${curveId}-Curve`}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* OLR Trip Class & Cable Length */}
+          <div className="grid grid-cols-2 gap-2 text-[10px]">
+            <div className="space-y-1">
+              <label className="text-slate-400">OLR Trip Class:</label>
+              <select
+                value={olrClass}
+                onChange={(e) => setOlrClass(e.target.value)}
+                className="w-full bg-[#141A28] border border-[#222C44] rounded-lg p-1.5 text-slate-200 text-[11px] cursor-pointer"
+              >
+                {Object.values(OLR_CLASSES).map((c) => (
+                  <option key={c.id} value={c.id}>{c.label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label className="text-slate-400">Run Length ({cableLengthM}m):</label>
+              <input
+                type="range"
+                min="10"
+                max="200"
+                step="5"
+                value={cableLengthM}
+                onChange={(e) => setCableLengthM(Number(e.target.value))}
+                className="w-full h-2 mt-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+              />
             </div>
           </div>
 
