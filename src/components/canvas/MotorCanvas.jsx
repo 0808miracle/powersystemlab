@@ -137,21 +137,20 @@ export default function MotorCanvas() {
       {/* Top Telemetry Overlay */}
       <div className="p-3 sm:p-4 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#1A2234] bg-[#0A0E18]/85 backdrop-blur-md">
         
-        {/* Left: Motor Identity & Starting Method */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-amber-600 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-amber-950/50">
-            <Zap className="w-5 h-5" />
+        {/* Left: Compact Motor Identity & Speed Controls */}
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-8 h-8 rounded-xl bg-linear-to-tr from-amber-600 to-rose-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <Zap className="w-4 h-4" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-sm sm:text-base text-white">
-                3-Phase Motor ({motorKw} kW)
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="font-extrabold text-xs sm:text-sm text-white truncate">
+                {motorKw} kW Motor
               </span>
-              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800">
-                {startMethod === 'dol' ? 'DOL (Direct On Line)' : startMethod === 'star_delta' ? 'Star-Delta (Y-Δ)' : startMethod === 'soft_starter' ? 'Soft Starter (SCR)' : 'VFD / Inverter'}
+              <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-amber-950/80 text-amber-300 border border-amber-800">
+                {startMethod === 'dol' ? 'DOL' : startMethod === 'star_delta' ? 'Y-Δ' : startMethod === 'soft_starter' ? 'Soft' : 'VFD'}
               </span>
-              {/* Slow Motion Speed Selector */}
-              <div className="hidden sm:flex items-center gap-0.5 bg-[#12151E] p-0.5 rounded-lg border border-[#1E2538] font-mono text-xs">
+              <div className="hidden sm:flex items-center gap-0.5 bg-[#12151E] p-0.5 rounded-lg border border-[#1E2538] font-mono text-[11px]">
                 {[0.1, 0.25, 0.5, 1].map((spd) => (
                   <button
                     key={spd}
@@ -166,29 +165,25 @@ export default function MotorCanvas() {
                 ))}
               </div>
             </div>
-            <p className="text-xs text-slate-400 font-mono">
-              Un = 400V • In = <strong className="text-amber-300">{motor.fullLoadCurrentA} A</strong> • Ns = 1500 RPM • Stage: <strong className="text-white">{currentStage}</strong>
+            <p className="text-[11px] text-slate-400 font-mono truncate">
+              400V • In={motor.fullLoadCurrentA}A • {currentStage}
             </p>
           </div>
         </div>
 
-        {/* Right: Real-Time Current Multiplier Badge & Voltage Dip */}
-        <div className="flex items-center gap-2">
-          {/* Instantaneous Multiplier Badge */}
-          <div className={`px-3 py-1.5 rounded-xl font-mono text-center border ${
+        {/* Right: Single-Row Multiplier + 3D/2D Switcher + ΔV */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className={`px-2.5 py-1 rounded-xl font-mono text-center border flex items-center gap-1.5 ${
             currentMultiple >= 5.0
-              ? 'bg-red-950/90 border-red-700 text-red-300 shadow-lg shadow-red-950/60 animate-pulse'
+              ? 'bg-red-950/90 border-red-700 text-red-300 animate-pulse'
               : currentMultiple >= 2.0
-              ? 'bg-amber-950/80 border-amber-700 text-amber-300 shadow-md'
+              ? 'bg-amber-950/80 border-amber-700 text-amber-300'
               : 'bg-emerald-950/80 border-emerald-700 text-emerald-300'
           }`}>
-            <div className="text-xs uppercase tracking-wider text-slate-400">Current Multiplier</div>
-            <div className="text-base sm:text-lg font-black leading-tight">
-              {currentMultiple.toFixed(2)}x In
-            </div>
+            <span className="text-[10px] uppercase text-slate-400 hidden xl:inline">Current:</span>
+            <span className="text-xs sm:text-sm font-black">{currentMultiple.toFixed(2)}× In</span>
           </div>
 
-          {/* 3D / 2D View Switcher */}
           <div className="flex items-center bg-[#121622] p-0.5 rounded-xl border border-[#20293D] font-mono text-[11px]">
             <button
               type="button"
@@ -210,131 +205,21 @@ export default function MotorCanvas() {
             </button>
           </div>
 
-          {/* Grid Voltage Dip */}
-          <div className="hidden sm:block px-3 py-1.5 rounded-xl bg-[#121622] border border-[#20293D] font-mono text-center">
-            <div className="text-xs uppercase tracking-wider text-slate-400">Line ΔV Dip</div>
-            <div className="text-sm font-extrabold text-cyan-300">
-              ~{approximateVoltageDipPercent}%
-            </div>
+          <div className="hidden lg:flex items-center gap-1 px-2 py-1 rounded-xl bg-[#121622] border border-[#20293D] font-mono text-xs">
+            <span className="text-slate-400 text-[10px]">ΔV:</span>
+            <span className="font-extrabold text-cyan-300">~{approximateVoltageDipPercent}%</span>
           </div>
         </div>
 
       </div>
 
-      {/* Main Center Schematic & Physical Visualization Canvas */}
-      <div className="flex-1 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+      {/* Main Center Schematic & Physical Visualization Canvas (Hero 3D/2D FIRST, Cable/Bus BELOW) */}
+      <div className="flex-1 min-h-0 relative flex flex-col justify-between p-2 sm:p-3 gap-2 overflow-hidden">
         
-        {/* SVG Electrical Circuit Schematic Flow */}
-        <div className="w-full max-w-4xl h-full max-h-[500px] flex flex-col justify-between items-center relative">
-          
-          {/* ========================================================================= */}
-          {/* 1. UPSTREAM BUS & CIRCUIT BREAKER (GLOWS IF OVERLOADED) */}
-          {/* ========================================================================= */}
-          <div className="w-full flex items-center justify-between px-4 sm:px-8 py-2 z-10">
-            
-            {/* 400V 3-Phase Busbar */}
-            <div className="p-2.5 rounded-xl bg-[#101420] border border-[#232C42] flex items-center gap-3 font-mono shadow-md">
-              <div className="flex flex-col gap-1">
-                <div className="w-12 h-1.5 bg-amber-500 rounded-full" title="L1 Phase" />
-                <div className="w-12 h-1.5 bg-emerald-500 rounded-full" title="L2 Phase" />
-                <div className="w-12 h-1.5 bg-rose-500 rounded-full" title="L3 Phase" />
-              </div>
-              <div>
-                <div className="text-xs text-slate-400 font-bold">400V 50Hz Grid Bus</div>
-                <div className="text-xs font-black text-amber-300">V_line = 400 V</div>
-              </div>
-            </div>
-
-            {/* UPSTREAM BREAKER / MPCB (GLOW EFFECT) */}
-            <div className={`p-3 rounded-2xl transition-all duration-300 flex items-center gap-3 font-mono ${breakerGlowClass}`}>
-              <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
-                result.willMcbTripOnStart ? 'bg-red-600 text-white' : isBreakerOverloaded ? 'bg-amber-600 text-white' : 'bg-blue-600/30 text-blue-300 border border-blue-500/40'
-              }`}>
-                {result.willMcbTripOnStart ? <AlertTriangle className="w-4 h-4 animate-bounce" /> : isBreakerOverloaded ? <Flame className="w-4 h-4 animate-bounce" /> : <ShieldCheck className="w-4 h-4" />}
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-black text-white">
-                    {result.selectedCurve?.name || `${mcbCurve}-Curve`} ({result.breakerA}A)
-                  </span>
-                  {result.willMcbTripOnStart ? (
-                    <span className="text-xs px-1.5 py-0.2 bg-red-600 text-white font-bold rounded animate-pulse">
-                      TRIP: YES
-                    </span>
-                  ) : (
-                    <span className="text-xs px-1.5 py-0.2 bg-emerald-700 text-white font-bold rounded">
-                      HOLDS
-                    </span>
-                  )}
-                </div>
-                <div className="text-[10.5px] text-slate-400">
-                  Peak: <strong className={result.willMcbTripOnStart ? 'text-red-400' : 'text-emerald-300'}>{result.peakInrushMultipleOnBreaker}x In</strong> ({result.peakInrushA} A)
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* ========================================================================= */}
-          {/* 2. FEEDER CABLE RUN (GLOWS & HEATS UP WITH HIGH CURRENT) */}
-          {/* ========================================================================= */}
-          <div className="w-full flex items-center justify-center my-1 z-10">
-            <div className="w-full max-w-lg px-4 flex items-center justify-between">
-              
-              {/* Cable SVG Conduit with Dynamic Glow and High-Current Sparks */}
-              <div className="flex-1 flex flex-col items-center gap-1">
-                <div className="w-full relative flex items-center justify-center">
-                  {/* Outer Glow Halo if Overloaded */}
-                  {isCableOverloaded && (
-                    <div className="absolute inset-0 bg-red-500/20 blur-md rounded-full animate-pulse" />
-                  )}
-                  
-                  <svg className="w-full h-8" viewBox="0 0 300 24" fill="none">
-                    {/* Background Cable Duct */}
-                    <line x1="10" y1="12" x2="290" y2="12" stroke="#1E2538" strokeWidth="10" strokeLinecap="round" />
-                    
-                    {/* Active Phase Core Line with Glow */}
-                    <line 
-                      x1="10" 
-                      y1="12" 
-                      x2="290" 
-                      y2="12" 
-                      className={cableGlowClass}
-                      strokeWidth={isCableOverloaded ? "6" : "4"} 
-                      strokeDasharray={currentMultiple > 1.5 ? "12 6" : "6 4"}
-                      strokeLinecap="round"
-                    >
-                      {currentRpm > 0 && (
-                        <animate 
-                          attributeName="stroke-dashoffset" 
-                          values="100;0" 
-                          dur={`${(0.6 / Math.max(0.2, currentMultiple)).toFixed(2)}s`} 
-                          repeatCount="indefinite" 
-                        />
-                      )}
-                    </line>
-                  </svg>
-                </div>
-
-                {/* Cable Info Badge */}
-                <div className={`px-2.5 py-0.5 rounded-full font-mono text-xs flex items-center gap-1.5 border transition-all ${
-                  isCableOverloaded 
-                    ? 'bg-red-950 text-red-300 border-red-700 shadow-md animate-pulse' 
-                    : 'bg-[#101420] text-slate-400 border-[#232C42]'
-                }`}>
-                  {isCableOverloaded && <Flame className="w-3 h-3 text-red-400" />}
-                  <span>Feeder Cable: <strong>{result.cable.sizeMm2} mm²</strong> (Iz = {result.cable.izA}A, Loading: <strong className={isCableOverloaded ? 'text-red-400' : 'text-slate-300'}>{cableLoadingPercent}%</strong>)</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* ========================================================================= */}
-          {/* 3. INTERACTIVE 3D WEBGL MOTOR & STAR-DELTA WINDINGS (OR 2D METERS VIEW)   */}
-          {/* ========================================================================= */}
+        {/* HERO SIMULATOR AREA */}
+        <div className="flex-1 min-h-0 w-full flex items-center justify-center z-10">
           {viewMode === '3d' ? (
-            <div className="w-full z-10 px-2 sm:px-4">
+            <div className="w-full h-full">
               <Motor3DScene
                 startMethod={startMethod}
                 currentStage={currentStage}
@@ -347,7 +232,7 @@ export default function MotorCanvas() {
               />
             </div>
           ) : (
-          <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-2.5 items-stretch z-10 px-2 sm:px-4">
+          <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-2.5 items-stretch z-10">
             
             {/* 3A. REAL 3-PHASE STARTER POWER CIRCUIT SCHEMATIC */}
             <div className="p-2.5 rounded-2xl bg-[#0F131D] border border-[#20293D] font-mono flex flex-col justify-between h-full shadow-lg">
@@ -499,7 +384,54 @@ export default function MotorCanvas() {
 
           </div>
           )}
+        </div>
 
+        {/* COMPACT BUS + FEEDER CABLE + BREAKER STRIP BELOW SIMULATOR */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-2 items-center z-10 shrink-0">
+          {/* 400V Bus */}
+          <div className="px-2.5 py-1.5 rounded-xl bg-[#101420] border border-[#232C42] flex items-center gap-2 font-mono text-xs">
+            <div className="flex flex-col gap-0.5 shrink-0">
+              <div className="w-7 h-1 bg-amber-500 rounded-full" />
+              <div className="w-7 h-1 bg-emerald-500 rounded-full" />
+              <div className="w-7 h-1 bg-rose-500 rounded-full" />
+            </div>
+            <span className="text-slate-300 font-bold truncate">400V 3Φ Grid Bus</span>
+          </div>
+
+          {/* Feeder Cable Run */}
+          <div className={`px-2.5 py-1 rounded-xl border font-mono text-xs flex flex-col items-center justify-center ${
+            isCableOverloaded ? 'bg-red-950/80 text-red-300 border-red-700' : 'bg-[#101420] text-slate-300 border-[#232C42]'
+          }`}>
+            <svg className="w-full h-3.5" viewBox="0 0 300 16" fill="none">
+              <line x1="8" y1="8" x2="292" y2="8" stroke="#1E2538" strokeWidth="7" strokeLinecap="round" />
+              <line
+                x1="8" y1="8" x2="292" y2="8"
+                className={cableGlowClass}
+                strokeWidth={isCableOverloaded ? '5' : '3.5'}
+                strokeDasharray={currentMultiple > 1.5 ? '12 6' : '6 4'}
+                strokeLinecap="round"
+              >
+                {currentRpm > 0 && (
+                  <animate attributeName="stroke-dashoffset" values="100;0" dur={`${(0.6 / Math.max(0.2, currentMultiple)).toFixed(2)}s`} repeatCount="indefinite" />
+                )}
+              </line>
+            </svg>
+            <span className="text-[11px] truncate">
+              Cable {result.cable.sizeMm2}mm² (Iz={result.cable.izA}A • {cableLoadingPercent}%)
+            </span>
+          </div>
+
+          {/* Upstream Breaker */}
+          <div className={`px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 font-mono text-xs ${breakerGlowClass}`}>
+            <span className="font-bold text-slate-200 truncate">
+              {result.selectedCurve?.name || `${mcbCurve}-Curve`} ({result.breakerA}A)
+            </span>
+            {result.willMcbTripOnStart ? (
+              <span className="text-[11px] px-1.5 py-0.5 bg-red-600 text-white font-bold rounded shrink-0">TRIP</span>
+            ) : (
+              <span className="text-[11px] px-1.5 py-0.5 bg-emerald-700 text-white font-bold rounded shrink-0">HOLDS</span>
+            )}
+          </div>
         </div>
 
       </div>

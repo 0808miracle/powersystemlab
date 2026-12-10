@@ -231,6 +231,8 @@ export default function AppShell() {
   const [isOffline, setIsOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false);
   const [isLandscape, setIsLandscape] = useState(false);
   const [isBrowserFullscreen, setIsBrowserFullscreen] = useState(false);
+  const labsCloseTimerRef = useRef(null);
+  const suitesCloseTimerRef = useRef(null);
 
   useEffect(() => {
     const onFsChange = () => setIsBrowserFullscreen(Boolean(document.fullscreenElement));
@@ -857,10 +859,14 @@ export default function AppShell() {
             className="relative"
             ref={dropdownRef}
             onMouseEnter={() => {
+              if (labsCloseTimerRef.current) clearTimeout(labsCloseTimerRef.current);
+              if (suitesCloseTimerRef.current) clearTimeout(suitesCloseTimerRef.current);
               setDesktopDropdownOpen(true);
               setSuitesDropdownOpen(false);
             }}
-            onMouseLeave={() => setDesktopDropdownOpen(false)}
+            onMouseLeave={() => {
+              labsCloseTimerRef.current = setTimeout(() => setDesktopDropdownOpen(false), 180);
+            }}
           >
             <button
               type="button"
@@ -877,9 +883,10 @@ export default function AppShell() {
               <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-150 ${desktopDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
-            {/* 3-Column Mega Dropdown Popup */}
+            {/* 3-Column Mega Dropdown Popup (with seamless pt-2 hover bridge) */}
             {desktopDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-[min(92vw,840px)] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-4 z-50 backdrop-blur-xl max-h-[82vh] overflow-y-auto">
+              <div className="absolute top-full left-0 pt-2 z-50">
+              <div className="w-[min(92vw,840px)] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-4 backdrop-blur-xl max-h-[82vh] overflow-y-auto">
                 <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#1E2538]">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-cyan-400" />
@@ -956,6 +963,7 @@ export default function AppShell() {
                   })}
                 </div>
               </div>
+              </div>
             )}
           </div>
 
@@ -964,10 +972,14 @@ export default function AppShell() {
             className="relative"
             ref={suitesDropdownRef}
             onMouseEnter={() => {
+              if (suitesCloseTimerRef.current) clearTimeout(suitesCloseTimerRef.current);
+              if (labsCloseTimerRef.current) clearTimeout(labsCloseTimerRef.current);
               setSuitesDropdownOpen(true);
               setDesktopDropdownOpen(false);
             }}
-            onMouseLeave={() => setSuitesDropdownOpen(false)}
+            onMouseLeave={() => {
+              suitesCloseTimerRef.current = setTimeout(() => setSuitesDropdownOpen(false), 180);
+            }}
           >
             <button
               type="button"
@@ -982,7 +994,8 @@ export default function AppShell() {
             </button>
 
             {suitesDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2 w-[min(92vw,580px)] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-4 z-50 backdrop-blur-xl max-h-[80vh] overflow-y-auto">
+              <div className="absolute top-full left-0 pt-2 z-50">
+              <div className="w-[min(92vw,580px)] bg-[#0d1017]/95 border border-[#232B40] rounded-2xl shadow-2xl p-4 backdrop-blur-xl max-h-[80vh] overflow-y-auto">
                 <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#1E2538]">
                   <span className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">
                     LiveSimulators Platform Suites
@@ -1057,6 +1070,7 @@ export default function AppShell() {
                     })}
                   </div>
                 </div>
+              </div>
               </div>
             )}
           </div>

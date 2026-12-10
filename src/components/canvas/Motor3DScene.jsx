@@ -581,12 +581,12 @@ export default function Motor3DScene({
     : 'VFD: Rectifier → 565V DC → 6× IGBT PWM (V/f)';
 
   return (
-    <div className={`relative w-full h-[290px] sm:h-[325px] rounded-2xl border overflow-hidden shadow-2xl ${
+    <div className={`relative w-full h-full min-h-[290px] rounded-2xl border overflow-hidden shadow-2xl ${
       isLight ? 'bg-linear-to-b from-slate-100 to-slate-200 border-slate-300' : 'bg-linear-to-b from-[#070B14] to-[#0C1322] border-[#1E293B]'
     }`}>
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 pointer-events-none font-mono text-[11px]">
+      <div className="absolute top-2.5 left-2.5 pr-24 flex flex-wrap items-center gap-1.5 pointer-events-none font-mono text-[11px]">
         <span className={`px-2 py-0.5 rounded-lg border font-bold backdrop-blur-md ${
           isLight ? 'bg-white/90 text-slate-800 border-slate-300' : 'bg-[#0B101D]/90 text-slate-200 border-[#26324A]'
         }`}>
